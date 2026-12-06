@@ -2314,4 +2314,44 @@ end W7Global
 #print axioms W7_drift_identity
 #print axioms W7_neutral_unique
 
+
+section W8
+
+-- Exact integer model of the local binary64 grid in the binade [2^53,2^54).
+-- Adjacent representable integers differ by 2, ties choose the multiple of 4.
+def W8_roundLocal (z : ℤ) : ℤ :=
+  if z % 2 = 0 then z else if z % 4 = 1 then z-1 else z+1
+
+def W8_round (z : ℤ) : ℤ :=
+  if 2^53 ≤ |z| ∧ |z| < 2^54 then W8_roundLocal z else z
+
+def W8_add (a b : ℤ) : ℤ := W8_round (a+b)
+
+theorem W8_binade : (2:ℤ)^53 < 10^16 ∧ (10:ℤ)^16 < 2^54 := by decide
+theorem W8_even_exact (z : ℤ) (h : z % 2 = 0) : W8_roundLocal z = z := by
+  simp [W8_roundLocal,h]
+theorem W8_tie_lower (z : ℤ) (h : z % 4 = 1) : W8_roundLocal z = z-1 := by
+  have hn : z % 2 ≠ 0 := by omega
+  simp [W8_roundLocal,hn,h]
+theorem W8_tie_upper (z : ℤ) (h : z % 4 = 3) : W8_roundLocal z = z+1 := by
+  have hn : z % 2 ≠ 0 := by omega
+  have hm : z % 4 ≠ 1 := by omega
+  simp [W8_roundLocal,hn,hm]
+theorem W8_midpoint_rounding : W8_round (-(10:ℤ)^16+1) = -(10:ℤ)^16 := by decide
+theorem W8_left : W8_add (W8_add (10^16) (-10^16)) 1 = 1 := by decide
+theorem W8_right : W8_add (10^16) (W8_add (-10^16) 1) = 0 := by decide
+theorem W8_associator :
+    W8_add (W8_add (10^16) (-10^16)) 1 -
+    W8_add (10^16) (W8_add (-10^16) 1) = 1 := by decide
+theorem W8_nonassociative :
+    ¬ ∀ a b c : ℤ, W8_add (W8_add a b) c = W8_add a (W8_add b c) := by
+  intro h
+  have hh := h (10^16) (-10^16) 1
+  rw [W8_left,W8_right] at hh
+  omega
+
+end W8
+#print axioms W8_associator
+#print axioms W8_nonassociative
+
 end TASA
