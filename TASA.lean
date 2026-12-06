@@ -1061,4 +1061,71 @@ end W0EvenStructure
 #print axioms W0_even_equiv
 #print axioms W0_even_dim
 
+
+section Descent
+
+theorem descent_iff {C D : Type*} (p : C → D) (L : C → C)
+    (hp : Function.Surjective p) :
+    (∃ M : D → D, ∀ x, M (p x) = p (L x)) ↔
+      (∀ x y, p x = p y → p (L x) = p (L y)) := by
+  constructor
+  · rintro ⟨M,hM⟩ x y h
+    rw [← hM x, ← hM y, h]
+  · intro h
+    classical
+    choose i hi using hp
+    refine ⟨fun d => p (L (i d)), ?_⟩
+    intro x
+    exact h (i (p x)) x (hi (p x))
+
+theorem linear_fiber_iff {F C D : Type*} [Field F]
+    [AddCommGroup C] [Module F C] [AddCommGroup D] [Module F D]
+    (p : C →ₗ[F] D) (L : C →ₗ[F] C) :
+    (∀ x y, p x = p y → p (L x) = p (L y)) ↔
+      (∀ x, p x = 0 → p (L x) = 0) := by
+  constructor
+  · intro h x hx
+    simpa using h x 0 (by simpa using hx)
+  · intro h x y he
+    have hz : p (x-y) = 0 := by rw [map_sub, he, sub_self]
+    have hh := h (x-y) hz
+    rw [map_sub, map_sub] at hh
+    exact sub_eq_zero.mp hh
+
+end Descent
+
+section W1
+open Polynomial
+variable {F : Type*} [Field F]
+
+def sampleMap {m : ℕ} (nodes : Fin m → F) (f : F[X]) : Fin m → F :=
+  fun j => f.eval (nodes j)
+
+theorem W1_no_descent_of_witness {m : ℕ} (nodes : Fin m → F)
+    (h : F[X]) (hz : sampleMap nodes h = sampleMap nodes 0)
+    (hd : sampleMap nodes (derivative h) ≠ sampleMap nodes 0) :
+    ¬ ∃ M : (Fin m → F) → (Fin m → F),
+      ∀ f : F[X], M (sampleMap nodes f) = sampleMap nodes (derivative f) := by
+  rintro ⟨M,hM⟩
+  apply hd
+  calc
+    sampleMap nodes (derivative h) = M (sampleMap nodes h) := (hM h).symm
+    _ = M (sampleMap nodes 0) := congrArg M hz
+    _ = sampleMap nodes 0 := by simpa only [derivative_zero] using hM 0
+
+theorem W1_single_node {a : F} :
+    ¬ ∃ M : F → F, ∀ f : F[X], M (f.eval a) = (derivative f).eval a := by
+  rintro ⟨M,hM⟩
+  have h0 := hM 0
+  have h1 := hM (X-C a)
+  simp at h0 h1
+  exact one_ne_zero (h1.symm.trans h0)
+
+end W1
+
+#print axioms descent_iff
+#print axioms linear_fiber_iff
+#print axioms W1_no_descent_of_witness
+#print axioms W1_single_node
+
 end TASA
