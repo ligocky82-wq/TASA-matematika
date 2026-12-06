@@ -229,4 +229,69 @@ theorem MPH_no_short_divisor (n r : ℕ) (hr : 0<r) (hn : r<n) (hd : r ∣ n) :
 #print axioms MPH_norm_odd
 #print axioms MPH_no_short_divisor
 
+def MPH_modP (m : ℕ) : Matrix (Fin 2) (Fin 2) (ZMod m) :=
+  !![3,4;2,3]
+
+theorem MPH_mod_power (m n : ℕ) :
+    MPH_modP m ^ n =
+      !![(MPH_x n : ZMod m),2*(MPH_y n : ZMod m);
+         (MPH_y n : ZMod m),(MPH_x n : ZMod m)] := by
+  induction n with
+  | zero =>
+    ext i j
+    fin_cases i <;> fin_cases j <;>
+      norm_num [MPH_x,MPH_y,pellPair,Matrix.one_apply]
+  | succ n ih =>
+    rw [pow_succ,ih,(MPH_step n).1,(MPH_step n).2]
+    ext i j
+    fin_cases i <;> fin_cases j <;>
+      norm_num [MPH_modP,Matrix.mul_apply,Fin.sum_univ_succ,Int.cast_add,Int.cast_mul] <;> ring
+
+theorem MPH_mod_return_iff (m n : ℕ) :
+    MPH_modP m ^ n=1 ↔ m ∣ MPH_N n := by
+  rw [MPH_mod_power]
+  constructor
+  · intro h
+    have hx := congrArg (fun A : Matrix (Fin 2) (Fin 2) (ZMod m) => A 0 0) h
+    have hy := congrArg (fun A : Matrix (Fin 2) (Fin 2) (ZMod m) => A 1 0) h
+    simp [Matrix.one_apply] at hx hy
+    have h1 : (m : ℤ) ∣ MPH_x n-1 := by
+      apply (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).mp
+      push_cast
+      rw [hx,sub_self]
+    have h2 := (ZMod.intCast_zmod_eq_zero_iff_dvd (MPH_y n) m).mp hy
+    unfold MPH_N
+    exact_mod_cast (Int.dvd_coe_gcd h1 h2)
+  · intro h
+    have hd := (MPH_divisibility n m).mpr h
+    have hx := hd 0 0
+    have hy := hd 1 0
+    rw [MPH_return_entries] at hx hy
+    change (m : ℤ) ∣ MPH_x n-1 at hx
+    change (m : ℤ) ∣ MPH_y n at hy
+    have h1 := (ZMod.intCast_zmod_eq_zero_iff_dvd (MPH_x n-1) m).mpr hx
+    push_cast at h1
+    have h2 := (ZMod.intCast_zmod_eq_zero_iff_dvd (MPH_y n) m).mpr hy
+    have hx1 : (MPH_x n : ZMod m)=1 := sub_eq_zero.mp h1
+    ext i j
+    fin_cases i <;> fin_cases j <;> simp [Matrix.one_apply,hx1,h2]
+
+theorem MPH_exact_order (n : ℕ) (hn : 0<n) :
+    orderOf (MPH_modP (MPH_N n))=n := by
+  have hp := (MPH_mod_return_iff (MPH_N n) n).mpr (dvd_refl _)
+  have hd := orderOf_dvd_of_pow_eq_one hp
+  have hr : 0<orderOf (MPH_modP (MPH_N n)) := by
+    apply Nat.pos_of_ne_zero
+    intro hz
+    rw [hz] at hd
+    exact (Nat.ne_of_gt hn) (Nat.zero_dvd.mp hd)
+  have hle := Nat.le_of_dvd hn hd
+  by_contra he
+  have hlt : orderOf (MPH_modP (MPH_N n))<n := lt_of_le_of_ne hle he
+  exact MPH_no_short_divisor n _ hr hlt hd
+    ((MPH_mod_return_iff _ _).mp (pow_orderOf_eq_one _))
+
+#print axioms MPH_mod_return_iff
+#print axioms MPH_exact_order
+
 end TASA
