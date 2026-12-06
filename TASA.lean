@@ -398,4 +398,61 @@ end K23
 #print axioms K23_no_common_point
 #print axioms K23_integer_witness
 
+
+section K24
+
+theorem K24_orbit_odd (n : ℕ) : (orbit n).1 % 2 = 1 := by
+  induction n with
+  | zero => decide
+  | succ n ih =>
+    change ((orbit n).1 + 2*(orbit n).2) % 2 = 1
+    omega
+
+theorem K24_no_integer_midpoint (n : ℕ) :
+    ¬ ∃ z : ℤ, 2*z = (orbit n).2 + (T (orbit n)).2 := by
+  rintro ⟨z,hz⟩
+  have ho := K24_orbit_odd n
+  change 2*z = (orbit n).2 + ((orbit n).1 + (orbit n).2) at hz
+  omega
+
+theorem K24_midpoint_norm (x y : ℚ) :
+    (x+y)^2-2*(x/2+y)^2 = (x^2-2*y^2)/2 := by ring
+
+theorem K24_sum_norm (x y : ℤ) :
+    Q (2*x+2*y,x+2*y) = 2*Q (x,y) := by
+  simp only [Q]
+  ring
+
+theorem K24_weighted_norm (x y : ℤ) :
+    Q (3*x+4*y,2*x+3*y) = Q (x,y) := by
+  simp only [Q]
+  ring
+
+theorem K24_midpoint_defect (x y a b : ℚ)
+    (hy : 0 < y) (hb : 0 < b) :
+    (x/y+a/b)/2-(x+a)/(y+b) =
+      (b-y)*(x*b-y*a)/(2*y*b*(y+b)) := by
+  have hyb : y+b ≠ 0 := ne_of_gt (add_pos hy hb)
+  field_simp [ne_of_gt hy, ne_of_gt hb, hyb] <;> ring
+
+theorem K24_pell_defect (x y : ℚ) (hx : 0 < x) (hy : 0 < y) :
+    (x/y+(x+2*y)/(x+y))/2-(2*x+2*y)/(x+2*y) =
+      x*(x^2-2*y^2)/(2*y*(x+y)*(x+2*y)) := by
+  have hxy : x+y ≠ 0 := ne_of_gt (add_pos hx hy)
+  have hxy2 : x+2*y ≠ 0 := ne_of_gt (by positivity)
+  field_simp [ne_of_gt hy,hxy,hxy2] <;> ring
+
+theorem K24_ratio_collision :
+    (3:ℚ)/2 = 6/4 ∧ (1+3:ℚ)/(1+2) ≠ (1+6:ℚ)/(1+4) := by
+  norm_num
+
+end K24
+
+#print axioms K24_orbit_odd
+#print axioms K24_no_integer_midpoint
+#print axioms K24_midpoint_norm
+#print axioms K24_midpoint_defect
+#print axioms K24_pell_defect
+#print axioms K24_ratio_collision
+
 end TASA
