@@ -3,6 +3,19 @@
 ## Zásada
 Certifikát W nebo K je ověřitelný výrok o konstrukci, nikoli automaticky nový nezávislý matematický výsledek. Každý certifikát musí mít dohledatelný nosič, hypotézy, operace a cestu od dříve dokázaných vztahů. Nepřidáváme deklarace pouze kvůli počtu.
 
+## Závazná samostatnost svědků a meta-vrstva
+
+Každý svědek W0–W16 musí být ověřitelný sám o sobě: jeho tvrzení, konkrétní nosič, hypotézy, konstrukce a falsifikátor musí být úplné. Žádný závěr jiného svědka nesmí fungovat jako nutná externí hypotéza jeho vlastního certifikátu. Sdílené definice, obecné matematické zákony a knihovní lemma jsou přípustné. Samostatnost zde znamená samostatnou důkazovou cestu, nikoli automaticky logickou nezávislost výroků v axiomatickém smyslu.
+
+Rozlišujeme tři vrstvy:
+1. Samostatné certifikáty W a K.
+2. Propojovací věty `Meta_Wi_Wj_...`, které výslovně porovnávají, transportují nebo odvozují vztahy mezi již samostatně ověřitelnými konstrukcemi.
+3. Budoucí meta-věta TASA: přesně formulované globální tvrzení s doloženým rozsahem a důkazem, nikoli pouze součet úspěšných testů.
+
+Meta-vrstva je jednosměrně závislá na samostatných certifikátech; certifikáty nesmějí záviset na meta-vrstvě. Přímá a propojovací důkazová cesta mohou sdílet obecný kořen, ale nepočítají se jako dva nezávislé objevy. Kategorie M označuje propojovací certifikát. Před optimalizací existujících W0–W9 se provede audit jejich důkazových závislostí; dosud nebyla potvrzena samostatná kompilace všech bloků po fyzickém oddělení.
+
+První realizace: `W10_Pell_certificate` kontroluje konkrétní nilpotenci lokálně; `Meta_W4_W10_nilpotence` využívá `W4_nilpotent_cube` a obecný `W10_ad_fifth`. Úspěšná kompilace tohoto rozšíření zatím není potvrzena. Sdílený generátor W4_N není novým předpokladem, nýbrž explicitní definicí.
+
 ## Kategorie evidence
 - **R — kořen:** definice nebo obecná strukturální věta, která zavádí skutečně potřebnou vazbu.
 - **D — dedukce:** důsledek dřívější věty, specializace, transport, ekvivalence.
@@ -38,6 +51,8 @@ Kategorie se týkají role v tomto projektu, nikoli historické priority ve svě
 Šipky v mapě označují matematickou návaznost; u každé další úpravy rozlišit skutečnou závislost důkazového termu od zamýšlené dedukce. Mapa je počáteční, ne úplný strojově extrahovaný graf.
 
 ## Referenční verifikace
+CI 54, commit 1685778c9491198042b1ac95a1c985b42b726064: success, 269 deklarací theorem. Poslední stabilní základ před W10.
+
 CI 51, commit 08fdc9060cc1fb3ecbba66e6fc41e0d06d772d51: success, 267 deklarací theorem. Tento počet zahrnuje kořeny, dedukce, certifikáty a pomocné věty. Pokrytí všech tvrzení knihy není automatickým důsledkem zeleného CI. Následující změny vyžadují nový zelený běh.
 
 ## Kritérium ukončení
