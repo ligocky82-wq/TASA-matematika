@@ -2189,6 +2189,7 @@ theorem W6_unique_weak_B (j : Fin 5) (hj : j ≠ 2) :
   have h : W6_weightsB 2 = 1/10 := by rfl
   rw [h]
   fin_cases j <;> norm_num [W6_weightsB] at *
+  exact hj (by decide)
 
 theorem W6_second_A : (W6_LA^2).trace = 511/25 := by
   rw [W6_LA_explicit]
@@ -2232,5 +2233,85 @@ end W7
 
 #print axioms W7_leibniz_residual
 #print axioms W7_local_cubic_identity
+
+
+section W7Global
+open scoped BigOperators
+
+theorem W7_sum_shift (m : ℕ) [NeZero m] (f : ZMod m → ℚ) :
+    (∑ j, f (j+1)) = ∑ j, f j := by
+  exact Equiv.sum_comp (Equiv.addRight (1 : ZMod m)) f
+
+theorem W7_sum_back (m : ℕ) [NeZero m] (f : ZMod m → ℚ) :
+    (∑ j, f (j-1)) = ∑ j, f j := by
+  simpa only [sub_eq_add_neg] using
+    (Equiv.sum_comp (Equiv.addRight (-1 : ZMod m)) f)
+
+def W7_S (m : ℕ) [NeZero m] (u : ZMod m → ℚ) : ℚ :=
+  ∑ j, (u (j+1)-u j)^3
+
+def W7_A (m : ℕ) [NeZero m] (u : ZMod m → ℚ) : ℚ :=
+  ∑ j, u j ^ 2 * W7_D m u j
+
+def W7_conservative (m : ℕ) [NeZero m] (u : ZMod m → ℚ) : ℚ :=
+  (∑ j, u j * W7_D m (fun k => u k ^ 2) j)/2
+
+theorem W7_advection_identity (m : ℕ) [NeZero m] (u : ZMod m → ℚ) :
+    W7_A m u = W7_S m u / 6 := by
+  have hb := W7_sum_shift m (fun j => u j ^ 2 * u (j-1))
+  simp only [add_sub_cancel_right] at hb
+  have hc := W7_sum_shift m (fun j => u j ^ 3)
+  unfold W7_A W7_S W7_D
+  have h : (∑ j : ZMod m, (u (j+1)-u j)^3) =
+      ∑ j : ZMod m, (u (j+1)^3-u j^3+3*(u j^2*u (j+1)-u (j+1)^2*u j)) := by
+    apply Finset.sum_congr rfl
+    intro j _
+    ring
+  rw [h, Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum,
+    Finset.sum_sub_distrib, hc, sub_self, zero_add]
+  simp_rw [mul_div_assoc, mul_sub, Finset.sum_div, Finset.sum_sub_distrib]
+  rw [← hb]
+  ring
+
+theorem W7_conservative_identity (m : ℕ) [NeZero m] (u : ZMod m → ℚ) :
+    W7_conservative m u = - W7_A m u / 2 := by
+  have hb := W7_sum_shift m (fun j => u j * u (j-1)^2)
+  have hc := W7_sum_shift m (fun j => u j^2 * u (j-1))
+  simp only [add_sub_cancel_right] at hb hc
+  unfold W7_conservative W7_A W7_D
+  simp_rw [mul_div_assoc, mul_sub, Finset.sum_div, Finset.sum_sub_distrib]
+  rw [← hb, ← hc]
+  simp_rw [mul_comm (u _ ^ 2) (u _)]
+  ring
+
+def W7_drift (m : ℕ) [NeZero m] (alpha : ℚ) (u : ZMod m → ℚ) : ℚ :=
+  -(1-alpha)*W7_A m u-alpha*W7_conservative m u
+
+theorem W7_drift_identity (m : ℕ) [NeZero m] (alpha : ℚ) (u : ZMod m → ℚ) :
+    W7_drift m alpha u = (3*alpha-2)*W7_S m u/12 := by
+  rw [W7_drift, W7_conservative_identity, W7_advection_identity]
+  ring
+
+theorem W7_neutral (m : ℕ) [NeZero m] (u : ZMod m → ℚ) :
+    W7_drift m (2/3) u = 0 := by
+  rw [W7_drift_identity]
+  ring
+
+def W7_test (j : ZMod 3) : ℚ := if j=0 then 0 else if j=1 then 1 else 2
+
+theorem W7_test_S : W7_S 3 W7_test = -6 := by
+  norm_num [W7_S, W7_test, ZMod.sum_univ_eq_sum_range]
+
+theorem W7_neutral_unique (alpha : ℚ)
+    (h : ∀ u : ZMod 3 → ℚ, W7_drift 3 alpha u = 0) : alpha = 2/3 := by
+  have hh := h W7_test
+  rw [W7_drift_identity, W7_test_S] at hh
+  linarith
+
+end W7Global
+
+#print axioms W7_advection_identity
+#print axioms W7_drift_identity
+#print axioms W7_neutral_unique
 
 end TASA
