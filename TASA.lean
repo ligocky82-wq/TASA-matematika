@@ -1758,4 +1758,96 @@ end W3Gram
 #print axioms W3_history_residual
 #print axioms W3_permutation_count
 
+
+section W3Prefix
+variable {A : Type*} [DecidableEq A]
+
+def historyStep (a : A) : A → ℤ :=
+  fun j => if a = j then 1 else 0
+
+def prefixPath : (A → ℤ) → List A → List (A → ℤ)
+  | _, [] => []
+  | x, a::w => (x + historyStep a) :: prefixPath (x + historyStep a) w
+
+def pathDifferences : (A → ℤ) → List (A → ℤ) → List (A → ℤ)
+  | _, [] => []
+  | x, y::ys => (y-x) :: pathDifferences y ys
+
+theorem W3_step_injective : Function.Injective (historyStep (A := A)) := by
+  intro a b h
+  by_contra hn
+  have hh := congrFun h a
+  simp [historyStep, Ne.symm hn] at hh
+
+theorem W3_path_differences (w : List A) (x : A → ℤ) :
+    pathDifferences x (prefixPath x w) = w.map historyStep := by
+  induction w generalizing x with
+  | nil => rfl
+  | cons a w ih =>
+    simp only [prefixPath, pathDifferences, List.map_cons, ih]
+    congr 1
+    abel
+
+theorem W3_step_list_injective (u v : List A)
+    (h : u.map historyStep = v.map historyStep) : u = v := by
+  induction u generalizing v with
+  | nil => simpa using h
+  | cons a u ih =>
+    cases v with
+    | nil => simp at h
+    | cons b v =>
+      simp only [List.map_cons, List.cons.injEq] at h
+      rw [W3_step_injective h.1, ih v h.2]
+
+theorem W3_prefix_injective (x : A → ℤ) :
+    Function.Injective (prefixPath x) := by
+  intro u v h
+  apply W3_step_list_injective
+  rw [← W3_path_differences u x, ← W3_path_differences v x, h]
+
+theorem W3_prefix_reconstruction (x : A → ℤ) :
+    ∃ decode : List (A → ℤ) → List A,
+      ∀ w : List A, decode (prefixPath x w) = w := by
+  classical
+  exact ⟨Function.invFun (prefixPath x), Function.leftInverse_invFun (W3_prefix_injective x)⟩
+
+end W3Prefix
+
+section W3Balance
+
+theorem W3_gram_permutation (u v : List (Fin 6)) (h : u.Perm v) :
+    gramHistory u = gramHistory v := by
+  unfold gramHistory
+  rw [W3_permutation_invariant u v h]
+
+theorem W3_gram_telescope (pre w : List (Fin 6)) :
+    (gramIncrements pre w).sum = gramHistory (pre ++ w) - gramHistory pre := by
+  induction w generalizing pre with
+  | nil => simp [gramIncrements]
+  | cons a w ih =>
+    simp only [gramIncrements, List.sum_cons, ih]
+    rw [List.append_assoc]
+    simp only [List.singleton_append]
+    ring
+
+theorem W3_historyA_balance : (gramIncrements [] historyA).sum = 116736 := by
+  rw [W3_historyA_increments]
+  decide
+
+theorem W3_historyB_balance : (gramIncrements [] historyB).sum = 116736 := by
+  rw [W3_historyB_increments]
+  decide
+
+theorem W3_history_residual_balance :
+    (List.zipWith (· - ·) (gramIncrements [] historyA) (gramIncrements [] historyB)).sum = 0 := by
+  rw [W3_history_residual]
+  decide
+
+end W3Balance
+
+#print axioms W3_prefix_injective
+#print axioms W3_prefix_reconstruction
+#print axioms W3_gram_telescope
+#print axioms W3_history_residual_balance
+
 end TASA
