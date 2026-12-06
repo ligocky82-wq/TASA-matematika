@@ -64,6 +64,7 @@ theorem Meta_W13_W14_moment (a b : ℚ) :
     W14_p (W14_mul (0,a) (0,b))-W14_p (0,a)*W14_p (0,b) =
     2*((a*b+(-a)*(-b))/2) := by
   rw [W14_general_defect,(W13b_moments a b).2]
+  ring
 
 -- The opposite sign is exactly the characteristic polynomial evaluated at its
 -- diagonal entry, not an identification of the two domains.
