@@ -505,4 +505,97 @@ end K24Completion
 #print axioms K24_oriented_numerator
 #print axioms K24_no_ratio_sum
 
+
+section DiscreteCalculus
+
+theorem T_inverse_right (v : ℤ × ℤ) : T (Tinverse v) = v := by
+  rcases v with ⟨x,y⟩
+  apply Prod.ext <;> simp [T,Tinverse] <;> ring
+
+def pellEquiv : (ℤ × ℤ) ≃ (ℤ × ℤ) where
+  toFun := T
+  invFun := Tinverse
+  left_inv := T_inverse
+  right_inv := T_inverse_right
+
+variable {A R : Type*}
+
+def shift (s : A → A) (f : A → R) : A → R := fun v => f (s v)
+def delta [Sub R] (s : A → A) (f : A → R) : A → R :=
+  fun v => f (s v) - f v
+
+theorem shift_mul [Mul R] (s : A → A) (f g : A → R) (v : A) :
+    shift s (fun a => f a * g a) v = shift s f v * shift s g v := rfl
+
+theorem delta_product [Ring R] (s : A → A) (f g : A → R) (v : A) :
+    delta s (fun a => f a * g a) v =
+      f v * delta s g v + delta s f v * g v +
+      delta s f v * delta s g v := by
+  unfold delta
+  noncomm_ring
+
+theorem delta_shifted_product [Ring R] (s : A → A) (f g : A → R) (v : A) :
+    delta s (fun a => f a * g a) v =
+      shift s f v * delta s g v + delta s f v * g v := by
+  unfold delta shift
+  noncomm_ring
+
+theorem delta_leibniz_residual [CommRing R] (s : A → A) (f g : A → R) (v : A) :
+    delta s (fun a => f a * g a) v -
+      (f v * delta s g v + g v * delta s f v) =
+      delta s f v * delta s g v := by
+  unfold delta
+  ring
+
+theorem delta_telescope [AddCommGroup R] (f : ℕ → R) (n : ℕ) :
+    (∑ j ∈ Finset.range n, (f (j+1)-f j)) = f n-f 0 := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [Finset.sum_range_succ, ih]
+    abel
+
+def primitive [AddCommGroup R] (g : ℕ → R) (c : R) (n : ℕ) : R :=
+  c + ∑ j ∈ Finset.range n, g j
+
+theorem primitive_initial [AddCommGroup R] (g : ℕ → R) (c : R) :
+    primitive g c 0 = c := by simp [primitive]
+
+theorem primitive_delta [AddCommGroup R] (g : ℕ → R) (c : R) (n : ℕ) :
+    primitive g c (n+1)-primitive g c n = g n := by
+  unfold primitive
+  rw [Finset.sum_range_succ]
+  abel
+
+theorem primitive_unique [AddCommGroup R] (f g : ℕ → R) (c : R)
+    (h0 : f 0 = c) (h : ∀ n, f (n+1)-f n = g n) (n : ℕ) :
+    f n = primitive g c n := by
+  induction n with
+  | zero => simpa [primitive] using h0
+  | succ n ih =>
+    have hstep := h n
+    have hp := primitive_delta g c n
+    rw [ih] at hstep
+    exact sub_left_injective (hstep.trans hp.symm)
+
+theorem primitive_closed_iff [AddCommGroup R] (g : ℕ → R) (c : R) (m : ℕ) :
+    primitive g c m = primitive g c 0 ↔
+      (∑ j ∈ Finset.range m, g j) = 0 := by
+  simp [primitive]
+
+theorem delta_Q_T (v : ℤ × ℤ) : delta T Q v = -2 * Q v :=
+  K21_T_change v
+
+theorem delta_Q_P (v : ℤ × ℤ) : delta (fun a => T (T a)) Q v = 0 :=
+  K21_P_change v
+
+end DiscreteCalculus
+
+#print axioms delta_product
+#print axioms delta_telescope
+#print axioms primitive_unique
+#print axioms primitive_closed_iff
+#print axioms delta_Q_T
+#print axioms delta_Q_P
+
 end TASA
