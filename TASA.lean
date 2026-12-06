@@ -677,7 +677,7 @@ end PeriodicPrimitive
 section K22Positive
 open Polynomial
 
-def newtonPoly : ℕ → ℚ[X]
+noncomputable def newtonPoly : ℕ → ℚ[X]
   | 0 => 1
   | n+1 => newtonPoly n * (X-C (n : ℚ))
 
@@ -690,11 +690,10 @@ theorem newton_degree (n : ℕ) : (newtonPoly n).degree = n := by
   induction n with
   | zero => simp [newtonPoly]
   | succ n ih =>
-    rw [newtonPoly, (monic_X_sub_C (n : ℚ)).degree_mul_comm,
-      (monic_X_sub_C (n : ℚ)).degree_mul, degree_X_sub_C, ih]
+    rw [newtonPoly, mul_comm, (monic_X_sub_C (n : ℚ)).degree_mul, degree_X_sub_C, ih]
     simp [Nat.cast_succ, add_comm]
 
-def newtonSequence : Polynomial.Sequence ℚ where
+noncomputable def newtonSequence : Polynomial.Sequence ℚ where
   elems' := newtonPoly
   degree_eq' := newton_degree
 
@@ -708,10 +707,10 @@ noncomputable def newtonEquiv : ℚ[X] ≃ₗ[ℚ] ℚ[X] :=
   (Polynomial.basisMonomials ℚ).equiv newtonBasis (Equiv.refl ℕ)
 
 theorem newtonEquiv_pow (n : ℕ) : newtonEquiv (X^n) = newtonPoly n := by
-  have h := (Polynomial.basisMonomials ℚ).equiv_apply newtonBasis (Equiv.refl ℕ) n
+  have h := (Polynomial.basisMonomials ℚ).equiv_apply n newtonBasis (Equiv.refl ℕ)
   simpa [newtonEquiv, newtonBasis, newtonSequence, monomial_one_right_eq_X_pow] using h
 
-def polyDelta (p : ℚ[X]) : ℚ[X] := p.comp (X+1)-p
+noncomputable def polyDelta (p : ℚ[X]) : ℚ[X] := p.comp (X+1)-p
 
 theorem newton_shift (n : ℕ) :
     (newtonPoly (n+1)).comp (X+1) = (X+1)*newtonPoly n := by
@@ -719,7 +718,7 @@ theorem newton_shift (n : ℕ) :
   | zero => simp [newtonPoly]
   | succ n ih =>
     rw [newtonPoly, mul_comp, ih]
-    simp only [sub_comp, X_comp, C_comp, Nat.cast_succ, map_add, map_one]
+    simp only [sub_comp, X_comp, C_comp, Nat.cast_succ, map_add, map_one, add_comp, one_comp]
     rw [newtonPoly]
     ring
 
@@ -742,7 +741,7 @@ noncomputable def polyDeltaLinear : ℚ[X] →ₗ[ℚ] ℚ[X] where
 
 noncomputable def derivativeLinear : ℚ[X] →ₗ[ℚ] ℚ[X] where
   toFun := derivative
-  map_add' := derivative_add
+  map_add' := fun _ _ => derivative_add
   map_smul' := derivative_smul
 
 theorem newton_intertwines (p : ℚ[X]) :
@@ -755,7 +754,10 @@ theorem newton_intertwines (p : ℚ[X]) :
       Polynomial.coe_basisMonomials, monomial_one_right_eq_X_pow]
     change polyDelta (newtonEquiv (X^n)) = newtonEquiv (derivative (X^n))
     cases n with
-    | zero => simp [newtonEquiv_pow, newtonPoly, polyDelta]
+    | zero =>
+      have h0 := newtonEquiv_pow 0
+      simp only [pow_zero, newtonPoly] at h0
+      simp [h0, polyDelta]
     | succ n =>
       rw [newtonEquiv_pow, newton_difference, derivative_X_pow_succ]
       rw [← smul_eq_C_mul, map_smul, newtonEquiv_pow]
