@@ -36,8 +36,10 @@ theorem W14_norm (n : ℕ) :
   induction n with
   | zero => decide
   | succ n ih =>
-    rw [(W14_step n).1,(W14_step n).2,pow_succ,← ih]
-    ring
+    rw [(W14_step n).1,(W14_step n).2]
+    calc
+      (W14_x n+2*W14_y n)^2-2*(W14_x n+W14_y n)^2 = -(W14_x n^2-2*W14_y n^2) := by ring
+      _ = (-1 : ℤ)^(n+1+1) := by rw [ih,pow_succ]; ring
 
 theorem W14_det (n : ℕ) :
     W14_x n*W14_y (n+1)-W14_y n*W14_x (n+1)=(-1 : ℤ)^(n+1) := by
@@ -93,7 +95,8 @@ theorem W14_weighted_mediant (n : ℕ) :
   unfold W14_r
   rw [(W14_recurrence n).1,(W14_recurrence n).2]
   push_cast
-  field_simp [ne_of_gt h1,ne_of_gt h2,ne_of_gt h3] <;> ring
+  field_simp [ne_of_gt h1,ne_of_gt h2,ne_of_gt h3]
+  ring
 
 theorem W14_mediant_between (n : ℕ) :
     W14_lo n<W14_r (n+2) ∧ W14_r (n+2)<W14_hi n := by
@@ -157,15 +160,20 @@ theorem W14_no_common_rational (a b : ℤ) (hb : 0<b) :
     have hsmall : (1/((W14_y n : ℚ)*(W14_y (n+1) : ℚ)))*((b : ℚ)*W14_y n)<1 := by
       have heq : (1/((W14_y n : ℚ)*(W14_y (n+1) : ℚ)))*((b : ℚ)*W14_y n)=(b : ℚ)/W14_y (n+1) := by
         field_simp [ne_of_gt hy,ne_of_gt hz]
+        ring
       rw [heq]
       exact (div_lt_one hz).2 hbig
     exact lt_of_le_of_lt hh hsmall
   have hint : |a*W14_y n-b*W14_x n|<1 := by exact_mod_cast hlt
-  have hzero : a*W14_y n-b*W14_x n=0 := by omega
+  have hzero : a*W14_y n-b*W14_x n=0 := by
+    have hbnd := abs_lt.mp hint
+    omega
   have hsame : (a : ℚ)/b=W14_r n := by
     unfold W14_r
     apply (div_eq_div_iff (ne_of_gt hbq) (ne_of_gt hy)).2
-    exact_mod_cast (sub_eq_zero.mp hzero)
+    have hh := sub_eq_zero.mp hzero
+    rw [mul_comm b (W14_x n)] at hh
+    exact_mod_cast hh
   have hnext := h (n+1)
   rw [hsame] at hnext
   have hm := W14_mediant_between n
@@ -187,7 +195,8 @@ def W14_p (u : ℚ × ℚ) := u.1
 def W14_J : ℚ × ℚ := (0,1)
 
 theorem W14_quadratic_return :
-    W14_p (W14_mul W14_J W14_J)-(W14_p W14_J)^2=2 := by decide
+    W14_p (W14_mul W14_J W14_J)-(W14_p W14_J)^2=2 := by
+  norm_num [W14_p,W14_mul,W14_J]
 
 theorem W14_general_defect (u v : ℚ × ℚ) :
     W14_p (W14_mul u v)-W14_p u*W14_p v=2*u.2*v.2 := by
