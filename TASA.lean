@@ -1871,7 +1871,9 @@ theorem W4_commutator : W4_Bx*W4_By*W4_Bxi*W4_Byi=W4_C := by decide
 theorem W4_isometry : W4_C.transpose*W4_J*W4_C=W4_J := by decide
 theorem W4_nonidentity : W4_C ≠ 1 := by decide
 theorem W4_trace : W4_C.trace = (1 : Mat4Z).trace := by decide
-theorem W4_trace_value : W4_C.trace = 4 := by decide
+theorem W4_trace_value : W4_C.trace = 4 := by
+  rw [W4_trace]
+  decide
 theorem W4_nilpotent_square :
     W4_N*W4_N = !![64,-64,-64,0;32,-32,-32,0;32,-32,-32,0;0,0,0,0] := by decide
 theorem W4_square_nonzero : W4_N*W4_N ≠ 0 := by decide
@@ -2369,7 +2371,9 @@ theorem W8_left : W8_add (W8_add (10^16) (-10^16)) 1 = 1 := by decide
 theorem W8_right : W8_add (10^16) (W8_add (-10^16) 1) = 0 := by decide
 theorem W8_associator :
     W8_add (W8_add (10^16) (-10^16)) 1 -
-    W8_add (10^16) (W8_add (-10^16) 1) = 1 := by decide
+    W8_add (10^16) (W8_add (-10^16) 1) = 1 := by
+  rw [W8_left, W8_right]
+  norm_num
 theorem W8_nonassociative :
     ¬ ∀ a b c : ℤ, W8_add (W8_add a b) c = W8_add a (W8_add b c) := by
   intro h
@@ -2426,6 +2430,16 @@ end W9
 #print axioms W9_histogram
 
 
+/-!
+## Genealogical verification policy
+
+The named witness is a certificate of a structural claim, not a count of
+independent discoveries. Reuse an existing proved relation before introducing
+a new one. Local consequences can be proved with have or example, while
+stable named interfaces remain available for subsequent witnesses.
+See PROOF-GENEALOGY.md for the reporting categories and dependency map.
+-/
+
 section W6Kernel
 
 theorem W6_energy_zero_iff (w : Fin 5 → ℚ) (hw : ∀ k, 0 < w k)
@@ -2466,7 +2480,7 @@ theorem W6_energy_zero_iff (w : Fin 5 → ℚ) (hw : ∀ k, 0 < w k)
     simp
 
 theorem W6_kernel_constant (w : Fin 5 → ℚ) (hw : ∀ k, 0 < w k)
-    (x : Fin 6 → ℚ) (hx : W6_pathL w *ᵥ x = 0) :
+    (x : Fin 6 → ℚ) (hx : Matrix.mulVec (W6_pathL w) x = 0) :
     ∀ i, x i = x 0 := by
   apply (W6_energy_zero_iff w hw x).mp
   apply Finset.sum_eq_zero
