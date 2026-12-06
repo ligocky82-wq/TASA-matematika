@@ -16,7 +16,19 @@ jobs:
           lean --version
           lake update
           lake exe cache get
-      - name: Verify proofs
+      - name: Reject unfinished proofs in every module
         run: |
-          if grep -nE '\b(sorry|admit|axiom)\b' TASA.lean; then exit 1; fi
+          if grep -nRE '\b(sorry|admit|axiom)\b' TASA.lean TASA --include='*.lean'; then exit 1; fi
+      - name: Restore incremental Lake build
+        uses: actions/cache@v4
+        with:
+          path: .lake/build
+          key: tasa-build-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.toml', 'lake-manifest.json') }}-${{ hashFiles('TASA.lean', 'TASA/**/*.lean') }}
+          restore-keys: |
+            tasa-build-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.toml', 'lake-manifest.json') }}-
+      - name: Verify proofs (incremental)
+        run: |
+          lake build TASA
           lake env lean -DwarningAsError=true TASA.lean
+      - name: Report build inventory
+        run: find .lake/build/lib/lean -name '*.olean' -print
