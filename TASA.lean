@@ -2710,7 +2710,7 @@ theorem W10_Jad_action (a : Mat4Q) :
     Matrix.mulVec W10_Jad (W10_flat a) = W10_flat (W10_ad W4_Jordan a) := by
   funext i
   fin_cases i <;> norm_num [W10_Jad, W10_flat, W10_ad, W4_Jordan,
-    Matrix.mulVec, dotProduct, Matrix.mul_apply, Fin.sum_univ_succ] <;> ring
+    Matrix.mulVec, Matrix.vecMul, dotProduct, Matrix.mul_apply, Fin.sum_univ_succ] <;> ring
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 0 in
@@ -2769,7 +2769,9 @@ private theorem W10_Jad_rank1 :
   0,0,0,0,0,0,0,0,0,1;
   0,0,0,0,0,0,0,0,0,0;
   0,0,0,0,0,0,0,0,0,0]
-  exact rank_of_split_factor W10_Jad B C L R (by decide) (by decide) (by decide)
+  apply rank_of_split_factor W10_Jad B C L R <;>
+    ext i j <;> fin_cases i <;> fin_cases j <;>
+    norm_num [W10_Jad, B, C, L, R, Matrix.mul_apply, Matrix.vecMul, dotProduct, Fin.sum_univ_succ, Matrix.one_apply]
 
 private def W10_JadP2 : Mat16Q := !![0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0;
   0,0,0,0,-2,0,0,0,0,1,0,0,0,0,0,0;
@@ -2791,7 +2793,8 @@ set_option maxRecDepth 10000 in
 set_option maxHeartbeats 0 in
 private theorem W10_Jad_power2 : W10_Jad^2 = W10_JadP2 := by
   rw [pow_succ, pow_one]
-  decide
+  ext i j
+  fin_cases i <;> fin_cases j <;> norm_num [W10_Jad, W10_JadP2, Matrix.mul_apply, Matrix.vecMul, dotProduct, Fin.sum_univ_succ]
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 0 in
 private theorem W10_Jad_rank2 :
@@ -2841,7 +2844,9 @@ private theorem W10_Jad_rank2 :
   0,0,0,0,0,0;
   0,0,0,0,0,0;
   0,0,0,0,0,0]
-  exact rank_of_split_factor W10_JadP2 B C L R (by decide) (by decide) (by decide)
+  apply rank_of_split_factor W10_JadP2 B C L R <;>
+    ext i j <;> fin_cases i <;> fin_cases j <;>
+    norm_num [W10_JadP2, B, C, L, R, Matrix.mul_apply, Matrix.vecMul, dotProduct, Fin.sum_univ_succ, Matrix.one_apply]
 
 private def W10_JadP3 : Mat16Q := !![0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0;
   0,0,0,0,0,0,0,0,-3,0,0,0,0,0,0,0;
@@ -2863,7 +2868,8 @@ set_option maxRecDepth 10000 in
 set_option maxHeartbeats 0 in
 private theorem W10_Jad_power3 : W10_Jad^3 = W10_JadP3 := by
   rw [pow_succ, W10_Jad_power2]
-  decide
+  ext i j
+  fin_cases i <;> fin_cases j <;> norm_num [W10_Jad, W10_JadP2, W10_JadP3, Matrix.mul_apply, Matrix.vecMul, dotProduct, Fin.sum_univ_succ]
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 0 in
 private theorem W10_Jad_rank3 :
@@ -2905,7 +2911,9 @@ private theorem W10_Jad_rank3 :
   0,0;
   0,0;
   0,0]
-  exact rank_of_split_factor W10_JadP3 B C L R (by decide) (by decide) (by decide)
+  apply rank_of_split_factor W10_JadP3 B C L R <;>
+    ext i j <;> fin_cases i <;> fin_cases j <;>
+    norm_num [W10_JadP3, B, C, L, R, Matrix.mul_apply, Matrix.vecMul, dotProduct, Fin.sum_univ_succ, Matrix.one_apply]
 
 private def W10_JadP4 : Mat16Q := !![0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0;
   0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0;
@@ -2927,7 +2935,8 @@ set_option maxRecDepth 10000 in
 set_option maxHeartbeats 0 in
 private theorem W10_Jad_power4 : W10_Jad^4 = W10_JadP4 := by
   rw [pow_succ, W10_Jad_power3]
-  decide
+  ext i j
+  fin_cases i <;> fin_cases j <;> norm_num [W10_Jad, W10_JadP2, W10_JadP3, W10_JadP4, Matrix.mul_apply, Matrix.vecMul, dotProduct, Fin.sum_univ_succ]
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 0 in
 private theorem W10_Jad_rank4 :
@@ -2967,7 +2976,9 @@ private theorem W10_Jad_rank4 :
   0;
   0;
   0]
-  exact rank_of_split_factor W10_JadP4 B C L R (by decide) (by decide) (by decide)
+  apply rank_of_split_factor W10_JadP4 B C L R <;>
+    ext i j <;> fin_cases i <;> fin_cases j <;>
+    norm_num [W10_JadP4, B, C, L, R, Matrix.mul_apply, Matrix.vecMul, dotProduct, Fin.sum_univ_succ, Matrix.one_apply]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 0 in
@@ -2979,7 +2990,8 @@ theorem W10_Jad_filtration :
     W10_Jad^5 = 0 := by
   refine ⟨W10_Jad_rank1,W10_Jad_rank2,W10_Jad_rank3,W10_Jad_rank4,?_⟩
   rw [pow_succ, W10_Jad_power4]
-  decide
+  ext i j
+  fin_cases i <;> fin_cases j <;> norm_num [W10_Jad, W10_JadP2, W10_JadP3, W10_JadP4, Matrix.mul_apply, Matrix.vecMul, dotProduct, Fin.sum_univ_succ]
 
 -- M: conjugation transports the Jordan inner derivation to the Pell generator.
 theorem Meta_W4_W10_conjugacy (a : Mat4Q) :
@@ -2992,8 +3004,9 @@ theorem Meta_W4_W10_conjugacy (a : Mat4Q) :
     W4_basisInv * (W4_NQ*a-a*W4_NQ) * W4_basis =
       (W4_basisInv*W4_NQ*W4_basis)*(W4_basisInv*a*W4_basis) -
       (W4_basisInv*a*W4_basis)*(W4_basisInv*W4_NQ*W4_basis) := by
-        symm
-        noncomm_ring [h]
+        simp only [sub_mul, mul_sub]
+        congr 1 <;>
+          simp only [mul_assoc, ← mul_assoc W4_basis W4_basisInv, h, one_mul]
     _ = _ := by rw [hj]
 
 end W10Rank
