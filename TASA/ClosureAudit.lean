@@ -78,6 +78,7 @@ theorem GC_gram_transport (a b c d : ℤ × ℤ) (hc : GC_det c d= -1) :
             (GC_basis c d*GC_inv c d) := by rw [Matrix.transpose_mul]; noncomm_ring
         _ = M := by simp [hi.1]
     unfold GC_gram at hh
+    dsimp only at hh
     rw [cancel,cancel] at hh
     exact hh
 
