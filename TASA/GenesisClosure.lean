@@ -15,7 +15,10 @@ theorem GC_odd_normalization (m : ℕ) :
       ((MPH_N (2*m+1) : ℤ)*(GC_odd m).1,
        (MPH_N (2*m+1) : ℤ)*(GC_odd m).2) := by
   rw [(MPH_odd_entries m).1,(MPH_odd_entries m).2,MPH_N_odd]
-  apply Prod.ext <;> simp only [GC_odd] <;> ring
+  apply Prod.ext
+  · simp only [GC_odd]
+    ring
+  · rfl
 
 theorem GC_even_normalization (m : ℕ) :
     (MPH_x (2*m)-1,MPH_y (2*m)) =
@@ -26,7 +29,7 @@ theorem GC_even_normalization (m : ℕ) :
 
 theorem GC_odd_root (m : ℕ) : GC_odd m=orbit (2*m+1) := by
   rw [orbit,G_full_tick]
-  apply Prod.ext <;> simp [GC_odd,MPH_x,MPH_y,T] <;> ring
+  apply Prod.ext <;> simp [GC_odd,MPH_x,MPH_y,T]
 
 theorem GC_even_root (m : ℕ) : GC_even m=J (orbit (2*m)) := by
   rw [G_full_tick]
@@ -66,7 +69,7 @@ def GC_inv (a b : ℤ × ℤ) : Matrix (Fin 2) (Fin 2) ℤ :=
 
 theorem GC_basis_det (a b : ℤ × ℤ) :
     (GC_basis a b).det=GC_det a b := by
-  simp [GC_basis,GC_det,Matrix.det_fin_two]
+  simp [GC_basis,GC_det,Matrix.det_fin_two,mul_comm]
 
 theorem GC_inverse (a b : ℤ × ℤ) (h : GC_det a b= -1) :
     GC_basis a b*GC_inv a b=1 ∧ GC_inv a b*GC_basis a b=1 := by
