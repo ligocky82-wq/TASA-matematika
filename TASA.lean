@@ -1,0 +1,63 @@
+import Mathlib
+
+namespace TASA
+
+def compressed {D C : Type*} (i : D → C) (p : C → D)
+    (L : C → C) : D → D := p ∘ L ∘ i
+
+theorem compression_defect {D C : Type*} [AddCommGroup D]
+    (i : D → C) (p : C → D) (A B : C → C) (x : D) :
+    compressed i p (A ∘ B) x -
+      compressed i p A (compressed i p B x) =
+    p (A (B (i x))) - p (A (i (p (B (i x))))) := by
+  rfl
+
+theorem composition_exact {D C : Type*}
+    (i : D → C) (p : C → D) (A B : C → C)
+    (h : ∀ x, i (p (B (i x))) = B (i x)) :
+    compressed i p (A ∘ B) =
+      compressed i p A ∘ compressed i p B := by
+  funext x
+  change p (A (B (i x))) = p (A (i (p (B (i x)))))
+  rw [h x]
+
+theorem K19 (a b c d : ℤ) :
+    (a*a + b*c) - a*a = b*c ∧
+      b*c = -(a*a - (a+d)*a + (a*d-b*c)) := by
+  constructor <;> ring
+
+def T (v : ℤ × ℤ) : ℤ × ℤ := (v.1 + 2*v.2, v.1 + v.2)
+def Tinverse (v : ℤ × ℤ) : ℤ × ℤ := (-v.1 + 2*v.2, v.1 - v.2)
+def Q (v : ℤ × ℤ) : ℤ := v.1^2 - 2*v.2^2
+
+theorem pell_invariant (v : ℤ × ℤ) : Q (T v) = -Q v := by
+  unfold Q T
+  dsimp
+  ring
+
+theorem T_inverse (v : ℤ × ℤ) : Tinverse (T v) = v := by
+  rcases v with ⟨x,y⟩
+  apply Prod.ext <;> simp [Tinverse, T] <;> ring
+
+theorem T_square (x y : ℤ) :
+    T (T (x,y)) = (3*x+4*y,2*x+3*y) := by
+  apply Prod.ext <;> simp [T] <;> ring
+
+def orbit : ℕ → ℤ × ℤ
+  | 0 => (1,0)
+  | n+1 => T (orbit n)
+
+theorem orbit_invariant (n : ℕ) : Q (orbit n) = (-1 : ℤ)^n := by
+  induction n with
+  | zero => norm_num [orbit, Q]
+  | succ n ih =>
+    rw [orbit, pell_invariant, ih, pow_succ]
+    ring
+
+#print axioms compression_defect
+#print axioms composition_exact
+#print axioms K19
+#print axioms pell_invariant
+#print axioms orbit_invariant
+
+end TASA
