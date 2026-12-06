@@ -2163,4 +2163,47 @@ end W6
 #print axioms W6_distinct
 #print axioms W6_no_incidence_reconstruction
 
+
+section W6Energy
+
+def W6_weightsA : Fin 5 → ℚ := ![1,1/10,1,1,1]
+def W6_weightsB : Fin 5 → ℚ := ![1,1,1/10,1,1]
+
+def W6_pathL (w : Fin 5 → ℚ) : Mat6Q :=
+  W6_B * Matrix.diagonal w * W6_B.transpose
+
+theorem W6_energy (w : Fin 5 → ℚ) (x : Fin 6 → ℚ) :
+    (∑ i : Fin 6, ∑ j : Fin 6, x i * W6_pathL w i j * x j) =
+    ∑ k : Fin 5, w k * (x k.succ - x k.castSucc)^2 := by
+  simp [W6_pathL, W6_B, Matrix.mul_apply, Matrix.vecMul, dotProduct,
+    Matrix.transpose_apply, Matrix.diagonal_apply, Fin.sum_univ_succ]
+  <;> ring
+
+theorem W6_unique_weak_A (j : Fin 5) (hj : j ≠ 1) :
+    W6_weightsA 1 < W6_weightsA j := by
+  fin_cases j <;> norm_num [W6_weightsA] at *
+
+theorem W6_unique_weak_B (j : Fin 5) (hj : j ≠ 2) :
+    W6_weightsB 2 < W6_weightsB j := by
+  fin_cases j <;> norm_num [W6_weightsB] at *
+
+theorem W6_second_A : (W6_LA^2).trace = 511/25 := by
+  rw [W6_LA_explicit]
+  norm_num [pow_succ, Matrix.trace, Matrix.mul_apply, Matrix.vecMul, dotProduct, Fin.sum_univ_succ]
+
+theorem W6_second_B : (W6_LB^2).trace = 511/25 := by
+  rw [W6_LB_explicit]
+  norm_num [pow_succ, Matrix.trace, Matrix.mul_apply, Matrix.vecMul, dotProduct, Fin.sum_univ_succ]
+
+theorem W6_fourth_difference :
+    (W6_LA^4).trace - (W6_LB^4).trace = (18/5) := by
+  rw [W6_LA_explicit, W6_LB_explicit]
+  norm_num [pow_succ, Matrix.trace, Matrix.mul_apply, Matrix.vecMul, dotProduct, Fin.sum_univ_succ]
+
+end W6Energy
+
+#print axioms W6_energy
+#print axioms W6_unique_weak_A
+#print axioms W6_fourth_difference
+
 end TASA
