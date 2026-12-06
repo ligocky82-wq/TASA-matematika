@@ -20,7 +20,7 @@ theorem W13_forward_product {A : Type*} [Add A] [OfNat A 1]
 theorem W13_mixed_difference {A : Type*} [Add A] [OfNat A 1]
     {G : Type*} [AddCommGroup G] (f : A → A → G) (m n : A) :
     W13_dx (W13_dy f) m n=W13_dy (W13_dx f) m n := by
-  unfold W13_dx W13_dy
+  simp only [W13_dx, W13_dy]
   abel
 
 def W13_psi (m n : ZMod 4) : ℤ := if m=0 ∧ n=0 then 1 else 0
@@ -87,7 +87,6 @@ theorem W13b_no_pressure :
       (∀ m n, W13_dx q m n=W13_g1 m n) ∧
       (∀ m n, W13_dy q m n=W13_g2 m n) := by
   rintro ⟨q,hx,hy⟩
-  have he := W13_mixed_difference q 0 0
   have hz : W13_curl 0 0=0 := by
     unfold W13_curl W13_dx W13_dy
     -- The four local derivative equalities replace the force values.
@@ -95,13 +94,13 @@ theorem W13b_no_pressure :
     have h2 := hy 0 0
     have h3 := hx 0 1
     have h4 := hx 0 0
-    unfold W13_dx W13_dy at h1 h2 h3 h4
+    simp only [W13_dx, W13_dy] at h1 h2 h3 h4
     norm_num at h1 h2 h3 h4 ⊢
     linarith
   rw [W13b_certificate] at hz
   norm_num at hz
 
-theorem W13c_energy {F : Type*} [LinearOrderedField F]
+theorem W13c_energy {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
     (m0 m u2 E : F) (hm0 : 0 < m0) (hm : m0 ≤ m)
     (hu : 0 ≤ u2) (hE : m*u2 ≤ 2*E) : u2 ≤ 2*E/m0 := by
   apply (le_div_iff₀ hm0).2
@@ -133,7 +132,9 @@ theorem W13_compact_outside (m n : ℤ)
     W13_compactVelocity m n=(0,0) := by
   have hz : W13_phi m n=0 := by
     unfold W13_phi
-    split <;> simp_all <;> omega
+    split
+    · exfalso; omega
+    · rfl
   have hx : W13_phi (m+1) n=0 := by
     unfold W13_phi
     split
@@ -195,8 +196,7 @@ theorem W13b_no_pressure_field {F : Type*} [Field F] [CharZero F] :
   have h8 : ((W13_curl 0 0 : ℤ) : F)=0 := by
     unfold W13_curl W13_dx W13_dy
     push_cast
-    rw [he]
-    ring
+    exact sub_eq_zero.mpr he
   rw [W13b_certificate] at h8
   norm_num at h8
 
