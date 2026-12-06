@@ -306,4 +306,58 @@ end K21
 #print axioms K21_midpoint_integer
 #print axioms K21_midpoint_rational
 
+
+section K22
+
+def falling (n : ℕ) (x : ℚ) : ℚ :=
+  match n with
+  | 0 => 1
+  | k+1 => falling k x * (x-k)
+
+theorem K22_shift_factor (n : ℕ) (x : ℚ) :
+    falling (n+1) (x+1) = (x+1)*falling n x := by
+  induction n with
+  | zero => simp [falling]
+  | succ n ih =>
+    change falling (n+1) (x+1) * (x+1-(↑(n+1) : ℚ)) =
+      (x+1)*(falling n x * (x-n))
+    rw [ih, Nat.cast_succ]
+    ring
+
+theorem K22_difference (n : ℕ) (x : ℚ) :
+    falling (n+1) (x+1) - falling (n+1) x =
+      (n+1 : ℚ)*falling n x := by
+  rw [K22_shift_factor]
+  simp only [falling]
+  ring
+
+theorem K22_product_defect (x : ℚ) :
+    falling 2 x - falling 1 x * falling 1 x = -x := by
+  norm_num [falling]
+  ring
+
+open Polynomial in
+theorem K22_no_algebra_intertwiner
+    (V : ℚ[X] →ₐ[ℚ] ℚ[X])
+    (h : ∀ f : ℚ[X], (V f).comp (X+1) - V f =
+      V (derivative f)) : False := by
+  have h1 := h X
+  rw [derivative_X, map_one] at h1
+  have h2 := h (X*X)
+  simp only [derivative_mul, derivative_X, one_mul, mul_one,
+    map_add, map_mul] at h2
+  rw [mul_comp] at h2
+  have hs : (V X).comp (X+1) = V X + 1 := by
+    exact sub_eq_iff_eq_add.mp h1
+  rw [hs] at h2
+  have hz : (1 : ℚ[X]) = 0 := by
+    linear_combination h2
+  exact one_ne_zero hz
+
+end K22
+
+#print axioms K22_difference
+#print axioms K22_product_defect
+#print axioms K22_no_algebra_intertwiner
+
 end TASA
