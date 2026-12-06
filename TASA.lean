@@ -251,7 +251,7 @@ theorem K21_increment (x y a b : ℤ) :
   ring
 
 theorem K21_J_square (x y : ℤ) : J (J (x,y)) = (2*x,2*y) := by
-  apply Prod.ext <;> simp [J] <;> ring
+  rfl
 
 theorem K21_lost_linear (x y : ℤ) : L (x,y) (J (x,y)) = 0 := by
   simp only [L,J]
@@ -348,7 +348,7 @@ theorem K22_no_algebra_intertwiner
     map_add, map_mul] at h2
   rw [mul_comp] at h2
   have hs : (V X).comp (X+1) = V X + 1 := by
-    exact sub_eq_iff_eq_add.mp h1
+    linear_combination h1
   rw [hs] at h2
   have hz : (1 : ℚ[X]) = 0 := by
     linear_combination h2
@@ -359,5 +359,43 @@ end K22
 #print axioms K22_difference
 #print axioms K22_product_defect
 #print axioms K22_no_algebra_intertwiner
+
+
+section K23
+
+variable {F : Type*} [Field F] [CharZero F]
+
+theorem K23_midpoint_forced (x h m : F) (hn : h ≠ 0)
+    (hq : (x+h)^2-x^2 = h*(2*m)) :
+    m = x+h/2 := by
+  have hh : h*(2*m-2*x-h) = 0 := by
+    linear_combination -hq
+  have hz := (mul_eq_zero.mp hh).resolve_left hn
+  linear_combination hz / 2
+
+theorem K23_cubic_residual (x h : F) :
+    (x+h)^3-x^3-h*(3*(x+h/2)^2) = h^3/4 := by
+  ring
+
+theorem K23_no_common_point (x h : F) (hn : h ≠ 0) :
+    ¬ ∃ m : F, (x+h)^2-x^2 = h*(2*m) ∧
+      (x+h)^3-x^3 = h*(3*m^2) := by
+  rintro ⟨m,hq,hc⟩
+  rw [K23_midpoint_forced x h m hn hq] at hc
+  have hr := K23_cubic_residual x h
+  rw [hc, sub_self] at hr
+  exact (div_ne_zero (pow_ne_zero 3 hn) (by norm_num : (4 : F) ≠ 0)) hr.symm
+
+theorem K23_integer_witness :
+    ((0:ℤ)+2)^2-0^2 = 2*(2*1) ∧
+    ((0:ℤ)+2)^3-0^3 ≠ 2*(3*1^2) := by
+  norm_num
+
+end K23
+
+#print axioms K23_midpoint_forced
+#print axioms K23_cubic_residual
+#print axioms K23_no_common_point
+#print axioms K23_integer_witness
 
 end TASA
