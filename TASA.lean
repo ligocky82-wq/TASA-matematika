@@ -1136,4 +1136,63 @@ end W1
 #print axioms W1_no_descent_of_witness
 #print axioms W1_single_node
 
+
+section W1Nodal
+open Polynomial
+variable {F : Type*} [Field F]
+
+noncomputable def nodal {m : ℕ} (nodes : Fin m → F) : F[X] :=
+  ∏ j : Fin m, (X-C (nodes j))
+
+theorem W1_nodal_eval {m : ℕ} (nodes : Fin m → F) (j : Fin m) :
+    (nodal nodes).eval (nodes j) = 0 := by
+  classical
+  unfold nodal
+  rw [← Finset.mul_prod_erase Finset.univ (fun i : Fin m => X-C (nodes i))
+    (Finset.mem_univ j)]
+  simp
+
+theorem W1_nodal_derivative_eval {m : ℕ} (nodes : Fin m → F) (j : Fin m) :
+    (derivative (nodal nodes)).eval (nodes j) =
+      ∏ i ∈ Finset.univ.erase j, (nodes j-nodes i) := by
+  classical
+  unfold nodal
+  rw [← Finset.mul_prod_erase Finset.univ (fun i : Fin m => X-C (nodes i))
+    (Finset.mem_univ j)]
+  simp [derivative_mul, derivative_sub, eval_prod]
+
+theorem W1_nodal_derivative_ne_zero {m : ℕ} (nodes : Fin m → F)
+    (hi : Function.Injective nodes) (j : Fin m) :
+    (derivative (nodal nodes)).eval (nodes j) ≠ 0 := by
+  rw [W1_nodal_derivative_eval]
+  apply Finset.prod_ne_zero_iff.mpr
+  intro i hi'
+  exact sub_ne_zero.mpr (fun he => (Finset.mem_erase.mp hi').1 (hi he).symm)
+
+theorem W1_no_descent {m : ℕ} (nodes : Fin m → F)
+    (hm : 0 < m) (hi : Function.Injective nodes) :
+    ¬ ∃ M : (Fin m → F) → (Fin m → F),
+      ∀ f : F[X], M (sampleMap nodes f) = sampleMap nodes (derivative f) := by
+  apply W1_no_descent_of_witness nodes (nodal nodes)
+  · funext j
+    exact (W1_nodal_eval nodes j).trans (eval_zero).symm
+  · intro h
+    let j : Fin m := ⟨0,hm⟩
+    have hh := congrFun h j
+    exact W1_nodal_derivative_ne_zero nodes hi j (by simpa [sampleMap] using hh)
+
+theorem W1_residual {m : ℕ} (nodes : Fin m → F)
+    (r q : F[X]) (j : Fin m) :
+    (derivative (r+nodal nodes*q)).eval (nodes j) =
+      (derivative r).eval (nodes j) +
+      (derivative (nodal nodes)).eval (nodes j)*q.eval (nodes j) := by
+  simp [derivative_add, derivative_mul, W1_nodal_eval]
+
+end W1Nodal
+
+#print axioms W1_nodal_eval
+#print axioms W1_nodal_derivative_ne_zero
+#print axioms W1_no_descent
+#print axioms W1_residual
+
 end TASA
