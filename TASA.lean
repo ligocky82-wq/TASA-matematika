@@ -910,18 +910,67 @@ theorem W0_even_classification (k : ℕ) [NeZero (2*k)]
   by_cases hp : j.val % 2 = 0
   · rw [if_pos hp]
     have he : j = 0 + 2*((j.val/2 : ℕ) : ZMod (2*k)) := by
-      rw [← hc]
-      exact_mod_cast (show j.val = 0 + 2*(j.val/2) by omega)
+      calc
+        j = (j.val : ZMod (2*k)) := hc.symm
+        _ = 0 + 2*((j.val/2 : ℕ) : ZMod (2*k)) := by
+          exact_mod_cast (show j.val = 0 + 2*(j.val/2) by omega)
     rw [he, hn 0]
   · rw [if_neg hp]
     have he : j = 1 + 2*((j.val/2 : ℕ) : ZMod (2*k)) := by
-      rw [← hc]
-      have hnat : j.val = 1 + 2*(j.val/2) := by omega
-      exact_mod_cast hnat
+      calc
+        j = (j.val : ZMod (2*k)) := hc.symm
+        _ = 1 + 2*((j.val/2 : ℕ) : ZMod (2*k)) := by
+          exact_mod_cast (show j.val = 1 + 2*(j.val/2) by omega)
     rw [he, hn 1]
 
 end W0Even
 
 #print axioms W0_even_classification
+
+
+section W0Structure
+
+variable {F : Type*} [Field F]
+
+def centralLinear (m : ℕ) : (ZMod m → F) →ₗ[F] (ZMod m → F) where
+  toFun := centralCycle m
+  map_add' := by
+    intro f g
+    funext j
+    change (f (j+1)+g (j+1))-(f (j-1)+g (j-1)) = _
+    change _ = (f (j+1)-f (j-1))+(g (j+1)-g (j-1))
+    abel
+  map_smul' := by
+    intro c f
+    funext j
+    change c*f (j+1)-c*f (j-1) = c*(f (j+1)-f (j-1))
+    ring
+
+theorem W0_mem_kernel (m : ℕ) (f : ZMod m → F) :
+    f ∈ (centralLinear (F := F) m).ker ↔
+      ∀ j, centralCycle m f j = 0 := by
+  rw [LinearMap.mem_ker]
+  exact ⟨fun h j => congrFun h j, fun h => funext h⟩
+
+noncomputable def W0_odd_equiv (k : ℕ) :
+    (centralLinear (F := F) (2*k+1)).ker ≃ₗ[F] F where
+  toFun f := f.val 0
+  invFun a := ⟨fun _ => a, (W0_mem_kernel _ _).mpr (fun _ => sub_self a)⟩
+  left_inv f := by
+    apply Subtype.ext
+    funext j
+    exact (W0_odd_constant k f.val ((W0_mem_kernel _ _).mp f.property) j).symm
+  right_inv _ := rfl
+  map_add' _ _ := rfl
+  map_smul' _ _ := rfl
+
+theorem W0_odd_dim (k : ℕ) :
+    Module.finrank F (centralLinear (F := F) (2*k+1)).ker = 1 := by
+  rw [LinearEquiv.finrank_eq (W0_odd_equiv (F := F) k), Module.finrank_self]
+
+end W0Structure
+
+#print axioms W0_odd_equiv
+#print axioms W0_odd_dim
 
 end TASA
