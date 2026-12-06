@@ -1194,4 +1194,66 @@ end W1Nodal
 #print axioms W1_no_descent
 #print axioms W1_residual
 
+
+section W1Interpolation
+open Polynomial
+variable {F : Type*} [Field F]
+
+noncomputable def sampleInsert {m : ℕ} (nodes : Fin m → F)
+    (a : Fin m → F) : F[X] :=
+  Lagrange.interpolate Finset.univ nodes a
+
+theorem W1_sample_section {m : ℕ} (nodes : Fin m → F)
+    (hi : Function.Injective nodes) (a : Fin m → F) :
+    sampleMap nodes (sampleInsert nodes a) = a := by
+  funext j
+  exact Lagrange.eval_interpolate_at_node a hi.injOn (Finset.mem_univ j)
+
+theorem W1_insert_degree {m : ℕ} (nodes : Fin m → F)
+    (hi : Function.Injective nodes) (a : Fin m → F) :
+    (sampleInsert nodes a).degree < m := by
+  simpa [sampleInsert] using
+    (Lagrange.degree_interpolate_lt a (s := Finset.univ) hi.injOn)
+
+theorem W1_reconstruct {m : ℕ} (nodes : Fin m → F)
+    (hi : Function.Injective nodes) (f : F[X]) (hf : f.degree < m) :
+    sampleInsert nodes (sampleMap nodes f) = f := by
+  have hd : f.degree < (Finset.univ : Finset (Fin m)).card := by simpa using hf
+  exact (Lagrange.eq_interpolate hi.injOn hd).symm
+
+noncomputable def sampleDerivative {m : ℕ} (nodes : Fin m → F)
+    (a : Fin m → F) : Fin m → F :=
+  sampleMap nodes (derivative (sampleInsert nodes a))
+
+theorem W1_restricted_descent {m : ℕ} (nodes : Fin m → F)
+    (hi : Function.Injective nodes) (f : F[X]) (hf : f.degree < m) :
+    sampleDerivative nodes (sampleMap nodes f) = sampleMap nodes (derivative f) := by
+  unfold sampleDerivative
+  rw [W1_reconstruct nodes hi f hf]
+
+theorem W1_arbitrary_derivative {m : ℕ} (nodes : Fin m → F)
+    (hi : Function.Injective nodes) (b : Fin m → F) :
+    ∃ f : F[X], sampleMap nodes f = 0 ∧
+      sampleMap nodes (derivative f) = b := by
+  let a : Fin m → F := fun j => b j / (derivative (nodal nodes)).eval (nodes j)
+  let q := sampleInsert nodes a
+  have hq := W1_sample_section nodes hi a
+  refine ⟨nodal nodes*q, ?_, ?_⟩
+  · funext j
+    simp [sampleMap, W1_nodal_eval]
+  · funext j
+    have hj : q.eval (nodes j) = a j := congrFun hq j
+    have hn := W1_nodal_derivative_ne_zero nodes hi j
+    simp only [sampleMap, derivative_mul, eval_add, eval_mul, W1_nodal_eval,
+      zero_mul, add_zero, hj]
+    dsimp [a]
+    field_simp
+
+end W1Interpolation
+
+#print axioms W1_sample_section
+#print axioms W1_reconstruct
+#print axioms W1_restricted_descent
+#print axioms W1_arbitrary_derivative
+
 end TASA
