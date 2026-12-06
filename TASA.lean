@@ -3021,12 +3021,38 @@ section W11
 abbrev W11_Mat3 := Matrix (Fin 3) (Fin 3) ℤ
 abbrev W11_Mat12 := Matrix (Fin 12) (Fin 12) ℤ
 
-def W11_T : W11_Mat3 := !![0,1,0;
-  0,0,1;
-  1,0,0]
-def W11_R : W11_Mat3 := !![1,0,0;
-  0,0,1;
-  0,1,0]
+-- Native discrete phase addresses; matrices are derived representations.
+def W11_shift (j : ZMod 3) : ZMod 3 := j+1
+def W11_reflect (j : ZMod 3) : ZMod 3 := -j
+
+theorem W11_address_certificate :
+    (∀ j, W11_reflect (W11_reflect j)=j) ∧
+    (∀ j, W11_reflect (W11_shift (W11_reflect j))=j-1) ∧
+    W11_reflect 1 ≠ 1 := by decide
+
+def W11_T : W11_Mat3 :=
+  fun i j => if (j.val : ZMod 3)=W11_shift (i.val : ZMod 3) then 1 else 0
+def W11_R : W11_Mat3 :=
+  fun i j => if (j.val : ZMod 3)=W11_reflect (i.val : ZMod 3) then 1 else 0
+
+private theorem W11_T_entries : W11_T = !![0,1,0;0,0,1;1,0,0] := by decide
+private theorem W11_R_entries : W11_R = !![1,0,0;0,0,1;0,1,0] := by decide
+
+def W11_diff {G : Type*} [AddGroup G] (f : ZMod 3 → G) (j : ZMod 3) : G :=
+  f (j+1)-f (j-1)
+
+theorem W11_discrete_polarity {G : Type*} [AddCommGroup G]
+    (f : ZMod 3 → G) (j : ZMod 3) :
+    W11_diff (f ∘ W11_reflect) (W11_reflect j) = -W11_diff f j := by
+  have h1 : W11_reflect (W11_reflect j+1)=j-1 := by
+    unfold W11_reflect
+    ring
+  have h2 : W11_reflect (W11_reflect j-1)=j+1 := by
+    unfold W11_reflect
+    ring
+  simp only [W11_diff, Function.comp_apply, h1, h2]
+  abel
+
 def W11_D : W11_Mat3 := W11_T-W11_T.transpose
 
 -- C: independent three-phase certificate.
@@ -3034,7 +3060,10 @@ theorem W11_phase_certificate :
     W11_R*W11_R=1 ∧ W11_T*W11_T.transpose=1 ∧
     W11_T.transpose*W11_T=1 ∧
     W11_R*W11_T*W11_R=W11_T.transpose ∧
-    W11_R*W11_D*W11_R= -W11_D ∧ W11_D ≠ 0 := by decide
+    W11_R*W11_D*W11_R= -W11_D ∧ W11_D ≠ 0 := by
+  unfold W11_D
+  rw [W11_R_entries, W11_T_entries]
+  decide
 
 -- R: conjugation by an involution changes odd powers, not even ones.
 theorem involution_power_transport {R : Type*} [Ring R]
@@ -3043,8 +3072,11 @@ theorem involution_power_transport {R : Type*} [Ring R]
   induction k with
   | zero => simpa using hs
   | succ k ih =>
-    rw [pow_succ, pow_succ, ← ih, ← ha]
-    simp only [mul_assoc, ← mul_assoc s s, hs, one_mul]
+    calc
+      s*a^(k+1)*s = (s*a^k*s)*(s*a*s) := by
+        rw [pow_succ]
+        simp only [mul_assoc, ← mul_assoc s s, hs, one_mul]
+      _ = (-a)^(k+1) := by rw [ih, ha, pow_succ]
 
 -- Independent concrete tensor witness. The same generator is checked locally.
 def W11_N : Matrix (Fin 4) (Fin 4) ℤ := !![32,-24,-40,0;
@@ -3098,7 +3130,7 @@ theorem W11_tensor_certificate :
     W11_A*W11_A ≠ 0 ∧ W11_A*W11_A*W11_A=0 := by
   have he : W11_A=W11_A_explicit := by
     ext i j
-    fin_cases i <;> fin_cases j <;> norm_num [W11_A,W11_A_explicit,W11_N,W11_D,W11_T,Matrix.transpose_apply]
+    fin_cases i <;> fin_cases j <;> norm_num [W11_A,W11_A_explicit,W11_N,W11_D,W11_T_entries,Matrix.transpose_apply]
   have h2 : W11_A_explicit*W11_A_explicit=W11_A_square := by
     ext i j
     fin_cases i <;> fin_cases j <;> norm_num [W11_A_explicit,W11_A_square,Matrix.mul_apply,Matrix.vecMul,dotProduct,Fin.sum_univ_succ]
@@ -3130,5 +3162,39 @@ end W11
 #print axioms W11_tensor_certificate
 #print axioms W11_tensor_even
 #print axioms Meta_W4_W11_generator
+
+section MetaPellW11
+
+def Meta_Pell_H (v : ℤ × ℤ) : ℤ × ℤ := (v.1,-v.2)
+
+theorem Meta_Pell_reflection (x y : ℤ) :
+    Meta_Pell_H (Meta_Pell_H (x,y)) = (x,y) ∧
+    Q (Meta_Pell_H (x,y)) = Q (x,y) ∧
+    Meta_Pell_H (3*x+4*(-y),2*x+3*(-y)) =
+      (3*x-4*y,-2*x+3*y) := by
+  refine ⟨?_,?_,?_⟩
+  · simp [Meta_Pell_H]
+  · unfold Meta_Pell_H Q
+    dsimp
+    ring
+  · apply Prod.ext <;> simp [Meta_Pell_H] <;> ring
+
+theorem Meta_K20_W11_phase (k : ZMod 6) :
+    K20_reduce (-k) = W11_reflect (K20_reduce k) ∧
+    K20_reduce (k+1) = W11_shift (K20_reduce k) ∧
+    pOrbit 5 (-k).val = ((pOrbit 5 k.val).1,-(pOrbit 5 k.val).2) ∧
+    areaMod 5 (pOrbit 5 (-k).val) = -areaMod 5 (pOrbit 5 k.val) := by
+  revert k
+  decide
+
+theorem Meta_W0_W11_operator (f : ZMod 3 → ℤ) (j : ZMod 3) :
+    centralCycle 3 f j = W11_diff f j := by rfl
+
+end MetaPellW11
+#print axioms W11_address_certificate
+#print axioms W11_discrete_polarity
+#print axioms Meta_Pell_reflection
+#print axioms Meta_K20_W11_phase
+#print axioms Meta_W0_W11_operator
 
 end TASA
