@@ -54,7 +54,13 @@ theorem G_reversible_classification (c : ℤ) :
     have hp : (c-1)*v.2=1 := by nlinarith
     have hd : c-1 ∣ (1 : ℤ) := ⟨v.2,hp.symm⟩
     have hu : c-1=1 ∨ c-1= -1 := by
-      exact Int.dvd_one.mp hd
+      have hs : (c-1).natAbs ∣ (1 : ℕ) := by
+        obtain ⟨k,hk⟩ := hd
+        have h := congrArg Int.natAbs hk
+        rw [Int.natAbs_mul] at h
+        exact ⟨k.natAbs,h⟩
+      have ha := Nat.dvd_one.mp hs
+      omega
     omega
   · rintro (rfl | rfl)
     · constructor
