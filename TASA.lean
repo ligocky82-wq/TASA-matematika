@@ -140,4 +140,101 @@ end K20
 #print axioms K20_area_word
 #print axioms K20_area_period
 
+
+section K20Completion
+
+theorem K20_zero_one (n : ℕ) : areaMod 1 (pOrbit 1 n) = 0 := by
+  exact Subsingleton.elim _ _
+
+theorem K20_zero_two (n : ℕ) : areaMod 2 (pOrbit 2 n) = 0 := by
+  have h : ∀ v : ZMod 2 × ZMod 2, areaMod 2 v = 0 := by decide
+  exact h _
+
+theorem K20_zero_three (n : ℕ) : areaMod 3 (pOrbit 3 n) = 0 := by
+  have h : ∀ v : ZMod 3 × ZMod 3,
+      areaMod 3 v = 0 → areaMod 3 (Pmod 3 v) = 0 := by decide
+  induction n with
+  | zero => decide
+  | succ n ih => exact h _ ih
+
+theorem K20_zero_four (n : ℕ) : areaMod 4 (pOrbit 4 n) = 0 := by
+  have h : ∀ v : ZMod 4 × ZMod 4,
+      areaMod 4 v = 0 → areaMod 4 (Pmod 4 v) = 0 := by decide
+  induction n with
+  | zero => decide
+  | succ n ih => exact h _ ih
+
+theorem K20_minimality (m : ℕ) (hm : 0 < m) (hm5 : m < 5) (n : ℕ) :
+    areaMod m (pOrbit m n) = 0 := by
+  interval_cases m
+  · exact K20_zero_one n
+  · exact K20_zero_two n
+  · exact K20_zero_three n
+  · exact K20_zero_four n
+
+theorem K20_three_distinct :
+    areaMod 5 (pOrbit 5 0) ≠ areaMod 5 (pOrbit 5 1) ∧
+    areaMod 5 (pOrbit 5 0) ≠ areaMod 5 (pOrbit 5 2) ∧
+    areaMod 5 (pOrbit 5 1) ≠ areaMod 5 (pOrbit 5 2) := by
+  decide
+
+def K20_reduce (k : ZMod 6) : ZMod 3 := (k.val : ZMod 3)
+
+def K20_phaseHom : ZMod 6 →+ ZMod 3 where
+  toFun := K20_reduce
+  map_zero' := by decide
+  map_add' := by decide
+
+theorem K20_kernel (k : ZMod 6) :
+    K20_reduce k = 0 ↔ k = 0 ∨ k = 3 := by
+  revert k
+  decide
+
+theorem K20_surjective : Function.Surjective K20_phaseHom := by
+  intro k
+  have h : ∀ a : ZMod 3, K20_reduce (a.val : ZMod 6) = a := by decide
+  exact ⟨(k.val : ZMod 6), h k⟩
+
+noncomputable def K20_quotientIso :
+    (ZMod 6 ⧸ K20_phaseHom.ker) ≃+ ZMod 3 :=
+  QuotientAddGroup.quotientKerEquivOfSurjective K20_phaseHom K20_surjective
+
+theorem K20_cosetCriterion (a b : ZMod 6) :
+    K20_reduce a = K20_reduce b ↔ a = b ∨ a = b + 3 := by
+  revert a b
+  decide
+
+def K20_matrixPower (k : ZMod 6) : Matrix (Fin 2) (Fin 2) (ZMod 5) :=
+  (!![3,4;2,3] : Matrix (Fin 2) (Fin 2) (ZMod 5)) ^ k.val
+
+theorem K20_matrixFaithful (a b : ZMod 6) :
+    K20_matrixPower a = K20_matrixPower b ↔ a = b := by
+  revert a b
+  decide
+
+theorem K20_matrixComposition (a b : ZMod 6) :
+    K20_matrixPower (a+b) = K20_matrixPower a * K20_matrixPower b := by
+  revert a b
+  decide
+
+theorem K20_matrixSign :
+    K20_matrixPower 0 = 1 ∧ K20_matrixPower 3 = -1 := by decide
+
+theorem K20_areaFactors (k : ZMod 6) :
+    areaMod 5 (pOrbit 5 k.val) =
+      (if K20_reduce k = 0 then 0 else if K20_reduce k = 1 then 2 else 3) := by
+  revert k
+  decide
+
+end K20Completion
+
+#print axioms K20_minimality
+#print axioms K20_three_distinct
+#print axioms K20_kernel
+#print axioms K20_quotientIso
+#print axioms K20_matrixFaithful
+#print axioms K20_matrixComposition
+#print axioms K20_matrixSign
+#print axioms K20_areaFactors
+
 end TASA
