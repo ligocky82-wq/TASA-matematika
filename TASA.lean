@@ -1399,9 +1399,9 @@ theorem W1_joint_insert_degree {m : ℕ} (nodes : Fin m → F)
   · exact hr.trans_le (by exact_mod_cast (show m ≤ 2*m by omega))
   · rw [degree_mul, W1_nodal_degree]
     cases hd : (sampleInsert nodes c).degree with
-    | bot => simp
+    | bot => simpa only [← Nat.cast_ofNat, ← Nat.cast_mul] using (WithBot.bot_lt_coe (2*m))
     | coe d =>
-      rw [hd] at hc ⊢
+      have hn : d < m := by exact_mod_cast hc
       exact_mod_cast (show m+d < 2*m by omega)
 
 end W1JointKernel
@@ -1425,7 +1425,7 @@ def bandMul (K : ℤ) (a b : Option ℤ) : Option ℤ :=
 theorem W2_left_bracket (K : ℤ) (hK : 0 < K) :
     bandMul K (bandMul K (some K) (some K)) (some (-K)) = none := by
   have h : ¬ (-K ≤ K+K ∧ K+K ≤ K) := by omega
-  simp [bandMul, bandProject, h]
+  simp [bandMul, bandProject, show ¬ K ≤ 0 by omega]
 
 theorem W2_right_bracket (K : ℤ) (hK : 0 < K) :
     bandMul K (some K) (bandMul K (some K) (some (-K))) = some K := by
@@ -1449,7 +1449,9 @@ theorem W2_closed_multiples (S : Finset ℤ)
   | zero => simpa using hx
   | succ n ih =>
     have hh := h (((n : ℤ)+1)*x) ih x hx
-    convert hh using 1 <;> push_cast <;> ring
+    convert hh using 1
+    push_cast
+    ring
 
 end W2
 
@@ -1477,7 +1479,8 @@ theorem W2_finite_closed (S : Finset ℤ)
     have he : ((a : ℤ)+1)*x = ((b : ℤ)+1)*x := congrArg Subtype.val hab
     have hh := mul_right_cancel₀ hn he
     omega
-  exact (Finite.false_of_infinite_of_injective g hg)
+  letI : Finite ℕ := Finite.of_injective g hg
+  exact (not_finite ℕ) inferInstance
 
 end W2General
 
@@ -1492,11 +1495,11 @@ theorem W0_dimension_gcd (m : ℕ) [NeZero m] :
     · exact Or.inl ⟨m/2,h⟩
     · exact Or.inr ⟨m/2,h⟩
   rcases he with ⟨k,rfl⟩ | ⟨k,rfl⟩
-  · rw [W0_even_dim, Nat.gcd_comm, Nat.gcd_rec]
+  · rw [W0_even_dim, Nat.gcd_rec]
     have hr : (2*k)%2 = 0 := by omega
     rw [hr]
     simp
-  · rw [W0_odd_dim, Nat.gcd_comm, Nat.gcd_rec]
+  · rw [W0_odd_dim, Nat.gcd_rec]
     have hr : (2*k+1)%2 = 1 := by omega
     rw [hr]
     simp
