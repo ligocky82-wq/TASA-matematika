@@ -1894,21 +1894,6 @@ end W4
 section W4Spectral
 open Polynomial
 
-theorem W4_det : W4_C.det = 1 := by
-  classical
-  rw [Matrix.det_succ_row_zero]
-  have h0 : W4_C.submatrix Fin.succ (Fin.succAbove 0) = (!![-15,-24,0;-8,-15,0;0,0,1] : Matrix (Fin 3) (Fin 3) ℤ) := by
-    ext i j
-    fin_cases i <;> fin_cases j <;> rfl
-  have h1 : W4_C.submatrix Fin.succ (Fin.succAbove 1) = (!![20,-24,0;12,-15,0;0,0,1] : Matrix (Fin 3) (Fin 3) ℤ) := by
-    ext i j
-    fin_cases i <;> fin_cases j <;> rfl
-  have h2 : W4_C.submatrix Fin.succ (Fin.succAbove 2) = (!![20,-15,0;12,-8,0;0,0,1] : Matrix (Fin 3) (Fin 3) ℤ) := by
-    ext i j
-    fin_cases i <;> fin_cases j <;> rfl
-  simp only [Fin.sum_univ_succ, Fin.sum_univ_one]
-  norm_num [h0,h1,h2,Matrix.det_fin_three,W4_C, Fin.succAbove, Fin.castSucc, Fin.castAdd]
-
 theorem W4_charpoly : W4_C.charpoly = (X-1)^4 := by
   have hc : W4_C.charmatrix = (!![X-33,24,40,0; -20,X+15,24,0; -12,8,X+15,0;0,0,0,X-1] : Matrix (Fin 4) (Fin 4) ℤ[X]) := by
     ext i j
@@ -1929,7 +1914,11 @@ theorem W4_charpoly : W4_C.charpoly = (X-1)^4 := by
   rw [Matrix.det_succ_row_zero]
   simp only [Fin.sum_univ_succ, Fin.sum_univ_one]
   simp [h0, h1, h2, Matrix.det_fin_three, M, Fin.succAbove, Fin.castSucc, Fin.castAdd]
-  <;> ring
+  ring
+
+theorem W4_det : W4_C.det = 1 := by
+  rw [Matrix.det_eq_sign_charpoly_coeff, W4_charpoly, ← Polynomial.coeff_zero_eq_eval_zero]
+  norm_num
 
 def W4_family (n : ℤ) : Mat4Z :=
   !![1+32*n+32*n*(n-1), -24*n-32*n*(n-1), -40*n-32*n*(n-1),0;
@@ -2092,5 +2081,31 @@ end W5General
 #print axioms W5_scalar_CCR
 #print axioms W5_coordinates_mul
 #print axioms W5_central_all
+
+
+section W5Determinant
+variable {F : Type*} [Field F] [CharZero F]
+
+theorem W5_commutator_coordinates (a b c d p q r s : F) :
+    W5_coordinates a b c d * W5_coordinates p q r s -
+      W5_coordinates p q r s * W5_coordinates a b c d =
+      W5_coordinates 0 0 0 (b*r-c*q) := by
+  rw [W5_coordinates_mul, W5_coordinates_mul]
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [W5_coordinates] <;> ring
+
+theorem W5_double_commutator (a b c d p q r s u v w z : F) :
+    let K := W5_coordinates a b c d * W5_coordinates p q r s -
+      W5_coordinates p q r s * W5_coordinates a b c d
+    K * W5_coordinates u v w z - W5_coordinates u v w z * K = 0 := by
+  dsimp only
+  rw [W5_commutator_coordinates, W5_commutator_coordinates]
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [W5_coordinates]
+
+end W5Determinant
+
+#print axioms W5_commutator_coordinates
+#print axioms W5_double_commutator
 
 end TASA
