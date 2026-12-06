@@ -1917,7 +1917,7 @@ theorem W4_charpoly : W4_C.charpoly = (X-1)^4 := by
   ring
 
 theorem W4_det : W4_C.det = 1 := by
-  rw [Matrix.det_eq_sign_charpoly_coeff, W4_charpoly, ← Polynomial.coeff_zero_eq_eval_zero]
+  rw [Matrix.det_eq_sign_charpoly_coeff, W4_charpoly, Polynomial.coeff_zero_eq_eval_zero]
   norm_num
 
 def W4_family (n : ℤ) : Mat4Z :=
@@ -2056,8 +2056,9 @@ theorem W5_coordinates_mul (a b c d p q r s : F) :
     W5_coordinates (a*p) (a*q+b*p) (a*r+c*p) (a*s+b*r+d*p) := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [W5_coordinates, Matrix.mul_apply, Fin.sum_univ_succ]
+    simp [W5_coordinates, Matrix.mul_apply, Fin.sum_univ_succ, add_assoc]
 
+omit [CharZero F] in
 theorem W5_coordinates_injective (a b c d p q r s : F)
     (h : W5_coordinates a b c d = W5_coordinates p q r s) :
     a=p ∧ b=q ∧ c=r ∧ d=s := by
@@ -2107,5 +2108,58 @@ end W5Determinant
 
 #print axioms W5_commutator_coordinates
 #print axioms W5_double_commutator
+
+
+section W6
+abbrev Mat6Q := Matrix (Fin 6) (Fin 6) ℚ
+def W6_B : Matrix (Fin 6) (Fin 5) ℚ :=
+  !![-1,0,0,0,0;1,-1,0,0,0;0,1,-1,0,0;0,0,1,-1,0;0,0,0,1,-1;0,0,0,0,1]
+def W6_WA : Matrix (Fin 5) (Fin 5) ℚ :=
+  Matrix.diagonal ![1,1/10,1,1,1]
+def W6_WB : Matrix (Fin 5) (Fin 5) ℚ :=
+  Matrix.diagonal ![1,1,1/10,1,1]
+def W6_LA : Mat6Q := W6_B*W6_WA*W6_B.transpose
+def W6_LB : Mat6Q := W6_B*W6_WB*W6_B.transpose
+
+theorem W6_residual :
+    W6_LA-W6_LB=W6_B*(W6_WA-W6_WB)*W6_B.transpose := by
+  simp only [W6_LA,W6_LB,Matrix.mul_sub,Matrix.sub_mul]
+
+theorem W6_LA_explicit : W6_LA =
+    !![1,-1,0,0,0,0;-1,11/10,-1/10,0,0,0;0,-1/10,11/10,-1,0,0;
+       0,0,-1,2,-1,0;0,0,0,-1,2,-1;0,0,0,0,-1,1] := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> norm_num [W6_LA,W6_B,W6_WA,Matrix.mul_apply,Matrix.transpose_apply,Matrix.diagonal_apply,Fin.sum_univ_succ]
+
+theorem W6_LB_explicit : W6_LB =
+    !![1,-1,0,0,0,0;-1,2,-1,0,0,0;0,-1,11/10,-1/10,0,0;
+       0,0,-1/10,11/10,-1,0;0,0,0,-1,2,-1;0,0,0,0,-1,1] := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> norm_num [W6_LB,W6_B,W6_WB,Matrix.mul_apply,Matrix.transpose_apply,Matrix.diagonal_apply,Fin.sum_univ_succ]
+
+theorem W6_distinct : W6_LA ≠ W6_LB := by
+  intro h
+  have hh := congrFun (congrFun h 1) 1
+  rw [W6_LA_explicit,W6_LB_explicit] at hh
+  norm_num at hh
+
+theorem W6_trace_A : W6_LA.trace=41/5 := by
+  rw [W6_LA_explicit]
+  norm_num [Matrix.trace,Fin.sum_univ_succ]
+
+theorem W6_trace_B : W6_LB.trace=41/5 := by
+  rw [W6_LB_explicit]
+  norm_num [Matrix.trace,Fin.sum_univ_succ]
+
+theorem W6_no_incidence_reconstruction :
+    ¬ ∃ decode : Matrix (Fin 6) (Fin 5) ℚ → Mat6Q,
+      decode W6_B=W6_LA ∧ decode W6_B=W6_LB := by
+  rintro ⟨d,ha,hb⟩
+  exact W6_distinct (ha.symm.trans hb)
+
+end W6
+#print axioms W6_residual
+#print axioms W6_distinct
+#print axioms W6_no_incidence_reconstruction
 
 end TASA
