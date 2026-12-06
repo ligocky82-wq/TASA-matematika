@@ -2537,7 +2537,7 @@ theorem W10_point_zero {m : ℕ} (d : (Fin m → ℚ) →ₗ[ℚ] (Fin m → ℚ
       exact hj
   apply LinearMap.ext
   intro a
-  have ha : a = ∑ i : Fin m, a i • Pi.single i (1 : ℚ) := by
+  have ha : a = ∑ i : Fin m, a i • (Pi.single i (1 : ℚ) : Fin m → ℚ) := by
     funext k
     simp [Pi.single_apply, Finset.sum_apply]
   have hz : d a = 0 := by
