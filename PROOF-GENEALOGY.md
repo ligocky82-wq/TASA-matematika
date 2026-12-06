@@ -50,7 +50,18 @@ Kategorie se týkají role v tomto projektu, nikoli historické priority ve svě
 
 Šipky v mapě označují matematickou návaznost; u každé další úpravy rozlišit skutečnou závislost důkazového termu od zamýšlené dedukce. Mapa je počáteční, ne úplný strojově extrahovaný graf.
 
+## Ověřené meta-vazby — CI 59
+
+- M01 W0–W7: `Meta_W0_W7_operator`, `Meta_W0_W7_kernel` — normalizace centrální diference a přenos jádra.
+- M02 W3–W9: `Meta_W3_W9_history_max` — různé historie a společná maximální energie.
+- M03 W4–W10: `Meta_W4_W10_nilpotence` — přenos indexu nilpotence na vnitřní derivaci.
+- M04 W5–W10: `Meta_W5_W10_inner` — nenulový komutátor jako instance vnitřní derivace.
+
+Tyto čtyři vazby (pět deklarací) prošly společným CI 59. Ranková filtrace W10 a další konjugační vazba dosud čekají na CI 60; nejsou počítány mezi ověřené. Úplná samostatnost všech certifikátů nebyla dosud auditována.
+
 ## Referenční verifikace
+CI 59, commit 7243b207fbb87ad9bfcd74c55fd92891215f1b77: success, 279 deklarací theorem, včetně pěti meta-deklarací.
+
 CI 54, commit 1685778c9491198042b1ac95a1c985b42b726064: success, 269 deklarací theorem. Poslední stabilní základ před W10.
 
 CI 51, commit 08fdc9060cc1fb3ecbba66e6fc41e0d06d772d51: success, 267 deklarací theorem. Tento počet zahrnuje kořeny, dedukce, certifikáty a pomocné věty. Pokrytí všech tvrzení knihy není automatickým důsledkem zeleného CI. Následující změny vyžadují nový zelený běh.
