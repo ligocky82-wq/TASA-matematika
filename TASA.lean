@@ -1593,4 +1593,70 @@ end W2Laurent
 #print axioms W2_project_idempotent
 #print axioms W2_project_smul
 
+
+section W2Completion
+variable {F : Type*} [Field F]
+
+noncomputable def laurentProjectionLinear (K : ℤ) :
+    AddMonoidAlgebra F ℤ →ₗ[F] AddMonoidAlgebra F ℤ where
+  toFun := laurentProject K
+  map_add' := W2_project_add K
+  map_smul' := W2_project_smul K
+
+theorem W2_band_smul_left (K : ℤ) (r : F) (a b : AddMonoidAlgebra F ℤ) :
+    laurentBandMul K (r • a) b = r • laurentBandMul K a b := by
+  unfold laurentBandMul
+  rw [smul_mul_assoc, W2_project_smul]
+
+theorem W2_band_smul_right (K : ℤ) (r : F) (a b : AddMonoidAlgebra F ℤ) :
+    laurentBandMul K a (r • b) = r • laurentBandMul K a b := by
+  unfold laurentBandMul
+  rw [mul_smul_comm, W2_project_smul]
+
+theorem W2_band_unit_left (K : ℤ) (a : AddMonoidAlgebra F ℤ)
+    (ha : laurentProject K a = a) :
+    laurentBandMul K 1 a = a := by
+  simpa [laurentBandMul] using ha
+
+theorem W2_band_unit_right (K : ℤ) (a : AddMonoidAlgebra F ℤ)
+    (ha : laurentProject K a = a) :
+    laurentBandMul K a 1 = a := by
+  simpa [laurentBandMul] using ha
+
+theorem W2_band_closed (K : ℤ) (a b : AddMonoidAlgebra F ℤ) :
+    laurentProject K (laurentBandMul K a b) = laurentBandMul K a b :=
+  W2_project_idempotent K (a*b)
+
+def cyclicIndex (m : ℕ) : ℤ →+ ZMod m where
+  toFun j := j
+  map_zero' := Int.cast_zero
+  map_add' := Int.cast_add
+
+noncomputable def cyclicQuotient (m : ℕ) :
+    AddMonoidAlgebra F ℤ →ₐ[F] AddMonoidAlgebra F (ZMod m) :=
+  AddMonoidAlgebra.mapDomainAlgHom F F (cyclicIndex m)
+
+theorem W2_cyclic_product (m : ℕ) (a b : AddMonoidAlgebra F ℤ) :
+    cyclicQuotient m (a*b) = cyclicQuotient m a * cyclicQuotient m b :=
+  map_mul (cyclicQuotient m) a b
+
+theorem W2_cyclic_algebra_assoc (m : ℕ) (a b c : AddMonoidAlgebra F (ZMod m)) :
+    (a*b)*c = a*(b*c) := mul_assoc a b c
+
+theorem W2_cyclic_mode_collision (m : ℕ) (j : ℤ) :
+    cyclicQuotient m (laurentMode (F := F) (j+(m : ℤ))) =
+      cyclicQuotient m (laurentMode j) := by
+  have h : cyclicIndex m (j+(m : ℤ)) = cyclicIndex m j := by
+    change ((j+(m : ℤ) : ℤ) : ZMod m) = (j : ZMod m)
+    simp
+  change Finsupp.mapDomain (cyclicIndex m) (Finsupp.single (j+(m : ℤ)) 1) =
+    Finsupp.mapDomain (cyclicIndex m) (Finsupp.single j 1)
+  rw [Finsupp.mapDomain_single, Finsupp.mapDomain_single, h]
+
+end W2Completion
+
+#print axioms W2_cyclic_mode_collision
+#print axioms W2_band_smul_left
+#print axioms W2_band_closed
+
 end TASA
