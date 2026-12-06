@@ -1406,7 +1406,8 @@ theorem W1_joint_insert_degree {m : ℕ} (nodes : Fin m → F)
       have hh : (d : WithBot ℕ) < (m : WithBot ℕ) := by simpa only [hd] using hc
       have hn : d < m := WithBot.coe_lt_coe.mp hh
       change ((m+d : ℕ) : WithBot ℕ) < ((2*m : ℕ) : WithBot ℕ)
-      exact WithBot.coe_lt_coe.mpr (by omega)
+      have hnat : m+d < 2*m := by omega
+      exact WithBot.coe_lt_coe.mpr hnat
 
 end W1JointKernel
 
@@ -1849,5 +1850,44 @@ end W3Balance
 #print axioms W3_prefix_reconstruction
 #print axioms W3_gram_telescope
 #print axioms W3_history_residual_balance
+
+
+section W4
+abbrev Mat4Z := Matrix (Fin 4) (Fin 4) ℤ
+
+def W4_Bx : Mat4Z := !![3,4,0,0;2,3,0,0;0,0,1,0;0,0,0,1]
+def W4_By : Mat4Z := !![3,0,4,0;0,1,0,0;2,0,3,0;0,0,0,1]
+def W4_Bxi : Mat4Z := !![3,-4,0,0;-2,3,0,0;0,0,1,0;0,0,0,1]
+def W4_Byi : Mat4Z := !![3,0,-4,0;0,1,0,0;-2,0,3,0;0,0,0,1]
+def W4_J : Mat4Z := !![1,0,0,0;0,-2,0,0;0,0,-2,0;0,0,0,-2]
+def W4_C : Mat4Z := !![33,-24,-40,0;20,-15,-24,0;12,-8,-15,0;0,0,0,1]
+def W4_N : Mat4Z := W4_C-1
+
+theorem W4_inverse_x : W4_Bx*W4_Bxi=1 ∧ W4_Bxi*W4_Bx=1 := by decide
+theorem W4_inverse_y : W4_By*W4_Byi=1 ∧ W4_Byi*W4_By=1 := by decide
+theorem W4_isometry_x : W4_Bx.transpose*W4_J*W4_Bx=W4_J := by decide
+theorem W4_isometry_y : W4_By.transpose*W4_J*W4_By=W4_J := by decide
+theorem W4_commutator : W4_Bx*W4_By*W4_Bxi*W4_Byi=W4_C := by decide
+theorem W4_isometry : W4_C.transpose*W4_J*W4_C=W4_J := by decide
+theorem W4_nonidentity : W4_C ≠ 1 := by decide
+theorem W4_trace : W4_C.trace = (1 : Mat4Z).trace := by decide
+theorem W4_trace_value : W4_C.trace = 4 := by decide
+theorem W4_nilpotent_square :
+    W4_N*W4_N = !![64,-64,-64,0;32,-32,-32,0;32,-32,-32,0;0,0,0,0] := by decide
+theorem W4_square_nonzero : W4_N*W4_N ≠ 0 := by decide
+theorem W4_nilpotent_cube : W4_N*W4_N*W4_N = 0 := by decide
+theorem W4_trace_no_inverse :
+    ¬ ∃ decode : ℤ → Mat4Z, decode W4_C.trace = W4_C ∧
+      decode (1 : Mat4Z).trace = 1 := by
+  rintro ⟨d,hc,hi⟩
+  apply W4_nonidentity
+  rw [← hc, ← hi, W4_trace]
+
+end W4
+
+#print axioms W4_commutator
+#print axioms W4_isometry
+#print axioms W4_nilpotent_cube
+#print axioms W4_trace_no_inverse
 
 end TASA
