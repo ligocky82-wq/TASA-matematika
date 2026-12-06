@@ -1976,4 +1976,27 @@ end W4Spectral
 #print axioms W4_family_add
 #print axioms W4_power_injective
 
+
+section W4Jordan
+abbrev Mat4Q := Matrix (Fin 4) (Fin 4) ℚ
+
+def W4_NQ : Mat4Q := !![32,-24,-40,0;20,-16,-24,0;12,-8,-16,0;0,0,0,0]
+def W4_Jordan : Mat4Q := !![0,1,0,0;0,0,1,0;0,0,0,0;0,0,0,0]
+def W4_basis : Mat4Q := !![64,32,1,0;32,20,0,0;32,12,0,0;0,0,0,1]
+def W4_basisInv : Mat4Q :=
+  !![0, -3/64, 5/64,0;0,1/8,-1/8,0;1,-1,-1,0;0,0,0,1]
+
+theorem W4_rational_change : W4_N.map (fun x : ℤ => (x : ℚ)) = W4_NQ := by decide
+theorem W4_basis_inverse : W4_basis*W4_basisInv=1 ∧ W4_basisInv*W4_basis=1 := by decide
+theorem W4_jordan_intertwine : W4_NQ*W4_basis=W4_basis*W4_Jordan := by decide
+theorem W4_jordan_conjugacy : W4_basisInv*W4_NQ*W4_basis=W4_Jordan := by decide
+theorem W4_jordan_square :
+    W4_Jordan*W4_Jordan = !![0,0,1,0;0,0,0,0;0,0,0,0;0,0,0,0] := by decide
+theorem W4_jordan_cube : W4_Jordan*W4_Jordan*W4_Jordan=0 := by decide
+
+end W4Jordan
+
+#print axioms W4_basis_inverse
+#print axioms W4_jordan_conjugacy
+
 end TASA
