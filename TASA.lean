@@ -973,4 +973,92 @@ end W0Structure
 #print axioms W0_odd_equiv
 #print axioms W0_odd_dim
 
+
+section W0EvenStructure
+
+variable {F : Type*} [Field F]
+
+def W0_parity (k : ℕ) (j : ZMod (2*k)) : ZMod 2 :=
+  (j.val : ZMod 2)
+
+theorem W0_parity_cast (k n : ℕ) [NeZero (2*k)] :
+    W0_parity k (n : ZMod (2*k)) = (n : ZMod 2) := by
+  unfold W0_parity
+  rw [ZMod.val_natCast]
+  have hd : 2 ∣ 2*k := ⟨k, rfl⟩
+  have he : n % (2*k) % 2 = n % 2 := Nat.mod_mod_of_dvd n hd
+  calc
+    ((n % (2*k) : ℕ) : ZMod 2) = ((n % (2*k) % 2 : ℕ) : ZMod 2) := by
+      rw [Nat.cast_mod]
+      simp
+    _ = ((n % 2 : ℕ) : ZMod 2) := by rw [he]
+    _ = (n : ZMod 2) := by rw [Nat.cast_mod]; simp
+
+theorem W0_parity_step (k : ℕ) [NeZero (2*k)] (j : ZMod (2*k)) :
+    W0_parity k (j+2) = W0_parity k j := by
+  calc
+    W0_parity k (j+2) =
+        W0_parity k ((j.val+2 : ℕ) : ZMod (2*k)) := by
+          rw [Nat.cast_add, ZMod.natCast_zmod_val]
+          norm_num
+    _ = ((j.val+2 : ℕ) : ZMod 2) := W0_parity_cast k _
+    _ = W0_parity k j := by
+      unfold W0_parity
+      rw [Nat.cast_add]
+      have hz : (2 : ZMod 2) = 0 := by decide
+      rw [show ((2 : ℕ) : ZMod 2) = 0 from hz, add_zero]
+
+def W0_even_vector (k : ℕ) (ab : F × F) (j : ZMod (2*k)) : F :=
+  if W0_parity k j = 0 then ab.1 else ab.2
+
+theorem W0_even_vector_kernel (k : ℕ) [NeZero (2*k)] (ab : F × F) :
+    W0_even_vector k ab ∈ (centralLinear (F := F) (2*k)).ker := by
+  apply (W0_mem_kernel _ _).mpr
+  apply (W0_kernel_iff _ _).mpr
+  intro j
+  unfold W0_even_vector
+  rw [W0_parity_step]
+
+theorem W0_parity_zero_iff (k : ℕ) (j : ZMod (2*k)) :
+    W0_parity k j = 0 ↔ j.val % 2 = 0 := by
+  unfold W0_parity
+  rw [← ZMod.val_inj]
+  simp [ZMod.val_natCast]
+
+noncomputable def W0_even_equiv (k : ℕ) [NeZero (2*k)] :
+    (centralLinear (F := F) (2*k)).ker ≃ₗ[F] (F × F) where
+  toFun f := (f.val 0, f.val 1)
+  invFun ab := ⟨W0_even_vector k ab, W0_even_vector_kernel k ab⟩
+  left_inv f := by
+    apply Subtype.ext
+    funext j
+    unfold W0_even_vector
+    rw [W0_parity_zero_iff]
+    exact (W0_even_classification k f.val ((W0_mem_kernel _ _).mp f.property) j).symm
+  right_inv ab := by
+    apply Prod.ext
+    · change W0_even_vector k ab 0 = ab.1
+      unfold W0_even_vector
+      have hh := W0_parity_cast k 0
+      simp at hh
+      simp [hh]
+    · change W0_even_vector k ab 1 = ab.2
+      unfold W0_even_vector
+      have hh := W0_parity_cast k 1
+      simp at hh
+      simp [hh]
+  map_add' _ _ := rfl
+  map_smul' _ _ := rfl
+
+theorem W0_even_dim (k : ℕ) [NeZero (2*k)] :
+    Module.finrank F (centralLinear (F := F) (2*k)).ker = 2 := by
+  rw [LinearEquiv.finrank_eq (W0_even_equiv (F := F) k), Module.finrank_prod,
+    Module.finrank_self]
+  norm_num
+
+end W0EvenStructure
+
+#print axioms W0_even_equiv
+#print axioms W0_even_dim
+
 end TASA
