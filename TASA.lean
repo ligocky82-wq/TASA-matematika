@@ -673,4 +673,120 @@ end PeriodicPrimitive
 #print axioms K19_drift_recurrence
 #print axioms periodic_primitive_iff
 
+
+section K22Positive
+open Polynomial
+
+def newtonPoly : ℕ → ℚ[X]
+  | 0 => 1
+  | n+1 => newtonPoly n * (X-C (n : ℚ))
+
+theorem newton_monic (n : ℕ) : (newtonPoly n).Monic := by
+  induction n with
+  | zero => exact monic_one
+  | succ n ih => exact ih.mul (monic_X_sub_C _)
+
+theorem newton_degree (n : ℕ) : (newtonPoly n).degree = n := by
+  induction n with
+  | zero => simp [newtonPoly]
+  | succ n ih =>
+    rw [newtonPoly, (monic_X_sub_C (n : ℚ)).degree_mul_comm,
+      (monic_X_sub_C (n : ℚ)).degree_mul, degree_X_sub_C, ih]
+    simp [Nat.cast_succ, add_comm]
+
+def newtonSequence : Polynomial.Sequence ℚ where
+  elems' := newtonPoly
+  degree_eq' := newton_degree
+
+noncomputable def newtonBasis : Basis ℕ ℚ ℚ[X] :=
+  newtonSequence.basis (fun n => by
+    change IsUnit (newtonPoly n).leadingCoeff
+    rw [(newton_monic n).leadingCoeff]
+    exact isUnit_one)
+
+noncomputable def newtonEquiv : ℚ[X] ≃ₗ[ℚ] ℚ[X] :=
+  (Polynomial.basisMonomials ℚ).equiv newtonBasis (Equiv.refl ℕ)
+
+theorem newtonEquiv_pow (n : ℕ) : newtonEquiv (X^n) = newtonPoly n := by
+  have h := (Polynomial.basisMonomials ℚ).equiv_apply newtonBasis (Equiv.refl ℕ) n
+  simpa [newtonEquiv, newtonBasis, newtonSequence, monomial_one_right_eq_X_pow] using h
+
+def polyDelta (p : ℚ[X]) : ℚ[X] := p.comp (X+1)-p
+
+theorem newton_shift (n : ℕ) :
+    (newtonPoly (n+1)).comp (X+1) = (X+1)*newtonPoly n := by
+  induction n with
+  | zero => simp [newtonPoly]
+  | succ n ih =>
+    rw [newtonPoly, mul_comp, ih]
+    simp only [sub_comp, X_comp, C_comp, Nat.cast_succ, map_add, map_one]
+    rw [newtonPoly]
+    ring
+
+theorem newton_difference (n : ℕ) :
+    polyDelta (newtonPoly (n+1)) = (n+1 : ℚ) • newtonPoly n := by
+  unfold polyDelta
+  rw [newton_shift, newtonPoly, smul_eq_C_mul, map_add, map_one]
+  ring
+
+noncomputable def polyDeltaLinear : ℚ[X] →ₗ[ℚ] ℚ[X] where
+  toFun := polyDelta
+  map_add' := by
+    intro p q
+    unfold polyDelta
+    rw [add_comp]
+    abel
+  map_smul' := by
+    intro c p
+    simp [polyDelta, smul_comp, smul_sub]
+
+noncomputable def derivativeLinear : ℚ[X] →ₗ[ℚ] ℚ[X] where
+  toFun := derivative
+  map_add' := derivative_add
+  map_smul' := derivative_smul
+
+theorem newton_intertwines (p : ℚ[X]) :
+    polyDelta (newtonEquiv p) = newtonEquiv (derivative p) := by
+  have h : polyDeltaLinear.comp newtonEquiv.toLinearMap =
+      newtonEquiv.toLinearMap.comp derivativeLinear := by
+    apply (Polynomial.basisMonomials ℚ).ext
+    intro n
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe,
+      Polynomial.coe_basisMonomials, monomial_one_right_eq_X_pow]
+    change polyDelta (newtonEquiv (X^n)) = newtonEquiv (derivative (X^n))
+    cases n with
+    | zero => simp [newtonEquiv_pow, newtonPoly, polyDelta]
+    | succ n =>
+      rw [newtonEquiv_pow, newton_difference, derivative_X_pow_succ]
+      rw [← smul_eq_C_mul, map_smul, newtonEquiv_pow]
+  exact LinearMap.congr_fun h p
+
+noncomputable def starNewton (f g : ℚ[X]) : ℚ[X] :=
+  newtonEquiv (newtonEquiv.symm f * newtonEquiv.symm g)
+
+theorem starNewton_comm (f g : ℚ[X]) : starNewton f g = starNewton g f := by
+  unfold starNewton
+  rw [mul_comm]
+
+theorem starNewton_assoc (f g h : ℚ[X]) :
+    starNewton (starNewton f g) h = starNewton f (starNewton g h) := by
+  simp [starNewton, mul_assoc]
+
+theorem starNewton_leibniz (f g : ℚ[X]) :
+    polyDelta (starNewton f g) =
+      starNewton (polyDelta f) g + starNewton f (polyDelta g) := by
+  have hf : polyDelta f = newtonEquiv (derivative (newtonEquiv.symm f)) := by
+    simpa using newton_intertwines (newtonEquiv.symm f)
+  have hg : polyDelta g = newtonEquiv (derivative (newtonEquiv.symm g)) := by
+    simpa using newton_intertwines (newtonEquiv.symm g)
+  unfold starNewton
+  rw [newton_intertwines, derivative_mul, map_add, hf, hg]
+  simp
+
+end K22Positive
+
+#print axioms newtonEquiv_pow
+#print axioms newton_intertwines
+#print axioms starNewton_leibniz
+
 end TASA
