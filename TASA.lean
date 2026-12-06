@@ -838,4 +838,61 @@ end K22StarLaws
 #print axioms starNewton_add_left
 #print axioms starNewton_one_left
 
+
+section W0
+variable {R : Type*} [AddGroup R]
+
+def centralCycle (m : ℕ) (f : ZMod m → R) (j : ZMod m) : R :=
+  f (j+1)-f (j-1)
+
+theorem W0_kernel_iff (m : ℕ) (f : ZMod m → R) :
+    (∀ j, centralCycle m f j = 0) ↔ (∀ j, f (j+2) = f j) := by
+  constructor
+  · intro h j
+    have hh := sub_eq_zero.mp (h (j+1))
+    change f (j+1+1) = f (j+1-1) at hh
+    simpa [add_assoc, ← one_add_one_eq_two] using hh
+  · intro h j
+    have hh := h (j-1)
+    have he : j-1+2 = j+1 := by ring
+    rw [he] at hh
+    exact sub_eq_zero.mpr hh
+
+theorem W0_period_two (m : ℕ) (f : ZMod m → R)
+    (h : ∀ j, centralCycle m f j = 0) (k : ℕ) (j : ZMod m) :
+    f (j+2*(k : ZMod m)) = f j := by
+  have hp := (W0_kernel_iff m f).mp h
+  induction k with
+  | zero => simp
+  | succ k ih =>
+    rw [Nat.cast_succ]
+    have he : j+2*((k : ZMod m)+1) = (j+2*(k : ZMod m))+2 := by ring
+    rw [he, hp, ih]
+
+theorem W0_odd_constant (k : ℕ) (f : ZMod (2*k+1) → R)
+    (h : ∀ j, centralCycle (2*k+1) f j = 0) :
+    ∀ j, f j = f 0 := by
+  have hstep : ∀ j, f (j+1) = f j := by
+    intro j
+    have hh := W0_period_two (2*k+1) f h (k+1) j
+    have he : (2 : ZMod (2*k+1)) * ((k+1 : ℕ) : ZMod (2*k+1)) = 1 := by
+      have hz : ((2*k+1 : ℕ) : ZMod (2*k+1)) = 0 := ZMod.natCast_self _
+      push_cast at hz ⊢
+      linear_combination hz
+    simpa only [he] using hh
+  have hn : ∀ n : ℕ, f (n : ZMod (2*k+1)) = f 0 := by
+    intro n
+    induction n with
+    | zero => simp
+    | succ n ih => rw [Nat.cast_succ, hstep, ih]
+  intro j
+  have hh := hn j.val
+  simpa using hh
+
+end W0
+
+#print axioms W0_kernel_iff
+#print axioms W0_period_two
+#print axioms W0_odd_constant
+
 end TASA
