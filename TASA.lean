@@ -1260,4 +1260,68 @@ end W1Interpolation
 #print axioms W1_restricted_descent
 #print axioms W1_arbitrary_derivative
 
+
+section W1Full
+open Polynomial
+variable {F : Type*} [Field F]
+
+theorem W1_nodal_monic {m : ℕ} (nodes : Fin m → F) :
+    (nodal nodes).Monic := by
+  exact Lagrange.nodal_monic
+
+theorem W1_nodal_degree {m : ℕ} (nodes : Fin m → F) :
+    (nodal nodes).degree = m := by
+  change (Lagrange.nodal Finset.univ nodes).degree = _
+  simp
+
+theorem W1_kernel_dvd {m : ℕ} (nodes : Fin m → F)
+    (hi : Function.Injective nodes) (f : F[X]) :
+    sampleMap nodes f = 0 ↔ nodal nodes ∣ f := by
+  constructor
+  · intro hf
+    let r := f %ₘ nodal nodes
+    have hr : r.degree < m := by
+      change (f %ₘ nodal nodes).degree < _
+      rw [← W1_nodal_degree nodes]
+      exact degree_modByMonic_lt f (W1_nodal_monic nodes)
+    have hz : sampleMap nodes r = 0 := by
+      funext j
+      have hj : f.eval (nodes j) = 0 := congrFun hf j
+      change r.eval (nodes j) = 0
+      dsimp [r]
+      rw [modByMonic_eq_sub_mul_div f (W1_nodal_monic nodes)]
+      simp [hj, W1_nodal_eval]
+    have hzero : r = 0 := by
+      rw [← W1_reconstruct nodes hi r hr, hz]
+      simp [sampleInsert]
+    exact (modByMonic_eq_zero_iff_dvd (W1_nodal_monic nodes)).mp hzero
+  · rintro ⟨q,rfl⟩
+    funext j
+    simp [sampleMap, W1_nodal_eval]
+
+theorem W1_joint_register {m : ℕ} (nodes : Fin m → F)
+    (hi : Function.Injective nodes) (a b : Fin m → F) :
+    ∃ f : F[X], sampleMap nodes f = a ∧
+      sampleMap nodes (derivative f) = b := by
+  let r := sampleInsert nodes a
+  obtain ⟨g,hg,hgd⟩ := W1_arbitrary_derivative nodes hi
+    (b-sampleMap nodes (derivative r))
+  refine ⟨r+g, ?_, ?_⟩
+  · funext j
+    have hr := congrFun (W1_sample_section nodes hi a) j
+    have hz := congrFun hg j
+    change r.eval (nodes j) = a j at hr
+    change g.eval (nodes j) = 0 at hz
+    simp [sampleMap, hr, hz]
+  · funext j
+    have hh := congrFun hgd j
+    change (derivative g).eval (nodes j) =
+      b j-(derivative r).eval (nodes j) at hh
+    simp [sampleMap, derivative_add, hh]
+
+end W1Full
+
+#print axioms W1_kernel_dvd
+#print axioms W1_joint_register
+
 end TASA
