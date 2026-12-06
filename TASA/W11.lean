@@ -20,7 +20,7 @@ def W11_T : W11_Mat3 :=
 def W11_R : W11_Mat3 :=
   fun i j => if (j.val : ZMod 3)=W11_reflect (i.val : ZMod 3) then 1 else 0
 
-private theorem W11_T_entries : W11_T = !![0,1,0;0,0,1;1,0,0] := by decide
+theorem W11_T_entries : W11_T = !![0,1,0;0,0,1;1,0,0] := by decide
 private theorem W11_R_entries : W11_R = !![1,0,0;0,0,1;0,1,0] := by decide
 
 def W11_diff {G : Type*} [AddGroup G] (f : ZMod 3 → G) (j : ZMod 3) : G :=

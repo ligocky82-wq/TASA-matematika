@@ -114,6 +114,92 @@ theorem W13c_predecessor (S : ℤ) :
     S-1 < S ∧ ∀ s : ℤ, s<S → s≤S-1 := by
   constructor <;> omega
 
+
+-- Compact support: the integer potential vanishes outside the 3 by 3 box.
+def W13_phi (m n : ℤ) : ℤ :=
+  if 0 ≤ m ∧ m ≤ 2 ∧ 0 ≤ n ∧ n ≤ 2 then m^2*n else 0
+def W13_compact1 := W13_dy W13_phi
+def W13_compact2 (m n : ℤ) : ℤ := -W13_dx W13_phi m n
+def W13_compactVelocity (m n : ℤ) : ℤ × ℤ :=
+  (W13_compact1 m n,W13_compact2 m n)
+
+theorem W13_compact_div_free (m n : ℤ) :
+    W13_dx W13_compact1 m n+W13_dy W13_compact2 m n=0 := by
+  unfold W13_compact1 W13_compact2 W13_dx W13_dy
+  ring
+
+theorem W13_compact_outside (m n : ℤ)
+    (h : m < 0 ∨ 2 < m ∨ n < 0 ∨ 2 < n) :
+    W13_compactVelocity m n=(0,0) := by
+  have hz : W13_phi m n=0 := by
+    unfold W13_phi
+    split <;> simp_all <;> omega
+  have hx : W13_phi (m+1) n=0 := by
+    unfold W13_phi
+    split
+    · have hm : m = -1 := by omega
+      -- A boundary crossing at m=-1 enters m=0, where the potential is zero.
+      rw [hm]
+      norm_num
+    · rfl
+  have hy : W13_phi m (n+1)=0 := by
+    unfold W13_phi
+    split
+    · have hn : n = -1 := by omega
+      rw [hn]
+      norm_num
+    · rfl
+  simp [W13_compactVelocity,W13_compact1,W13_compact2,W13_dx,W13_dy,hz,hx,hy]
+
+def W13_compactNodes : List (ℤ × ℤ) :=
+  [(0,1),(0,2),(1,0),(1,1),(1,2),(2,0),(2,1),(2,2)]
+
+theorem W13_compact_values :
+    W13_compactNodes.map (fun p => W13_compactVelocity p.1 p.2) =
+    [(0,-1),(0,-2),(1,0),(1,-3),(-2,-6),(4,0),(4,4),(-8,8)] := by decide
+
+def W13_packetEnergy (v : ℤ × ℤ) : ℤ := v.1^2+v.2^2
+
+theorem W13_compact_energy :
+    (W13_compactNodes.map (fun p => W13_packetEnergy (W13_compactVelocity p.1 p.2))).sum = 232 := by decide
+
+def W13_compactTau11 (m n : ℤ) := (W13_compact1 m n)^2
+def W13_compactTau12 (m n : ℤ) := W13_compact1 m n*W13_compact2 m n
+def W13_compactTau22 (m n : ℤ) := (W13_compact2 m n)^2
+def W13_compactG1 (m n : ℤ) :=
+  W13_dx W13_compactTau11 m n+W13_dy W13_compactTau12 m n
+def W13_compactG2 (m n : ℤ) :=
+  W13_dx W13_compactTau12 m n+W13_dy W13_compactTau22 m n
+
+theorem W13_compact_curl :
+    W13_dx W13_compactG2 0 0-W13_dy W13_compactG1 0 0=8 := by decide
+
+-- The two unit-mass packets have zero momentum and total kinetic energy |v|².
+theorem W13_packet_pair (x y : ℚ) :
+    x+(-x)=0 ∧ y+(-y)=0 ∧
+    (x^2+y^2)/2+((-x)^2+(-y)^2)/2=x^2+y^2 := by
+  constructor
+  · ring
+  constructor <;> ring
+
+-- A pressure over any characteristic-zero field cannot absorb the integer force.
+theorem W13b_no_pressure_field {F : Type*} [Field F] [CharZero F] :
+    ¬ ∃ q : ℤ → ℤ → F,
+      (∀ m n, W13_dx q m n=(W13_g1 m n : F)) ∧
+      (∀ m n, W13_dy q m n=(W13_g2 m n : F)) := by
+  rintro ⟨q,hx,hy⟩
+  have he := W13_mixed_difference q (0 : ℤ) 0
+  change W13_dy q (0+1) 0-W13_dy q 0 0 =
+    W13_dx q 0 (0+1)-W13_dx q 0 0 at he
+  rw [hy,hy,hx,hx] at he
+  have h8 : ((W13_curl 0 0 : ℤ) : F)=0 := by
+    unfold W13_curl W13_dx W13_dy
+    push_cast
+    rw [he]
+    ring
+  rw [W13b_certificate] at h8
+  norm_num at h8
+
 end W13
 #print axioms W13a_certificate
 #print axioms W13a_flux_identity
@@ -121,4 +207,8 @@ end W13
 #print axioms W13b_no_pressure
 #print axioms W13c_energy
 #print axioms W13c_predecessor
+#print axioms W13_compact_outside
+#print axioms W13_compact_energy
+#print axioms W13_compact_curl
+#print axioms W13b_no_pressure_field
 end TASA

@@ -34,7 +34,7 @@ private def W11_Q2 : W11_Mat12Q := !![-128,64,64,128,-64,-64,128,-64,-64,0,0,0;
 set_option maxHeartbeats 0 in
 theorem W11_rational_transport : W11_AQ = W11_Q1 := by
   ext i j
-  fin_cases i <;> fin_cases j <;> norm_num [W11_AQ,W11_A,W11_Q1,W11_N,W11_D,W11_T,W11_shift,Matrix.transpose_apply,Matrix.map_apply]
+  fin_cases i <;> fin_cases j <;> norm_num [W11_AQ,W11_A,W11_Q1,W11_N,W11_D,W11_T_entries,Matrix.transpose_apply,Matrix.map_apply]
 
 set_option maxHeartbeats 0 in
 private theorem W11_Q_square : W11_Q1*W11_Q1=W11_Q2 := by
