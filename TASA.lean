@@ -237,4 +237,73 @@ end K20Completion
 #print axioms K20_matrixSign
 #print axioms K20_areaFactors
 
+
+section K21
+
+def L (v u : ℤ × ℤ) : ℤ := 2*v.1*u.1-4*v.2*u.2
+def J (v : ℤ × ℤ) : ℤ × ℤ := (2*v.2,v.1)
+def U (v : ℤ × ℤ) : ℤ × ℤ :=
+  (2*v.1+4*v.2,2*v.1+2*v.2)
+
+theorem K21_increment (x y a b : ℤ) :
+    Q (x+a,y+b) - Q (x,y) = L (x,y) (a,b) + Q (a,b) := by
+  simp only [Q,L]
+  ring
+
+theorem K21_J_square (x y : ℤ) : J (J (x,y)) = (2*x,2*y) := by
+  apply Prod.ext <;> simp [J] <;> ring
+
+theorem K21_lost_linear (x y : ℤ) : L (x,y) (J (x,y)) = 0 := by
+  simp only [L,J]
+  ring
+
+theorem K21_lost_quadratic (x y : ℤ) :
+    Q (J (x,y)) = -2 * Q (x,y) := by
+  simp only [Q,J]
+  ring
+
+theorem K21_T_change (v : ℤ × ℤ) : Q (T v) - Q v = -2*Q v := by
+  rw [pell_invariant]
+  ring
+
+theorem K21_comp_linear (x y : ℤ) :
+    L (x,y) (U (x,y)) = 4*Q (x,y) := by
+  simp only [L,U,Q]
+  ring
+
+theorem K21_comp_quadratic (x y : ℤ) :
+    Q (U (x,y)) = -4*Q (x,y) := by
+  simp only [U,Q]
+  ring
+
+theorem K21_P_change (v : ℤ × ℤ) : Q (T (T v)) - Q v = 0 := by
+  rw [pell_invariant, pell_invariant]
+  ring
+
+theorem K21_orbit_lost (n : ℕ) :
+    Q (orbit (n+1)) - Q (orbit n) = -2 * (-1 : ℤ)^n := by
+  change Q (T (orbit n)) - Q (orbit n) = _
+  rw [K21_T_change, orbit_invariant]
+
+theorem K21_midpoint_integer (x y a b : ℤ) :
+    2*(Q (a,b)-Q (x,y)) = L (x+a,y+b) (a-x,b-y) := by
+  simp only [Q,L]
+  ring
+
+theorem K21_midpoint_rational (x y a b : ℚ) :
+    (a^2-2*b^2)-(x^2-2*y^2) =
+      2*((x+a)/2)*(a-x)-4*((y+b)/2)*(b-y) := by
+  ring
+
+end K21
+
+#print axioms K21_increment
+#print axioms K21_lost_linear
+#print axioms K21_lost_quadratic
+#print axioms K21_comp_linear
+#print axioms K21_comp_quadratic
+#print axioms K21_orbit_lost
+#print axioms K21_midpoint_integer
+#print axioms K21_midpoint_rational
+
 end TASA
