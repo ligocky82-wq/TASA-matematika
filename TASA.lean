@@ -455,4 +455,54 @@ end K24
 #print axioms K24_pell_defect
 #print axioms K24_ratio_collision
 
+
+section K24Completion
+
+theorem K24_orbit_positive (n : ℕ) :
+    0 < (orbit n).1 ∧ 0 ≤ (orbit n).2 := by
+  induction n with
+  | zero => decide
+  | succ n ih =>
+    change 0 < (orbit n).1 + 2*(orbit n).2 ∧
+      0 ≤ (orbit n).1 + (orbit n).2
+    omega
+
+theorem K24_orbit_y_positive (n : ℕ) :
+    0 < (orbit (n+1)).2 := by
+  have hp := K24_orbit_positive n
+  change 0 < (orbit n).1 + (orbit n).2
+  omega
+
+theorem K24_determinant (x y : ℤ) :
+    x*(x+y)-y*(x+2*y) = Q (x,y) := by
+  simp only [Q]
+  ring
+
+theorem K24_oriented_numerator (n : ℕ) :
+    (orbit n).1 *
+      ((orbit n).1*(T (orbit n)).2 -
+        (orbit n).2*(T (orbit n)).1) =
+    (orbit n).1 * (-1 : ℤ)^n := by
+  change (orbit n).1 *
+    ((orbit n).1*((orbit n).1+(orbit n).2) -
+      (orbit n).2*((orbit n).1+2*(orbit n).2)) = _
+  rw [K24_determinant, orbit_invariant]
+
+theorem K24_no_ratio_sum
+    (F : ℚ → ℚ → ℚ)
+    (h : ∀ x y a b : ℚ, 0 < y → 0 < b →
+      F (x/y) (a/b) = (x+a)/(y+b)) : False := by
+  have h1 := h 1 1 3 2 (by norm_num) (by norm_num)
+  have h2 := h 1 1 6 4 (by norm_num) (by norm_num)
+  have he : (3:ℚ)/2 = 6/4 := by norm_num
+  rw [← he] at h2
+  have hc := h1.symm.trans h2
+  norm_num at hc
+
+end K24Completion
+
+#print axioms K24_orbit_positive
+#print axioms K24_oriented_numerator
+#print axioms K24_no_ratio_sum
+
 end TASA
