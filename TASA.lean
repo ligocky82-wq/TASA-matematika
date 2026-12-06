@@ -1673,4 +1673,37 @@ end W2Completion
 #print axioms W2_band_smul_left
 #print axioms W2_band_closed
 
+
+section W3
+variable {A : Type*} [DecidableEq A]
+
+def historyEnd (w : List A) : A → ℕ := fun a => w.count a
+
+theorem W3_permutation_invariant (w v : List A) (h : w.Perm v) :
+    historyEnd w = historyEnd v := by
+  funext a
+  exact h.count_eq a
+
+theorem W3_swap_collision (a b : A) :
+    historyEnd [a,b] = historyEnd [b,a] := by
+  apply W3_permutation_invariant
+  exact List.Perm.swap _ _ []
+
+theorem W3_no_history_inverse (a b : A) (h : a ≠ b) :
+    ¬ ∃ decode : (A → ℕ) → List A, ∀ w, decode (historyEnd w) = w := by
+  rintro ⟨decode,hd⟩
+  have hh := congrArg decode (W3_swap_collision a b)
+  rw [hd, hd] at hh
+  exact h (by simpa using congrArg List.head? hh)
+
+theorem W3_scalar_collision {B : Type*} (E : (A → ℕ) → B) (a b : A) :
+    E (historyEnd [a,b]) = E (historyEnd [b,a]) :=
+  congrArg E (W3_swap_collision a b)
+
+end W3
+
+#print axioms W3_permutation_invariant
+#print axioms W3_no_history_inverse
+#print axioms W3_scalar_collision
+
 end TASA
