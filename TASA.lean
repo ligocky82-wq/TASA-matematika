@@ -87,4 +87,57 @@ end LinearDefect
 #print axioms projection_idempotent
 #print axioms residual_in_kernel
 
+
+section K20
+
+def Pmod (m : ℕ) (v : ZMod m × ZMod m) : ZMod m × ZMod m :=
+  (3*v.1+4*v.2, 2*v.1+3*v.2)
+
+def areaMod (m : ℕ) (v : ZMod m × ZMod m) : ZMod m :=
+  2*v.1*v.2
+
+def pOrbit (m : ℕ) : ℕ → ZMod m × ZMod m
+  | 0 => (1,0)
+  | n+1 => Pmod m (pOrbit m n)
+
+theorem K20_half_period (v : ZMod 5 × ZMod 5) :
+    (Pmod 5)^[3] v = (-v.1,-v.2) := by
+  revert v
+  decide
+
+theorem K20_full_period (v : ZMod 5 × ZMod 5) :
+    (Pmod 5)^[6] v = v := by
+  revert v
+  decide
+
+theorem K20_exact_period :
+    (∀ n : Fin 5, pOrbit 5 (n.val+1) ≠ pOrbit 5 0) ∧
+      pOrbit 5 6 = pOrbit 5 0 := by
+  decide
+
+theorem K20_area_sign (v : ZMod 5 × ZMod 5) :
+    areaMod 5 (-v.1,-v.2) = areaMod 5 v := by
+  unfold areaMod
+  dsimp
+  ring
+
+theorem K20_area_word :
+    (List.range 6).map (fun n => areaMod 5 (pOrbit 5 n)) =
+      [0,2,3,0,2,3] := by
+  decide
+
+theorem K20_area_period (n : ℕ) :
+    areaMod 5 (pOrbit 5 (n+3)) = areaMod 5 (pOrbit 5 n) := by
+  change areaMod 5 ((Pmod 5)^[3] (pOrbit 5 n)) = _
+  rw [K20_half_period, K20_area_sign]
+
+end K20
+
+#print axioms K20_half_period
+#print axioms K20_full_period
+#print axioms K20_exact_period
+#print axioms K20_area_sign
+#print axioms K20_area_word
+#print axioms K20_area_period
+
 end TASA
