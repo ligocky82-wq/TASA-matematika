@@ -1324,4 +1324,89 @@ end W1Full
 #print axioms W1_kernel_dvd
 #print axioms W1_joint_register
 
+
+section W1JointKernel
+open Polynomial
+variable {F : Type*} [Field F]
+
+theorem W1_joint_kernel {m : ℕ} (nodes : Fin m → F)
+    (hi : Function.Injective nodes) (f : F[X]) :
+    (sampleMap nodes f = 0 ∧ sampleMap nodes (derivative f) = 0) ↔
+      (nodal nodes)^2 ∣ f := by
+  constructor
+  · rintro ⟨hf,hd⟩
+    obtain ⟨q,rfl⟩ := (W1_kernel_dvd nodes hi f).mp hf
+    have hq : sampleMap nodes q = 0 := by
+      funext j
+      have hh := congrFun hd j
+      change (derivative (nodal nodes*q)).eval (nodes j) = 0 at hh
+      rw [derivative_mul, eval_add, eval_mul, eval_mul,
+        W1_nodal_eval, zero_mul, add_zero] at hh
+      exact (mul_eq_zero.mp hh).resolve_left (W1_nodal_derivative_ne_zero nodes hi j)
+    obtain ⟨r,hr⟩ := (W1_kernel_dvd nodes hi q).mp hq
+    refine ⟨r, ?_⟩
+    rw [hr, pow_two, mul_assoc]
+  · rintro ⟨q,rfl⟩
+    constructor
+    · funext j
+      simp [sampleMap, pow_two, W1_nodal_eval]
+    · funext j
+      simp [sampleMap, pow_two, derivative_mul, W1_nodal_eval]
+
+noncomputable def jointInsert {m : ℕ} (nodes : Fin m → F)
+    (a b : Fin m → F) : F[X] :=
+  let r := sampleInsert nodes a
+  r + nodal nodes * sampleInsert nodes
+    (fun j => (b j - (derivative r).eval (nodes j)) /
+      (derivative (nodal nodes)).eval (nodes j))
+
+theorem W1_joint_insert_values {m : ℕ} (nodes : Fin m → F)
+    (hi : Function.Injective nodes) (a b : Fin m → F) :
+    sampleMap nodes (jointInsert nodes a b) = a := by
+  funext j
+  have hr := congrFun (W1_sample_section nodes hi a) j
+  change (sampleInsert nodes a).eval (nodes j) = a j at hr
+  simp [sampleMap, jointInsert, W1_nodal_eval, hr]
+
+theorem W1_joint_insert_derivatives {m : ℕ} (nodes : Fin m → F)
+    (hi : Function.Injective nodes) (a b : Fin m → F) :
+    sampleMap nodes (derivative (jointInsert nodes a b)) = b := by
+  funext j
+  let r := sampleInsert nodes a
+  let c : Fin m → F := fun i =>
+    (b i - (derivative r).eval (nodes i)) /
+      (derivative (nodal nodes)).eval (nodes i)
+  have hc := congrFun (W1_sample_section nodes hi c) j
+  change (sampleInsert nodes c).eval (nodes j) = c j at hc
+  change (derivative (r+nodal nodes*sampleInsert nodes c)).eval (nodes j) = b j
+  rw [W1_residual, hc]
+  dsimp [c]
+  have hn := W1_nodal_derivative_ne_zero nodes hi j
+  field_simp
+  <;> ring
+
+theorem W1_joint_insert_degree {m : ℕ} (nodes : Fin m → F)
+    (hi : Function.Injective nodes) (a b : Fin m → F) :
+    (jointInsert nodes a b).degree < (2*m : ℕ) := by
+  let r := sampleInsert nodes a
+  let c : Fin m → F := fun i =>
+    (b i - (derivative r).eval (nodes i)) /
+      (derivative (nodal nodes)).eval (nodes i)
+  change (r + nodal nodes * sampleInsert nodes c).degree < _
+  have hr := W1_insert_degree nodes hi a
+  have hc := W1_insert_degree nodes hi c
+  apply lt_of_le_of_lt (degree_add_le _ _)
+  apply max_lt
+  · exact hr.trans_le (by exact_mod_cast (show m ≤ 2*m by omega))
+  · rw [degree_mul, W1_nodal_degree]
+    have h := add_lt_add_left hc (m : WithBot ℕ)
+    simpa [two_mul, Nat.cast_add] using h
+
+end W1JointKernel
+
+#print axioms W1_joint_kernel
+#print axioms W1_joint_insert_values
+#print axioms W1_joint_insert_derivatives
+#print axioms W1_joint_insert_degree
+
 end TASA
