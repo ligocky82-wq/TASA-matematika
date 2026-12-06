@@ -2535,14 +2535,15 @@ theorem W10_point_zero {m : ℕ} (d : (Fin m → ℚ) →ₗ[ℚ] (Fin m → ℚ
       linarith
     · simp [e, Pi.single_eq_of_ne hij] at hj
       exact hj
-  ext a j
+  apply LinearMap.ext
+  intro a
   have ha : a = ∑ i : Fin m, a i • Pi.single i (1 : ℚ) := by
     funext k
     simp [Pi.single_apply, Finset.sum_apply]
   have hz : d a = 0 := by
     conv_lhs => rw [ha]
     simp [map_sum, he]
-  exact congrFun hz j
+  simpa using hz
 
 -- C: dual-number algebra in coordinates (a,b), epsilon squared is zero.
 def W10_dualMul (a b : ℚ × ℚ) : ℚ × ℚ :=
@@ -2556,17 +2557,21 @@ theorem W10_dual_certificate :
     W10_dualMul (0,1) (0,1) = (0,0) ∧ W10_dualD (0,1) = (0,1) := by
   refine ⟨?_, ?_, ?_⟩
   · intro a b
-    apply Prod.ext <;> simp [W10_dualD,W10_dualMul]
+    apply Prod.ext <;> simp [W10_dualD,W10_dualMul,add_comm]
   · norm_num [W10_dualMul]
   · rfl
 
 -- D: nilpotence of the W4 generator propagates to its inner derivation.
 theorem W10_ad_fifth {R : Type*} [Ring R] (n : R) (hn : n*n*n=0) (a : R) :
     W10_ad n (W10_ad n (W10_ad n (W10_ad n (W10_ad n a)))) = 0 := by
-  have h4 : n*n*n*n=0 := by rw [hn,zero_mul]
-  have h5 : n*n*n*n*n=0 := by rw [h4,zero_mul]
-  simp only [W10_ad]
-  noncomm_ring [hn,h4,h5]
+  have hex : W10_ad n (W10_ad n (W10_ad n (W10_ad n (W10_ad n a)))) =
+      (n*n*n)*(n*n*a) - 5 • ((n*n*n)*(n*a*n)) +
+      10 • ((n*n*n)*(a*n*n)) - 10 • ((n*n*a)*(n*n*n)) +
+      5 • ((n*a*n)*(n*n*n)) - (a*n*n)*(n*n*n) := by
+    unfold W10_ad
+    noncomm_ring
+  rw [hex, hn]
+  simp
 
 -- C: no new Pell generator is introduced.
 theorem W10_Pell_certificate :
@@ -2576,9 +2581,17 @@ theorem W10_Pell_certificate :
   constructor
   · decide
   · intro a
-    exact W10_ad_fifth W4_N W4_nilpotent_cube a
+    exact W10_ad_fifth W4_N (by decide) a
 
 end W10
+
+-- M: optional bridge; W10_Pell_certificate above does not use this proof.
+theorem Meta_W4_W10_nilpotence (a : Mat4Z) :
+    W10_ad W4_N (W10_ad W4_N (W10_ad W4_N
+      (W10_ad W4_N (W10_ad W4_N a)))) = 0 :=
+  W10_ad_fifth W4_N W4_nilpotent_cube a
+
+#print axioms Meta_W4_W10_nilpotence
 
 #print axioms W10_inner_leibniz
 #print axioms W10_point_zero
