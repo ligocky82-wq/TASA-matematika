@@ -2270,7 +2270,7 @@ theorem W7_advection_identity (m : ℕ) [NeZero m] (u : ZMod m → ℚ) :
   rw [h, Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum,
     Finset.sum_sub_distrib, hc, sub_self, zero_add]
   have ha : (∑ j : ZMod m, u j ^ 2 * ((u (j+1)-u (j-1))/2)) =
-      (∑ j : ZMod m, u j^2*u (j+1) - u j^2*u (j-1))/2 := by
+      (∑ j : ZMod m, (u j^2*u (j+1) - u j^2*u (j-1)))/2 := by
     rw [Finset.sum_div]
     apply Finset.sum_congr rfl
     intro j _
@@ -2319,7 +2319,15 @@ theorem W7_test_S : W7_S 3 W7_test = -6 := by
   have h : (Finset.univ : Finset (ZMod 3)) = {0,1,2} := by decide
   unfold W7_S
   rw [h]
-  norm_num [Finset.sum_insert, W7_test] <;> decide
+  have h01 : (0 : ZMod 3)+1 = 1 := by decide
+  have h12 : (1 : ZMod 3)+1 = 2 := by decide
+  have h20 : (2 : ZMod 3)+1 = 0 := by decide
+  have hn01 : (0 : ZMod 3) ≠ 1 := by decide
+  have hn02 : (0 : ZMod 3) ≠ 2 := by decide
+  have hn12 : (1 : ZMod 3) ≠ 2 := by decide
+  rw [Finset.sum_insert (by simp [hn01,hn02]), Finset.sum_insert (by simp [hn12]), Finset.sum_singleton]
+  rw [h01,h12,h20]
+  norm_num [W7_test, hn01, hn02, hn12, Ne.symm hn01, Ne.symm hn02, Ne.symm hn12]
 
 theorem W7_neutral_unique (alpha : ℚ)
     (h : ∀ u : ZMod 3 → ℚ, W7_drift 3 alpha u = 0) : alpha = 2/3 := by
@@ -2385,6 +2393,7 @@ def W9_levels : Finset ℤ :=
 theorem W9_state_count : Fintype.card (Fin 6 → Bool) = 64 := by
   simp [Fintype.card_fun]
 
+set_option maxRecDepth 10000 in
 theorem W9_exact_levels : W9_levels =
     {0,4896,14304,14752,15840,18432,29568,30208,
      32800,34336,53216,53664,54752,57344,82720,116736} := by decide
