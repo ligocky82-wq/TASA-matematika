@@ -913,14 +913,18 @@ theorem W0_even_classification (k : ℕ) [NeZero (2*k)]
       calc
         j = (j.val : ZMod (2*k)) := hc.symm
         _ = 0 + 2*((j.val/2 : ℕ) : ZMod (2*k)) := by
-          exact_mod_cast (show j.val = 0 + 2*(j.val/2) by omega)
+          have hn : j.val = 0 + 2*(j.val/2) := by omega
+          simpa only [Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat] using
+            congrArg (fun t : ℕ => (t : ZMod (2*k))) hn
     rw [he, hn 0]
   · rw [if_neg hp]
     have he : j = 1 + 2*((j.val/2 : ℕ) : ZMod (2*k)) := by
       calc
         j = (j.val : ZMod (2*k)) := hc.symm
         _ = 1 + 2*((j.val/2 : ℕ) : ZMod (2*k)) := by
-          exact_mod_cast (show j.val = 1 + 2*(j.val/2) by omega)
+          have hn : j.val = 1 + 2*(j.val/2) := by omega
+          simpa only [Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat] using
+            congrArg (fun t : ℕ => (t : ZMod (2*k))) hn
     rw [he, hn 1]
 
 end W0Even
@@ -947,13 +951,13 @@ def centralLinear (m : ℕ) : (ZMod m → F) →ₗ[F] (ZMod m → F) where
     ring
 
 theorem W0_mem_kernel (m : ℕ) (f : ZMod m → F) :
-    f ∈ (centralLinear (F := F) m).ker ↔
+    f ∈ (LinearMap.ker (centralLinear (F := F) m)) ↔
       ∀ j, centralCycle m f j = 0 := by
   rw [LinearMap.mem_ker]
   exact ⟨fun h j => congrFun h j, fun h => funext h⟩
 
 noncomputable def W0_odd_equiv (k : ℕ) :
-    (centralLinear (F := F) (2*k+1)).ker ≃ₗ[F] F where
+    (LinearMap.ker (centralLinear (F := F) (2*k+1))) ≃ₗ[F] F where
   toFun f := f.val 0
   invFun a := ⟨fun _ => a, (W0_mem_kernel _ _).mpr (fun _ => sub_self a)⟩
   left_inv f := by
@@ -965,7 +969,7 @@ noncomputable def W0_odd_equiv (k : ℕ) :
   map_smul' _ _ := rfl
 
 theorem W0_odd_dim (k : ℕ) :
-    Module.finrank F (centralLinear (F := F) (2*k+1)).ker = 1 := by
+    Module.finrank F (LinearMap.ker (centralLinear (F := F) (2*k+1))) = 1 := by
   rw [LinearEquiv.finrank_eq (W0_odd_equiv (F := F) k), Module.finrank_self]
 
 end W0Structure
@@ -989,10 +993,9 @@ theorem W0_parity_cast (k n : ℕ) [NeZero (2*k)] :
   have he : n % (2*k) % 2 = n % 2 := Nat.mod_mod_of_dvd n hd
   calc
     ((n % (2*k) : ℕ) : ZMod 2) = ((n % (2*k) % 2 : ℕ) : ZMod 2) := by
-      rw [Nat.cast_mod]
-      simp
+      exact (ZMod.natCast_mod _ 2).symm
     _ = ((n % 2 : ℕ) : ZMod 2) := by rw [he]
-    _ = (n : ZMod 2) := by rw [Nat.cast_mod]; simp
+    _ = (n : ZMod 2) := by exact ZMod.natCast_mod _ 2
 
 theorem W0_parity_step (k : ℕ) [NeZero (2*k)] (j : ZMod (2*k)) :
     W0_parity k (j+2) = W0_parity k j := by
@@ -1012,7 +1015,7 @@ def W0_even_vector (k : ℕ) (ab : F × F) (j : ZMod (2*k)) : F :=
   if W0_parity k j = 0 then ab.1 else ab.2
 
 theorem W0_even_vector_kernel (k : ℕ) [NeZero (2*k)] (ab : F × F) :
-    W0_even_vector k ab ∈ (centralLinear (F := F) (2*k)).ker := by
+    W0_even_vector k ab ∈ (LinearMap.ker (centralLinear (F := F) (2*k))) := by
   apply (W0_mem_kernel _ _).mpr
   apply (W0_kernel_iff _ _).mpr
   intro j
@@ -1022,11 +1025,16 @@ theorem W0_even_vector_kernel (k : ℕ) [NeZero (2*k)] (ab : F × F) :
 theorem W0_parity_zero_iff (k : ℕ) (j : ZMod (2*k)) :
     W0_parity k j = 0 ↔ j.val % 2 = 0 := by
   unfold W0_parity
-  rw [← ZMod.val_inj]
-  simp [ZMod.val_natCast]
+  constructor
+  · intro h
+    have hh := congrArg (ZMod.val : ZMod 2 → ℕ) h
+    simpa [ZMod.val_natCast] using hh
+  · intro h
+    apply ZMod.val_injective 2
+    simpa [ZMod.val_natCast] using h
 
 noncomputable def W0_even_equiv (k : ℕ) [NeZero (2*k)] :
-    (centralLinear (F := F) (2*k)).ker ≃ₗ[F] (F × F) where
+    (LinearMap.ker (centralLinear (F := F) (2*k))) ≃ₗ[F] (F × F) where
   toFun f := (f.val 0, f.val 1)
   invFun ab := ⟨W0_even_vector k ab, W0_even_vector_kernel k ab⟩
   left_inv f := by
@@ -1051,7 +1059,7 @@ noncomputable def W0_even_equiv (k : ℕ) [NeZero (2*k)] :
   map_smul' _ _ := rfl
 
 theorem W0_even_dim (k : ℕ) [NeZero (2*k)] :
-    Module.finrank F (centralLinear (F := F) (2*k)).ker = 2 := by
+    Module.finrank F (LinearMap.ker (centralLinear (F := F) (2*k))) = 2 := by
   rw [LinearEquiv.finrank_eq (W0_even_equiv (F := F) k), Module.finrank_prod,
     Module.finrank_self]
   norm_num
