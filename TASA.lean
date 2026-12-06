@@ -2425,4 +2425,65 @@ end W9
 #print axioms W9_energy_bounds
 #print axioms W9_histogram
 
+
+section W6Kernel
+
+theorem W6_energy_zero_iff (w : Fin 5 → ℚ) (hw : ∀ k, 0 < w k)
+    (x : Fin 6 → ℚ) :
+    (∑ i : Fin 6, ∑ j : Fin 6, x i * W6_pathL w i j * x j) = 0 ↔
+      ∀ i, x i = x 0 := by
+  rw [W6_energy]
+  constructor
+  · intro h
+    have hz : ∀ k : Fin 5, w k * (x k.succ - x k.castSucc)^2 = 0 := by
+      intro k
+      have hle : w k * (x k.succ - x k.castSucc)^2 ≤
+          ∑ l : Fin 5, w l * (x l.succ - x l.castSucc)^2 :=
+        Finset.single_le_sum (fun l _ => mul_nonneg (le_of_lt (hw l)) (sq_nonneg _))
+          (Finset.mem_univ k)
+      rw [h] at hle
+      exact le_antisymm hle (mul_nonneg (le_of_lt (hw k)) (sq_nonneg _))
+    have he : ∀ k : Fin 5, x k.succ = x k.castSucc := by
+      intro k
+      have hs := (mul_eq_zero.mp (hz k)).resolve_left (ne_of_gt (hw k))
+      exact sub_eq_zero.mp (pow_eq_zero hs)
+    have h0 := he 0
+    have h1 := he 1
+    have h2 := he 2
+    have h3 := he 3
+    have h4 := he 4
+    change x 1 = x 0 at h0
+    change x 2 = x 1 at h1
+    change x 3 = x 2 at h2
+    change x 4 = x 3 at h3
+    change x 5 = x 4 at h4
+    intro i
+    fin_cases i <;> simp_all
+  · intro h
+    apply Finset.sum_eq_zero
+    intro k _
+    rw [h k.succ, h k.castSucc, sub_self]
+    simp
+
+theorem W6_kernel_constant (w : Fin 5 → ℚ) (hw : ∀ k, 0 < w k)
+    (x : Fin 6 → ℚ) (hx : W6_pathL w *ᵥ x = 0) :
+    ∀ i, x i = x 0 := by
+  apply (W6_energy_zero_iff w hw x).mp
+  apply Finset.sum_eq_zero
+  intro i _
+  have hi := congrFun hx i
+  change (∑ j : Fin 6, W6_pathL w i j * x j) = 0 at hi
+  calc
+    (∑ j : Fin 6, x i * W6_pathL w i j * x j) =
+        x i * (∑ j : Fin 6, W6_pathL w i j * x j) := by
+      rw [Finset.mul_sum]
+      apply Finset.sum_congr rfl
+      intro j _
+      ring
+    _ = 0 := by rw [hi, mul_zero]
+
+end W6Kernel
+#print axioms W6_energy_zero_iff
+#print axioms W6_kernel_constant
+
 end TASA
