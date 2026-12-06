@@ -2051,6 +2051,7 @@ theorem W5_scalar_CCR (n : ℕ) (hn : 0 < n)
 def W5_coordinates (a b c d : F) : Matrix (Fin 3) (Fin 3) F :=
   !![a,b,d;0,a,c;0,0,a]
 
+omit [CharZero F] in
 theorem W5_coordinates_mul (a b c d p q r s : F) :
     W5_coordinates a b c d * W5_coordinates p q r s =
     W5_coordinates (a*p) (a*q+b*p) (a*r+c*p) (a*s+b*r+d*p) := by
@@ -2129,13 +2130,13 @@ theorem W6_LA_explicit : W6_LA =
     !![1,-1,0,0,0,0;-1,11/10,-1/10,0,0,0;0,-1/10,11/10,-1,0,0;
        0,0,-1,2,-1,0;0,0,0,-1,2,-1;0,0,0,0,-1,1] := by
   ext i j
-  fin_cases i <;> fin_cases j <;> norm_num [W6_LA,W6_B,W6_WA,Matrix.mul_apply,Matrix.transpose_apply,Matrix.diagonal_apply,Fin.sum_univ_succ]
+  fin_cases i <;> fin_cases j <;> norm_num [W6_LA,W6_B,W6_WA,Matrix.mul_apply,Matrix.transpose_apply,Matrix.diagonal_apply,Matrix.vecMul, dotProduct,Fin.sum_univ_succ]
 
 theorem W6_LB_explicit : W6_LB =
     !![1,-1,0,0,0,0;-1,2,-1,0,0,0;0,-1,11/10,-1/10,0,0;
        0,0,-1/10,11/10,-1,0;0,0,0,-1,2,-1;0,0,0,0,-1,1] := by
   ext i j
-  fin_cases i <;> fin_cases j <;> norm_num [W6_LB,W6_B,W6_WB,Matrix.mul_apply,Matrix.transpose_apply,Matrix.diagonal_apply,Fin.sum_univ_succ]
+  fin_cases i <;> fin_cases j <;> norm_num [W6_LB,W6_B,W6_WB,Matrix.mul_apply,Matrix.transpose_apply,Matrix.diagonal_apply,Matrix.vecMul, dotProduct,Fin.sum_univ_succ]
 
 theorem W6_distinct : W6_LA ≠ W6_LB := by
   intro h
