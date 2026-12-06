@@ -60,4 +60,31 @@ theorem orbit_invariant (n : ℕ) : Q (orbit n) = (-1 : ℤ)^n := by
 #print axioms pell_invariant
 #print axioms orbit_invariant
 
+
+section LinearDefect
+variable {R D C : Type*} [Ring R]
+  [AddCommGroup D] [Module R D] [AddCommGroup C] [Module R C]
+
+theorem linear_defect (i : D →ₗ[R] C) (p : C →ₗ[R] D)
+    (A B : C →ₗ[R] C) (x : D) :
+    p (A (B (i x))) - p (A (i (p (B (i x))))) =
+      p (A (B (i x) - i (p (B (i x))))) := by
+  simp only [map_sub]
+
+theorem projection_idempotent (i : D →ₗ[R] C) (p : C →ₗ[R] D)
+    (h : ∀ x, p (i x) = x) (y : C) :
+    i (p (i (p y))) = i (p y) := by
+  rw [h (p y)]
+
+theorem residual_in_kernel (i : D →ₗ[R] C) (p : C →ₗ[R] D)
+    (h : ∀ x, p (i x) = x) (y : C) :
+    p (y - i (p y)) = 0 := by
+  rw [map_sub, h, sub_self]
+
+end LinearDefect
+
+#print axioms linear_defect
+#print axioms projection_idempotent
+#print axioms residual_in_kernel
+
 end TASA
