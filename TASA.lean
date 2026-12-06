@@ -2598,4 +2598,53 @@ theorem Meta_W4_W10_nilpotence (a : Mat4Z) :
 #print axioms W10_dual_certificate
 #print axioms W10_Pell_certificate
 
+
+section MetaBridges
+
+-- M: exact identification of the two independently defined difference operators.
+theorem Meta_W0_W7_operator (m : ℕ) (f : ZMod m → ℚ) (j : ZMod m) :
+    centralCycle m f j = 2 * W7_D m f j := by
+  unfold centralCycle W7_D
+  ring
+
+theorem Meta_W0_W7_kernel (m : ℕ) (f : ZMod m → ℚ) :
+    (∀ j, W7_D m f j = 0) ↔ (∀ j, f (j+2)=f j) := by
+  rw [← W0_kernel_iff m f]
+  constructor
+  · intro h j
+    rw [Meta_W0_W7_operator, h j, mul_zero]
+  · intro h j
+    have hh := h j
+    rw [Meta_W0_W7_operator] at hh
+    linarith
+
+-- M: two distinct histories attain the unique maximal binary endpoint energy.
+theorem Meta_W3_W9_history_max :
+    historyA ≠ historyB ∧
+    gramHistory historyA = W9_stateEnergy (fun _ => true) ∧
+    gramHistory historyB = W9_stateEnergy (fun _ => true) ∧
+    (∀ x : Fin 6 → Bool, W9_stateEnergy x ≤ gramHistory historyA) := by
+  refine ⟨W3_histories_distinct, ?_, ?_, ?_⟩
+  · rw [W3_historyA_energy, W9_max_attained]
+  · rw [W3_historyB_energy, W9_max_attained]
+  · intro x
+    rw [W3_historyA_energy]
+    exact (W9_energy_bounds x).2
+
+-- M: the nonzero W5 commutator is an instance of the general W10 derivation.
+theorem Meta_W5_W10_inner :
+    W10_ad W5_X W5_Y = W5_Z ∧
+    W10_ad W5_X W5_Y ≠ 0 ∧
+    (∀ a b : Mat3Z, W10_ad W5_X (a*b) =
+      W10_ad W5_X a*b + a*W10_ad W5_X b) := by
+  refine ⟨W5_commutator, ?_, W10_inner_leibniz W5_X⟩
+  change W5_X*W5_Y-W5_Y*W5_X ≠ 0
+  rw [W5_commutator]
+  exact W5_nonzero
+
+end MetaBridges
+#print axioms Meta_W0_W7_kernel
+#print axioms Meta_W3_W9_history_max
+#print axioms Meta_W5_W10_inner
+
 end TASA
