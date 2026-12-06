@@ -2500,4 +2500,89 @@ end W6Kernel
 #print axioms W6_energy_zero_iff
 #print axioms W6_kernel_constant
 
+
+section W10
+-- R: inner derivation in any associative ring.
+def W10_ad {R : Type*} [Ring R] (n a : R) : R := n*a-a*n
+
+theorem W10_inner_leibniz {R : Type*} [Ring R] (n a b : R) :
+    W10_ad n (a*b) = W10_ad n a * b + a * W10_ad n b := by
+  unfold W10_ad
+  noncomm_ring
+
+-- R: a derivation on a finite separated point algebra must vanish.
+theorem W10_point_zero {m : ℕ} (d : (Fin m → ℚ) →ₗ[ℚ] (Fin m → ℚ))
+    (h : ∀ a b, d (a*b) = d a*b + a*d b) : d = 0 := by
+  classical
+  have he (i : Fin m) : d (Pi.single i (1 : ℚ)) = 0 := by
+    let e : Fin m → ℚ := Pi.single i 1
+    have hh : e*e=e := by
+      funext j
+      by_cases hj : j=i
+      · subst j
+        simp [e]
+      · simp [e, Pi.single_eq_of_ne hj]
+    have hd := h e e
+    rw [hh] at hd
+    change d e = 0
+    funext j
+    have hj := congrFun hd j
+    change d e j = d e j * e j + e j * d e j at hj
+    by_cases hij : j=i
+    · subst j
+      simp [e] at hj
+      change d e i = 0
+      linarith
+    · simp [e, Pi.single_eq_of_ne hij] at hj
+      exact hj
+  ext a j
+  have ha : a = ∑ i : Fin m, a i • Pi.single i (1 : ℚ) := by
+    funext k
+    simp [Pi.single_apply, Finset.sum_apply]
+  have hz : d a = 0 := by
+    conv_lhs => rw [ha]
+    simp [map_sum, he]
+  exact congrFun hz j
+
+-- C: dual-number algebra in coordinates (a,b), epsilon squared is zero.
+def W10_dualMul (a b : ℚ × ℚ) : ℚ × ℚ :=
+  (a.1*b.1, a.1*b.2+a.2*b.1)
+
+def W10_dualD (a : ℚ × ℚ) : ℚ × ℚ := (0,a.2)
+
+theorem W10_dual_certificate :
+    (∀ a b, W10_dualD (W10_dualMul a b) =
+      W10_dualMul (W10_dualD a) b + W10_dualMul a (W10_dualD b)) ∧
+    W10_dualMul (0,1) (0,1) = (0,0) ∧ W10_dualD (0,1) = (0,1) := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro a b
+    apply Prod.ext <;> simp [W10_dualD,W10_dualMul]
+  · norm_num [W10_dualMul]
+  · rfl
+
+-- D: nilpotence of the W4 generator propagates to its inner derivation.
+theorem W10_ad_fifth {R : Type*} [Ring R] (n : R) (hn : n*n*n=0) (a : R) :
+    W10_ad n (W10_ad n (W10_ad n (W10_ad n (W10_ad n a)))) = 0 := by
+  have h4 : n*n*n*n=0 := by rw [hn,zero_mul]
+  have h5 : n*n*n*n*n=0 := by rw [h4,zero_mul]
+  simp only [W10_ad]
+  noncomm_ring [hn,h4,h5]
+
+-- C: no new Pell generator is introduced.
+theorem W10_Pell_certificate :
+    W10_ad W4_N W4_By ≠ 0 ∧
+    ∀ a : Mat4Z, W10_ad W4_N (W10_ad W4_N (W10_ad W4_N
+      (W10_ad W4_N (W10_ad W4_N a)))) = 0 := by
+  constructor
+  · decide
+  · intro a
+    exact W10_ad_fifth W4_N W4_nilpotent_cube a
+
+end W10
+
+#print axioms W10_inner_leibniz
+#print axioms W10_point_zero
+#print axioms W10_dual_certificate
+#print axioms W10_Pell_certificate
+
 end TASA
