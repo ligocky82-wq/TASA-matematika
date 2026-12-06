@@ -1383,7 +1383,6 @@ theorem W1_joint_insert_derivatives {m : ℕ} (nodes : Fin m → F)
   dsimp [c]
   have hn := W1_nodal_derivative_ne_zero nodes hi j
   field_simp
-  <;> ring
 
 theorem W1_joint_insert_degree {m : ℕ} (nodes : Fin m → F)
     (hi : Function.Injective nodes) (a b : Fin m → F) :
@@ -1399,8 +1398,11 @@ theorem W1_joint_insert_degree {m : ℕ} (nodes : Fin m → F)
   apply max_lt
   · exact hr.trans_le (by exact_mod_cast (show m ≤ 2*m by omega))
   · rw [degree_mul, W1_nodal_degree]
-    have h := add_lt_add_left hc (m : WithBot ℕ)
-    simpa [two_mul, Nat.cast_add] using h
+    cases hd : (sampleInsert nodes c).degree with
+    | bot => simp
+    | coe d =>
+      rw [hd] at hc ⊢
+      exact_mod_cast (show m+d < 2*m by omega)
 
 end W1JointKernel
 
@@ -1453,5 +1455,56 @@ end W2
 
 #print axioms W2_not_associative
 #print axioms W2_closed_multiples
+
+
+section W2General
+variable {F A : Type*} [Field F] [Ring A] [Module F A]
+
+theorem W2_associator_residual (P : A →ₗ[F] A) (a b c : A) :
+    P (P (a*b)*c) - P (a*P (b*c)) =
+      P (a*(b*c-P (b*c))) - P ((a*b-P (a*b))*c) := by
+  simp only [mul_sub, sub_mul, map_sub, mul_assoc]
+  abel
+
+theorem W2_finite_closed (S : Finset ℤ)
+    (h : ∀ a ∈ S, ∀ b ∈ S, a+b ∈ S) :
+    ∀ x ∈ S, x = 0 := by
+  intro x hx
+  by_contra hn
+  let g : ℕ → ↥S := fun n => ⟨((n : ℤ)+1)*x, W2_closed_multiples S h x hx n⟩
+  have hg : Function.Injective g := by
+    intro a b hab
+    have he : ((a : ℤ)+1)*x = ((b : ℤ)+1)*x := congrArg Subtype.val hab
+    have hh := mul_right_cancel₀ hn he
+    omega
+  exact (Finite.false_of_infinite_of_injective g hg)
+
+end W2General
+
+section W0Unified
+variable {F : Type*} [Field F]
+
+theorem W0_dimension_gcd (m : ℕ) [NeZero m] :
+    Module.finrank F (LinearMap.ker (centralLinear (F := F) m)) = Nat.gcd 2 m := by
+  have hm : m ≠ 0 := NeZero.ne m
+  have he : (∃ k : ℕ, m = 2*k) ∨ (∃ k : ℕ, m = 2*k+1) := by
+    rcases (show m = 2*(m/2) ∨ m = 2*(m/2)+1 by omega) with h | h
+    · exact Or.inl ⟨m/2,h⟩
+    · exact Or.inr ⟨m/2,h⟩
+  rcases he with ⟨k,rfl⟩ | ⟨k,rfl⟩
+  · rw [W0_even_dim, Nat.gcd_comm, Nat.gcd_rec]
+    have hr : (2*k)%2 = 0 := by omega
+    rw [hr]
+    simp
+  · rw [W0_odd_dim, Nat.gcd_comm, Nat.gcd_rec]
+    have hr : (2*k+1)%2 = 1 := by omega
+    rw [hr]
+    simp
+
+end W0Unified
+
+#print axioms W2_associator_residual
+#print axioms W2_finite_closed
+#print axioms W0_dimension_gcd
 
 end TASA
