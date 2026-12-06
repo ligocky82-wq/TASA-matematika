@@ -914,7 +914,7 @@ theorem W0_even_classification (k : ℕ) [NeZero (2*k)]
         j = (j.val : ZMod (2*k)) := hc.symm
         _ = 0 + 2*((j.val/2 : ℕ) : ZMod (2*k)) := by
           have hn : j.val = 0 + 2*(j.val/2) := by omega
-          simpa only [Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat] using
+          simpa only [Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat, Nat.cast_zero, Nat.cast_one] using
             congrArg (fun t : ℕ => (t : ZMod (2*k))) hn
     rw [he, hn 0]
   · rw [if_neg hp]
@@ -923,7 +923,7 @@ theorem W0_even_classification (k : ℕ) [NeZero (2*k)]
         j = (j.val : ZMod (2*k)) := hc.symm
         _ = 1 + 2*((j.val/2 : ℕ) : ZMod (2*k)) := by
           have hn : j.val = 1 + 2*(j.val/2) := by omega
-          simpa only [Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat] using
+          simpa only [Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat, Nat.cast_zero, Nat.cast_one] using
             congrArg (fun t : ℕ => (t : ZMod (2*k))) hn
     rw [he, hn 1]
 
@@ -1040,7 +1040,7 @@ noncomputable def W0_even_equiv (k : ℕ) [NeZero (2*k)] :
   left_inv f := by
     apply Subtype.ext
     funext j
-    unfold W0_even_vector
+    change (if W0_parity k j = 0 then f.val 0 else f.val 1) = f.val j
     rw [W0_parity_zero_iff]
     exact (W0_even_classification k f.val ((W0_mem_kernel _ _).mp f.property) j).symm
   right_inv ab := by
@@ -1062,7 +1062,6 @@ theorem W0_even_dim (k : ℕ) [NeZero (2*k)] :
     Module.finrank F (LinearMap.ker (centralLinear (F := F) (2*k))) = 2 := by
   rw [LinearEquiv.finrank_eq (W0_even_equiv (F := F) k), Module.finrank_prod,
     Module.finrank_self]
-  norm_num
 
 end W0EvenStructure
 
