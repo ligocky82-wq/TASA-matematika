@@ -1895,9 +1895,19 @@ section W4Spectral
 open Polynomial
 
 theorem W4_det : W4_C.det = 1 := by
-  rw [Matrix.det_succ_row_zero, Fin.sum_univ_succ, Fin.sum_univ_succ,
-    Fin.sum_univ_succ, Fin.sum_univ_one]
-  norm_num [Matrix.det_fin_three, W4_C, Fin.succAbove, Fin.succ, Fin.castSucc]
+  classical
+  rw [Matrix.det_succ_row_zero]
+  have h0 : W4_C.submatrix Fin.succ (Fin.succAbove 0) = (!![-15,-24,0;-8,-15,0;0,0,1] : Matrix (Fin 3) (Fin 3) ℤ) := by
+    ext i j
+    fin_cases i <;> fin_cases j <;> rfl
+  have h1 : W4_C.submatrix Fin.succ (Fin.succAbove 1) = (!![20,-24,0;12,-15,0;0,0,1] : Matrix (Fin 3) (Fin 3) ℤ) := by
+    ext i j
+    fin_cases i <;> fin_cases j <;> rfl
+  have h2 : W4_C.submatrix Fin.succ (Fin.succAbove 2) = (!![20,-15,0;12,-8,0;0,0,1] : Matrix (Fin 3) (Fin 3) ℤ) := by
+    ext i j
+    fin_cases i <;> fin_cases j <;> rfl
+  simp only [Fin.sum_univ_succ, Fin.sum_univ_one]
+  norm_num [h0,h1,h2,Matrix.det_fin_three,W4_C, Fin.succAbove, Fin.castSucc, Fin.castAdd]
 
 theorem W4_charpoly : W4_C.charpoly = (X-1)^4 := by
   have hc : W4_C.charmatrix = (!![X-33,24,40,0; -20,X+15,24,0; -12,8,X+15,0;0,0,0,X-1] : Matrix (Fin 4) (Fin 4) ℤ[X]) := by
@@ -1917,7 +1927,8 @@ theorem W4_charpoly : W4_C.charpoly = (X-1)^4 := by
     ext i j
     fin_cases i <;> fin_cases j <;> rfl
   rw [Matrix.det_succ_row_zero]
-  simp [Fin.sum_univ_succ, h0, h1, h2, Matrix.det_fin_three, M]
+  simp only [Fin.sum_univ_succ, Fin.sum_univ_one]
+  simp [h0, h1, h2, Matrix.det_fin_three, M, Fin.succAbove, Fin.castSucc, Fin.castAdd]
   <;> ring
 
 def W4_family (n : ℤ) : Mat4Z :=
@@ -1998,5 +2009,30 @@ end W4Jordan
 
 #print axioms W4_basis_inverse
 #print axioms W4_jordan_conjugacy
+
+
+section W5
+abbrev Mat3Z := Matrix (Fin 3) (Fin 3) ℤ
+def W5_X : Mat3Z := !![0,1,0;0,0,0;0,0,0]
+def W5_Y : Mat3Z := !![0,0,0;0,0,1;0,0,0]
+def W5_Z : Mat3Z := !![0,0,1;0,0,0;0,0,0]
+
+theorem W5_xy : W5_X*W5_Y=W5_Z := by decide
+theorem W5_yx : W5_Y*W5_X=0 := by decide
+theorem W5_nonzero : W5_Z ≠ 0 := by decide
+theorem W5_commutator : W5_X*W5_Y-W5_Y*W5_X=W5_Z := by decide
+theorem W5_center_generators :
+    W5_X*W5_Z=0 ∧ W5_Z*W5_X=0 ∧ W5_Y*W5_Z=0 ∧ W5_Z*W5_Y=0 := by decide
+theorem W5_nilpotence : W5_X*W5_X=0 ∧ W5_Y*W5_Y=0 ∧ W5_Z*W5_Z=0 := by decide
+theorem W5_trace_zero : W5_Z.trace=0 := by decide
+theorem W5_group_commutator :
+    (1+W5_X)*(1+W5_Y)*(1-W5_X)*(1-W5_Y)=1+W5_Z := by decide
+theorem W5_group_inverse_x : (1+W5_X)*(1-W5_X)=1 ∧ (1-W5_X)*(1+W5_X)=1 := by decide
+theorem W5_group_inverse_y : (1+W5_Y)*(1-W5_Y)=1 ∧ (1-W5_Y)*(1+W5_Y)=1 := by decide
+
+end W5
+#print axioms W5_commutator
+#print axioms W5_center_generators
+#print axioms W5_group_commutator
 
 end TASA
