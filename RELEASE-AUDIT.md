@@ -56,3 +56,7 @@ Each edge requires matching its exact statement in the reference book.
 - Clean build, audit transitive axioms of every exported theorem.
 - Record exact source inventory, toolchain, commit and checksums.
 - Freeze a specific code revision before starting TASA 6.2.
+
+## Closure decision (2026-12-06)
+
+The author elected to freeze the existing formal corpus without adding further formalizations of every manuscript edge. Outstanding correspondence items above describe scope limitations, not a failed build or mandatory additions to v1.0.0. See CERTIFICATION.md for the completed clean reproduction and source integrity record.

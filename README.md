@@ -1,7 +1,7 @@
 # TASA — Typed Audit of Mixed Mathematical Apparatus
 
 **Author:** Marek Ligocký  
-**Formal mathematical corpus:** release candidate for v1.0.0  
+**Formal mathematical corpus:** v1.0.0 release candidate  
 **Reference manuscript:** TASA 6.1 (6 December 2026)
 
 TASA studies the preservation and loss of mathematical operations under changes of representation. Its formal corpus brings together a discrete unit-word genesis, Pell-type recurrence, exact modular returns, reconstruction of integral bases, and typed transfer defects, with explicit witness constructions and compositional bridges.
@@ -42,14 +42,14 @@ Install Lean via [elan](https://github.com/leanprover/elan), then:
 git clone https://github.com/ligocky82-wq/TASA-matematika.git
 cd TASA-matematika
 git checkout main
-# For immutable reproduction use the publication commit recorded in CERTIFICATION.md.
+# For immutable reproduction use the v1.0.0 tag once created.
 # Do not run lake update: the dependency manifest is pinned.
 lake exe cache get
 lake build TASA
 lake env lean -DwarningAsError=true TASA.lean
 ```
 
-The root file `TASA.lean` imports the complete formal corpus. The toolchain and Mathlib version are specified in `lean-toolchain` and `lakefile.toml`; exact transitive revisions are recorded in `lake-manifest.json`. A clean reproduction should remove the project build directory `.lake/build` before building. The historical CI run used incremental build caching; a fresh build is a separate reproduction check.
+The root file `TASA.lean` imports the complete formal corpus. The toolchain and Mathlib version are specified in `lean-toolchain` and `lakefile.toml`; exact transitive revisions are recorded in `lake-manifest.json`. A clean reproduction should remove the project build directory `.lake/build` before building. The historical CI run used incremental build caching. Clean project reproduction #1 subsequently succeeded with locked dependencies. See CERTIFICATION.md for the immutable verified snapshot and run links. Verify the source and configuration with `sha256sum -c SOURCE-SHA256.txt`.
 
 ## Navigation
 

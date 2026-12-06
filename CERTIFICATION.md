@@ -37,4 +37,16 @@ The full root target built successfully in CI #92. The workflow rejects source o
 
 The 17 witness blocks, transfer algebra, history, Pell closure and genesis/reconstruction modules are represented in the compiled corpus. Compilation certifies the encoded statements, not every proposition in the reference manuscript. The K1–K30 ledger in RELEASE-AUDIT.md documents unresolved correspondence and partial coverage. Counts of distinct counterexamples, independent discoveries and complete composition edges have not been independently classified and are not inferred from declaration totals.
 
-CI #92 used the existing incremental project cache. A new clean project build is required before claiming clean-build verification. The Mathlib version tag is pinned; a committed transitive dependency manifest is still pending. No new mathematical code is introduced by this documentation package.
+CI #92 used incremental caching. The subsequent clean project reproduction #1 and incremental verification #95 both completed successfully on 2026-12-06 against the exact locked source and dependency snapshot below. No new mathematical code was introduced.
+
+## Final reproduction and integrity
+
+- Certified source and dependency snapshot: `6fbebb2963351fd33dc5595c5cff368634de5de3`.
+- [Clean reproduction #1](https://github.com/ligocky82-wq/TASA-matematika/actions/runs/47678484032): SUCCESS, 2026-12-06, 17:51 UTC.
+- [Incremental verification #95](https://github.com/ligocky82-wq/TASA-matematika/actions/runs/47678483930): SUCCESS.
+- All nine external dependency commits are pinned in lake-manifest.json. The workflow verified that the manifest and configuration did not change during the build.
+- Clean reproduction removed the TASA project build cache; Mathlib's prebuilt dependency cache was used.
+- [SOURCE-SHA256.txt](SOURCE-SHA256.txt) records all 17 Lean source files and three configuration/lock files. Verify with `sha256sum -c SOURCE-SHA256.txt`.
+- [Original CI checksum artifact](https://github.com/ligocky82-wq/TASA-matematika/actions/runs/47678484032/artifacts/16000897948), ZIP SHA-256: `515f8100f9775246a73fe00d73035ea511b2c9b17839d95a768b60bc04af9768`.
+
+The documentation-only child commit containing this certificate and checksum list is the release candidate for v1.0.0. It must preserve every file listed in SOURCE-SHA256.txt byte-for-byte. The release tag should point to that documentation commit, not the earlier source-only snapshot. This certificate covers the compiled corpus, not unencoded manuscript propositions. Repository visibility is unchanged.
