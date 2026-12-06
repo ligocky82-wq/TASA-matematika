@@ -1510,4 +1510,87 @@ end W0Unified
 #print axioms W2_finite_closed
 #print axioms W0_dimension_gcd
 
+
+section W2Laurent
+variable {F : Type*} [Field F]
+
+def laurentMode (j : ℤ) : AddMonoidAlgebra F ℤ :=
+  Finsupp.single j 1
+
+def laurentProject (K : ℤ) (a : AddMonoidAlgebra F ℤ) :
+    AddMonoidAlgebra F ℤ :=
+  a.filter (fun j => -K ≤ j ∧ j ≤ K)
+
+noncomputable def laurentBandMul (K : ℤ)
+    (a b : AddMonoidAlgebra F ℤ) : AddMonoidAlgebra F ℤ :=
+  laurentProject K (a*b)
+
+theorem W2_mode_mul (i j : ℤ) :
+    laurentMode (F := F) i * laurentMode j = laurentMode (i+j) := by
+  simp [laurentMode, AddMonoidAlgebra.single_mul_single]
+
+theorem W2_project_inside (K j : ℤ) (h : -K ≤ j ∧ j ≤ K) :
+    laurentProject K (laurentMode (F := F) j) = laurentMode j := by
+  exact Finsupp.filter_single_of_pos h
+
+theorem W2_project_outside (K j : ℤ) (h : ¬ (-K ≤ j ∧ j ≤ K)) :
+    laurentProject K (laurentMode (F := F) j) = 0 := by
+  exact Finsupp.filter_single_of_neg h
+
+theorem W2_project_idempotent (K : ℤ) (a : AddMonoidAlgebra F ℤ) :
+    laurentProject K (laurentProject K a) = laurentProject K a := by
+  ext j
+  simp only [laurentProject, Finsupp.filter_apply]
+  split <;> simp_all
+
+theorem W2_project_add (K : ℤ) (a b : AddMonoidAlgebra F ℤ) :
+    laurentProject K (a+b) = laurentProject K a + laurentProject K b := by
+  exact Finsupp.filter_add
+
+theorem W2_project_smul (K : ℤ) (r : F) (a : AddMonoidAlgebra F ℤ) :
+    laurentProject K (r • a) = r • laurentProject K a := by
+  ext j
+  simp only [laurentProject, Finsupp.filter_apply, Finsupp.smul_apply]
+  split <;> simp_all
+
+theorem W2_band_add_left (K : ℤ) (a b c : AddMonoidAlgebra F ℤ) :
+    laurentBandMul K (a+b) c = laurentBandMul K a c + laurentBandMul K b c := by
+  unfold laurentBandMul
+  rw [add_mul, W2_project_add]
+
+theorem W2_band_add_right (K : ℤ) (a b c : AddMonoidAlgebra F ℤ) :
+    laurentBandMul K a (b+c) = laurentBandMul K a b + laurentBandMul K a c := by
+  unfold laurentBandMul
+  rw [mul_add, W2_project_add]
+
+theorem W2_band_comm (K : ℤ) (a b : AddMonoidAlgebra F ℤ) :
+    laurentBandMul K a b = laurentBandMul K b a := by
+  unfold laurentBandMul
+  rw [mul_comm]
+
+theorem W2_laurent_associator (K : ℤ) (hK : 0 < K) :
+    laurentBandMul K (laurentBandMul K (laurentMode (F := F) K) (laurentMode K))
+      (laurentMode (-K)) -
+    laurentBandMul K (laurentMode K)
+      (laurentBandMul K (laurentMode K) (laurentMode (-K))) =
+    -laurentMode K := by
+  have hout : ¬ (-K ≤ K+K ∧ K+K ≤ K) := by omega
+  have hzero : -K ≤ K + -K ∧ K + -K ≤ K := by omega
+  have hin : -K ≤ K ∧ K ≤ K := by omega
+  simp only [laurentBandMul]
+  rw [W2_mode_mul, W2_project_outside K _ hout, zero_mul,
+    W2_mode_mul, W2_project_inside K _ hzero, W2_mode_mul]
+  have he : K+(K+ -K) = K := by omega
+  rw [he, W2_project_inside K _ hin]
+  simp [laurentProject]
+
+theorem W2_cyclic_associative (m : ℕ) (a b c : ZMod m) :
+    (a+b)+c = a+(b+c) := add_assoc a b c
+
+end W2Laurent
+
+#print axioms W2_laurent_associator
+#print axioms W2_project_idempotent
+#print axioms W2_project_smul
+
 end TASA
