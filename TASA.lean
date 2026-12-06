@@ -1405,7 +1405,7 @@ theorem W1_joint_insert_degree {m : ℕ} (nodes : Fin m → F)
     | coe d =>
       have hh : (d : WithBot ℕ) < (m : WithBot ℕ) := by simpa only [hd] using hc
       have hn : d < m := WithBot.coe_lt_coe.mp hh
-      rw [← WithBot.coe_add]
+      change ((m+d : ℕ) : WithBot ℕ) < ((2*m : ℕ) : WithBot ℕ)
       exact WithBot.coe_lt_coe.mpr (by omega)
 
 end W1JointKernel
@@ -1595,7 +1595,7 @@ theorem W2_laurent_associator (K : ℤ) (hK : 0 < K) :
   have hz : laurentProject K (0 : AddMonoidAlgebra F ℤ) = 0 := by
     ext j
     change (if -K ≤ j ∧ j ≤ K then (0 : F) else 0) = 0
-    exact ite_self _ _
+    exact ite_self _
   rw [hz, zero_sub]
 
 theorem W2_cyclic_associative (m : ℕ) (a b c : ZMod m) :
@@ -1705,5 +1705,57 @@ end W3
 #print axioms W3_permutation_invariant
 #print axioms W3_no_history_inverse
 #print axioms W3_scalar_collision
+
+
+section W3Gram
+
+def gram6 : Fin 6 → Fin 6 → ℤ :=
+  fun i j => (!![4896,4320,2480,3024,2480,2256;
+                  4320,4896,2256,2480,3024,2480;
+                  2480,2256,4896,4320,2480,3024;
+                  3024,2480,4320,4896,2256,2480;
+                  2480,3024,2480,2256,4896,4320;
+                  2256,2480,3024,2480,4320,4896] : Matrix (Fin 6) (Fin 6) ℤ) i j
+
+def gramEnergy (x : Fin 6 → ℤ) : ℤ :=
+  ∑ i : Fin 6, ∑ j : Fin 6, x i * gram6 i j * x j
+
+def gramHistory (w : List (Fin 6)) : ℤ :=
+  gramEnergy (fun j => (historyEnd w j : ℤ))
+
+def gramIncrements : List (Fin 6) → List (Fin 6) → List ℤ
+  | _, [] => []
+  | pre, i::rest =>
+    (gramHistory (pre ++ [i]) - gramHistory pre) ::
+      gramIncrements (pre ++ [i]) rest
+
+def historyA : List (Fin 6) := [0,3,4,1,2,5]
+def historyB : List (Fin 6) := [3,4,1,2,5,0]
+
+theorem W3_gram_symmetric : ∀ i j, gram6 i j = gram6 j i := by decide
+theorem W3_gram_rows : ∀ i : Fin 6, (∑ j : Fin 6, gram6 i j) = 19456 := by decide
+theorem W3_gram_total : gramEnergy (fun _ => 1) = 116736 := by decide
+theorem W3_histories_distinct : historyA ≠ historyB := by decide
+theorem W3_historyA_endpoint : ∀ j, historyEnd historyA j = 1 := by decide
+theorem W3_historyB_endpoint : ∀ j, historyEnd historyB j = 1 := by decide
+theorem W3_historyA_energy : gramHistory historyA = 116736 := by decide
+theorem W3_historyB_energy : gramHistory historyB = 116736 := by decide
+theorem W3_historyA_increments :
+    gramIncrements [] historyA = [4896,10944,14368,24544,27968,34016] := by decide
+theorem W3_historyB_increments :
+    gramIncrements [] historyB = [4896,9408,15904,23008,29504,34016] := by decide
+theorem W3_history_residual :
+    List.zipWith (· - ·) (gramIncrements [] historyA) (gramIncrements [] historyB) =
+      [0,1536,-1536,1536,-1536,0] := by decide
+theorem W3_permutation_count : Fintype.card (Equiv.Perm (Fin 6)) = 720 := by
+  rw [Fintype.card_perm, Fintype.card_fin]
+  decide
+
+end W3Gram
+
+#print axioms W3_historyA_increments
+#print axioms W3_historyB_increments
+#print axioms W3_history_residual
+#print axioms W3_permutation_count
 
 end TASA
