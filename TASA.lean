@@ -1890,4 +1890,71 @@ end W4
 #print axioms W4_nilpotent_cube
 #print axioms W4_trace_no_inverse
 
+
+section W4Spectral
+open Polynomial
+
+theorem W4_det : W4_C.det = 1 := by
+  norm_num [Matrix.det_succ_row_zero, Matrix.det_fin_three, Fin.sum_univ_succ, W4_C]
+
+theorem W4_charpoly : W4_C.charpoly = (X-1)^4 := by
+  simp [Matrix.charpoly, Matrix.det_succ_row_zero, Matrix.det_fin_three,
+    Fin.sum_univ_succ, Matrix.charmatrix_apply, Matrix.diagonal_apply, W4_C]
+  <;> ring
+
+def W4_family (n : ℤ) : Mat4Z :=
+  !![1+32*n+32*n*(n-1), -24*n-32*n*(n-1), -40*n-32*n*(n-1),0;
+     20*n+16*n*(n-1), 1-16*n-16*n*(n-1), -24*n-16*n*(n-1),0;
+     12*n+16*n*(n-1), -8*n-16*n*(n-1), 1-16*n-16*n*(n-1),0;
+     0,0,0,1]
+
+theorem W4_family_zero : W4_family 0 = 1 := by decide
+theorem W4_family_one : W4_family 1 = W4_C := by decide
+
+theorem W4_family_trace (n : ℤ) : (W4_family n).trace = 4 := by
+  simp [Matrix.trace, Fin.sum_univ_succ, W4_family]
+  <;> ring
+
+theorem W4_family_read (n : ℤ) :
+    W4_family n 0 0 + W4_family n 0 1 = 1+8*n := by
+  simp [W4_family]
+  <;> ring
+
+theorem W4_family_injective : Function.Injective W4_family := by
+  intro a b h
+  have hh := congrArg (fun M : Mat4Z => M 0 0 + M 0 1) h
+  change W4_family a 0 0 + W4_family a 0 1 =
+    W4_family b 0 0 + W4_family b 0 1 at hh
+  rw [W4_family_read, W4_family_read] at hh
+  omega
+
+theorem W4_family_add (a b : ℤ) :
+    W4_family (a+b) = W4_family a * W4_family b := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [W4_family, Matrix.mul_apply, Fin.sum_univ_succ] <;> ring
+
+theorem W4_family_power (n : ℕ) : W4_family (n : ℤ) = W4_C^n := by
+  induction n with
+  | zero => simpa using W4_family_zero
+  | succ n ih =>
+    rw [Nat.cast_succ, W4_family_add, ih, W4_family_one, pow_succ]
+
+theorem W4_power_trace (n : ℕ) : (W4_C^n).trace = 4 := by
+  rw [← W4_family_power]
+  exact W4_family_trace _
+
+theorem W4_power_injective : Function.Injective (fun n : ℕ => W4_C^n) := by
+  intro a b h
+  rw [← W4_family_power, ← W4_family_power] at h
+  have hh := W4_family_injective h
+  omega
+
+end W4Spectral
+
+#print axioms W4_det
+#print axioms W4_charpoly
+#print axioms W4_family_add
+#print axioms W4_power_injective
+
 end TASA
