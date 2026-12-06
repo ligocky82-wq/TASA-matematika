@@ -1399,10 +1399,14 @@ theorem W1_joint_insert_degree {m : ℕ} (nodes : Fin m → F)
   · exact hr.trans_le (by exact_mod_cast (show m ≤ 2*m by omega))
   · rw [degree_mul, W1_nodal_degree]
     cases hd : (sampleInsert nodes c).degree with
-    | bot => simpa only [← Nat.cast_ofNat, ← Nat.cast_mul] using (WithBot.bot_lt_coe (2*m))
+    | bot =>
+      rw [WithBot.add_bot]
+      exact WithBot.bot_lt_coe _
     | coe d =>
-      have hn : d < m := by exact_mod_cast hc
-      exact_mod_cast (show m+d < 2*m by omega)
+      have hh : (d : WithBot ℕ) < (m : WithBot ℕ) := by simpa only [hd] using hc
+      have hn : d < m := WithBot.coe_lt_coe.mp hh
+      rw [← WithBot.coe_add]
+      exact WithBot.coe_lt_coe.mpr (by omega)
 
 end W1JointKernel
 
@@ -1480,7 +1484,7 @@ theorem W2_finite_closed (S : Finset ℤ)
     have hh := mul_right_cancel₀ hn he
     omega
   letI : Finite ℕ := Finite.of_injective g hg
-  exact (not_finite ℕ) inferInstance
+  exact not_finite ℕ
 
 end W2General
 
@@ -1514,7 +1518,7 @@ end W0Unified
 section W2Laurent
 variable {F : Type*} [Field F]
 
-def laurentMode (j : ℤ) : AddMonoidAlgebra F ℤ :=
+noncomputable def laurentMode (j : ℤ) : AddMonoidAlgebra F ℤ :=
   Finsupp.single j 1
 
 def laurentProject (K : ℤ) (a : AddMonoidAlgebra F ℤ) :
@@ -1527,15 +1531,18 @@ noncomputable def laurentBandMul (K : ℤ)
 
 theorem W2_mode_mul (i j : ℤ) :
     laurentMode (F := F) i * laurentMode j = laurentMode (i+j) := by
-  simp [laurentMode, AddMonoidAlgebra.single_mul_single]
+  unfold laurentMode
+  rw [AddMonoidAlgebra.single_mul_single, mul_one]
 
 theorem W2_project_inside (K j : ℤ) (h : -K ≤ j ∧ j ≤ K) :
     laurentProject K (laurentMode (F := F) j) = laurentMode j := by
-  exact Finsupp.filter_single_of_pos h
+  unfold laurentProject laurentMode
+  exact Finsupp.filter_single_of_pos (p := fun j : ℤ => -K ≤ j ∧ j ≤ K) h
 
 theorem W2_project_outside (K j : ℤ) (h : ¬ (-K ≤ j ∧ j ≤ K)) :
     laurentProject K (laurentMode (F := F) j) = 0 := by
-  exact Finsupp.filter_single_of_neg h
+  unfold laurentProject laurentMode
+  exact Finsupp.filter_single_of_neg (p := fun j : ℤ => -K ≤ j ∧ j ≤ K) h
 
 theorem W2_project_idempotent (K : ℤ) (a : AddMonoidAlgebra F ℤ) :
     laurentProject K (laurentProject K a) = laurentProject K a := by
@@ -1550,8 +1557,11 @@ theorem W2_project_add (K : ℤ) (a b : AddMonoidAlgebra F ℤ) :
 theorem W2_project_smul (K : ℤ) (r : F) (a : AddMonoidAlgebra F ℤ) :
     laurentProject K (r • a) = r • laurentProject K a := by
   ext j
-  simp only [laurentProject, Finsupp.filter_apply, Finsupp.smul_apply]
-  split <;> simp_all
+  change (if -K ≤ j ∧ j ≤ K then r • a j else 0) =
+    r • (if -K ≤ j ∧ j ≤ K then a j else 0)
+  by_cases h : -K ≤ j ∧ j ≤ K
+  · rw [if_pos h, if_pos h]
+  · rw [if_neg h, if_neg h, smul_zero]
 
 theorem W2_band_add_left (K : ℤ) (a b c : AddMonoidAlgebra F ℤ) :
     laurentBandMul K (a+b) c = laurentBandMul K a c + laurentBandMul K b c := by
@@ -1582,7 +1592,11 @@ theorem W2_laurent_associator (K : ℤ) (hK : 0 < K) :
     W2_mode_mul, W2_project_inside K _ hzero, W2_mode_mul]
   have he : K+(K+ -K) = K := by omega
   rw [he, W2_project_inside K _ hin]
-  simp [laurentProject]
+  have hz : laurentProject K (0 : AddMonoidAlgebra F ℤ) = 0 := by
+    ext j
+    change (if -K ≤ j ∧ j ≤ K then (0 : F) else 0) = 0
+    exact ite_self _ _
+  rw [hz, zero_sub]
 
 theorem W2_cyclic_associative (m : ℕ) (a b c : ZMod m) :
     (a+b)+c = a+(b+c) := add_assoc a b c
