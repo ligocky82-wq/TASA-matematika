@@ -5,7 +5,7 @@ open Polynomial
 open scoped BigOperators
 
 -- Independent prime-power coefficient algebra.
-def W15_geom (c : ℤ) (J : ℕ) : ℤ[X] :=
+noncomputable def W15_geom (c : ℤ) (J : ℕ) : ℤ[X] :=
   ∑ j ∈ Finset.range (J+1), (C c*X)^j
 
 theorem W15_geometric_residual (c : ℤ) (J : ℕ) :
@@ -13,7 +13,10 @@ theorem W15_geometric_residual (c : ℤ) (J : ℕ) :
   induction J with
   | zero => simp [W15_geom]
   | succ J ih =>
-    rw [W15_geom,Finset.sum_range_succ,← W15_geom c J,mul_add,ih,pow_succ]
+    have hg : W15_geom c (J+1) = W15_geom c J+(C c*X)^(J+1) := by
+      unfold W15_geom
+      rw [Finset.sum_range_succ]
+    rw [hg,mul_add,ih,pow_succ (C c*X) (J+1)]
     ring
 
 theorem W15_weighted_residual (p : ℚ) (hp : p ≠ 0) (k J : ℕ) :
@@ -59,9 +62,9 @@ theorem W15_escape :
 
 -- Point evaluation and Euler derivation on the prime-power polynomial algebra.
 def W15_eval (f : ℚ[X]) : ℚ := f.eval (1/4)
-def W15_D (f : ℚ[X]) : ℚ[X] := X*f.derivative
-def W15_a : ℚ[X] := 1
-def W15_b : ℚ[X] := 1+X-C 4*X^2
+noncomputable def W15_D (f : ℚ[X]) : ℚ[X] := X*f.derivative
+noncomputable def W15_a : ℚ[X] := 1
+noncomputable def W15_b : ℚ[X] := 1+X-C 4*X^2
 
 theorem W15_derivation (f g : ℚ[X]) :
     W15_D (f*g)=W15_D f*g+f*W15_D g := by
@@ -93,7 +96,7 @@ theorem W15_prime_power_local (j : ℕ) :
 
 -- Independent Pell polynomial relation versus scalar evaluation at one.
 def W15_T : Matrix (Fin 2) (Fin 2) ℤ := !![1,2;1,1]
-def W15_q : ℤ[X] := X^2-C 2*X-1
+noncomputable def W15_q : ℤ[X] := X^2-C 2*X-1
 
 theorem W15_factor_certificate :
     W15_T^2-2*W15_T-1=0 ∧ W15_q.eval 1= -2 := by
