@@ -789,4 +789,51 @@ end K22Positive
 #print axioms newton_intertwines
 #print axioms starNewton_leibniz
 
+
+section K22StarLaws
+open Polynomial
+
+theorem newtonEquiv_one : newtonEquiv 1 = 1 := by
+  simpa [newtonPoly] using newtonEquiv_pow 0
+
+theorem starNewton_one_left (f : ℚ[X]) : starNewton 1 f = f := by
+  have h : newtonEquiv.symm 1 = 1 := by
+    apply newtonEquiv.injective
+    simp [newtonEquiv_one]
+  simp [starNewton, h]
+
+theorem starNewton_one_right (f : ℚ[X]) : starNewton f 1 = f := by
+  rw [starNewton_comm, starNewton_one_left]
+
+theorem starNewton_add_left (f g h : ℚ[X]) :
+    starNewton (f+g) h = starNewton f h + starNewton g h := by
+  simp [starNewton, add_mul]
+
+theorem starNewton_add_right (f g h : ℚ[X]) :
+    starNewton f (g+h) = starNewton f g + starNewton f h := by
+  simp [starNewton, mul_add]
+
+theorem starNewton_basis (m n : ℕ) :
+    starNewton (newtonPoly m) (newtonPoly n) = newtonPoly (m+n) := by
+  rw [← newtonEquiv_pow m, ← newtonEquiv_pow n,
+    ← newtonEquiv_pow (m+n)]
+  simp [starNewton, pow_add]
+
+theorem starNewton_square_X : starNewton (X : ℚ[X]) X = X^2-X := by
+  have h1 : newtonPoly 1 = (X : ℚ[X]) := by simp [newtonPoly]
+  have h2 := starNewton_basis 1 1
+  rw [h1] at h2
+  calc
+    starNewton X X = newtonPoly 2 := h2
+    _ = X^2-X := by
+      norm_num [newtonPoly]
+      ring
+
+end K22StarLaws
+
+#print axioms starNewton_basis
+#print axioms starNewton_square_X
+#print axioms starNewton_add_left
+#print axioms starNewton_one_left
+
 end TASA
