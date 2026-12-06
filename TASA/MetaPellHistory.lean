@@ -14,8 +14,10 @@ def MPH_N (n : ℕ) : ℕ := Int.gcd (MPH_x n-1) (MPH_y n)
 theorem MPH_step (n : ℕ) :
     MPH_x (n+1)=3*MPH_x n+4*MPH_y n ∧
     MPH_y (n+1)=2*MPH_x n+3*MPH_y n := by
-  simp only [MPH_x,MPH_y,pellPair,T_square]
-  exact ⟨rfl,rfl⟩
+  change (T (T (pellPair n))).1 = _ ∧ (T (T (pellPair n))).2 = _
+  rcases h : pellPair n with ⟨x,y⟩
+  simp only [T,MPH_x,MPH_y,h]
+  constructor <;> ring
 
 theorem MPH_norm (n : ℕ) : MPH_x n^2-2*MPH_y n^2=1 := by
   induction n with
@@ -53,11 +55,12 @@ theorem MPH_divisibility (n : ℕ) (m : ℕ) :
     have h1 : (m : ℤ) ∣ MPH_x n-1 := h 0 0
     have h2 : (m : ℤ) ∣ MPH_y n := h 1 0
     unfold MPH_N
-    exact Int.dvd_gcd h1 h2
+    exact_mod_cast (Int.dvd_coe_gcd h1 h2)
   · intro h i j
     unfold MPH_N at h
-    have h1 : (m : ℤ) ∣ MPH_x n-1 := Int.dvd_trans (by exact_mod_cast h) (Int.gcd_dvd_left _ _)
-    have h2 : (m : ℤ) ∣ MPH_y n := Int.dvd_trans (by exact_mod_cast h) (Int.gcd_dvd_right _ _)
+    have hg : (m : ℤ) ∣ ((Int.gcd (MPH_x n-1) (MPH_y n) : ℕ) : ℤ) := by exact_mod_cast h
+    have h1 : (m : ℤ) ∣ MPH_x n-1 := dvd_trans hg Int.gcd_dvd_left
+    have h2 : (m : ℤ) ∣ MPH_y n := dvd_trans hg Int.gcd_dvd_right
     fin_cases i <;> fin_cases j
     · exact h1
     · exact dvd_mul_of_dvd_right h2 2
@@ -130,4 +133,100 @@ theorem MPH_return_norm (n : ℕ) :
 #print axioms MPH_even_entries
 #print axioms MPH_odd_entries
 #print axioms MPH_return_norm
+
+-- Bezout certificates are obtained directly from the unit norm.
+theorem MPH_coprime_even (m : ℕ) : Int.gcd (2*MPH_y m) (MPH_x m)=1 := by
+  have h := MPH_norm m
+  have hg : (Int.gcd (2*MPH_y m) (MPH_x m) : ℤ) ∣ (1 : ℤ) := by
+    have ha : (Int.gcd (2*MPH_y m) (MPH_x m) : ℤ) ∣ 2*MPH_y m := Int.gcd_dvd_left
+    have hb : (Int.gcd (2*MPH_y m) (MPH_x m) : ℤ) ∣ MPH_x m := Int.gcd_dvd_right
+    have he : MPH_x m*MPH_x m-(2*MPH_y m)*MPH_y m=1 := by nlinarith
+    rw [← he]
+    exact dvd_sub (dvd_mul_of_dvd_left hb _) (dvd_mul_of_dvd_left ha _)
+  have hn : Int.gcd (2*MPH_y m) (MPH_x m) ∣ 1 := by exact_mod_cast hg
+  exact Nat.dvd_one.mp hn
+
+theorem MPH_coprime_odd (m : ℕ) :
+    Int.gcd (MPH_x m+2*MPH_y m) (MPH_x m+MPH_y m)=1 := by
+  have h := MPH_norm m
+  have ha : (Int.gcd (MPH_x m+2*MPH_y m) (MPH_x m+MPH_y m) : ℤ) ∣
+      MPH_x m+2*MPH_y m := Int.gcd_dvd_left
+  have hb : (Int.gcd (MPH_x m+2*MPH_y m) (MPH_x m+MPH_y m) : ℤ) ∣
+      MPH_x m+MPH_y m := Int.gcd_dvd_right
+  have he : 2*(MPH_x m+MPH_y m)*(MPH_x m+MPH_y m)-
+      (MPH_x m+2*MPH_y m)*(MPH_x m+2*MPH_y m)=1 := by nlinarith
+  have hg : (Int.gcd (MPH_x m+2*MPH_y m) (MPH_x m+MPH_y m) : ℤ) ∣ (1 : ℤ) := by
+    rw [← he]
+    exact dvd_sub (dvd_mul_of_dvd_right hb _) (dvd_mul_of_dvd_left ha _)
+  have hn : Int.gcd (MPH_x m+2*MPH_y m) (MPH_x m+MPH_y m) ∣ 1 := by exact_mod_cast hg
+  exact Nat.dvd_one.mp hn
+
+theorem MPH_N_even (m : ℕ) : (MPH_N (2*m) : ℤ)=2*MPH_y m := by
+  unfold MPH_N
+  rw [(MPH_even_entries m).1,(MPH_even_entries m).2]
+  have h1 : 4*MPH_y m^2=(2*MPH_y m)*(2*MPH_y m) := by ring
+  have h2 : 2*MPH_x m*MPH_y m=(2*MPH_y m)*MPH_x m := by ring
+  rw [h1,h2,Int.gcd_mul_left,MPH_coprime_even,Nat.mul_one]
+  rw [Int.natAbs_of_nonneg (by have h := (MPH_positive m).2; omega)]
+
+theorem MPH_N_odd (m : ℕ) : (MPH_N (2*m+1) : ℤ)=2*(MPH_x m+2*MPH_y m) := by
+  unfold MPH_N
+  rw [(MPH_odd_entries m).1,(MPH_odd_entries m).2]
+  have h1 : 2*(MPH_x m+2*MPH_y m)^2 =
+      (2*(MPH_x m+2*MPH_y m))*(MPH_x m+2*MPH_y m) := by ring
+  rw [h1,Int.gcd_mul_left,MPH_coprime_odd,Nat.mul_one]
+  rw [Int.natAbs_of_nonneg (by have h := MPH_positive m; omega)]
+
+theorem MPH_norm_even (m : ℕ) :
+    Q (MPH_x (2*m)-1,MPH_y (2*m))= -2*(MPH_N (2*m) : ℤ)^2 := by
+  rw [MPH_return_norm,(MPH_even_entries m).1,MPH_N_even]
+  ring
+
+theorem MPH_norm_odd (m : ℕ) :
+    Q (MPH_x (2*m+1)-1,MPH_y (2*m+1))= -(MPH_N (2*m+1) : ℤ)^2 := by
+  rw [MPH_return_norm,(MPH_odd_entries m).1,MPH_N_odd]
+  ring
+
+theorem MPH_y_mono : StrictMono MPH_y := strictMono_nat_of_lt_succ MPH_y_growth
+
+theorem MPH_no_short_divisor (n r : ℕ) (hr : 0<r) (hn : r<n) (hd : r ∣ n) :
+    ¬ MPH_N n ∣ MPH_N r := by
+  intro h
+  have hdiv := (MPH_divisibility r (MPH_N n)).mpr h
+  have hy : (MPH_N n : ℤ) ∣ MPH_y r := by
+    have he := hdiv 1 0
+    rw [MPH_return_entries] at he
+    exact he
+  have hypos : 0<MPH_y r := by
+    have he := MPH_y_mono hr
+    change 0<MPH_y r at he
+    exact he
+  obtain ⟨k,hk⟩ := hd
+  have hk2 : 2≤k := by
+    by_contra hh
+    have hcases : k=0 ∨ k=1 := by omega
+    rcases hcases with h0 | h1
+    · simp [h0] at hk; omega
+    · simp [h1] at hk; omega
+  have hhalf : r≤n/2 := by
+    have hh : r*2≤r*k := Nat.mul_le_mul_left r hk2
+    omega
+  have hbound : MPH_y r≤MPH_y (n/2) := MPH_y_mono.monotone hhalf
+  have hlt : MPH_y r<(MPH_N n : ℤ) := by
+    have hncase : n=2*(n/2) ∨ n=2*(n/2)+1 := by omega
+    rcases hncase with he | ho
+    · conv_rhs => rw [he,MPH_N_even]
+      omega
+    · conv_rhs => rw [ho,MPH_N_odd]
+      have hp := MPH_positive (n/2)
+      omega
+  have hle := Int.le_of_dvd hypos hy
+  omega
+
+#print axioms MPH_N_even
+#print axioms MPH_N_odd
+#print axioms MPH_norm_even
+#print axioms MPH_norm_odd
+#print axioms MPH_no_short_divisor
+
 end TASA
