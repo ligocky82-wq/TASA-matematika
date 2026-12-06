@@ -2066,6 +2066,7 @@ theorem W5_coordinates_injective (a b c d p q r s : F)
   exact ⟨congrFun (congrFun h 0) 0, congrFun (congrFun h 0) 1,
     congrFun (congrFun h 1) 2, congrFun (congrFun h 0) 2⟩
 
+omit [CharZero F] in
 theorem W5_central_all (a b c d : F) :
     W5_coordinates a b c d * W5_coordinates 0 0 0 1 =
     W5_coordinates 0 0 0 1 * W5_coordinates a b c d := by
@@ -2086,7 +2087,7 @@ end W5General
 
 
 section W5Determinant
-variable {F : Type*} [Field F] [CharZero F]
+variable {F : Type*} [Field F]
 
 theorem W5_commutator_coordinates (a b c d p q r s : F) :
     W5_coordinates a b c d * W5_coordinates p q r s -
@@ -2177,7 +2178,7 @@ theorem W6_energy (w : Fin 5 → ℚ) (x : Fin 6 → ℚ) :
     ∑ k : Fin 5, w k * (x k.succ - x k.castSucc)^2 := by
   simp [W6_pathL, W6_B, Matrix.mul_apply, Matrix.vecMul, dotProduct,
     Matrix.transpose_apply, Matrix.diagonal_apply, Fin.sum_univ_succ]
-  <;> ring
+  ring
 
 theorem W6_unique_weak_A (j : Fin 5) (hj : j ≠ 1) :
     W6_weightsA 1 < W6_weightsA j := by
@@ -2185,6 +2186,8 @@ theorem W6_unique_weak_A (j : Fin 5) (hj : j ≠ 1) :
 
 theorem W6_unique_weak_B (j : Fin 5) (hj : j ≠ 2) :
     W6_weightsB 2 < W6_weightsB j := by
+  have h : W6_weightsB 2 = 1/10 := by rfl
+  rw [h]
   fin_cases j <;> norm_num [W6_weightsB] at *
 
 theorem W6_second_A : (W6_LA^2).trace = 511/25 := by
@@ -2205,5 +2208,29 @@ end W6Energy
 #print axioms W6_energy
 #print axioms W6_unique_weak_A
 #print axioms W6_fourth_difference
+
+
+section W7
+
+def W7_D (m : ℕ) (f : ZMod m → ℚ) (j : ZMod m) : ℚ :=
+  (f (j+1)-f (j-1))/2
+
+theorem W7_leibniz_residual (m : ℕ) (f g : ZMod m → ℚ) (j : ZMod m) :
+    W7_D m (fun k => f k*g k) j - f j*W7_D m g j - g j*W7_D m f j =
+    ((f (j+1)-f j)*(g (j+1)-g j) -
+      (f (j-1)-f j)*(g (j-1)-g j))/2 := by
+  unfold W7_D
+  ring
+
+theorem W7_local_cubic_identity (a b : ℚ) :
+    a*b*(a-b) = ((b-a)^3 + a^3-b^3)/3 := by ring
+
+theorem W7_local_split_identity (a b : ℚ) :
+    a*b^2-a^2*b = -((b-a)^3+a^3-b^3)/3 := by ring
+
+end W7
+
+#print axioms W7_leibniz_residual
+#print axioms W7_local_cubic_identity
 
 end TASA
