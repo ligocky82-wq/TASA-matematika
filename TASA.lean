@@ -1998,12 +1998,21 @@ def W4_basisInv : Mat4Q :=
   !![0, -3/64, 5/64,0;0,1/8,-1/8,0;1,-1,-1,0;0,0,0,1]
 
 theorem W4_rational_change : W4_N.map (fun x : ℤ => (x : ℚ)) = W4_NQ := by decide
-theorem W4_basis_inverse : W4_basis*W4_basisInv=1 ∧ W4_basisInv*W4_basis=1 := by decide
-theorem W4_jordan_intertwine : W4_NQ*W4_basis=W4_basis*W4_Jordan := by decide
-theorem W4_jordan_conjugacy : W4_basisInv*W4_NQ*W4_basis=W4_Jordan := by decide
+theorem W4_basis_inverse : W4_basis*W4_basisInv=1 ∧ W4_basisInv*W4_basis=1 := by
+  constructor <;> ext i j <;> fin_cases i <;> fin_cases j <;> norm_num [W4_basis, W4_basisInv, Matrix.mul_apply, Fin.sum_univ_succ, Matrix.one_apply]
+theorem W4_jordan_intertwine : W4_NQ*W4_basis=W4_basis*W4_Jordan := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> norm_num [W4_NQ, W4_basis, W4_basisInv, W4_Jordan, Matrix.mul_apply, Fin.sum_univ_succ]
+theorem W4_jordan_conjugacy : W4_basisInv*W4_NQ*W4_basis=W4_Jordan := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> norm_num [W4_NQ, W4_basis, W4_basisInv, W4_Jordan, Matrix.mul_apply, Fin.sum_univ_succ]
 theorem W4_jordan_square :
-    W4_Jordan*W4_Jordan = !![0,0,1,0;0,0,0,0;0,0,0,0;0,0,0,0] := by decide
-theorem W4_jordan_cube : W4_Jordan*W4_Jordan*W4_Jordan=0 := by decide
+    W4_Jordan*W4_Jordan = !![0,0,1,0;0,0,0,0;0,0,0,0;0,0,0,0] := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> norm_num [W4_NQ, W4_basis, W4_basisInv, W4_Jordan, Matrix.mul_apply, Fin.sum_univ_succ]
+theorem W4_jordan_cube : W4_Jordan*W4_Jordan*W4_Jordan=0 := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> norm_num [W4_NQ, W4_basis, W4_basisInv, W4_Jordan, Matrix.mul_apply, Fin.sum_univ_succ]
 
 end W4Jordan
 
@@ -2034,5 +2043,54 @@ end W5
 #print axioms W5_commutator
 #print axioms W5_center_generators
 #print axioms W5_group_commutator
+
+
+section W5General
+variable {F : Type*} [Field F] [CharZero F]
+
+theorem W5_scalar_CCR (n : ℕ) (hn : 0 < n)
+    (A B : Matrix (Fin n) (Fin n) F) (c : F)
+    (h : A*B-B*A=c • (1 : Matrix (Fin n) (Fin n) F)) :
+    c = 0 := by
+  have ht := congrArg Matrix.trace h
+  rw [Matrix.trace_sub, Matrix.trace_mul_comm, sub_self, Matrix.trace_smul,
+    Matrix.trace_one] at ht
+  have hnF : (n : F) ≠ 0 := by exact_mod_cast (Nat.ne_of_gt hn)
+  have hc : c * (n : F) = 0 := by simpa [smul_eq_mul] using ht.symm
+  exact (mul_eq_zero.mp hc).resolve_right hnF
+
+def W5_coordinates (a b c d : F) : Matrix (Fin 3) (Fin 3) F :=
+  !![a,b,d;0,a,c;0,0,a]
+
+theorem W5_coordinates_mul (a b c d p q r s : F) :
+    W5_coordinates a b c d * W5_coordinates p q r s =
+    W5_coordinates (a*p) (a*q+b*p) (a*r+c*p) (a*s+b*r+d*p) := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [W5_coordinates, Matrix.mul_apply, Fin.sum_univ_succ]
+
+theorem W5_coordinates_injective (a b c d p q r s : F)
+    (h : W5_coordinates a b c d = W5_coordinates p q r s) :
+    a=p ∧ b=q ∧ c=r ∧ d=s := by
+  exact ⟨congrFun (congrFun h 0) 0, congrFun (congrFun h 0) 1,
+    congrFun (congrFun h 1) 2, congrFun (congrFun h 0) 2⟩
+
+theorem W5_central_all (a b c d : F) :
+    W5_coordinates a b c d * W5_coordinates 0 0 0 1 =
+    W5_coordinates 0 0 0 1 * W5_coordinates a b c d := by
+  rw [W5_coordinates_mul, W5_coordinates_mul]
+  simp
+
+theorem W5_nonscalar (c : F) :
+    W5_coordinates 0 0 0 1 ≠ c • (1 : Matrix (Fin 3) (Fin 3) F) := by
+  intro h
+  have hh := congrFun (congrFun h 0) 2
+  simp [W5_coordinates, Matrix.one_apply] at hh
+
+end W5General
+
+#print axioms W5_scalar_CCR
+#print axioms W5_coordinates_mul
+#print axioms W5_central_all
 
 end TASA
