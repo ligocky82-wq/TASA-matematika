@@ -690,7 +690,7 @@ theorem newton_degree (n : ℕ) : (newtonPoly n).degree = n := by
   induction n with
   | zero => simp [newtonPoly]
   | succ n ih =>
-    rw [newtonPoly, mul_comm, (monic_X_sub_C (n : ℚ)).degree_mul, degree_X_sub_C, ih]
+    rw [newtonPoly, (monic_X_sub_C (n : ℚ)).degree_mul, degree_X_sub_C, ih]
     simp [Nat.cast_succ, add_comm]
 
 noncomputable def newtonSequence : Polynomial.Sequence ℚ where
@@ -894,5 +894,34 @@ end W0
 #print axioms W0_kernel_iff
 #print axioms W0_period_two
 #print axioms W0_odd_constant
+
+
+section W0Even
+
+variable {R : Type*} [AddGroup R]
+
+theorem W0_even_classification (k : ℕ) [NeZero (2*k)]
+    (f : ZMod (2*k) → R)
+    (h : ∀ j, centralCycle (2*k) f j = 0) (j : ZMod (2*k)) :
+    f j = if j.val % 2 = 0 then f 0 else f 1 := by
+  have hn := W0_period_two (2*k) f h (j.val / 2)
+  have hj : j.val = 2*(j.val/2) + j.val%2 := by omega
+  have hc : ((j.val : ℕ) : ZMod (2*k)) = j := ZMod.natCast_zmod_val j
+  by_cases hp : j.val % 2 = 0
+  · rw [if_pos hp]
+    have he : j = 0 + 2*((j.val/2 : ℕ) : ZMod (2*k)) := by
+      rw [← hc]
+      exact_mod_cast (show j.val = 0 + 2*(j.val/2) by omega)
+    rw [he, hn 0]
+  · rw [if_neg hp]
+    have he : j = 1 + 2*((j.val/2 : ℕ) : ZMod (2*k)) := by
+      rw [← hc]
+      have hnat : j.val = 1 + 2*(j.val/2) := by omega
+      exact_mod_cast hnat
+    rw [he, hn 1]
+
+end W0Even
+
+#print axioms W0_even_classification
 
 end TASA
