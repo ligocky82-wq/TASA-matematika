@@ -1895,11 +1895,29 @@ section W4Spectral
 open Polynomial
 
 theorem W4_det : W4_C.det = 1 := by
-  norm_num [Matrix.det_succ_row_zero, Matrix.det_fin_three, Fin.sum_univ_succ, W4_C]
+  rw [Matrix.det_succ_row_zero, Fin.sum_univ_succ, Fin.sum_univ_succ,
+    Fin.sum_univ_succ, Fin.sum_univ_one]
+  norm_num [Matrix.det_fin_three, W4_C, Fin.succAbove, Fin.succ, Fin.castSucc]
 
 theorem W4_charpoly : W4_C.charpoly = (X-1)^4 := by
-  simp [Matrix.charpoly, Matrix.det_succ_row_zero, Matrix.det_fin_three,
-    Fin.sum_univ_succ, Matrix.charmatrix_apply, Matrix.diagonal_apply, W4_C]
+  have hc : W4_C.charmatrix = (!![X-33,24,40,0; -20,X+15,24,0; -12,8,X+15,0;0,0,0,X-1] : Matrix (Fin 4) (Fin 4) ℤ[X]) := by
+    ext i j
+    fin_cases i <;> fin_cases j <;> simp [Matrix.charmatrix_apply, Matrix.diagonal_apply, W4_C]
+  rw [Matrix.charpoly, hc]
+  let M : Matrix (Fin 4) (Fin 4) ℤ[X] :=
+    !![X-33,24,40,0; -20,X+15,24,0; -12,8,X+15,0;0,0,0,X-1]
+  change M.det = _
+  have h0 : M.submatrix Fin.succ (Fin.succAbove 0) = (!![X+15,24,0;8,X+15,0;0,0,X-1] : Matrix (Fin 3) (Fin 3) ℤ[X]) := by
+    ext i j
+    fin_cases i <;> fin_cases j <;> rfl
+  have h1 : M.submatrix Fin.succ (Fin.succAbove 1) = (!![-20,24,0;-12,X+15,0;0,0,X-1] : Matrix (Fin 3) (Fin 3) ℤ[X]) := by
+    ext i j
+    fin_cases i <;> fin_cases j <;> rfl
+  have h2 : M.submatrix Fin.succ (Fin.succAbove 2) = (!![-20,X+15,0;-12,8,0;0,0,X-1] : Matrix (Fin 3) (Fin 3) ℤ[X]) := by
+    ext i j
+    fin_cases i <;> fin_cases j <;> rfl
+  rw [Matrix.det_succ_row_zero]
+  simp [Fin.sum_univ_succ, h0, h1, h2, Matrix.det_fin_three, M]
   <;> ring
 
 def W4_family (n : ℤ) : Mat4Z :=
@@ -1913,12 +1931,12 @@ theorem W4_family_one : W4_family 1 = W4_C := by decide
 
 theorem W4_family_trace (n : ℤ) : (W4_family n).trace = 4 := by
   simp [Matrix.trace, Fin.sum_univ_succ, W4_family]
-  <;> ring
+  ring
 
 theorem W4_family_read (n : ℤ) :
     W4_family n 0 0 + W4_family n 0 1 = 1+8*n := by
   simp [W4_family]
-  <;> ring
+  ring
 
 theorem W4_family_injective : Function.Injective W4_family := by
   intro a b h
@@ -1946,6 +1964,7 @@ theorem W4_power_trace (n : ℕ) : (W4_C^n).trace = 4 := by
 
 theorem W4_power_injective : Function.Injective (fun n : ℕ => W4_C^n) := by
   intro a b h
+  change W4_C^a = W4_C^b at h
   rw [← W4_family_power, ← W4_family_power] at h
   have hh := W4_family_injective h
   omega
