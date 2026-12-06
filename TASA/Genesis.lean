@@ -72,7 +72,7 @@ theorem G_reversible_classification (c : ℤ) :
         apply Prod.ext <;> linarith
       · intro a
         refine ⟨(a.1,a.2-a.1),?_⟩
-        apply Prod.ext <;> simp [G_A] <;> ring
+        apply Prod.ext <;> simp [G_A]
     · constructor
       · intro a b h
         have h1 := congrArg Prod.fst h
