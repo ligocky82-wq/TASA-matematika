@@ -2269,8 +2269,13 @@ theorem W7_advection_identity (m : ℕ) [NeZero m] (u : ZMod m → ℚ) :
     ring
   rw [h, Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum,
     Finset.sum_sub_distrib, hc, sub_self, zero_add]
-  simp_rw [mul_div_assoc, mul_sub, Finset.sum_div, Finset.sum_sub_distrib]
-  rw [← hb]
+  have ha : (∑ j : ZMod m, u j ^ 2 * ((u (j+1)-u (j-1))/2)) =
+      (∑ j : ZMod m, u j^2*u (j+1) - u j^2*u (j-1))/2 := by
+    rw [Finset.sum_div]
+    apply Finset.sum_congr rfl
+    intro j _
+    ring
+  rw [ha, Finset.sum_sub_distrib, ← hb]
   ring
 
 theorem W7_conservative_identity (m : ℕ) [NeZero m] (u : ZMod m → ℚ) :
@@ -2279,9 +2284,20 @@ theorem W7_conservative_identity (m : ℕ) [NeZero m] (u : ZMod m → ℚ) :
   have hc := W7_sum_shift m (fun j => u j^2 * u (j-1))
   simp only [add_sub_cancel_right] at hb hc
   unfold W7_conservative W7_A W7_D
-  simp_rw [mul_div_assoc, mul_sub, Finset.sum_div, Finset.sum_sub_distrib]
-  rw [← hb, ← hc]
-  simp_rw [mul_comm (u _ ^ 2) (u _)]
+  have h1 : (∑ j : ZMod m, u j * ((u (j+1)^2-u (j-1)^2)/2)) =
+      ((∑ j : ZMod m, u j*u (j+1)^2)-(∑ j : ZMod m, u j*u (j-1)^2))/2 := by
+    rw [← Finset.sum_sub_distrib, Finset.sum_div]
+    apply Finset.sum_congr rfl
+    intro j _
+    ring
+  have h2 : (∑ j : ZMod m, u j^2 * ((u (j+1)-u (j-1))/2)) =
+      ((∑ j : ZMod m, u j^2*u (j+1))-(∑ j : ZMod m, u j^2*u (j-1)))/2 := by
+    rw [← Finset.sum_sub_distrib, Finset.sum_div]
+    apply Finset.sum_congr rfl
+    intro j _
+    ring
+  rw [h1,h2, ← hb, ← hc]
+  simp only [mul_comm (u _ ^ 2) (u _)]
   ring
 
 def W7_drift (m : ℕ) [NeZero m] (alpha : ℚ) (u : ZMod m → ℚ) : ℚ :=
@@ -2300,7 +2316,10 @@ theorem W7_neutral (m : ℕ) [NeZero m] (u : ZMod m → ℚ) :
 def W7_test (j : ZMod 3) : ℚ := if j=0 then 0 else if j=1 then 1 else 2
 
 theorem W7_test_S : W7_S 3 W7_test = -6 := by
-  norm_num [W7_S, W7_test, ZMod.sum_univ_eq_sum_range]
+  have h : (Finset.univ : Finset (ZMod 3)) = {0,1,2} := by decide
+  unfold W7_S
+  rw [h]
+  norm_num [Finset.sum_insert, W7_test] <;> decide
 
 theorem W7_neutral_unique (alpha : ℚ)
     (h : ∀ u : ZMod 3 → ℚ, W7_drift 3 alpha u = 0) : alpha = 2/3 := by
@@ -2353,5 +2372,48 @@ theorem W8_nonassociative :
 end W8
 #print axioms W8_associator
 #print axioms W8_nonassociative
+
+
+section W9
+
+def W9_stateEnergy (x : Fin 6 → Bool) : ℤ :=
+  gramEnergy (fun j => if x j then 1 else 0)
+
+def W9_levels : Finset ℤ :=
+  Finset.univ.image W9_stateEnergy
+
+theorem W9_state_count : Fintype.card (Fin 6 → Bool) = 64 := by
+  simp [Fintype.card_fun]
+
+theorem W9_exact_levels : W9_levels =
+    {0,4896,14304,14752,15840,18432,29568,30208,
+     32800,34336,53216,53664,54752,57344,82720,116736} := by decide
+
+theorem W9_level_count : W9_levels.card = 16 := by
+  rw [W9_exact_levels]
+  decide
+
+theorem W9_energy_bounds : ∀ x : Fin 6 → Bool,
+    0 ≤ W9_stateEnergy x ∧ W9_stateEnergy x ≤ 116736 := by decide
+
+theorem W9_max_attained : W9_stateEnergy (fun _ => true) = 116736 := by
+  exact W3_gram_total
+
+theorem W9_max_unique : ∀ x : Fin 6 → Bool,
+    W9_stateEnergy x = 116736 ↔ x = (fun _ => true) := by decide
+
+def W9_multiplicity (e : ℤ) : ℕ :=
+  (Finset.univ.filter (fun x : Fin 6 → Bool => W9_stateEnergy x = e)).card
+
+theorem W9_histogram :
+    ([0,4896,14304,14752,15840,18432,29568,30208,
+      32800,34336,53216,53664,54752,57344,82720,116736] : List ℤ).map W9_multiplicity =
+    [1,6,3,6,3,3,2,6,6,6,3,6,3,3,6,1] := by decide
+
+end W9
+
+#print axioms W9_exact_levels
+#print axioms W9_energy_bounds
+#print axioms W9_histogram
 
 end TASA
