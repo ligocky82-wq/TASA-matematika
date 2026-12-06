@@ -433,14 +433,16 @@ theorem K24_midpoint_defect (x y a b : ℚ)
     (x/y+a/b)/2-(x+a)/(y+b) =
       (b-y)*(x*b-y*a)/(2*y*b*(y+b)) := by
   have hyb : y+b ≠ 0 := ne_of_gt (add_pos hy hb)
-  field_simp [ne_of_gt hy, ne_of_gt hb, hyb] <;> ring
+  field_simp [ne_of_gt hy, ne_of_gt hb, hyb]
+  ring
 
 theorem K24_pell_defect (x y : ℚ) (hx : 0 < x) (hy : 0 < y) :
     (x/y+(x+2*y)/(x+y))/2-(2*x+2*y)/(x+2*y) =
       x*(x^2-2*y^2)/(2*y*(x+y)*(x+2*y)) := by
   have hxy : x+y ≠ 0 := ne_of_gt (add_pos hx hy)
   have hxy2 : x+2*y ≠ 0 := ne_of_gt (by positivity)
-  field_simp [ne_of_gt hy,hxy,hxy2] <;> ring
+  field_simp [ne_of_gt hy,hxy,hxy2]
+  ring
 
 theorem K24_ratio_collision :
     (3:ℚ)/2 = 6/4 ∧ (1+3:ℚ)/(1+2) ≠ (1+6:ℚ)/(1+4) := by
@@ -597,5 +599,78 @@ end DiscreteCalculus
 #print axioms primitive_closed_iff
 #print axioms delta_Q_T
 #print axioms delta_Q_P
+
+
+section Drift
+
+def pellPair : ℕ → ℤ × ℤ
+  | 0 => (1,0)
+  | n+1 => T (T (pellPair n))
+
+def drift (n : ℕ) : ℤ := (pellPair n).1 - 3^n
+
+theorem K19_drift_initial : drift 0 = 0 ∧ drift 1 = 0 ∧ drift 2 = 8 := by
+  norm_num [drift,pellPair,T]
+
+theorem K19_drift_step (n : ℕ) :
+    drift (n+1) = 3*drift n + 4*(pellPair n).2 := by
+  unfold drift
+  rw [pellPair, T_square, pow_succ]
+  ring
+
+theorem K19_x_recurrence (n : ℕ) :
+    (pellPair (n+2)).1 = 6*(pellPair (n+1)).1 - (pellPair n).1 := by
+  change (T (T (T (T (pellPair n))))).1 =
+    6*(T (T (pellPair n))).1 - (pellPair n).1
+  simp only [T]
+  ring
+
+theorem K19_drift_recurrence (n : ℕ) :
+    drift (n+2) = 6*drift (n+1)-drift n+8*3^n := by
+  unfold drift
+  rw [K19_x_recurrence]
+  simp only [pow_succ]
+  ring
+
+end Drift
+
+section PeriodicPrimitive
+
+variable {R : Type*} [AddCommGroup R]
+
+theorem primitive_periodic (g : ℕ → R) (c : R) (m : ℕ)
+    (hg : ∀ n, g (n+m) = g n)
+    (hz : (∑ j ∈ Finset.range m, g j) = 0) :
+    ∀ n, primitive g c (n+m) = primitive g c n := by
+  intro n
+  induction n with
+  | zero =>
+    simpa only [Nat.zero_add] using (primitive_closed_iff g c m).mpr hz
+  | succ n ih =>
+    have h1 := primitive_delta g c (n+m)
+    have h2 := primitive_delta g c n
+    rw [hg n, ih] at h1
+    have he := sub_left_injective (h1.trans h2.symm)
+    simpa only [Nat.succ_add, Nat.succ_eq_add_one] using he
+
+theorem periodic_primitive_iff (g : ℕ → R) (m : ℕ)
+    (hg : ∀ n, g (n+m) = g n) :
+    (∃ f : ℕ → R, (∀ n, f (n+1)-f n = g n) ∧
+      (∀ n, f (n+m) = f n)) ↔
+      (∑ j ∈ Finset.range m, g j) = 0 := by
+  constructor
+  · rintro ⟨f,hf,hp⟩
+    have ht := delta_telescope f m
+    simp only [hf] at ht
+    have h0 : f m = f 0 := by simpa only [Nat.zero_add] using hp 0
+    rw [h0, sub_self] at ht
+    exact ht
+  · intro hz
+    exact ⟨primitive g 0, primitive_delta g 0, primitive_periodic g 0 m hg hz⟩
+
+end PeriodicPrimitive
+
+#print axioms K19_drift_recurrence
+#print axioms periodic_primitive_iff
 
 end TASA
