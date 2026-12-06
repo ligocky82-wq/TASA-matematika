@@ -17,3 +17,5 @@ import TASA.MetaHistory
 import TASA.MetaPellHistory
 
 import TASA.Genesis
+
+import TASA.GenesisClosure
