@@ -1041,8 +1041,12 @@ noncomputable def W0_even_equiv (k : ℕ) [NeZero (2*k)] :
     apply Subtype.ext
     funext j
     change (if W0_parity k j = 0 then f.val 0 else f.val 1) = f.val j
-    rw [W0_parity_zero_iff]
-    exact (W0_even_classification k f.val ((W0_mem_kernel _ _).mp f.property) j).symm
+    have hh := W0_even_classification k f.val ((W0_mem_kernel _ _).mp f.property) j
+    by_cases hp : W0_parity k j = 0
+    · have h := (W0_parity_zero_iff k j).mp hp
+      simpa only [if_pos hp, if_pos h] using hh.symm
+    · have h : ¬ j.val % 2 = 0 := fun h => hp ((W0_parity_zero_iff k j).mpr h)
+      simpa only [if_neg hp, if_neg h] using hh.symm
   right_inv ab := by
     apply Prod.ext
     · change W0_even_vector k ab 0 = ab.1
