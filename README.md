@@ -41,14 +41,15 @@ Install Lean via [elan](https://github.com/leanprover/elan), then:
 ```sh
 git clone https://github.com/ligocky82-wq/TASA-matematika.git
 cd TASA-matematika
-git checkout 253d030c66313031f3bf8909657442b08eaa082a
-lake update
+git checkout main
+# For immutable reproduction use the publication commit recorded in CERTIFICATION.md.
+# Do not run lake update: the dependency manifest is pinned.
 lake exe cache get
 lake build TASA
 lake env lean -DwarningAsError=true TASA.lean
 ```
 
-The root file `TASA.lean` imports the complete formal corpus. The toolchain and Mathlib version are specified in `lean-toolchain` and `lakefile.toml`. A clean reproduction should remove the project build directory `.lake/build` before building. The historical CI run used incremental build caching; a fresh build is a separate reproduction check.
+The root file `TASA.lean` imports the complete formal corpus. The toolchain and Mathlib version are specified in `lean-toolchain` and `lakefile.toml`; exact transitive revisions are recorded in `lake-manifest.json`. A clean reproduction should remove the project build directory `.lake/build` before building. The historical CI run used incremental build caching; a fresh build is a separate reproduction check.
 
 ## Navigation
 

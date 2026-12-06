@@ -14,7 +14,6 @@ jobs:
       - name: Initialize dependencies
         run: |
           lean --version
-          lake update
           lake exe cache get
       - name: Reject unfinished proofs in every module
         run: |

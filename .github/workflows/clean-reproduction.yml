@@ -1,0 +1,35 @@
+name: Lean clean reproduction
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify-clean:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Restore pinned dependencies
+        run: |
+          lean --version
+          lake exe cache get
+          git diff --exit-code -- lake-manifest.json lean-toolchain lakefile.toml
+      - name: Reject unfinished proofs and explicit axioms
+        run: |
+          if grep -nRE '\b(sorry|admit|axiom)\b' TASA.lean TASA --include='*.lean'; then exit 1; fi
+      - name: Clean project build (no project cache)
+        run: |
+          rm -rf .lake/build
+          lake build TASA
+          lake env lean -DwarningAsError=true TASA.lean
+          git diff --exit-code -- lake-manifest.json lean-toolchain lakefile.toml
+      - name: Record source checksums
+        run: |
+          { printf '%s\n' TASA.lean; find TASA -type f -name '*.lean' | sort; printf '%s\n' lean-toolchain lakefile.toml lake-manifest.json; } | xargs sha256sum > SOURCE-SHA256.txt
+          cat SOURCE-SHA256.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tasa-source-checksums
+          path: SOURCE-SHA256.txt
