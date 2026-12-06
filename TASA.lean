@@ -1409,4 +1409,49 @@ end W1JointKernel
 #print axioms W1_joint_insert_derivatives
 #print axioms W1_joint_insert_degree
 
+
+section W2
+
+def bandProject (K : ℤ) (j : ℤ) : Option ℤ :=
+  if -K ≤ j ∧ j ≤ K then some j else none
+
+def bandMul (K : ℤ) (a b : Option ℤ) : Option ℤ :=
+  match a, b with
+  | some i, some j => bandProject K (i+j)
+  | _, _ => none
+
+theorem W2_left_bracket (K : ℤ) (hK : 0 < K) :
+    bandMul K (bandMul K (some K) (some K)) (some (-K)) = none := by
+  have h : ¬ (-K ≤ K+K ∧ K+K ≤ K) := by omega
+  simp [bandMul, bandProject, h]
+
+theorem W2_right_bracket (K : ℤ) (hK : 0 < K) :
+    bandMul K (some K) (bandMul K (some K) (some (-K))) = some K := by
+  have h0 : -K ≤ 0 ∧ (0 : ℤ) ≤ K := by omega
+  have h1 : -K ≤ K := by omega
+  simp [bandMul, bandProject, h0, h1]
+
+theorem W2_not_associative (K : ℤ) (hK : 0 < K) :
+    ¬ ∀ a b c : Option ℤ,
+      bandMul K (bandMul K a b) c = bandMul K a (bandMul K b c) := by
+  intro h
+  have hh := h (some K) (some K) (some (-K))
+  rw [W2_left_bracket K hK, W2_right_bracket K hK] at hh
+  contradiction
+
+theorem W2_closed_multiples (S : Finset ℤ)
+    (h : ∀ a ∈ S, ∀ b ∈ S, a+b ∈ S)
+    (x : ℤ) (hx : x ∈ S) (n : ℕ) :
+    ((n : ℤ)+1)*x ∈ S := by
+  induction n with
+  | zero => simpa using hx
+  | succ n ih =>
+    have hh := h (((n : ℤ)+1)*x) ih x hx
+    convert hh using 1 <;> push_cast <;> ring
+
+end W2
+
+#print axioms W2_not_associative
+#print axioms W2_closed_multiples
+
 end TASA
