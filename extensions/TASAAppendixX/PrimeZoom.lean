@@ -58,7 +58,7 @@ theorem X7_split_conservation (M p a : ℕ) (hp : p.Prime)
     simp [occupancy, removedBranch, Nat.coprime_mul_iff_left, hno,
       hiff, Nat.mul_div_cancel_left k hp.pos]
   · have hpa : Nat.Coprime p a := hp.coprime_iff_not_dvd.mpr hd
-    simp [occupancy, removedBranch, Nat.coprime_mul_iff_left, hpa, hd]
+    simp only [occupancy, removedBranch, Nat.coprime_mul_iff_left, hpa, and_true, if_neg hd, add_zero]
 
 theorem X7_split (M p a : ℕ) (hp : p.Prime) (hc : Nat.Coprime M p) :
     occupancy (M*p) a = occupancy M a - removedBranch M p a := by
@@ -115,7 +115,8 @@ theorem nextAddress_exists (M : ℕ) (hM : 0<M) :
   refine ⟨M+1,by omega, (pell_survives_iff M (M+1) hM).mpr ?_⟩
   have h : Nat.Coprime M (M*1+1) :=
     (Nat.coprime_mul_left_add_right M 1 1).mpr (by simp)
-  simpa using h
+  rw [mul_one] at h
+  exact h
 
 noncomputable def nextAddress (M : ℕ) (hM : 0<M) : ℕ :=
   Nat.find (nextAddress_exists M hM)
@@ -183,6 +184,71 @@ theorem X9_zoom_increasing (k : ℕ) : zoomPrime k < zoomPrime (k+1) := by
       exact dvd_mul_left _ _
     exact X9_next_new _ _ hd
 
+-- Completeness and history of the generated sequence.
+theorem X9_zoom_strict : StrictMono zoomPrime :=
+  strictMono_nat_of_lt_succ X9_zoom_increasing
+
+theorem X9_zoom_lower (k : ℕ) : k+2 ≤ zoomPrime k := by
+  induction k with
+  | zero => exact (X9_zoom_prime 0).two_le
+  | succ k ih =>
+    have h := X9_zoom_increasing k
+    omega
+
+theorem X9_level_prime_factors (q : ℕ) (hq : q.Prime) (k : ℕ) :
+    q ∣ (zoomLevel k).val ↔ ∃ j < k, zoomPrime j = q := by
+  induction k with
+  | zero =>
+    change q ∣ 1 ↔ ∃ j < 0, zoomPrime j = q
+    simp [hq.not_dvd_one]
+  | succ k ih =>
+    rw [X9_zoom_mul,hq.dvd_mul,ih,Nat.prime_dvd_prime_iff_eq hq (X9_zoom_prime k)]
+    constructor
+    · rintro (⟨j,hj,he⟩ | he)
+      · exact ⟨j,by omega,he⟩
+      · exact ⟨k,by omega,he.symm⟩
+    · rintro ⟨j,hj,he⟩
+      by_cases hjk : j<k
+      · exact Or.inl ⟨j,hjk,he⟩
+      · have hj' : j=k := by omega
+        exact Or.inr (hj' ▸ he).symm
+
+theorem X9_all_primes (q : ℕ) (hq : q.Prime) :
+    ∃ k : ℕ, zoomPrime k = q := by
+  have h : q<zoomPrime q := by
+    have hh := X9_zoom_lower q
+    omega
+  have hd : q ∣ (zoomLevel q).val :=
+    X9_no_skip _ _ q hq h
+  obtain ⟨j,_,hj⟩ := (X9_level_prime_factors q hq q).mp hd
+  exact ⟨j,hj⟩
+
+theorem X9_first_removed_branch (a : ℕ) (ha : 2≤a) :
+    ∃ k : ℕ, zoomPrime k = a.minFac ∧
+      removedBranch (zoomLevel k).val (zoomPrime k) a = 1 ∧
+      ∀ j < k, removedBranch (zoomLevel j).val (zoomPrime j) a = 0 := by
+  have hp := Nat.minFac_prime (by omega : a≠1)
+  obtain ⟨k,hk⟩ := X9_all_primes a.minFac hp
+  have hc : Nat.Coprime (zoomLevel k).val a := by
+    by_contra hn
+    obtain ⟨q,hq,hqM,hqa⟩ := Nat.Prime.not_coprime_iff_dvd.mp hn
+    obtain ⟨j,hj,hjq⟩ := (X9_level_prime_factors q hq k).mp hqM
+    have hlt := X9_zoom_strict hj
+    rw [hjq,hk] at hlt
+    exact (not_le_of_gt hlt) (Nat.minFac_le_of_dvd hq.two_le hqa)
+  have hd : zoomPrime k ∣ a := by rw [hk]; exact Nat.minFac_dvd a
+  have hdiv : a / zoomPrime k ∣ a := Nat.div_dvd_of_dvd hd
+  have hco := hc.of_dvd_right hdiv
+  refine ⟨k,hk,?_,?_⟩
+  · simp only [removedBranch,if_pos hd,occupancy,if_pos hco]
+  · intro j hj
+    have hlt := X9_zoom_strict hj
+    rw [hk] at hlt
+    have hn : ¬ zoomPrime j ∣ a := by
+      intro hd'
+      exact (not_le_of_gt hlt) (Nat.minFac_le_of_dvd (X9_zoom_prime j).two_le hd')
+    simp only [removedBranch,if_neg hn]
+
 -- X.15: no fixed finite address period can decide primality.
 theorem X15_collision (L : ℕ) (hL : 0<L) :
     ∃ p c : ℕ, p.Prime ∧ ¬c.Prime ∧ p ≡ c [MOD L] := by
@@ -216,6 +282,8 @@ theorem X15_matrix_collision (m L : ℕ) (h : MPH_modP m ^ L = 1) :
 #print axioms X8_prime_return
 #print axioms X9_next_prime
 #print axioms X9_zoom_increasing
+#print axioms X9_all_primes
+#print axioms X9_first_removed_branch
 #print axioms X15_no_fixed_period
 #print axioms X15_matrix_collision
 

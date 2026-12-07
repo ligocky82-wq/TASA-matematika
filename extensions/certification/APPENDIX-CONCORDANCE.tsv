@@ -7,8 +7,10 @@ X.5	GenerativeIso	rho;X5_surjective;X5_comp;X5_identity;X5_naturality;X5_fiberAd
 X.6	GenerativeIso	X6_address_CRT;G_address_eq;X6_reconstruct	compiled at 0b2adc9; CI 47938826165; full-tick unique reconstruction submitted; half-tick fiber product and explicit MulEquiv pending
 X.7	PrimeZoom	pell_survives_iff;X7_retained_count;X7_count_zoom;X7_pell_split;X7_unique_removed_lift	candidate; orbit fiber transport pending
 X.8	PrimeZoom	X8_prime_return	candidate; explicit subgroup formulation pending
-X.9	PrimeZoom	nextAddress;X9_next_prime;X9_no_skip;zoomLevel;X9_zoom_increasing	candidate; full enumeration and least-factor memory pending
+X.9	PrimeZoom	nextAddress;X9_next_prime;X9_no_skip;zoomLevel;X9_zoom_increasing	candidate; full enumeration and least-factor memory submitted
 X.15	PrimeZoom	X15_collision;X15_no_fixed_period;X15_matrix_collision	candidate; CI required
-X.10-X.12	PhaseResidual	-	planned
+X.10	PhaseResidual	X10_count;X10_residual_mod;X10_residual_inverse;X10_density_balance;X10_density_zoom	candidate; CI required
+X.11	PhaseResidual	X11_count_conservation;X11_count_zoom;X11_residual_zoom	candidate; CI required
+X.12	PhaseResidual	X12_survivor;X12_exact_count;X12_residual_count	candidate; horizon primorial construction and Mathlib prime-count bridge pending
 X.13-X.14;X.16	AnalyticTransfer	-	planned
 X	MainTheorem	-	planned
