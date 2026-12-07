@@ -2,7 +2,9 @@ theorem	module	declarations	status
 X.1	TemporalDuality	X1_area_transport;X1_orientation;X1_trace_zero_has_null;X1_null_implies_trace_zero;X1_classification	full statement submitted; CI required
 X.2	TemporalDuality	X2_return_iff;X2_order	candidate; CI required
 X.3	TemporalDuality	X3_dvd_iff;X3_eq_iff;X3_gcd_iff	candidate; CI required
-X.4-X.6	GenerativeIso	-	planned
+X.4	GenerativeIso	cyclicIso;Psi;Theta;X4_tick;X4_even_embedding	candidate; half-tick time law follows generic hom
+X.5	GenerativeIso	rho;X5_surjective;X5_comp;X5_identity;X5_naturality;X5_fiberAddress;X5_phase_bridge;X5_phase_readout	candidate; half-tick naturality and explicit orbit cardinal bridge pending
+X.6	GenerativeIso	X6_address_CRT;G_address_eq;X6_reconstruct	candidate; full-tick unique reconstruction submitted; half-tick fiber product and explicit MulEquiv pending
 X.7-X.9;X.15	PrimeZoom	-	planned
 X.10-X.12	PhaseResidual	-	planned
 X.13-X.14;X.16	AnalyticTransfer	-	planned
