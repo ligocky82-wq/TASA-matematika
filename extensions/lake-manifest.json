@@ -123,6 +123,6 @@
       "configFile": "lakefile.toml"
     }
   ],
-  "name": "tasa-extensions",
+  "name": "tasa_extensions",
   "lakeDir": ".lake"
 }

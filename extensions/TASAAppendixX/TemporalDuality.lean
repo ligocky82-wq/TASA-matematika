@@ -15,6 +15,7 @@ def form (a b c d : ℤ) (v : ℤ × ℤ) : ℤ :=
 theorem X1_area_transport (a b c d : ℤ) (v : ℤ × ℤ) :
     form a b c d (act a b c d v) = (a*d-b*c)*form a b c d v := by
   unfold form area act
+  dsimp
   ring
 
 theorem X1_orientation (a b c d : ℤ) (hdet : a*d-b*c = -1)
@@ -66,7 +67,13 @@ theorem N_one : MPH_N 1 = 2 := by decide
 theorem X3_gcd_iff (a b : ℕ) (ha : 0 < a) (_hb : 0 < b) :
     Nat.gcd (MPH_N a) (MPH_N b) = 2 ↔ Nat.gcd a b = 1 := by
   rw [GC_N_gcd, ← N_one]
-  exact X3_eq_iff _ _ (Nat.gcd_pos_of_pos_left b ha) (by decide)
+  have hg : 0 < Nat.gcd a b := by
+    apply Nat.pos_of_ne_zero
+    intro hz
+    have h := Nat.gcd_dvd_left a b
+    rw [hz] at h
+    exact (Nat.ne_of_gt ha) (Nat.zero_dvd.mp h)
+  exact X3_eq_iff _ _ hg (by decide)
 
 -- X.2: lift the period of the orientation-reversing half-tick.
 def halfTick (m : ℕ) : Matrix (Fin 2) (Fin 2) (ZMod m) :=
@@ -82,7 +89,22 @@ theorem N_even (n : ℕ) : 2 ∣ MPH_N n := by
   rw [← N_one]
   exact GC_N_dvd 1 n (one_dvd n)
 
-theorem halfTick_order_two : orderOf (halfTick 2) = 2 := by decide
+theorem halfTick_order_two : orderOf (halfTick 2) = 2 := by
+  have hs : halfTick 2 ^ 2 = 1 := by decide
+  have hd := orderOf_dvd_of_pow_eq_one hs
+  have hp : 0 < orderOf (halfTick 2) := by
+    apply Nat.pos_of_ne_zero
+    intro hz
+    rw [hz] at hd
+    exact (by decide : (2 : ℕ) ≠ 0) (Nat.zero_dvd.mp hd)
+  have hle : orderOf (halfTick 2) ≤ 2 := Nat.le_of_dvd (by decide) hd
+  have hne : halfTick 2 ≠ 1 := by decide
+  have hne1 : orderOf (halfTick 2) ≠ 1 := by
+    intro h
+    have hh := pow_orderOf_eq_one (halfTick 2)
+    rw [h, pow_one] at hh
+    exact hne hh
+  omega
 
 theorem halfTick_reduce (m : ℕ) (hm : 2 ∣ m) :
     ((ZMod.castHom hm (ZMod 2)).mapMatrix :
@@ -113,7 +135,7 @@ theorem X2_return_iff (n k : ℕ) (hn : 0 < n) :
     exact ⟨l, by ring⟩
   · intro h
     obtain ⟨j,rfl⟩ := h
-    rw [← Nat.mul_assoc, pow_mul, pow_mul, halfTick_sq]
+    rw [pow_mul, pow_mul, halfTick_sq]
     have hret := (MPH_mod_return_iff (MPH_N n) n).mpr (dvd_refl _)
     rw [hret, one_pow]
 

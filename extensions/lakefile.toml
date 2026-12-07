@@ -1,4 +1,4 @@
-name = "tasa-extensions"
+name = "tasa_extensions"
 version = "0.1.0"
 defaultTargets = ["TASAAppendixX", "TASA62Extensions"]
 
