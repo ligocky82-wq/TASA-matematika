@@ -58,7 +58,13 @@ theorem X7_split_conservation (M p a : ℕ) (hp : p.Prime)
     simp [occupancy, removedBranch, Nat.coprime_mul_iff_left, hno,
       hiff, Nat.mul_div_cancel_left k hp.pos]
   · have hpa : Nat.Coprime p a := hp.coprime_iff_not_dvd.mpr hd
-    simp only [occupancy, removedBranch, Nat.coprime_mul_iff_left, hpa, and_true, if_neg hd, add_zero]
+    have he : Nat.Coprime (M*p) a ↔ Nat.Coprime M a := by
+      exact Nat.coprime_mul_iff_left.trans ⟨And.left,fun h => ⟨h,hpa⟩⟩
+    unfold occupancy removedBranch
+    rw [if_neg hd,add_zero]
+    by_cases hm : Nat.Coprime M a
+    · rw [if_pos hm,if_pos (he.mpr hm)]
+    · rw [if_neg hm,if_neg (fun h => hm (he.mp h))]
 
 theorem X7_split (M p a : ℕ) (hp : p.Prime) (hc : Nat.Coprime M p) :
     occupancy (M*p) a = occupancy M a - removedBranch M p a := by

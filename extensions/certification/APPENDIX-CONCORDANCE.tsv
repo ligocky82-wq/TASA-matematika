@@ -12,5 +12,7 @@ X.15	PrimeZoom	X15_collision;X15_no_fixed_period;X15_matrix_collision	candidate;
 X.10	PhaseResidual	X10_count;X10_residual_mod;X10_residual_inverse;X10_density_balance;X10_density_zoom	candidate; CI required
 X.11	PhaseResidual	X11_count_conservation;X11_count_zoom;X11_residual_zoom	candidate; CI required
 X.12	PhaseResidual	X12_survivor;X12_exact_count;X12_residual_count	candidate; horizon primorial construction and Mathlib prime-count bridge pending
-X.13-X.14;X.16	AnalyticTransfer	-	planned
+X.13	AnalyticTransfer	X13_inverse;X13_encode_injective;X13_numerator;X13_radius;X13_analytic_ball;X13_complex_coeff	candidate; rational analytic evaluation and uniqueness pending
+X.14	AnalyticTransfer	X14_formal_split;X14_zoom_injective	candidate; explicit inverse series and analytic identity pending
+X.16	AnalyticTransfer	X16_polynomial_nonzero;X16_zero_constant;X16_sample_collision	candidate; weighted periodic realization pending
 X	MainTheorem	-	planned

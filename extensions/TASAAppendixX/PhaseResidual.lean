@@ -148,7 +148,7 @@ theorem X11_residual_zoom (M p X : ℕ) (hp : p.Prime) (hc : Nat.Coprime M p) :
   rw [Nat.totient_mul hc,Nat.totient_prime hp]
   push_cast
   rw [ht]
-  linear_combination (M : ℤ)*(p : ℤ)*hs+(M.totient : ℤ)*hq
+  linear_combination (M : ℤ)*(p : ℤ)*hs-(M.totient : ℤ)*hq
 
 -- X.12: the prime count at a finite horizon.
 def primeCount : ℕ → ℕ
