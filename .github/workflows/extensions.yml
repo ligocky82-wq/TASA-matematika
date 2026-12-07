@@ -29,6 +29,11 @@ jobs:
           test "$(git -C .lake/packages/tasa rev-parse HEAD)" = "ff0ddc53bff7cebf2f52ab8b6836e6949e9a58b6"
           (cd .lake/packages/tasa && sha256sum -c SOURCE-SHA256.txt)
           git diff --exit-code -- lake-manifest.json lean-toolchain lakefile.toml
+      - name: Restore compiled frozen base
+        uses: actions/cache@v4
+        with:
+          path: extensions/.lake/packages/tasa/.lake/build
+          key: tasa-frozen-${{ runner.os }}-${{ runner.arch }}-ff0ddc53bff7cebf2f52ab8b6836e6949e9a58b6-v1
       - name: Check proofs
         working-directory: extensions
         run: |

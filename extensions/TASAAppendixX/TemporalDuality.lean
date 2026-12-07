@@ -51,7 +51,8 @@ private theorem trace_zero_of_rational_root (t : ℤ) (r : ℚ)
   have hm : f.Monic := by
     exact Polynomial.monic_X_pow_sub (Polynomial.degree_linear_lt)
   have he : Polynomial.aeval r f = 0 := by
-    simp [f] <;> linarith only [hr]
+    simp [f]
+    linarith only [hr]
   obtain ⟨z,hz,_⟩ := exists_integer_of_is_root_of_monic hm he
   rw [hz] at hr
   change (z : ℚ)^2 - (t : ℚ)*(z : ℚ) - 1 = 0 at hr
@@ -66,7 +67,7 @@ private theorem trace_zero_of_ratio (t u x : ℤ) (hx : x ≠ 0)
     exact_mod_cast h
   apply trace_zero_of_rational_root t ((u : ℚ)/(x : ℚ))
   field_simp [hxq]
-  nlinarith only [hq]
+  linear_combination (x : ℚ) * hq
 
 theorem X1_null_implies_trace_zero (a b c d : ℤ) (hdet : a*d-b*c = -1)
     (v : ℤ × ℤ) (hv : v ≠ (0,0)) (hq : form a b c d v = 0) :
