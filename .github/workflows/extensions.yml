@@ -1,0 +1,39 @@
+name: TASA extensions verification
+on:
+  push:
+    branches: [extensions-6.2]
+    paths: ['extensions/**', '.github/workflows/extensions.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify unchanged frozen base
+        run: |
+          sha256sum -c SOURCE-SHA256.txt
+          git diff --exit-code ff0ddc53bff7cebf2f52ab8b6836e6949e9a58b6 HEAD -- TASA TASA.lean lakefile.toml lake-manifest.json lean-toolchain SOURCE-SHA256.txt
+      - name: Install Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Restore dependencies
+        working-directory: extensions
+        run: |
+          lean --version
+          lake exe cache get
+          test "$(git -C .lake/packages/tasa rev-parse HEAD)" = "ff0ddc53bff7cebf2f52ab8b6836e6949e9a58b6"
+          (cd .lake/packages/tasa && sha256sum -c SOURCE-SHA256.txt)
+          git diff --exit-code -- lake-manifest.json lean-toolchain lakefile.toml
+      - name: Check proofs
+        working-directory: extensions
+        run: |
+          if grep -nRE '\b(sorry|admit|axiom)\b' TASAAppendixX TASAAppendixX.lean TASA62Extensions.lean --include='*.lean'; then exit 1; fi
+          lake build TASAAppendixX
+          lake build TASA62Extensions
+          lake env lean -DwarningAsError=true TASAAppendixX.lean
+          git diff --exit-code -- lake-manifest.json lean-toolchain lakefile.toml

@@ -1,0 +1,7 @@
+{
+  "repository": "ligocky82-wq/TASA-matematika",
+  "commit": "ff0ddc53bff7cebf2f52ab8b6836e6949e9a58b6",
+  "lean": "v4.19.0",
+  "mathlib": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "base_manifest": "SOURCE-SHA256.txt"
+}

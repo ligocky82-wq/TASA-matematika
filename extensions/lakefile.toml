@@ -1,0 +1,16 @@
+name = "tasa-extensions"
+version = "0.1.0"
+defaultTargets = ["TASAAppendixX", "TASA62Extensions"]
+
+[[require]]
+name = "tasa"
+git = "https://github.com/ligocky82-wq/TASA-matematika.git"
+rev = "ff0ddc53bff7cebf2f52ab8b6836e6949e9a58b6"
+
+[[lean_lib]]
+name = "TASAAppendixX"
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "TASA62Extensions"
+leanOptions = { warningAsError = true }

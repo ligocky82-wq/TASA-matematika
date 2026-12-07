@@ -1,0 +1,9 @@
+theorem	module	declarations	status
+X.1	TemporalDuality	X1_area_transport;X1_orientation;X1_trace_zero_has_null	partial submitted; nonzero trace implication pending
+X.2	TemporalDuality	X2_return_iff;X2_order	candidate; CI required
+X.3	TemporalDuality	X3_dvd_iff;X3_eq_iff;X3_gcd_iff	candidate; CI required
+X.4-X.6	GenerativeIso	-	planned
+X.7-X.9;X.15	PrimeZoom	-	planned
+X.10-X.12	PhaseResidual	-	planned
+X.13-X.14;X.16	AnalyticTransfer	-	planned
+X	MainTheorem	-	planned
