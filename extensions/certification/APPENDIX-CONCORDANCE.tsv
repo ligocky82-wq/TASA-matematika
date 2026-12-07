@@ -2,10 +2,13 @@ theorem	module	declarations	status
 X.1	TemporalDuality	X1_area_transport;X1_orientation;X1_trace_zero_has_null;X1_null_implies_trace_zero;X1_classification	certified at 75fdd0e; CI 47935536438
 X.2	TemporalDuality	X2_return_iff;X2_order	certified at 75fdd0e; CI 47935536438
 X.3	TemporalDuality	X3_dvd_iff;X3_eq_iff;X3_gcd_iff	certified at 75fdd0e; CI 47935536438
-X.4	GenerativeIso	cyclicIso;Psi;Theta;X4_tick;X4_even_embedding	candidate; half-tick time law follows generic hom
-X.5	GenerativeIso	rho;X5_surjective;X5_comp;X5_identity;X5_naturality;X5_fiberAddress;X5_phase_bridge;X5_phase_readout	candidate; half-tick naturality and explicit orbit cardinal bridge pending
-X.6	GenerativeIso	X6_address_CRT;G_address_eq;X6_reconstruct	candidate; full-tick unique reconstruction submitted; half-tick fiber product and explicit MulEquiv pending
-X.7-X.9;X.15	PrimeZoom	-	planned
+X.4	GenerativeIso	cyclicIso;Psi;Theta;X4_tick;X4_even_embedding	compiled at 0b2adc9; CI 47938826165; half-tick time law follows generic hom
+X.5	GenerativeIso	rho;X5_surjective;X5_comp;X5_identity;X5_naturality;X5_fiberAddress;X5_phase_bridge;X5_phase_readout	compiled at 0b2adc9; CI 47938826165; half-tick naturality and explicit orbit cardinal bridge pending
+X.6	GenerativeIso	X6_address_CRT;G_address_eq;X6_reconstruct	compiled at 0b2adc9; CI 47938826165; full-tick unique reconstruction submitted; half-tick fiber product and explicit MulEquiv pending
+X.7	PrimeZoom	pell_survives_iff;X7_retained_count;X7_count_zoom;X7_pell_split;X7_unique_removed_lift	candidate; orbit fiber transport pending
+X.8	PrimeZoom	X8_prime_return	candidate; explicit subgroup formulation pending
+X.9	PrimeZoom	nextAddress;X9_next_prime;X9_no_skip;zoomLevel;X9_zoom_increasing	candidate; full enumeration and least-factor memory pending
+X.15	PrimeZoom	X15_collision;X15_no_fixed_period;X15_matrix_collision	candidate; CI required
 X.10-X.12	PhaseResidual	-	planned
 X.13-X.14;X.16	AnalyticTransfer	-	planned
 X	MainTheorem	-	planned
