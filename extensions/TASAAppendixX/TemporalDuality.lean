@@ -1,4 +1,6 @@
 import TASA.ClosureAudit
+import Mathlib.RingTheory.Polynomial.RationalRoot
+import Mathlib.Algebra.Polynomial.Degree.SmallDegree
 
 namespace TASAAppendixX
 open TASA
@@ -40,6 +42,55 @@ theorem X1_trace_zero_has_null (a b c d : ℤ)
     · unfold form area act
       dsimp
       linear_combination c*hdet + c*htr
+
+-- X.1: rational roots of the monic characteristic polynomial are integral.
+private theorem trace_zero_of_rational_root (t : ℤ) (r : ℚ)
+    (hr : r^2 - (t : ℚ)*r - 1 = 0) : t = 0 := by
+  let f : Polynomial ℤ :=
+    Polynomial.X^2 - (Polynomial.C t * Polynomial.X + Polynomial.C 1)
+  have hm : f.Monic := by
+    exact Polynomial.monic_X_pow_sub (Polynomial.degree_linear_lt)
+  have he : Polynomial.aeval r f = 0 := by
+    simp [f] <;> linarith only [hr]
+  obtain ⟨z,hz,_⟩ := exists_integer_of_is_root_of_monic hm he
+  rw [hz] at hr
+  change (z : ℚ)^2 - (t : ℚ)*(z : ℚ) - 1 = 0 at hr
+  have hi : z^2-t*z-1=0 := by exact_mod_cast hr
+  have hp : z*(z-t)=1 := by nlinarith only [hi]
+  rcases (Int.mul_eq_one_iff_eq_one_or_neg_one.mp hp) with h | h <;> omega
+
+private theorem trace_zero_of_ratio (t u x : ℤ) (hx : x ≠ 0)
+    (h : u^2-t*u*x-x^2=0) : t = 0 := by
+  have hxq : (x : ℚ) ≠ 0 := by exact_mod_cast hx
+  have hq : (u : ℚ)^2-(t : ℚ)*(u : ℚ)*(x : ℚ)-(x : ℚ)^2=0 := by
+    exact_mod_cast h
+  apply trace_zero_of_rational_root t ((u : ℚ)/(x : ℚ))
+  field_simp [hxq]
+  nlinarith only [hq]
+
+theorem X1_null_implies_trace_zero (a b c d : ℤ) (hdet : a*d-b*c = -1)
+    (v : ℤ × ℤ) (hv : v ≠ (0,0)) (hq : form a b c d v = 0) :
+    a+d=0 := by
+  rcases v with ⟨x,y⟩
+  change x*(c*x+d*y)-y*(a*x+b*y)=0 at hq
+  by_cases hx : x=0
+  · have hy : y≠0 := by
+      intro hy
+      exact hv (by simp [hx,hy])
+    apply trace_zero_of_ratio (a+d) (c*x+d*y) y hy
+    linear_combination c*hq - y^2*hdet
+  · apply trace_zero_of_ratio (a+d) (a*x+b*y) x hx
+    linear_combination -b*hq - x^2*hdet
+
+theorem X1_classification (a b c d : ℤ) (hdet : a*d-b*c = -1) :
+    (∀ v : ℤ × ℤ, form a b c d v = 0 → v=(0,0)) ↔ a+d≠0 := by
+  constructor
+  · intro h ht
+    obtain ⟨v,hv,hq⟩ := X1_trace_zero_has_null a b c d hdet ht
+    exact hv (h v hq)
+  · intro ht v hq
+    by_contra hv
+    exact ht (X1_null_implies_trace_zero a b c d hdet v hv hq)
 
 -- X.3: reflect divisibility using the exact order already proved in TASA.
 theorem X3_dvd_iff (a b : ℕ) (ha : 0 < a) :
@@ -111,7 +162,15 @@ theorem halfTick_reduce (m : ℕ) (hm : 2 ∣ m) :
       Matrix (Fin 2) (Fin 2) (ZMod m) →+* Matrix (Fin 2) (Fin 2) (ZMod 2))
       (halfTick m) = halfTick 2 := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [halfTick, RingHom.mapMatrix_apply]
+  fin_cases i <;> fin_cases j
+  · change (ZMod.castHom hm (ZMod 2)) 1 = 1
+    exact map_one _
+  · change (ZMod.castHom hm (ZMod 2)) 2 = 2
+    exact map_natCast _ 2
+  · change (ZMod.castHom hm (ZMod 2)) 1 = 1
+    exact map_one _
+  · change (ZMod.castHom hm (ZMod 2)) 1 = 1
+    exact map_one _
 
 theorem X2_return_iff (n k : ℕ) (hn : 0 < n) :
     halfTick (MPH_N n) ^ k = 1 ↔ 2*n ∣ k := by
@@ -146,5 +205,11 @@ theorem X2_order (n : ℕ) (hn : 0 < n) :
   apply Nat.dvd_antisymm
   · exact orderOf_dvd_of_pow_eq_one ((X2_return_iff n (2*n) hn).mpr (dvd_refl _))
   · exact (X2_return_iff n _ hn).mp (pow_orderOf_eq_one _)
+
+#print axioms X1_orientation
+#print axioms X1_classification
+#print axioms X2_order
+#print axioms X3_dvd_iff
+#print axioms X3_gcd_iff
 
 end TASAAppendixX
