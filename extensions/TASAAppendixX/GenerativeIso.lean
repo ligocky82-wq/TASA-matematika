@@ -125,7 +125,13 @@ def reducePowers {A B : Type*} [Monoid A] [Monoid B] (f : A →* B)
     (x : A) (y : B) (h : f x = y) : Submonoid.powers x →* Submonoid.powers y where
   toFun u := ⟨f u.val, by
     obtain ⟨k,hk⟩ := u.property
-    exact ⟨k, by rw [← h, ← map_pow, hk]⟩⟩
+    refine ⟨k, ?_⟩
+    change y^k = f u.val
+    change x^k = u.val at hk
+    calc
+      y^k = (f x)^k := by rw [h]
+      _ = f (x^k) := (map_pow f x k).symm
+      _ = f u.val := congrArg f hk⟩
   map_one' := Subtype.ext (map_one f)
   map_mul' u v := Subtype.ext (map_mul f u.val v.val)
 
@@ -192,8 +198,10 @@ noncomputable def X5_fiberAddress (n d : ℕ) (hd : d ∣ n)
     apply Subtype.ext
     apply Fin.ext
     change r.val+d*(k.val.val/d)=k.val.val
-    rw [← k.property]
-    exact Nat.mod_add_div _ _
+    calc
+      r.val+d*(k.val.val/d) = k.val.val % d + d*(k.val.val/d) :=
+        congrArg (fun t : ℕ => t+d*(k.val.val/d)) k.property.symm
+      _ = k.val.val := Nat.mod_add_div _ _
 
 -- The geometric K20 quotient is a reduction of the same closing orbit.
 theorem X5_phase_bridge (k : ZMod 6) :
@@ -213,18 +221,26 @@ theorem X6_address_CRT (a b : ℕ) (ha : 0<a) (hb : 0<b)
     ∃! k : Fin (Nat.lcm a b), k.val % a = r.val ∧ k.val % b = s.val := by
   let k := Nat.chineseRemainder' h
   have hk := k.property
+  have hka : k.val % a = r.val := by
+    have hh : k.val % a = r.val % a := hk.1
+    exact hh.trans (Nat.mod_eq_of_lt r.isLt)
+  have hkb : k.val % b = s.val := by
+    have hh : k.val % b = s.val % b := hk.2
+    exact hh.trans (Nat.mod_eq_of_lt s.isLt)
   refine ⟨⟨k.val,Nat.chineseRemainder'_lt_lcm h ha.ne' hb.ne'⟩,?_,?_⟩
   · constructor
     · change k.val%a=r.val
-      exact hk.1.trans (Nat.mod_eq_of_lt r.isLt)
+      exact hka
     · change k.val%b=s.val
-      exact hk.2.trans (Nat.mod_eq_of_lt s.isLt)
+      exact hkb
   · intro j hj
     apply Fin.ext
-    have hja : j.val ≡ k.val [MOD a] := hj.1.trans
-      (hk.1.trans (Nat.mod_eq_of_lt r.isLt)).symm
-    have hjb : j.val ≡ k.val [MOD b] := hj.2.trans
-      (hk.2.trans (Nat.mod_eq_of_lt s.isLt)).symm
+    have hja : j.val ≡ k.val [MOD a] := by
+      change j.val % a = k.val % a
+      exact hj.1.trans hka.symm
+    have hjb : j.val ≡ k.val [MOD b] := by
+      change j.val % b = k.val % b
+      exact hj.2.trans hkb.symm
     have hl := Nat.mod_lcm hja hjb
     change j.val % Nat.lcm a b = k.val % Nat.lcm a b at hl
     rwa [Nat.mod_eq_of_lt j.isLt,
@@ -252,8 +268,11 @@ theorem X6_reconstruct (a b : ℕ) [NeZero a] [NeZero b]
   have hc := (G_address_eq (Nat.gcd a b) i j).mp h
   let k := Nat.chineseRemainder' hc
   refine ⟨powerAt (MPH_modP (MPH_N (Nat.lcm a b))) k.val,?_,?_⟩
-  · rw [rho_nat,rho_nat]
-    exact ⟨(G_address_eq a _ _).mpr k.property.1,(G_address_eq b _ _).mpr k.property.2⟩
+  · constructor
+    · exact (rho_nat (Nat.lcm a b) a (Nat.dvd_lcm_left a b) k.val).trans
+        ((G_address_eq a _ _).mpr k.property.1)
+    · exact (rho_nat (Nat.lcm a b) b (Nat.dvd_lcm_right a b) k.val).trans
+        ((G_address_eq b _ _).mpr k.property.2)
   · intro w hw
     obtain ⟨l,rfl⟩ := powerAt_surjective (MPH_modP (MPH_N (Nat.lcm a b))) w
     rw [rho_nat,rho_nat] at hw
