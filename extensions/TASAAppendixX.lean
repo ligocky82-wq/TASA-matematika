@@ -1,5 +1,6 @@
 import TASAAppendixX.TemporalDuality
 import TASAAppendixX.GenerativeIso
+import TASAAppendixX.GenerativeComposition
 import TASAAppendixX.PrimeZoom
 import TASAAppendixX.PhaseResidual
 import TASAAppendixX.AnalyticTransfer

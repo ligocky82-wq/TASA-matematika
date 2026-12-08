@@ -256,7 +256,7 @@ theorem X14_recoverCoeff (p : ℕ) (hp : 1<p) (F : PowerSeries ℤ)
   | succ fuel ih =>
     by_cases hz : n=0
     · subst n
-      simp only [recoverCoeff,if_pos rfl,hF]
+      simp [recoverCoeff,hF]
     · have hsub : decodeWord (F-dilate p F) n =
           decodeWord F n-decodeWord (dilate p F) n :=
         map_sub (PowerSeries.coeff ℤ n) _ _
