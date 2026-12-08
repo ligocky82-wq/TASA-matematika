@@ -1,6 +1,6 @@
 # Appendix X — scope audit against the final LaTeX source
 
-Certified reference: 7c02022fcda71e4be07dcdfc9f677a708e4b7446, CI 48103047280 (all fourteen modules compiled).
+Certified reference: fee764c16dc9b14e9404be4c7e96391bf87320da, CI 48117778689 (all fifteen modules compiled).
 The table APPENDIX-CONCORDANCE.tsv records declaration-level status; compilation alone is not a claim of literal coverage of every textual identity.
 
 Source: TASA_6.2_Priloha_X_FINAL_LaTeX.zip, chapters/X02.tex–X12.tex (final 2026-12-07).
@@ -14,9 +14,9 @@ Named theorem audit:
 - X.9: next prime, increasing enumeration and least-factor memory verified. Pointwise history partition passed at 2806cbb; modular-search identity and reduced-entry admission passed at 5f88bd2 (CI 48107845701).
 - X.10: count, periodic residual and inverse/density verified; ResidualClosure fully compiled at f7b2483.
 - X.11: count/residual recurrence and finite count history verified; local interval and rational phase-error recurrence passed at 0da0636.
-- X.12: primorial construction and standard prime-count bridge verified; LCM horizon and count passed at 5f88bd2 (CI 48107845701); generated horizon and aggregate recursion repaired by explicit inequality and all three known-prime count identities; await green CI.
-- X.13: raster and weighted rational evaluation verified; general weighted formal numerator and analytic germ recovery verified at 6bfd38e. Minimal period, explicit shift and full polynomial/word bijection packaging remain to audit.
-- X.14: formal and analytic split, finite and limiting inverse verified. Finite formal and analytic history, first exponent, coefficient stabilization and formal count/residual generating identities passed at 0da0636. Uniform geometric bound and analytic history limit passed at f7b2483. Polynomial zoom fully compiled at b20b7fe; CI 48069060634. Prime prefix remains.
+- X.12: primorial construction and standard prime-count bridge verified; LCM horizon, generated horizon and both aggregate cases fully compiled at fee764c (CI 48117778689).
+- X.13: raster and weighted rational evaluation verified; general weighted formal numerator and analytic germ recovery verified at 6bfd38e. Minimal period (CRT), explicit shift and both block roundtrips submitted in WordClosure.
+- X.14: formal and analytic split, finite and limiting inverse verified. Finite formal and analytic history, first exponent, coefficient stabilization and formal count/residual generating identities passed at 0da0636. Uniform geometric bound and analytic history limit passed at f7b2483. Polynomial zoom fully compiled at b20b7fe; CI 48069060634. Exact prime prefix polynomial submitted in WordClosure.
 - X.15: finite-period and matrix collision verified.
 - X.16: existential weighted collision verified. The text requires a prescribed period m >= number of samples + 1 and weighted analytic injectivity; both stronger statements verified at 6bfd38e.
 - X: two integrated theorems verified; complete conjunction with all named blocks and frozen genesis/phase inputs remains.
