@@ -3,16 +3,16 @@ X.1	TemporalDuality	X1_area_transport;X1_orientation;X1_trace_zero_has_null;X1_n
 X.2	TemporalDuality	X2_return_iff;X2_order	certified baseline 0304273; CI 48024185021
 X.3	TemporalDuality	X3_dvd_iff;X3_eq_iff;X3_gcd_iff	certified baseline 0304273; CI 48024185021
 X.4	GenerativeIso	cyclicIso;Psi;Theta;X4_tick;X4_even_embedding	certified baseline 0304273; CI 48024185021
-X.5	GenerativeIso	rho;X5_surjective;X5_comp;X5_identity;X5_naturality;X5_fiberAddress;X5_phase_bridge;X5_phase_readout;X5_half_naturality;X5_full_card;X5_half_card;X5_orbit_card	certified baseline 0304273; CI 48024185021; orbit cardinal declarations repaired after CI 48028024365
+X.5	GenerativeIso	rho;X5_surjective;X5_comp;X5_identity;X5_naturality;X5_fiberAddress;X5_phase_bridge;X5_phase_readout;X5_half_naturality;X5_full_card;X5_half_card;X5_orbit_card	certified baseline 0304273; CI 48024185021; orbit cardinal declarations passed at 8d89b17; CI 48035241078
 X.6	GenerativeIso	X6_address_CRT;G_address_eq;X6_reconstruct;X6_fullIso;X6_halfIso	certified baseline 0304273; CI 48024185021
-X.7	PrimeZoom	pell_survives_iff;X7_retained_count;X7_count_zoom;X7_pell_split;X7_unique_removed_lift;X7_zoom_fiber_card;X7_order_address;X7_pell_primitive;X7_unique_nonprimitive_address;primitiveAddressEquiv	certified baseline 0304273; CI 48024185021; fiber cardinal repair and primitive orbit equivalence submitted
-X.8	PrimeZoom	X8_prime_return;X8_prime_subgroups	certified baseline 0304273; CI 48024185021; explicit subgroup formulation submitted
+X.7	PrimeZoom	pell_survives_iff;X7_retained_count;X7_count_zoom;X7_pell_split;X7_unique_removed_lift;X7_zoom_fiber_card;X7_order_address;X7_pell_primitive;X7_unique_nonprimitive_address;primitiveAddressEquiv	certified baseline 0304273; CI 48024185021; fiber cardinal and primitive orbit equivalence passed at 8d89b17; unique nonprimitive lift repaired
+X.8	PrimeZoom	X8_prime_return;X8_prime_subgroups	certified baseline 0304273; CI 48024185021; subgroup formulation repaired after CI 48035241078
 X.9	PrimeZoom	nextAddress;X9_next_prime;X9_no_skip;zoomLevel;X9_zoom_increasing;X9_all_primes;X9_first_removed_branch	certified baseline 0304273; CI 48024185021
 X.15	PrimeZoom	X15_collision;X15_no_fixed_period;X15_matrix_collision	certified baseline 0304273; CI 48024185021
 X.10	PhaseResidual	X10_count;X10_residual_mod;X10_residual_inverse;X10_density_balance;X10_density_zoom	certified baseline 0304273; CI 48024185021
 X.11	PhaseResidual	X11_count_conservation;X11_count_zoom;X11_residual_zoom	certified baseline 0304273; CI 48024185021
-X.12	PhaseResidual	X12_survivor;X12_exact_count;X12_residual_count;X12_horizonProduct;X12_primeCount_mathlib;X12_primorial_count	certified baseline 0304273; CI 48024185021; primorial horizon passed; Mathlib bridge repaired after CI 48028024365
-X.13	AnalyticTransfer	X13_inverse;X13_encode_injective;X13_numerator;X13_radius;X13_analytic_ball;X13_complex_coeff;X13_analytic_faithful;X13_analytic_inverse	certified baseline 0304273; CI 48024185021; rational analytic evaluation pending
+X.12	PhaseResidual	X12_survivor;X12_exact_count;X12_residual_count;X12_horizonProduct;X12_primeCount_mathlib;X12_primorial_count	certified baseline 0304273; CI 48024185021; primorial horizon and Mathlib bridge passed at 8d89b17; CI 48035241078
+X.13	AnalyticTransfer	X13_inverse;X13_encode_injective;X13_numerator;X13_radius;X13_analytic_ball;X13_complex_coeff;X13_analytic_faithful;X13_analytic_inverse;X13_weighted_rational;X13_raster_rational	certified baseline 0304273; CI 48024185021; rational evaluation submitted in PeriodicTransfer
 X.14	AnalyticTransfer	X14_formal_split;X14_zoom_injective;X14_hasSum_dilate;X14_analytic_split;X14_explicit_inverse;X14_raster_inverse;X14_analytic_inverse_partial;X14_analytic_inverse_limit	certified baseline 0304273; CI 48024185021
-X.16	AnalyticTransfer	X16_polynomial_nonzero;X16_zero_constant;X16_sample_collision	certified baseline 0304273; CI 48024185021; weighted periodic realization pending
+X.16	AnalyticTransfer	X16_polynomial_nonzero;X16_zero_constant;X16_sample_collision;X16_weighted_polynomial;X16_periodic_collision	certified baseline 0304273; CI 48024185021; weighted periodic realization submitted in PeriodicTransfer
 X	MainTheorem	X_main_transition;X_main_temporal	certified baseline 0304273; CI 48024185021; remaining appendix obligations open

@@ -6,3 +6,4 @@ import TASAAppendixX.PhaseResidual
 import TASAAppendixX.AnalyticTransfer
 import TASAAppendixX.MainTheorem
 import TASAAppendixX.PrimitiveOrbit
+import TASAAppendixX.PeriodicTransfer

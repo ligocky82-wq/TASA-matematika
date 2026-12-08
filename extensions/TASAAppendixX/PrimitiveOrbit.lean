@@ -48,7 +48,8 @@ theorem X7_unique_nonprimitive_address (M p : ℕ) [NeZero M] [NeZero (M*p)]
         _=Nat.gcd M r.val := by rw [hk,Nat.gcd_comm]
     have hco : Nat.Coprime M k.val := hg.trans hr
     rw [ne_eq,X7_primitive_iff,Nat.coprime_mul_iff_left]
-    simp only [hco,true_and,hp.coprime_iff_not_dvd,not_not]
+    rw [hp.coprime_iff_not_dvd]
+    tauto
   obtain ⟨k,hk,huniq⟩ := X7_unique_removed_lift M p (NeZero.pos M) hp hc r
   exact ⟨k,⟨hk.1,(he k hk.1).mpr hk.2⟩,
     fun j hj => huniq j ⟨hj.1,(he j hj.1).mp hj.2⟩⟩
@@ -78,10 +79,12 @@ noncomputable def primitiveAddressEquiv (n : ℕ) [NeZero n] :
 noncomputable abbrev orbitGroup (n : ℕ) [NeZero n] : Group (G n) :=
   (finiteOrbit n).groupPowers
 
-theorem X8_prime_subgroups (n : ℕ) [NeZero n] (hn : 2≤n) :
-    letI : Group (G n) := orbitGroup n
+section SubgroupCriterion
+variable (n : ℕ) [NeZero n]
+noncomputable local instance : Group (G n) := orbitGroup n
+
+theorem X8_prime_subgroups (hn : 2≤n) :
     n.Prime ↔ ∀ S : Subgroup (G n), S=⊥ ∨ S=⊤ := by
-  letI : Group (G n) := orbitGroup n
   have hcard : Nat.card (G n)=n :=
     (Nat.card_congr (powerFinEquiv _ n
       (MPH_exact_order n (NeZero.pos n))).symm).trans
@@ -111,6 +114,8 @@ theorem X8_prime_subgroups (n : ℕ) [NeZero n] (hn : 2≤n) :
         orderOf_eq_card_of_forall_mem_zpowers (fun u => by rw [ht]; exact Subgroup.mem_top u)
       rw [hg,hcard] at htop
       exact htop
+
+end SubgroupCriterion
 
 #print axioms X7_order_address
 #print axioms X7_pell_primitive
