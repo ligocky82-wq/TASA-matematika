@@ -76,7 +76,7 @@ theorem X10_residual_mod (M X : ℕ) : residual M X=residual M (X%M) := by
   rw [X10_count M X]
   have h : (X : ℤ)=(M : ℤ)*((X/M : ℕ) : ℤ)+((X%M : ℕ) : ℤ) := by
     exact_mod_cast (Nat.div_add_mod X M).symm
-  push_cast
+  push_cast only [Nat.cast_add, Nat.cast_mul]
   linear_combination -(M.totient : ℤ)*h
 
 theorem X10_density_balance (M X : ℕ) (hM : 0<M) :
@@ -85,7 +85,6 @@ theorem X10_density_balance (M X : ℕ) (hM : 0<M) :
   unfold density phaseError residual
   push_cast
   field_simp [hm]
-  <;> ring
 
 theorem X10_residual_step (M X : ℕ) :
     residual M (X+1)-residual M X+(M.totient : ℤ) =
@@ -110,7 +109,6 @@ theorem X10_density_zoom (M p : ℕ) (hM : 0<M) (hp : p.Prime)
   rw [Nat.totient_mul hc,Nat.totient_prime hp]
   push_cast [hp.one_lt.le]
   field_simp
-  <;> ring
 
 -- X.11: exact sum of the removed branch.
 theorem X11_count_conservation (M p X : ℕ) (hp : p.Prime)
@@ -146,7 +144,7 @@ theorem X11_residual_zoom (M p X : ℕ) (hp : p.Prime) (hc : Nat.Coprime M p) :
     rw [Nat.cast_sub hp.one_lt.le, Nat.cast_one]
   unfold residual
   rw [Nat.totient_mul hc,Nat.totient_prime hp]
-  push_cast
+  push_cast only [Nat.cast_mul]
   rw [ht]
   linear_combination (M : ℤ)*(p : ℤ)*hs-(M.totient : ℤ)*hq
 
