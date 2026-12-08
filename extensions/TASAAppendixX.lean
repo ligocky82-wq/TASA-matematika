@@ -11,3 +11,4 @@ import TASAAppendixX.AlgebraicClosure
 import TASAAppendixX.ResidualClosure
 import TASAAppendixX.AnalyticHistory
 import TASAAppendixX.AnalyticLimit
+import TASAAppendixX.DirichletTransfer

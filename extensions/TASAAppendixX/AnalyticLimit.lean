@@ -34,13 +34,13 @@ theorem dilate_shift (p M : ℕ) (hp : 0 < p) (F : PowerSeries ℤ) :
       exact ⟨fun h => Nat.le_of_mul_le_mul_left h hp,fun h => Nat.mul_le_mul_left p h⟩
     rw [if_pos (dvd_mul_right p k),Nat.mul_div_cancel_left k hp]
     change PowerSeries.coeff ℤ k (F*PowerSeries.X^M)=_
-    rw [PowerSeries.coeff_mul_X_pow',hh]
+    rw [PowerSeries.coeff_mul_X_pow']
     by_cases hk : M≤k
-    · rw [if_pos hk,if_pos hk]
+    · rw [if_pos hk,if_pos (hh.mpr hk)]
       have he : p*k-M*p=p*(k-M) := by rw [Nat.mul_comm M p,Nat.mul_sub]
       rw [he,dilate_coeff,if_pos (dvd_mul_right p (k-M)),Nat.mul_div_cancel_left _ hp]
       rfl
-    · rw [if_neg hk,if_neg hk]
+    · rw [if_neg hk,if_neg (fun h => hk (hh.mp h))]
   · rw [if_neg hd]
     by_cases h : M*p≤n
     · have hnot : ¬p∣n-M*p := fun hdiv => hd ((Nat.dvd_sub_iff_left h (dvd_mul_left p M)).mp hdiv)
@@ -81,6 +81,8 @@ theorem X14_polynomial_zoom (M p : ℕ) (hM : 0 < M) (hp : p.Prime)
     rwa [mul_sub,mul_one]
   have hg := zoomPolynomial_factor M p
   apply Polynomial.coe_injective (R := ℤ)
+  change (numerator (M*p) : PowerSeries ℤ) =
+    ((numerator M*zoomPolynomial M p-Polynomial.expand ℤ p (numerator M) : Polynomial ℤ) : PowerSeries ℤ)
   rw [Polynomial.coe_sub,Polynomial.coe_mul,← hb,← ha,← hd',
     X14_formal_split M p hp hc]
   calc
@@ -95,7 +97,7 @@ theorem positiveWord_binary (M n : ℕ) :
   unfold positiveWord occupancy
   split_ifs <;> simp
 
-theorem X14_limit_bound (J : ℕ) (hJ : 1 ≤ J) (z : ℂ) (r : ℝ)
+theorem X14_limit_bound (J : ℕ) (_hJ : 1 ≤ J) (z : ℂ) (r : ℝ)
     (hr : 0 ≤ r) (hr1 : r < 1) (hz : ‖z‖ ≤ r) :
     ‖analyticRaster (zoomLevel J).val z-z‖ ≤ r^J*(1-r)⁻¹ := by
   have hz1 : ‖z‖ < 1 := hz.trans_lt hr1
