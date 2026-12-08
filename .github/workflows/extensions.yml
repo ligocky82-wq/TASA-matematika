@@ -37,9 +37,11 @@ jobs:
       - name: Check proofs
         working-directory: extensions
         run: |
-          if grep -nRE '\b(sorry|admit|axiom)\b' TASAAppendixX TASAAppendixX.lean TASA62Extensions.lean --include='*.lean'; then exit 1; fi
+          if grep -nRE '\b(sorry|admit|axiom)\b' TASAAppendixX TASAAppendixX.lean TASA62Extensions TASA62Extensions.lean --include='*.lean'; then exit 1; fi
           lake build TASAAppendixX
           lake build TASA62Extensions
+          lake env lean -DwarningAsError=true TASA62Extensions.lean | tee /tmp/tasa-book.log
+          if grep -F 'sorryAx' /tmp/tasa-book.log; then exit 1; fi
           lake env lean -DwarningAsError=true TASAAppendixX.lean
           lake env lean -DwarningAsError=true TASAAppendixX/ConcordanceAudit.lean | tee /tmp/tasa-concordance.log
           if grep -F 'sorryAx' /tmp/tasa-concordance.log; then exit 1; fi

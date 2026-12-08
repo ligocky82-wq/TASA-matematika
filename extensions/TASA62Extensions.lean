@@ -1,2 +1,7 @@
-/- Reserved root for the mathematical additions of book 6.2. No new claims in this root yet. -/
-import TASA
+import TASA62Extensions.WitnessExtensions
+
+#print axioms TASA62Extensions.W0_rank
+#print axioms TASA62Extensions.W0_delayed_return
+#print axioms TASA62Extensions.W0_exact_return
+#print axioms TASA62Extensions.W1_joint_exists_unique
+#print axioms TASA62Extensions.W1_rule_section

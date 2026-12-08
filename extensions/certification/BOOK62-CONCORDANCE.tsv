@@ -1,5 +1,7 @@
 module	content	status
-WitnessExtensions	Generalizations of W0-W16	inventory pending
+WitnessExtensions	W0: kernel classification and parity basis reuse frozen W0_dimension_gcd, W0_odd_equiv, W0_even_equiv; new rank and delayed return: W0_rank;cycleShift_iterate;W0_delayed_return;W0_exact_return	submitted; CI pending; factor 12 to 3, common period, spectral gcd remain to audit
+WitnessExtensions	W1: frozen W1_kernel_dvd, W1_joint_kernel, W1_joint_insert_degree, W1_no_descent; new W1_joint_unique;W1_joint_exists_unique;W1_rule_section	submitted; CI pending; linearity of rule section, jet algebra CRT, explicit differentiation matrix remain
+WitnessExtensions	W2-W16	inventory pending
 CompositionExtensions	K1-K30 new generalizations	inventory pending
 MetaMemory	Minimal memory and Hankel rank	planned
 MetaInheritance	Inheritance and independence of F1-F5	planned
