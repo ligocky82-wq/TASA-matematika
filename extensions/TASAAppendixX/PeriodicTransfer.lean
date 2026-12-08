@@ -200,6 +200,137 @@ theorem X16_periodic_collision (xs : List (ℤ × ℤ))
     X16_complex_collision xs v.1 v.2 (hd v hv) (by cases v; exact hv)
   rw [he,zero_div]
 
+-- X.13 in its full weighted form: coefficient recovery for analytic germs.
+noncomputable def weightedComplexSeries (m : ℕ) (w : ℕ → ℤ) :
+    FormalMultilinearSeries ℂ ℂ ℂ :=
+  FormalMultilinearSeries.ofScalars ℂ (fun n => (weightedWord m w n : ℂ))
+
+theorem weighted_radius (m : ℕ) (hm : 0 < m) (w : ℕ → ℤ) :
+    (1 : ENNReal) ≤ (weightedComplexSeries m w).radius := by
+  let C : ℝ := ∑ r ∈ Finset.range m, ‖(w (r+1) : ℂ)‖
+  have hC : 0 ≤ C := Finset.sum_nonneg (fun _ _ => norm_nonneg _)
+  have hb : ∀ n : ℕ, ‖weightedComplexSeries m w n‖ * ((1 : NNReal) : ℝ)^n ≤ C := by
+    intro n
+    rw [weightedComplexSeries,FormalMultilinearSeries.ofScalars_norm]
+    simp only [NNReal.coe_one,one_pow,mul_one]
+    by_cases hn : n=0
+    · simp [weightedWord,hn,hC]
+    · rw [weightedWord,if_neg hn]
+      exact Finset.single_le_sum (f := fun r => ‖(w (r+1) : ℂ)‖)
+        (fun _ _ => norm_nonneg _) (Finset.mem_range.mpr (Nat.mod_lt (n-1) hm))
+  simpa using (weightedComplexSeries m w).le_radius_of_bound C hb
+
+theorem X13_weighted_ball (m : ℕ) (hm : 0 < m) (w : ℕ → ℤ) :
+    HasFPowerSeriesOnBall (weightedAnalytic m w) (weightedComplexSeries m w) 0 1 := by
+  refine ⟨weighted_radius m hm w,by norm_num,?_⟩
+  intro y hy
+  rw [zero_add]
+  have hs := X13_weighted_hasSum m hm w y ((unitDisk_iff y).mp hy)
+  have hv : weightedAnalytic m w y =
+      (∑ r ∈ Finset.range m, (w (r+1) : ℂ)*y^(r+1))/(1-y^m) := hs.tsum_eq
+  rw [hv]
+  simpa only [weightedComplexSeries,FormalMultilinearSeries.ofScalars_apply_eq,
+    smul_eq_mul] using hs
+
+theorem X13_weighted_faithful (m : ℕ) (hm : 0 < m) (u v : ℕ → ℤ)
+    (h : ∀ᶠ z in nhds (0 : ℂ), weightedAnalytic m u z = weightedAnalytic m v z) :
+    weightedWord m u = weightedWord m v := by
+  have he := (X13_weighted_ball m hm u).hasFPowerSeriesAt.eq_formalMultilinearSeries_of_eventually
+    (X13_weighted_ball m hm v).hasFPowerSeriesAt h
+  funext n
+  have hc := congrArg (fun p : FormalMultilinearSeries ℂ ℂ ℂ => p.coeff n) he
+  change (weightedComplexSeries m u).coeff n = (weightedComplexSeries m v).coeff n at hc
+  simp only [weightedComplexSeries,FormalMultilinearSeries.coeff_ofScalars] at hc
+  exact_mod_cast hc
+
+-- Every periodic block has its exact polynomial numerator in the formal ring.
+noncomputable def weightedNumerator (m : ℕ) (w : ℕ → ℤ) : Polynomial ℤ :=
+  PowerSeries.trunc (m+1) (encodeWord (weightedWord m w))
+
+theorem X13_weighted_formal (m : ℕ) (_hm : 0 < m) (w : ℕ → ℤ) :
+    encodeWord (weightedWord m w) * (1-(PowerSeries.X : PowerSeries ℤ)^m) =
+      (weightedNumerator m w : PowerSeries ℤ) := by
+  apply PowerSeries.ext
+  intro n
+  rw [mul_sub,mul_one,map_sub,PowerSeries.coeff_mul_X_pow',
+    Polynomial.coeff_coe,weightedNumerator,PowerSeries.coeff_trunc]
+  simp only [encodeWord,PowerSeries.coeff_mk]
+  by_cases hn : n < m
+  · simp [Nat.not_le_of_gt hn,show n < m+1 by omega]
+  · have hle : m ≤ n := by omega
+    by_cases he : n=m
+    · subst n
+      simp [weightedWord]
+    · have hgt : m < n := by omega
+      have hp := weightedWord_period m w (n-m) (by omega)
+      rw [show m+(n-m)=n by omega] at hp
+      simp only [if_pos hle,if_neg (show ¬n < m+1 by omega),hp,sub_self]
+
+theorem X13_polynomial_block_inverse (B : Polynomial ℤ) (m : ℕ)
+    (hdeg : B.natDegree ≤ m) (hzero : B.coeff 0=0) :
+    weightedNumerator m B.coeff = B := by
+  apply Polynomial.ext
+  intro n
+  rw [weightedNumerator,PowerSeries.coeff_trunc]
+  simp only [encodeWord,PowerSeries.coeff_mk]
+  by_cases hn : n=0
+  · subst n
+    simp [weightedWord,hzero]
+  · by_cases hnm : n ≤ m
+    · rw [if_pos (by omega : n < m+1),weightedWord_first m B.coeff n (Nat.pos_of_ne_zero hn) hnm]
+    · rw [if_neg (by omega : ¬n < m+1)]
+      exact (Polynomial.coeff_eq_zero_of_natDegree_lt (by omega : B.natDegree < n)).symm
+
+-- Exact degree bound ensures the collision exists for EVERY prescribed period.
+theorem sampleFactors_degree (xs : List (ℤ × ℤ)) :
+    (sampleFactors xs).natDegree ≤ xs.length := by
+  induction xs with
+  | nil => simp [sampleFactors]
+  | cons v xs ih =>
+    rcases v with ⟨c,d⟩
+    rw [sampleFactors]
+    have h1 : (Polynomial.C d*Polynomial.X : Polynomial ℤ).natDegree ≤ 1 := by
+      calc
+        _ ≤ (Polynomial.C d : Polynomial ℤ).natDegree +
+            (Polynomial.X : Polynomial ℤ).natDegree := Polynomial.natDegree_mul_le
+        _ = 1 := by simp
+    have h2 : (Polynomial.C d*Polynomial.X-Polynomial.C c : Polynomial ℤ).natDegree ≤ 1 :=
+      (Polynomial.natDegree_sub_le _ _).trans (max_le h1 (by simp))
+    have hh := Polynomial.natDegree_mul_le_of_le h2 ih
+    simpa [Nat.add_comm] using hh
+
+theorem collisionPolynomial_degree (xs : List (ℤ × ℤ)) :
+    (collisionPolynomial xs).natDegree ≤ xs.length+1 := by
+  unfold collisionPolynomial
+  have hh := Polynomial.natDegree_mul_le_of_le
+    (p := (Polynomial.X : Polynomial ℤ)) (by simp : (Polynomial.X : Polynomial ℤ).natDegree ≤ 1)
+    (sampleFactors_degree xs)
+  simpa [Nat.add_comm] using hh
+
+theorem X16_fixed_period_collision (xs : List (ℤ × ℤ)) (m : ℕ)
+    (hm : xs.length+1 ≤ m) (hd : ∀ v ∈ xs, v.2≠0)
+    (hz : ∀ v ∈ xs, ‖(v.1 : ℂ)/(v.2 : ℂ)‖ < 1) :
+    ∃ w : ℕ → ℤ, weightedWord m w ≠ (fun _ => 0) ∧
+      (∀ n : ℕ, 0 < n → weightedWord m w (m+n)=weightedWord m w n) ∧
+      (∀ v ∈ xs, weightedAnalytic m w ((v.1 : ℂ)/(v.2 : ℂ))=0) := by
+  let B := collisionPolynomial xs
+  have hpos : 0 < m := by omega
+  have hdeg : B.natDegree ≤ m := (collisionPolynomial_degree xs).trans hm
+  have hzero : B.coeff 0=0 := X16_zero_constant xs
+  have hB : B≠0 := X16_polynomial_nonzero xs hd
+  refine ⟨B.coeff,polynomial_word_nonzero B m hdeg hzero hB,
+    fun n hn => weightedWord_period m B.coeff n hn,?_⟩
+  intro v hv
+  rw [X16_weighted_polynomial B m hpos hdeg hzero _ (hz v hv)]
+  have he : B.eval₂ (Int.castRingHom ℂ) ((v.1 : ℂ)/(v.2 : ℂ))=0 :=
+    X16_complex_collision xs v.1 v.2 (hd v hv) (by cases v; exact hv)
+  rw [he,zero_div]
+
+#print axioms X13_weighted_ball
+#print axioms X13_weighted_faithful
+#print axioms X13_weighted_formal
+#print axioms X13_polynomial_block_inverse
+#print axioms X16_fixed_period_collision
 #print axioms X13_weighted_rational
 #print axioms X13_raster_rational
 #print axioms X16_weighted_polynomial
