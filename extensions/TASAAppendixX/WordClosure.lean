@@ -112,6 +112,7 @@ theorem period_prime_dvd (M d p : ℕ) (hM : 0<M) (hp : p.Prime)
     Nat.Prime.not_coprime_iff_dvd.mpr ⟨p,hp,hpM,hpd⟩
   have he := hper n hn
   simp [positiveWord,occupancy,hn.ne',show d+n≠0 by omega,hadmit,hnot] at he
+  simp [hadmit] at he
 
 theorem X13_period_iff (M d : ℕ) (hM : 0<M) :
     WordPeriod M d ↔ radicalModulus M ∣ d := by
@@ -161,8 +162,10 @@ theorem X13_shift_identity (F : PowerSeries ℤ) (hF : decodeWord F 0=0) :
     · subst n
       simp [shiftWord]
     · have hgt : 1<n := by omega
-      simp [if_pos (show 1≤n by omega),shiftWord,show n-1≠0 by omega,
-        show n-1+1=n by omega,PowerSeries.coeff_C]
+      have hc : PowerSeries.coeff ℤ (n-1) (PowerSeries.C ℤ (decodeWord F 1)) = 0 := by
+        rw [PowerSeries.coeff_C,if_neg (by omega)]
+      rw [if_pos (show 1≤n by omega),if_pos (show 1≤n by omega),hc,sub_zero,
+        shiftWord,if_neg (by omega),show n-1+1=n by omega]
 
 -- The finite numerator and positive periodic word determine each other.
 theorem X13_block_degree (m : ℕ) (w : ℕ → ℤ) :
@@ -174,7 +177,7 @@ theorem X13_block_zero (m : ℕ) (w : ℕ → ℤ) :
     (weightedNumerator m w).coeff 0=0 := by
   simp [weightedNumerator,PowerSeries.coeff_trunc,encodeWord,weightedWord]
 
-theorem X13_block_roundtrip (m : ℕ) (hm : 0<m) (w : ℕ → ℤ) :
+theorem X13_block_roundtrip (m : ℕ) (hm : 0 < m) (w : ℕ → ℤ) :
     weightedWord m (Polynomial.coeff (weightedNumerator m w)) = weightedWord m w := by
   funext n
   by_cases hn : n=0
