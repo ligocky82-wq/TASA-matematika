@@ -111,8 +111,16 @@ theorem period_prime_dvd (M d p : ℕ) (hM : 0<M) (hp : p.Prime)
   have hnot : ¬Nat.Coprime M (d+n) :=
     Nat.Prime.not_coprime_iff_dvd.mpr ⟨p,hp,hpM,hpd⟩
   have he := hper n hn
-  simp [positiveWord,occupancy,hn.ne',show d+n≠0 by omega,hadmit,hnot] at he
-  simp [hadmit] at he
+  have hleft : positiveWord M (d+n) = 0 := by
+    unfold positiveWord occupancy
+    rw [if_neg (by omega : d+n ≠ 0),if_neg hnot]
+    rfl
+  have hright : positiveWord M n = 1 := by
+    unfold positiveWord occupancy
+    rw [if_neg hn.ne',if_pos hadmit]
+    rfl
+  rw [hleft,hright] at he
+  exact zero_ne_one he
 
 theorem X13_period_iff (M d : ℕ) (hM : 0<M) :
     WordPeriod M d ↔ radicalModulus M ∣ d := by
@@ -183,7 +191,7 @@ theorem X13_block_roundtrip (m : ℕ) (hm : 0 < m) (w : ℕ → ℤ) :
   by_cases hn : n=0
   · simp [hn,weightedWord]
   · have hr : 0<(n-1)%m+1 := by omega
-    have hle : (n-1)%m+1≤m := by have := Nat.mod_lt (n-1) hm; omega
+    have hle : (n - 1) % m + 1 ≤ m := Nat.succ_le_of_lt (Nat.mod_lt _ hm)
     change (if n=0 then 0 else (weightedNumerator m w).coeff ((n-1)%m+1)) =
       (if n=0 then 0 else w ((n-1)%m+1))
     rw [if_neg hn,if_neg hn,weightedNumerator,PowerSeries.coeff_trunc,

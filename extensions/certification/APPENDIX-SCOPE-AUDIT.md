@@ -23,3 +23,5 @@ Named theorem audit:
 - X.10 section on Dirichlet series: Generated Dirichlet zoom, finite product, nonzero factors, extension agreement and zero equivalence certified at 7d6acaf. Arbitrary positive modulus, prime-support invariance, extension agreement and zero equivalence passed at 1915caa (CI 48100569315). Both holomorphic declarations fully certified at 7c02022 (CI 48103047280). No RH claim follows from the present certification.
 
 Do not change the frozen PDF, LaTeX archive or main branch. Close the mathematical gaps before marking the appendix text fully formalized.
+
+WordClosure follow-up: CI 48129031312 verified shift identity, shift read, degree bound and prime prefix without sorryAx; the two remaining proof sites are repaired using explicit zero/one readouts and a spaced natural-number inequality. No mathematical statement changed. Await green CI before integrated theorem.
