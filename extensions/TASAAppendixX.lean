@@ -7,3 +7,4 @@ import TASAAppendixX.AnalyticTransfer
 import TASAAppendixX.MainTheorem
 import TASAAppendixX.PrimitiveOrbit
 import TASAAppendixX.PeriodicTransfer
+import TASAAppendixX.AlgebraicClosure

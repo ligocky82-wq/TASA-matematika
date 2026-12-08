@@ -1,18 +1,18 @@
 theorem	module	declarations	status
-X.1	TemporalDuality	X1_area_transport;X1_orientation;X1_trace_zero_has_null;X1_null_implies_trace_zero;X1_classification	certified at 8474116; CI 48043739257
-X.2	TemporalDuality	X2_return_iff;X2_order	certified at 8474116; CI 48043739257
-X.3	TemporalDuality	X3_dvd_iff;X3_eq_iff;X3_gcd_iff	certified at 8474116; CI 48043739257
-X.4	GenerativeIso	cyclicIso;Psi;Theta;X4_tick;X4_even_embedding	certified at 8474116; CI 48043739257
-X.5	GenerativeIso	rho;X5_surjective;X5_comp;X5_identity;X5_naturality;X5_fiberAddress;X5_phase_bridge;X5_phase_readout;X5_half_naturality;X5_full_card;X5_half_card;X5_orbit_card	certified at 8474116; CI 48043739257
-X.6	GenerativeIso	X6_address_CRT;G_address_eq;X6_reconstruct;X6_fullIso;X6_halfIso	certified at 8474116; CI 48043739257
-X.7	PrimeZoom	pell_survives_iff;X7_retained_count;X7_count_zoom;X7_pell_split;X7_unique_removed_lift;X7_zoom_fiber_card;X7_order_address;X7_pell_primitive;X7_unique_nonprimitive_address;primitiveAddressEquiv	certified at 8474116; CI 48043739257
-X.8	PrimeZoom	X8_prime_return;X8_prime_subgroups	certified at 8474116; CI 48043739257
-X.9	PrimeZoom	nextAddress;X9_next_prime;X9_no_skip;zoomLevel;X9_zoom_increasing;X9_all_primes;X9_first_removed_branch	certified at 8474116; CI 48043739257
-X.15	PrimeZoom	X15_collision;X15_no_fixed_period;X15_matrix_collision	certified at 8474116; CI 48043739257
-X.10	PhaseResidual	X10_count;X10_residual_mod;X10_residual_inverse;X10_density_balance;X10_density_zoom	certified at 8474116; CI 48043739257
-X.11	PhaseResidual	X11_count_conservation;X11_count_zoom;X11_residual_zoom;X11_history_count	certified at 8474116; CI 48043739257
-X.12	PhaseResidual	X12_survivor;X12_exact_count;X12_residual_count;X12_horizonProduct;X12_primeCount_mathlib;X12_primorial_count	certified at 8474116; CI 48043739257
-X.13	AnalyticTransfer	X13_inverse;X13_encode_injective;X13_numerator;X13_radius;X13_analytic_ball;X13_complex_coeff;X13_analytic_faithful;X13_analytic_inverse;X13_weighted_rational;X13_raster_rational;X13_weighted_ball;X13_weighted_faithful;X13_weighted_formal;X13_polynomial_block_inverse	certified at 8474116; CI 48043739257; weighted generalization submitted
-X.14	AnalyticTransfer	X14_formal_split;X14_zoom_injective;X14_hasSum_dilate;X14_analytic_split;X14_explicit_inverse;X14_raster_inverse;X14_analytic_inverse_partial;X14_analytic_inverse_limit	certified at 8474116; CI 48043739257
-X.16	AnalyticTransfer	X16_polynomial_nonzero;X16_zero_constant;X16_sample_collision;X16_weighted_polynomial;X16_periodic_collision;X16_fixed_period_collision	certified at 8474116; CI 48043739257; prescribed period strengthening submitted
-X	MainTheorem	X_main_transition;X_main_temporal	certified at 8474116; CI 48043739257; integrated transition and temporal theorem only; full textual scope audit open
+X.1	TemporalDuality	X1_area_transport;X1_orientation;X1_trace_zero_has_null;X1_null_implies_trace_zero;X1_classification	certified at 6bfd38e; CI 48046522779
+X.2	TemporalDuality	X2_return_iff;X2_order	certified at 6bfd38e; CI 48046522779
+X.3	TemporalDuality	X3_dvd_iff;X3_eq_iff;X3_gcd_iff	certified at 6bfd38e; CI 48046522779
+X.4	GenerativeIso	cyclicIso;Psi;Theta;X4_tick;X4_even_embedding;X4_evenHom;X4_evenHom_injective;X4_evenHom_power	certified at 6bfd38e; CI 48046522779; AlgebraicClosure additions submitted
+X.5	GenerativeIso	rho;X5_surjective;X5_comp;X5_identity;X5_naturality;X5_fiberAddress;X5_phase_bridge;X5_phase_readout;X5_half_naturality;X5_full_card;X5_half_card;X5_orbit_card	certified at 6bfd38e; CI 48046522779
+X.6	GenerativeIso	X6_address_CRT;G_address_eq;X6_reconstruct;X6_fullIso;X6_halfIso;X6_coprimeIso	certified at 6bfd38e; CI 48046522779; AlgebraicClosure additions submitted
+X.7	PrimeZoom	pell_survives_iff;X7_retained_count;X7_count_zoom;X7_pell_split;X7_unique_removed_lift;X7_zoom_fiber_card;X7_order_address;X7_pell_primitive;X7_unique_nonprimitive_address;primitiveAddressEquiv;X7_removed_order;X7_unique_order_M;X7_vacant_nonnegative;X7_vacant_zoom;X7_determinant_zoom	certified at 6bfd38e; CI 48046522779; AlgebraicClosure additions submitted
+X.8	PrimeZoom	X8_prime_return;X8_prime_subgroups;X8_prime_maximal_order	certified at 6bfd38e; CI 48046522779; AlgebraicClosure additions submitted
+X.9	PrimeZoom	nextAddress;X9_next_prime;X9_no_skip;zoomLevel;X9_zoom_increasing;X9_all_primes;X9_first_removed_branch	certified at 6bfd38e; CI 48046522779
+X.15	PrimeZoom	X15_collision;X15_no_fixed_period;X15_matrix_collision	certified at 6bfd38e; CI 48046522779
+X.10	PhaseResidual	X10_count;X10_residual_mod;X10_residual_inverse;X10_density_balance;X10_density_zoom	certified at 6bfd38e; CI 48046522779
+X.11	PhaseResidual	X11_count_conservation;X11_count_zoom;X11_residual_zoom;X11_history_count	certified at 6bfd38e; CI 48046522779
+X.12	PhaseResidual	X12_survivor;X12_exact_count;X12_residual_count;X12_horizonProduct;X12_primeCount_mathlib;X12_primorial_count	certified at 6bfd38e; CI 48046522779
+X.13	AnalyticTransfer	X13_inverse;X13_encode_injective;X13_numerator;X13_radius;X13_analytic_ball;X13_complex_coeff;X13_analytic_faithful;X13_analytic_inverse;X13_weighted_rational;X13_raster_rational;X13_weighted_ball;X13_weighted_faithful;X13_weighted_formal;X13_polynomial_block_inverse	certified at 6bfd38e; CI 48046522779
+X.14	AnalyticTransfer	X14_formal_split;X14_zoom_injective;X14_hasSum_dilate;X14_analytic_split;X14_explicit_inverse;X14_raster_inverse;X14_analytic_inverse_partial;X14_analytic_inverse_limit	certified at 6bfd38e; CI 48046522779
+X.16	AnalyticTransfer	X16_polynomial_nonzero;X16_zero_constant;X16_sample_collision;X16_weighted_polynomial;X16_periodic_collision;X16_fixed_period_collision	certified at 6bfd38e; CI 48046522779
+X	MainTheorem	X_main_transition;X_main_temporal	certified at 6bfd38e; CI 48046522779; full textual scope audit open
