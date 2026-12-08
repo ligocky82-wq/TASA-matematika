@@ -16,10 +16,10 @@ Named theorem audit:
 - X.11: count/residual recurrence and finite count history verified; local interval and rational phase-error recurrence passed at 0da0636.
 - X.12: primorial construction and standard prime-count bridge verified; LCM horizon and aggregate recursion remain.
 - X.13: raster and weighted rational evaluation verified; general weighted formal numerator and analytic germ recovery verified at 6bfd38e. Minimal period, explicit shift and full polynomial/word bijection packaging remain to audit.
-- X.14: formal and analytic split, finite and limiting inverse verified. Finite formal and analytic history, first exponent, coefficient stabilization and formal count/residual generating identities passed at 0da0636. Uniform geometric bound and analytic history limit passed at f7b2483. Polynomial zoom repair submitted. Prime prefix remains.
+- X.14: formal and analytic split, finite and limiting inverse verified. Finite formal and analytic history, first exponent, coefficient stabilization and formal count/residual generating identities passed at 0da0636. Uniform geometric bound and analytic history limit passed at f7b2483. Polynomial zoom fully compiled at b20b7fe; CI 48069060634. Prime prefix remains.
 - X.15: finite-period and matrix collision verified.
 - X.16: existential weighted collision verified. The text requires a prescribed period m >= number of samples + 1 and weighted analytic injectivity; both stronger statements verified at 6bfd38e.
 - X: two integrated theorems verified; complete conjunction with all named blocks and frozen genesis/phase inputs remains.
-- X.10 section on Dirichlet series: Dirichlet zoom, finite product for generated levels, nonzero factors, extension agreement and zero equivalence submitted in DirichletTransfer. Arbitrary modulus and holomorphic continuation proof remain. No RH claim follows from the present certification.
+- X.10 section on Dirichlet series: Nonzero factors and zero equivalence passed at b20b7fe. Dirichlet zoom and finite product (with extension agreement) repaired after CI 48069060634. Arbitrary modulus and holomorphic continuation proof remain. No RH claim follows from the present certification.
 
 Do not change the frozen PDF, LaTeX archive or main branch. Close the mathematical gaps before marking the appendix text fully formalized.

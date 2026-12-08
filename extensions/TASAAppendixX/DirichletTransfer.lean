@@ -73,9 +73,10 @@ theorem dirichletTerm_split (M p : ℕ) (hp : p.Prime) (hc : Nat.Coprime M p)
             (by positivity) (by positivity) s
       rw [hpow,Complex.cpow_neg]
       unfold dirichletWord occupancy
-      rw [if_neg hzero,hco]
+      rw [if_neg hzero]
+      simp only [hco]
       push_cast
-      simp only [zero_div]
+      simp only [zero_div,div_eq_mul_inv,mul_inv_rev]
       ring
     · unfold dirichletBranchTerm
       rw [if_neg hd,sub_zero]
@@ -84,19 +85,24 @@ theorem dirichletTerm_split (M p : ℕ) (hp : p.Prime) (hc : Nat.Coprime M p)
         simpa [removedBranch,hd] using h
       rw [dirichletWord,dirichletWord,he]
 
+set_option maxHeartbeats 800000 in
 theorem X_dirichlet_zoom (M p : ℕ) (hp : p.Prime) (hc : Nat.Coprime M p)
     (s : ℂ) (hs : 1 < s.re) :
     dirichletRaster (M*p) s=dirichletRaster M s*(1-(p : ℂ)^(-s)) := by
-  have h := (dirichletSummable M s hs).LSeriesHasSum.sub
-    (dirichletBranch_hasSum M p hp.pos s hs)
-  have he : (fun n => LSeries.term (dirichletWord M) s n-dirichletBranchTerm M p s n)=
+  have hA : HasSum (LSeries.term (dirichletWord M) s) (dirichletRaster M s) :=
+    (dirichletSummable M s hs).LSeriesHasSum
+  have hB := dirichletBranch_hasSum M p hp.pos s hs
+  have h : HasSum
+      (fun n : ℕ => LSeries.term (dirichletWord M) s n-dirichletBranchTerm M p s n)
+      (dirichletRaster M s-dirichletRaster M s*(p : ℂ)^(-s)) := hA.sub hB
+  have he : (fun n : ℕ => LSeries.term (dirichletWord M) s n-dirichletBranchTerm M p s n)=
       LSeries.term (dirichletWord (M*p)) s := by
     funext n
     exact (dirichletTerm_split M p hp hc s n).symm
   rw [he] at h
-  have hh := (dirichletSummable (M*p) s hs).LSeriesHasSum.unique h
-  change dirichletRaster (M*p) s=dirichletRaster M s-dirichletRaster M s*(p : ℂ)^(-s) at hh
-  rw [hh]
+  have hC : HasSum (LSeries.term (dirichletWord (M*p)) s) (dirichletRaster (M*p) s) :=
+    (dirichletSummable (M*p) s hs).LSeriesHasSum
+  rw [hC.unique h]
   ring
 
 theorem X_dirichlet_root (s : ℂ) (hs : 1 < s.re) :
@@ -117,8 +123,9 @@ theorem X_dirichlet_finite_product (J : ℕ) (s : ℂ) (hs : 1 < s.re) :
   | zero => simpa [zoomLevel,finiteEulerFactor] using X_dirichlet_root s hs
   | succ J ih =>
     rw [X9_zoom_mul,X_dirichlet_zoom _ _ (X9_zoom_prime J)
-      (X9_next_coprime _ _) s hs,ih,finiteEulerFactor,Finset.prod_range_succ]
+      (X9_next_coprime _ _) s hs,ih]
     unfold finiteEulerFactor
+    rw [Finset.prod_range_succ]
     ring
 
 -- Finite factors are nonzero throughout the positive half-plane.
