@@ -25,3 +25,5 @@ Named theorem audit:
 Do not change the frozen PDF, LaTeX archive or main branch. Close the mathematical gaps before marking the appendix text fully formalized.
 
 WordClosure follow-up: CI 48129031312 verified shift identity, shift read, degree bound and prime prefix without sorryAx; the two remaining proof sites are repaired using explicit zero/one readouts and a spaced natural-number inequality. No mathematical statement changed. Await green CI before integrated theorem.
+
+CI 48131551610: exact period classification and minimum period now verified without sorryAx; remaining roundtrip syntax fixed by a named natural inequality. Await green CI.

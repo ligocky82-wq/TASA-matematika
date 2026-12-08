@@ -194,8 +194,8 @@ theorem X13_block_roundtrip (m : ℕ) (hm : 0 < m) (w : ℕ → ℤ) :
     have hle : (n - 1) % m + 1 ≤ m := Nat.succ_le_of_lt (Nat.mod_lt _ hm)
     change (if n=0 then 0 else (weightedNumerator m w).coeff ((n-1)%m+1)) =
       (if n=0 then 0 else w ((n-1)%m+1))
-    rw [if_neg hn,if_neg hn,weightedNumerator,PowerSeries.coeff_trunc,
-      if_pos (by omega : (n-1)%m+1<m+1)]
+    have hlt : (n - 1) % m + 1 < m + 1 := Nat.lt_succ_of_le hle
+    rw [if_neg hn,if_neg hn,weightedNumerator,PowerSeries.coeff_trunc,if_pos hlt]
     simp only [encodeWord,PowerSeries.coeff_mk]
     exact weightedWord_first m w _ hr hle
 
