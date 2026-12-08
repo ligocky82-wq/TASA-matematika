@@ -11,3 +11,6 @@ Every new or modified mathematical claim in Appendix X or book 6.2 must have a c
 
 ## Appendix X certification checkpoint
 The numbered theorem corpus and integrated genesis-to-analysis certificate passed at `372d5291f27cbd5cf10b40305b0663b7921282f4` (GitHub Actions 48142020884). All 165 names in the concordance were checked against actual proof dependency reports. Use this immutable revision as the certified Appendix X checkpoint; the separate book library is not yet a certified mathematical extension.
+
+## Book 6.2 scope lock
+Only exact mathematical statements in the frozen final book that are absent from the frozen Lean 1.0.0 are formalization targets. No additional mathematical generalizations. See certification/BOOK62-SCOPE-AUDIT.md for source-specific comparisons; proof helpers are distinguished from manuscript targets.

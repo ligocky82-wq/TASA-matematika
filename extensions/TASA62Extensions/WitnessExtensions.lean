@@ -109,6 +109,60 @@ theorem W1_rule_section {m : ℕ} (nodes : Fin m → F)
     W1_joint_insert_derivatives nodes hi a (L a),
     W1_joint_insert_degree nodes hi a (L a)⟩
 
+-- IV.2.3, final manuscript: the section is linear when the rule is linear.
+noncomputable def W1_linearSection {m : ℕ} (nodes : Fin m → F)
+    (hi : Function.Injective nodes)
+    (L : (Fin m → F) →ₗ[F] (Fin m → F)) : (Fin m → F) →ₗ[F] F[X] where
+  toFun := ruleSection nodes L
+  map_add' a b := by
+    obtain ⟨ha,had,hadeg⟩ := W1_rule_section nodes hi L a
+    obtain ⟨hb,hbd,hbdeg⟩ := W1_rule_section nodes hi L b
+    obtain ⟨hab,habd,habdeg⟩ := W1_rule_section nodes hi L (a+b)
+    apply W1_joint_unique nodes hi _ _ habdeg
+      ((Polynomial.degree_add_le _ _).trans_lt (max_lt hadeg hbdeg))
+    · funext j
+      have h1 := congrFun ha j
+      have h2 := congrFun hb j
+      have h3 := congrFun hab j
+      change (ruleSection nodes L a).eval (nodes j)=a j at h1
+      change (ruleSection nodes L b).eval (nodes j)=b j at h2
+      change (ruleSection nodes L (a+b)).eval (nodes j)=(a+b) j at h3
+      simp only [sampleMap,Polynomial.eval_add,h1,h2,h3,Pi.add_apply]
+    · funext j
+      have h1 := congrFun had j
+      have h2 := congrFun hbd j
+      have h3 := congrFun habd j
+      change (ruleSection nodes L a).derivative.eval (nodes j)=L a j at h1
+      change (ruleSection nodes L b).derivative.eval (nodes j)=L b j at h2
+      change (ruleSection nodes L (a+b)).derivative.eval (nodes j)=L (a+b) j at h3
+      simp only [sampleMap,Polynomial.derivative_add,Polynomial.eval_add,h1,h2,h3,
+        map_add,Pi.add_apply]
+  map_smul' c a := by
+    obtain ⟨ha,had,hadeg⟩ := W1_rule_section nodes hi L a
+    obtain ⟨hca,hcad,hcadeg⟩ := W1_rule_section nodes hi L (c • a)
+    apply W1_joint_unique nodes hi _ _ hcadeg
+      ((Polynomial.degree_smul_le c _).trans_lt hadeg)
+    · funext j
+      have h1 := congrFun ha j
+      have h2 := congrFun hca j
+      change (ruleSection nodes L a).eval (nodes j)=a j at h1
+      change (ruleSection nodes L (c • a)).eval (nodes j)=(c • a) j at h2
+      simp [sampleMap,Polynomial.eval_smul,h1,h2]
+    · funext j
+      have h1 := congrFun had j
+      have h2 := congrFun hcad j
+      change (ruleSection nodes L a).derivative.eval (nodes j)=L a j at h1
+      change (ruleSection nodes L (c • a)).derivative.eval (nodes j)=L (c • a) j at h2
+      simp [sampleMap,Polynomial.derivative_smul,Polynomial.eval_smul,h1,h2]
+
+theorem W1_linearSection_spec {m : ℕ} (nodes : Fin m → F)
+    (hi : Function.Injective nodes)
+    (L : (Fin m → F) →ₗ[F] (Fin m → F)) (a : Fin m → F) :
+    sampleMap nodes (W1_linearSection nodes hi L a)=a ∧
+    sampleMap nodes (W1_linearSection nodes hi L a).derivative=L a ∧
+    (W1_linearSection nodes hi L a).degree < (2*m : ℕ) :=
+  W1_rule_section nodes hi L a
+
 end W1
 
 #print axioms W0_rank
@@ -118,5 +172,7 @@ end W1
 #print axioms W1_joint_unique
 #print axioms W1_joint_exists_unique
 #print axioms W1_rule_section
+#print axioms W1_linearSection
+#print axioms W1_linearSection_spec
 
 end TASA62Extensions
