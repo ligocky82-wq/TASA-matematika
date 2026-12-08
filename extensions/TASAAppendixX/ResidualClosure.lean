@@ -66,7 +66,7 @@ theorem countNodes_before_period (M : ℕ) (hM : 1 < M) :
   have hh : countNodes M M=countNodes M (M-1)+occupancy M M := by
     calc
       countNodes M M = countNodes M (M-1+1) := congrArg (countNodes M) he.symm
-      _ = _ := rfl
+      _ = _ := by rw [countNodes,he]
   have hz : occupancy M M=0 := by
     simp [occupancy,Nat.Coprime,show M≠1 by omega]
   rw [hh,hz,add_zero] at h
@@ -112,7 +112,9 @@ theorem X11_phase_zoom (M p X : ℕ) (hM : 0 < M) (hp : p.Prime)
   have hh : (residual (M*p) X : ℚ) =
       (p : ℚ)*((residual M X : ℚ)-(residual M (X/p) : ℚ))+
       (M.totient : ℚ)*((X%p : ℕ) : ℚ) := by
-    exact_mod_cast X11_residual_zoom M p X hp hc
+    have h := congrArg (fun t : ℤ => (t : ℚ)) (X11_residual_zoom M p X hp hc)
+    push_cast at h
+    exact h
   have hm : (M : ℚ)≠0 := by exact_mod_cast hM.ne'
   have hpn : (p : ℚ)≠0 := by exact_mod_cast hp.ne_zero
   unfold phaseError density
