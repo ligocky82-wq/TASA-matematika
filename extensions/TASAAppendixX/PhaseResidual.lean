@@ -263,7 +263,7 @@ theorem X12_primeCount_mathlib (X : ℕ) : primeCount X=Nat.primeCounting X := b
   | succ X ih =>
     rw [primeCount,ih]
     unfold Nat.primeCounting Nat.primeCounting'
-    rw [Nat.count_succ]
+    rw [Nat.count_succ Nat.Prime (X+1)]
 
 theorem X12_primorial_count (h X : ℕ) (hh : 1≤h) (hX : h≤X)
     (hb : X<(h+1)^2) :

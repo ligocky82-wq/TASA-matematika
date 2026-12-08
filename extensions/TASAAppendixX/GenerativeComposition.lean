@@ -223,7 +223,7 @@ theorem orbitFiber_card {A B : Type*} [Monoid A] [Monoid B]
   have hr : powerAt y r.val=v := e.apply_symm_apply v
   rw [← hr]
   exact (Nat.card_congr (orbitFiberEquiv x y n d hx hy hd f hf r).symm).trans
-    (Nat.card_fin _)
+    (by rw [Nat.card_eq_fintype_card,Fintype.card_fin])
 
 theorem X5_full_card (n d : ℕ) [NeZero n] [NeZero d] (h : d∣n) (v : G d) :
     Nat.card {u : G n // rho n d h u=v}=n/d :=
@@ -242,9 +242,9 @@ theorem X5_half_card (n d : ℕ) [NeZero n] [NeZero d]
 theorem X5_orbit_card (n : ℕ) [NeZero n] [NeZero (2*n)] :
     Nat.card (G n)=n ∧ Nat.card (H n)=2*n := by
   exact ⟨(Nat.card_congr (powerFinEquiv _ n
-      (MPH_exact_order n (NeZero.pos n))).symm).trans (Nat.card_fin _),
+      (MPH_exact_order n (NeZero.pos n))).symm).trans (by rw [Nat.card_eq_fintype_card,Fintype.card_fin]),
     (Nat.card_congr (powerFinEquiv _ (2*n)
-      (X2_order n (NeZero.pos n)).1).symm).trans (Nat.card_fin _)⟩
+      (X2_order n (NeZero.pos n)).1).symm).trans (by rw [Nat.card_eq_fintype_card,Fintype.card_fin])⟩
 
 theorem X7_zoom_fiber_card (M p : ℕ) [NeZero M] [NeZero (M*p)] (_hp : p.Prime)
     (v : G M) : Nat.card {u : G (M*p) // rho (M*p) M (dvd_mul_right M p) u=v}=p := by
