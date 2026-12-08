@@ -54,9 +54,7 @@ theorem X13_numerator (M : ℕ) (hM : 0<M) :
   intro n
   rw [mul_sub,mul_one,map_sub,PowerSeries.coeff_mul_X_pow',
     Polynomial.coeff_coe,numerator,PowerSeries.coeff_trunc]
-  change positiveWord M n -
-    (if M≤n then positiveWord M (n-M) else 0) =
-      if n<M+1 then positiveWord M n else 0
+  simp only [rasterSeries,encodeWord,PowerSeries.coeff_mk]
   by_cases hn : n<M
   · simp [Nat.not_le_of_gt hn,show n<M+1 by omega]
   · have hle : M≤n := by omega
@@ -168,6 +166,7 @@ theorem X13_analytic_faithful (M N : ℕ)
     (X13_analytic_ball N).hasFPowerSeriesAt h
   funext n
   have hc := congrArg (fun p : FormalMultilinearSeries ℂ ℂ ℂ => p.coeff n) he
+  change (complexSeries M).coeff n = (complexSeries N).coeff n at hc
   rw [X13_complex_coeff,X13_complex_coeff] at hc
   exact_mod_cast hc
 
@@ -177,6 +176,65 @@ theorem X13_analytic_inverse (M N : ℕ)
   have he := congrFun (X13_analytic_faithful M N h) n
   simp only [positiveWord,if_neg hn.ne'] at he
   exact_mod_cast he
+
+-- Evaluation of the discrete coefficient word as a convergent complex series.
+theorem X13_hasSum_word (M : ℕ) (z : ℂ)
+    (hz : z ∈ EMetric.ball (0 : ℂ) 1) :
+    HasSum (fun n : ℕ => (positiveWord M n : ℂ)*z^n) (analyticRaster M z) := by
+  have hs := (complexSeries M).hasSum (EMetric.ball_subset_ball (X13_radius M) hz)
+  simpa only [analyticRaster,complexSeries,FormalMultilinearSeries.ofScalars_apply_eq,
+    smul_eq_mul] using hs
+
+def dilatedTerm (M p : ℕ) (z : ℂ) (n : ℕ) : ℂ :=
+  if p∣n then (positiveWord M (n/p) : ℂ)*z^n else 0
+
+theorem dilatedTerm_mul (M p : ℕ) (hp : 0<p) (z : ℂ) (k : ℕ) :
+    dilatedTerm M p z (p*k) = (positiveWord M k : ℂ)*(z^p)^k := by
+  simp only [dilatedTerm,if_pos (dvd_mul_right p k),Nat.mul_div_cancel_left k hp,pow_mul]
+
+theorem X14_hasSum_dilate (M p : ℕ) (hp : 0<p) (z : ℂ)
+    (hzp : z^p ∈ EMetric.ball (0 : ℂ) 1) :
+    HasSum (dilatedTerm M p z) (analyticRaster M (z^p)) := by
+  have hi : Function.Injective (fun k : ℕ => p*k) := by
+    intro a b h
+    exact Nat.eq_of_mul_eq_mul_left hp h
+  have hout : ∀ n ∉ Set.range (fun k : ℕ => p*k), dilatedTerm M p z n=0 := by
+    intro n hn
+    have hd : ¬p∣n := by
+      rintro ⟨k,hk⟩
+      exact hn ⟨k,hk.symm⟩
+    exact if_neg hd
+  apply (hi.hasSum_iff hout).mp
+  have hs := X13_hasSum_word M (z^p) hzp
+  change HasSum (fun k : ℕ => dilatedTerm M p z (p*k)) (analyticRaster M (z^p))
+  simpa only [dilatedTerm_mul M p hp z] using hs
+
+-- The analytic identity is an equality of actual complex values on convergence balls.
+theorem X14_analytic_split (M p : ℕ) (hp : p.Prime) (hc : Nat.Coprime M p)
+    (z : ℂ) (hz : z ∈ EMetric.ball (0 : ℂ) 1)
+    (hzp : z^p ∈ EMetric.ball (0 : ℂ) 1) :
+    analyticRaster (M*p) z = analyticRaster M z-analyticRaster M (z^p) := by
+  have hs := (X13_hasSum_word M z hz).sub (X14_hasSum_dilate M p hp.pos z hzp)
+  have he : (fun n : ℕ => (positiveWord M n : ℂ)*z^n-dilatedTerm M p z n) =
+      fun n : ℕ => (positiveWord (M*p) n : ℂ)*z^n := by
+    funext n
+    have hh := congrArg (fun F : PowerSeries ℤ => decodeWord F n) (X14_formal_split M p hp hc)
+    change PowerSeries.coeff ℤ n (rasterSeries (M*p)) =
+      PowerSeries.coeff ℤ n (rasterSeries M-dilate p (rasterSeries M)) at hh
+    rw [map_sub] at hh
+    change decodeWord (rasterSeries (M*p)) n =
+      decodeWord (rasterSeries M) n-decodeWord (dilate p (rasterSeries M)) n at hh
+    rw [dilate_coeff] at hh
+    simp only [rasterSeries,X13_inverse] at hh
+    by_cases hd : p∣n
+    · simp only [if_pos hd] at hh
+      have hhC : (positiveWord (M*p) n : ℂ) =
+          (positiveWord M n : ℂ)-(positiveWord M (n/p) : ℂ) := by exact_mod_cast hh
+      rw [dilatedTerm,if_pos hd,hhC,sub_mul]
+    · simp only [if_neg hd,sub_zero] at hh
+      rw [dilatedTerm,if_neg hd,sub_zero,hh]
+  rw [he] at hs
+  exact (X13_hasSum_word (M*p) z hz).unique hs
 
 -- X.16: finite rational evaluation has an explicit nonzero polynomial kernel.
 noncomputable def sampleFactors : List (ℤ × ℤ) → Polynomial ℤ
@@ -242,6 +300,8 @@ theorem X16_sample_collision (xs : List (ℤ × ℤ)) (c d : ℤ)
 #print axioms X13_complex_coeff
 #print axioms X13_analytic_faithful
 #print axioms X13_analytic_inverse
+#print axioms X13_hasSum_word
+#print axioms X14_analytic_split
 #print axioms X16_polynomial_nonzero
 #print axioms X16_sample_collision
 
