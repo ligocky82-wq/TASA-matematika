@@ -12,11 +12,11 @@ Named theorem audit:
 - X.7: primitive-address equivalence, fiber cardinality, unique nonprimitive lift and retained-count law verified. Explicit order M of the removed lift, vacant-count recurrence and determinant transfer passed at 2d2a661.
 - X.8: subgroup criterion verified; equivalent all-nonidentity-maximal-order formulation passed at 2d2a661.
 - X.9: next prime, increasing enumeration and least-factor memory verified. Pointwise history partition passed at 2806cbb; modular-search identity remains.
-- X.10: count, periodic residual and inverse/density verified; residual bound and local interval passed at 2806cbb; reflection repair submitted.
-- X.11: count/residual recurrence and finite count history verified; local interval passed; rational phase-error cast repair submitted.
+- X.10: count, periodic residual and inverse/density verified; all residual identities passed at 0da0636; linter cleanup submitted.
+- X.11: count/residual recurrence and finite count history verified; local interval and rational phase-error recurrence passed at 0da0636.
 - X.12: primorial construction and standard prime-count bridge verified; LCM horizon and aggregate recursion remain.
 - X.13: raster and weighted rational evaluation verified; general weighted formal numerator and analytic germ recovery verified at 6bfd38e. Minimal period, explicit shift and full polynomial/word bijection packaging remain to audit.
-- X.14: formal and analytic split, finite and limiting inverse verified. Finite formal and analytic history, first exponent, coefficient stabilization and formal count/residual generating identities submitted in AnalyticHistory. Polynomial zoom, analytic limit and prime prefix remain.
+- X.14: formal and analytic split, finite and limiting inverse verified. Finite formal and analytic history, first exponent, coefficient stabilization and formal count/residual generating identities passed at 0da0636. Polynomial zoom, uniform geometric bound and analytic history limit submitted in AnalyticLimit. Prime prefix remains.
 - X.15: finite-period and matrix collision verified.
 - X.16: existential weighted collision verified. The text requires a prescribed period m >= number of samples + 1 and weighted analytic injectivity; both stronger statements verified at 6bfd38e.
 - X: two integrated theorems verified; complete conjunction with all named blocks and frozen genesis/phase inputs remains.

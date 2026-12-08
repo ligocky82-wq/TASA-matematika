@@ -119,7 +119,7 @@ theorem X11_phase_zoom (M p X : ℕ) (hM : 0 < M) (hp : p.Prime)
   have hpn : (p : ℚ)≠0 := by exact_mod_cast hp.ne_zero
   unfold phaseError density
   rw [hh,Nat.cast_mul]
-  field_simp [hm,hpn] <;> ring
+  field_simp [hm,hpn]; ring
 
 -- The complete pointwise branch partition complements the prefix-count history.
 theorem X9_history_partition (J a : ℕ) :
