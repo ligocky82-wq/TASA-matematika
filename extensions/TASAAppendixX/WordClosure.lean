@@ -82,7 +82,7 @@ theorem period_prime_dvd (M d p : ℕ) (hM : 0<M) (hp : p.Prime)
   let n := c.val+p*R
   have hn : 0<n := by
     dsimp [n]
-    have := Nat.mul_pos hp.pos hR
+    have hpos : 0 < p*R := Nat.mul_pos hp.pos hR
     omega
   have hnp : n ≡ r [MOD p] := by
     have hzero : p*R ≡ 0 [MOD p] := (dvd_mul_right p R).modEq_zero_nat
@@ -91,7 +91,8 @@ theorem period_prime_dvd (M d p : ℕ) (hM : 0<M) (hp : p.Prime)
     have hzero : p*R ≡ 0 [MOD R] := (dvd_mul_left R p).modEq_zero_nat
     simpa [n] using c.property.2.add hzero
   have hadmit : Nat.Coprime M n := by
-    by_contra hbad
+    apply Classical.byContradiction
+    intro hbad
     obtain ⟨q,hq,hqm,hqn⟩ := Nat.Prime.not_coprime_iff_dvd.mp hbad
     by_cases hqp : q=p
     · subst q
@@ -149,9 +150,7 @@ theorem X13_shift_identity (F : PowerSeries ℤ) (hF : decodeWord F 0=0) :
   intro n
   rw [mul_comm (PowerSeries.X : PowerSeries ℤ),← pow_one (PowerSeries.X : PowerSeries ℤ),PowerSeries.coeff_mul_X_pow']
   rw [map_sub]
-  rw [show PowerSeries.C ℤ (decodeWord F 1)*PowerSeries.X=
-      PowerSeries.C ℤ (decodeWord F 1)*PowerSeries.X^1 by simp,
-    PowerSeries.coeff_mul_X_pow']
+  rw [PowerSeries.coeff_mul_X_pow']
   change (if 1≤n then decodeWord (shiftSeries F) (n-1) else 0)=
     decodeWord F n-(if 1≤n then PowerSeries.coeff ℤ (n-1) (PowerSeries.C ℤ (decodeWord F 1)) else 0)
   rw [shiftSeries,X13_inverse]
@@ -167,7 +166,7 @@ theorem X13_shift_identity (F : PowerSeries ℤ) (hF : decodeWord F 0=0) :
 
 -- The finite numerator and positive periodic word determine each other.
 theorem X13_block_degree (m : ℕ) (w : ℕ → ℤ) :
-    (weightedNumerator m w).natDegree≤m := by
+    Polynomial.natDegree (weightedNumerator m w) ≤ m := by
   unfold weightedNumerator
   exact Nat.lt_succ_iff.mp (PowerSeries.natDegree_trunc_lt _ _)
 
@@ -176,7 +175,7 @@ theorem X13_block_zero (m : ℕ) (w : ℕ → ℤ) :
   simp [weightedNumerator,PowerSeries.coeff_trunc,encodeWord,weightedWord]
 
 theorem X13_block_roundtrip (m : ℕ) (hm : 0<m) (w : ℕ → ℤ) :
-    weightedWord m (weightedNumerator m w).coeff=weightedWord m w := by
+    weightedWord m (Polynomial.coeff (weightedNumerator m w)) = weightedWord m w := by
   funext n
   by_cases hn : n=0
   · simp [hn,weightedWord]
@@ -205,7 +204,7 @@ theorem X14_prime_prefix_coeff (M h X n : ℕ) (_hh : 1≤h) (_hX : h≤X)
     simp only [if_neg hz,hs]
     by_cases h1 : n=1
     · subst n
-      simp
+      simp [Nat.not_prime_one]
     · by_cases hp : n.Prime
       · by_cases hle : n≤h
         · simp [h1,hp,hle,show ¬h<n by omega]
@@ -227,8 +226,9 @@ theorem X14_prime_prefix (M h X : ℕ) (hh : 1≤h) (hX : h≤X)
   by_cases hn : n<X+1
   · simp only [if_pos hn]
     rw [X14_prime_prefix_coeff M h X n hh hX hb horizon (by omega)]
+    by_cases h : n=1 <;> simp [h,eq_comm]
   · have hne : n≠1 := by omega
-    simp [hn,hne]
+    simp [hn,hne,Ne.symm hne]
 
 #print axioms X13_period_iff
 #print axioms X13_minimum_period
