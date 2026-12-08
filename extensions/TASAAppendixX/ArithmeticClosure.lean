@@ -94,7 +94,8 @@ theorem X12_zoom_horizon (J : ℕ) :
     omega
   · intro h
     have hp := (X9_zoom_prime J).two_le
-    exact X9_no_skip _ _ q hq (by omega)
+    have hlt : q < zoomPrime J := by omega
+    exact X9_no_skip (zoomLevel J).val (zoomLevel J).property q hq hlt
 
 -- Keep previously identified primes as a separate finite register.
 noncomputable def knownPrimeCount (J v : ℕ) : ℤ :=
@@ -157,7 +158,10 @@ theorem X12_aggregate_above_square (J v : ℕ) (hv : zoomPrime J^2≤v) :
     (zoomPrime J-1) (X12_zoom_horizon J) (by have := hp.two_le; omega) le_rfl
   rw [X12_aggregate_step,if_pos (hq.trans hle)]
   unfold aggregateCount
-  rw [hc,knownPrimeCount_full J _ (by omega),knownPrimeCount_full J _ le_rfl]
+  have hvfull := knownPrimeCount_full J v (by omega)
+  have hqfull := knownPrimeCount_full J (v/zoomPrime J) (by omega)
+  have hpfull := knownPrimeCount_full J (zoomPrime J-1) le_rfl
+  rw [hc,hvfull,hqfull,hpfull]
   push_cast
   ring
 
