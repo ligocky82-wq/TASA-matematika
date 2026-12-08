@@ -41,4 +41,6 @@ jobs:
           lake build TASAAppendixX
           lake build TASA62Extensions
           lake env lean -DwarningAsError=true TASAAppendixX.lean
+          lake env lean -DwarningAsError=true TASAAppendixX/ConcordanceAudit.lean | tee /tmp/tasa-concordance.log
+          if grep -F 'sorryAx' /tmp/tasa-concordance.log; then exit 1; fi
           git diff --exit-code -- lake-manifest.json lean-toolchain lakefile.toml

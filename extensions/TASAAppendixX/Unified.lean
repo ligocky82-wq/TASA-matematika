@@ -1,3 +1,4 @@
+import TASA.Genesis
 import TASAAppendixX.WordClosure
 import TASAAppendixX.MainTheorem
 import TASAAppendixX.AnalyticLimit
@@ -9,6 +10,14 @@ open scoped BigOperators
 
 -- Named propositions keep the integrated certificate inspectable by layer.
 def GenesisLaw : Prop :=
+  (∀ U V : GWord, (((Gupdate U V).1.length : ℤ),((Gupdate U V).2.length : ℤ)) =
+    T ((U.length : ℤ),(V.length : ℤ))) ∧
+  (∃! c : ℤ, Function.Bijective (G_A c) ∧
+    ∃ v : ℤ × ℤ, (G_A c v).1 ≠ v.1) ∧
+  (∀ x y : ℤ, x*(T (x,y)).2-y*(T (x,y)).1=Q (x,y)) ∧
+  (∀ n : ℕ, Q (orbit n)=(-1 : ℤ)^n) ∧
+  Function.Injective orbit ∧
+  (∀ n : ℕ, orbit (2*n)=pellPair n) ∧
   (∀ a b c d : ℤ, a*d-b*c = -1 →
     ((∀ v : ℤ × ℤ, form a b c d v = 0 → v=(0,0)) ↔ a+d≠0)) ∧
   (∀ n : ℕ, MPH_x n^2-2*MPH_y n^2=1) ∧
@@ -16,10 +25,23 @@ def GenesisLaw : Prop :=
   (∀ a b : ℕ, 0 < a → (MPH_N a ∣ MPH_N b ↔ a ∣ b)) ∧
   (∀ a b : ℕ, Nat.gcd (MPH_N a) (MPH_N b)=MPH_N (Nat.gcd a b))
 
+theorem unified_generator : ∃! c : ℤ, Function.Bijective (G_A c) ∧
+    ∃ v : ℤ × ℤ, (G_A c v).1 ≠ v.1 := by
+  refine ⟨2, ⟨(G_reversible_classification 2).mpr (Or.inr rfl), ?_⟩, ?_⟩
+  · exact ⟨(0,1), by decide⟩
+  · intro c hc
+    exact G_generator_unique c hc.1 hc.2
+
 theorem unified_genesis : GenesisLaw :=
-  ⟨X1_classification, MPH_norm, X2_return_iff, X3_dvd_iff, GC_N_gcd⟩
+  ⟨G_word_to_T, unified_generator, G_det_form, orbit_invariant,
+    G_time_injective, G_full_tick, X1_classification, MPH_norm,
+    X2_return_iff, X3_dvd_iff, GC_N_gcd⟩
 
 def PhaseLaw : Prop :=
+  (∀ n : ℕ, ∀ [NeZero n] [NeZero (2*n)],
+    Nonempty (Multiplicative (ZMod n) ≃* G n) ∧
+    Nonempty (Multiplicative (ZMod (2*n)) ≃* H n)) ∧
+  Nonempty ((ZMod 6 ⧸ K20_phaseHom.ker) ≃+ ZMod 3) ∧
   (∀ n : ℕ, 0 < n →
     orderOf (halfTick (MPH_N n))=2*n ∧ orderOf (MPH_modP (MPH_N n))=n) ∧
   (∀ n k : ℕ, halfTick (MPH_N n)^(2*k)=MPH_modP (MPH_N n)^k) ∧
@@ -35,7 +57,8 @@ def PhaseLaw : Prop :=
     (if K20_reduce k=0 then 0 else if K20_reduce k=1 then 2 else 3))
 
 theorem unified_phase : PhaseLaw :=
-  ⟨X2_order, X4_even_embedding, X5_surjective, X5_comp,
+  ⟨fun n _ _ => ⟨⟨Psi n⟩,⟨Theta n⟩⟩, ⟨K20_quotientIso⟩,
+    X2_order, X4_even_embedding, X5_surjective, X5_comp,
     X6_address_CRT, X5_phase_bridge, X5_phase_readout⟩
 
 def ArithmeticLaw : Prop :=
@@ -132,6 +155,7 @@ theorem X_unified :
   ⟨unified_genesis, unified_phase, unified_arithmetic, unified_residual,
     unified_analytic, unified_observation, unified_dirichlet⟩
 
+#print axioms unified_generator
 #print axioms unified_genesis
 #print axioms unified_phase
 #print axioms unified_arithmetic
