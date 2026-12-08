@@ -24,6 +24,7 @@ def cycleInsert (m : ℕ) (x : F) (j : ZMod m) : F :=
 def cycleShift (m : ℕ) (f : ZMod m → F) (j : ZMod m) : F :=
   f (j-1)
 
+omit [Field F] in
 theorem cycleShift_iterate (m k : ℕ) (f : ZMod m → F) (j : ZMod m) :
     ((cycleShift m)^[k]) f j=f (j-(k : ZMod m)) := by
   induction k generalizing j with
