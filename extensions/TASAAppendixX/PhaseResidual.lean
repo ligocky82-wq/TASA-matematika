@@ -276,6 +276,31 @@ theorem X12_primorial_count (h X : ℕ) (hh : 1≤h) (hX : h≤X)
 #print axioms X12_horizonProduct
 #print axioms X12_primeCount_mathlib
 #print axioms X12_primorial_count
+-- The removed branches retain the complete finite history of the zoom.
+noncomputable def branchCount (j X : ℕ) : ℕ :=
+  countNodes (zoomLevel j).val (X / zoomPrime j)
+
+theorem X11_history_count (J X : ℕ) :
+    countNodes (zoomLevel J).val X +
+      ∑ j ∈ Finset.range J, branchCount j X = X := by
+  induction J with
+  | zero =>
+    simp only [zoomLevel,Finset.range_zero,Finset.sum_empty,add_zero]
+    induction X with
+    | zero => rfl
+    | succ X ih =>
+      rw [countNodes,ih]
+      simp [occupancy]
+  | succ J ih =>
+    have hp := X9_zoom_prime J
+    have hc : Nat.Coprime (zoomLevel J).val (zoomPrime J) :=
+      X9_next_coprime _ _
+    have hs := X11_count_conservation (zoomLevel J).val (zoomPrime J) X hp hc
+    rw [X9_zoom_mul,Finset.sum_range_succ]
+    unfold branchCount at *
+    omega
+
+#print axioms X11_history_count
 #print axioms X10_count
 #print axioms X10_residual_mod
 #print axioms X10_residual_inverse

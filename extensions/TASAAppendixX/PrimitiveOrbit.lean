@@ -77,43 +77,53 @@ noncomputable def primitiveAddressEquiv (n : ℕ) [NeZero n] :
 
 -- The actual matrix orbit carries a group structure from its finite order.
 noncomputable abbrev orbitGroup (n : ℕ) [NeZero n] : Group (G n) :=
-  (finiteOrbit n).groupPowers
+  Submonoid.groupPowers (NeZero.pos n) (by
+    rw [← MPH_exact_order n (NeZero.pos n)]
+    exact pow_orderOf_eq_one _)
 
-section SubgroupCriterion
-variable (n : ℕ) [NeZero n]
-noncomputable local instance : Group (G n) := orbitGroup n
-
-theorem X8_prime_subgroups (hn : 2≤n) :
-    n.Prime ↔ ∀ S : Subgroup (G n), S=⊥ ∨ S=⊤ := by
-  have hcard : Nat.card (G n)=n :=
-    (Nat.card_congr (powerFinEquiv _ n
-      (MPH_exact_order n (NeZero.pos n))).symm).trans
-      (by rw [Nat.card_eq_fintype_card,Fintype.card_fin])
+-- Work generically with one coherent group instance before specializing to matrices.
+theorem prime_subgroups_of_generator {A : Type*} [Group A] (n : ℕ)
+    (hn : 2 ≤ n) (g : A) (hcard : Nat.card A = n) (hg : orderOf g = n) :
+    n.Prime ↔ ∀ S : Subgroup A, S = ⊥ ∨ S = ⊤ := by
   constructor
   · intro hp S
-    letI : Fact (Nat.card (G n)).Prime := ⟨by rwa [hcard]⟩
+    letI : Fact (Nat.card A).Prime := ⟨by rwa [hcard]⟩
     exact S.eq_bot_or_eq_top_of_prime_card
   · intro hall
     apply (X8_prime_return n hn).mpr
     intro d hd hdiv
     have hdvd := (X3_dvd_iff d n (by omega)).mp hdiv
-    let g : G n := powerAt (MPH_modP (MPH_N n)) (n/d)
-    have hg : orderOf g=d := by
-      rw [← orderOf_submonoid]
-      change orderOf (MPH_modP (MPH_N n)^(n/d))=d
-      have hh := orderOf_pow_orderOf_div
-        (x := MPH_modP (MPH_N n)) (n := d)
-        (by rw [MPH_exact_order n (NeZero.pos n)]; exact NeZero.ne n)
-        (by rwa [MPH_exact_order n (NeZero.pos n)])
-      simpa only [MPH_exact_order n (NeZero.pos n)] using hh
-    rcases hall (Subgroup.zpowers g) with hb | ht
-    · have h1 : g=1 := Subgroup.zpowers_eq_bot.mp hb
-      rw [h1,orderOf_one] at hg
+    let u := g ^ (n / d)
+    have hu : orderOf u = d := by
+      have hh := orderOf_pow_orderOf_div (x := g) (n := d)
+        (by rw [hg]; omega) (by rwa [hg])
+      simpa only [hg,u] using hh
+    rcases hall (Subgroup.zpowers u) with hb | ht
+    · have h1 : u = 1 := Subgroup.zpowers_eq_bot.mp hb
+      rw [h1,orderOf_one] at hu
       omega
-    · have htop : orderOf g=Nat.card (G n) :=
-        orderOf_eq_card_of_forall_mem_zpowers (fun u => by rw [ht]; exact Subgroup.mem_top u)
-      rw [hg,hcard] at htop
+    · have htop : orderOf u = Nat.card A :=
+        orderOf_eq_card_of_forall_mem_zpowers (fun v => by rw [ht]; exact Subgroup.mem_top v)
+      rw [hu,hcard] at htop
       exact htop
+
+section SubgroupCriterion
+variable (n : ℕ) [NeZero n]
+noncomputable local instance : Group (G n) := orbitGroup n
+
+set_option maxHeartbeats 800000 in
+theorem X8_prime_subgroups (hn : 2 ≤ n) :
+    n.Prime ↔ ∀ S : Subgroup (G n), S = ⊥ ∨ S = ⊤ := by
+  have hcard : Nat.card (G n) = n :=
+    (Nat.card_congr (powerFinEquiv _ n
+      (MPH_exact_order n (NeZero.pos n))).symm).trans
+      (by rw [Nat.card_eq_fintype_card,Fintype.card_fin])
+  let g : G n := powerAt (MPH_modP (MPH_N n)) 1
+  have hg : orderOf g = n := by
+    rw [← orderOf_submonoid]
+    change orderOf (MPH_modP (MPH_N n)^1) = n
+    rw [pow_one,MPH_exact_order n (NeZero.pos n)]
+  exact prime_subgroups_of_generator n hn g hcard hg
 
 end SubgroupCriterion
 
