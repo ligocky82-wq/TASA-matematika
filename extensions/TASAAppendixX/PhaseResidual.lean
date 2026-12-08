@@ -1,4 +1,5 @@
 import TASAAppendixX.PrimeZoom
+import Mathlib.NumberTheory.PrimeCounting
 
 namespace TASAAppendixX
 open scoped BigOperators
@@ -224,6 +225,57 @@ theorem X12_residual_count (M h X : ℕ) (hM : 0<M)
   have hb := X10_density_balance M X hM
   linarith
 
+-- Build the primorial directly by successive prime factors.
+def horizonProduct : ℕ → ℕ
+  | 0 => 1
+  | h+1 => horizonProduct h * if (h+1).Prime then h+1 else 1
+
+theorem horizonProduct_pos (h : ℕ) : 0<horizonProduct h := by
+  induction h with
+  | zero => decide
+  | succ h ih =>
+    rw [horizonProduct]
+    apply Nat.mul_pos ih
+    split_ifs <;> omega
+
+theorem X12_horizonProduct (h : ℕ) : Horizon (horizonProduct h) h := by
+  intro p hp
+  induction h with
+  | zero =>
+    simp [horizonProduct,hp.not_dvd_one,show ¬p≤0 by have := hp.pos; omega]
+  | succ h ih =>
+    rw [horizonProduct,hp.dvd_mul,ih]
+    by_cases hprime : (h+1).Prime
+    · rw [if_pos hprime,Nat.prime_dvd_prime_iff_eq hp hprime]
+      omega
+    · rw [if_neg hprime]
+      simp only [hp.not_dvd_one,or_false]
+      constructor
+      · omega
+      · intro hh
+        by_contra hn
+        have he : p=h+1 := by omega
+        exact hprime (he ▸ hp)
+
+theorem X12_primeCount_mathlib (X : ℕ) : primeCount X=Nat.primeCounting X := by
+  induction X with
+  | zero => simp [primeCount]
+  | succ X ih =>
+    rw [primeCount,ih]
+    unfold Nat.primeCounting Nat.primeCounting'
+    rw [Nat.count_succ]
+
+theorem X12_primorial_count (h X : ℕ) (hh : 1≤h) (hX : h≤X)
+    (hb : X<(h+1)^2) :
+    (Nat.primeCounting X : ℚ)=(Nat.primeCounting h : ℚ)-1+
+      density (horizonProduct h)*(X : ℚ)+phaseError (horizonProduct h) X := by
+  rw [← X12_primeCount_mathlib X,← X12_primeCount_mathlib h]
+  exact X12_residual_count (horizonProduct h) h X (horizonProduct_pos h)
+    (X12_horizonProduct h) hh hX hb
+
+#print axioms X12_horizonProduct
+#print axioms X12_primeCount_mathlib
+#print axioms X12_primorial_count
 #print axioms X10_count
 #print axioms X10_residual_mod
 #print axioms X10_residual_inverse

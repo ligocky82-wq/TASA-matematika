@@ -155,6 +155,105 @@ theorem X6_half_coprime_phase (a b : ℕ) (hc : Nat.Coprime a b) (i j : ℕ) :
     (i ≡ j [MOD Nat.gcd (2*a) (2*b)]) ↔ i ≡ j [MOD 2] := by
   rw [Nat.gcd_mul_left,hc.gcd_eq_one,mul_one]
 
+-- Exact finite addresses of a cyclic matrix orbit.
+noncomputable def powerFinEquiv {A : Type*} [Monoid A] (x : A) (n : ℕ)
+    [NeZero n] (h : orderOf x=n) : Fin n ≃ Submonoid.powers x :=
+  Equiv.ofBijective (fun k : Fin n => powerAt x k.val) (by
+    constructor
+    · intro i j he
+      apply Fin.ext
+      have hh := (powerAt_eq_iff x n h i.val j.val).mp he
+      change i.val%n=j.val%n at hh
+      simpa only [Nat.mod_eq_of_lt i.isLt,Nat.mod_eq_of_lt j.isLt] using hh
+    · intro u
+      obtain ⟨k,rfl⟩ := powerAt_surjective x u
+      exact ⟨⟨k%n,Nat.mod_lt k (NeZero.pos n)⟩,
+        (powerAt_eq_iff x n h (k%n) k).mpr (Nat.mod_modEq k n)⟩)
+
+theorem powerFinEquiv_apply {A : Type*} [Monoid A] (x : A) (n : ℕ)
+    [NeZero n] (h : orderOf x=n) (k : Fin n) :
+    powerFinEquiv x n h k=powerAt x k.val := rfl
+
+-- Transport an address fiber to the actual fiber of a multiplicative reduction.
+noncomputable def orbitFiberEquiv {A B : Type*} [Monoid A] [Monoid B]
+    (x : A) (y : B) (n d : ℕ) [NeZero n] [NeZero d]
+    (hx : orderOf x=n) (hy : orderOf y=d) (hd : d∣n)
+    (f : Submonoid.powers x →* Submonoid.powers y)
+    (hf : ∀ k : ℕ, f (powerAt x k)=powerAt y k)
+    (r : Fin d) : Fin (n/d) ≃ {u : Submonoid.powers x // f u=powerAt y r.val} :=
+  (X5_fiberAddress n d hd (NeZero.pos d) r).trans
+    (Equiv.ofBijective
+      (fun k : {k : Fin n // k.val % d=r.val} =>
+        (⟨powerAt x k.val.val,by
+          rw [hf]
+          apply (powerAt_eq_iff y d hy _ _).mpr
+          change k.val.val%d=r.val%d
+          rw [Nat.mod_eq_of_lt r.isLt]
+          exact k.property⟩ :
+          {u : Submonoid.powers x // f u=powerAt y r.val}))
+      (by
+        constructor
+        · intro i j he
+          apply Subtype.ext
+          apply Fin.ext
+          have hh := congrArg Subtype.val he
+          have hm := (powerAt_eq_iff x n hx i.val.val j.val.val).mp hh
+          change i.val.val%n=j.val.val%n at hm
+          simpa only [Nat.mod_eq_of_lt i.val.isLt,Nat.mod_eq_of_lt j.val.isLt] using hm
+        · intro u
+          let e := powerFinEquiv x n hx
+          let k := e.symm u.val
+          have hk : powerAt x k.val=u.val := e.apply_symm_apply u.val
+          have hred : powerAt y k.val=powerAt y r.val := by
+            rw [← hf,hk]
+            exact u.property
+          have hm := (powerAt_eq_iff y d hy _ _).mp hred
+          change k.val%d=r.val%d at hm
+          rw [Nat.mod_eq_of_lt r.isLt] at hm
+          exact ⟨⟨k,hm⟩,Subtype.ext hk⟩))
+
+theorem orbitFiber_card {A B : Type*} [Monoid A] [Monoid B]
+    (x : A) (y : B) (n d : ℕ) [NeZero n] [NeZero d]
+    (hx : orderOf x=n) (hy : orderOf y=d) (hd : d∣n)
+    (f : Submonoid.powers x →* Submonoid.powers y)
+    (hf : ∀ k : ℕ, f (powerAt x k)=powerAt y k) (v : Submonoid.powers y) :
+    Nat.card {u : Submonoid.powers x // f u=v}=n/d := by
+  let e := powerFinEquiv y d hy
+  let r := e.symm v
+  have hr : powerAt y r.val=v := e.apply_symm_apply v
+  rw [← hr]
+  exact (Nat.card_congr (orbitFiberEquiv x y n d hx hy hd f hf r).symm).trans
+    (Nat.card_fin _)
+
+theorem X5_full_card (n d : ℕ) [NeZero n] [NeZero d] (h : d∣n) (v : G d) :
+    Nat.card {u : G n // rho n d h u=v}=n/d :=
+  orbitFiber_card _ _ n d (MPH_exact_order n (NeZero.pos n))
+    (MPH_exact_order d (NeZero.pos d)) h (rho n d h) (rho_nat n d h) v
+
+theorem X5_half_card (n d : ℕ) [NeZero n] [NeZero d]
+    [NeZero (2*n)] [NeZero (2*d)] (h : d∣n) (v : H d) :
+    Nat.card {u : H n // rhoHalf n d h u=v}=n/d := by
+  have he := orbitFiber_card (halfTick (MPH_N n)) (halfTick (MPH_N d)) (2*n) (2*d)
+    (X2_order n (NeZero.pos n)).1 (X2_order d (NeZero.pos d)).1
+    (Nat.mul_dvd_mul_left 2 h) (rhoHalf n d h) (rhoHalf_nat n d h) v
+  rw [Nat.mul_div_mul_left _ _ (by decide : 0<2)] at he
+  exact he
+
+theorem X5_orbit_card (n : ℕ) [NeZero n] [NeZero (2*n)] :
+    Nat.card (G n)=n ∧ Nat.card (H n)=2*n := by
+  exact ⟨(Nat.card_congr (powerFinEquiv _ n
+      (MPH_exact_order n (NeZero.pos n))).symm).trans (Nat.card_fin _),
+    (Nat.card_congr (powerFinEquiv _ (2*n)
+      (X2_order n (NeZero.pos n)).1).symm).trans (Nat.card_fin _)⟩
+
+theorem X7_zoom_fiber_card (M p : ℕ) [NeZero M] [NeZero (M*p)] (_hp : p.Prime)
+    (v : G M) : Nat.card {u : G (M*p) // rho (M*p) M (dvd_mul_right M p) u=v}=p := by
+  rw [X5_full_card,Nat.mul_div_cancel_left p (NeZero.pos M)]
+
+#print axioms X5_full_card
+#print axioms X5_half_card
+#print axioms X5_orbit_card
+#print axioms X7_zoom_fiber_card
 #print axioms X6_fullIso
 #print axioms X5_half_naturality
 #print axioms X6_half_reconstruct
