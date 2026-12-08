@@ -3,6 +3,7 @@ import Mathlib.RingTheory.PowerSeries.Trunc
 import Mathlib.Analysis.Analytic.OfScalars
 import Mathlib.Analysis.Analytic.Constructions
 import Mathlib.Analysis.Analytic.Uniqueness
+import Mathlib.Analysis.SpecificLimits.Normed
 
 namespace TASAAppendixX
 open scoped BigOperators
@@ -47,7 +48,7 @@ theorem positiveWord_period (M n : ℕ) (hn : 0<n) :
 noncomputable def numerator (M : ℕ) : Polynomial ℤ :=
   PowerSeries.trunc (M+1) (rasterSeries M)
 
-theorem X13_numerator (M : ℕ) (hM : 0<M) :
+theorem X13_numerator (M : ℕ) (_hM : 0<M) :
     rasterSeries M * (1-(PowerSeries.X : PowerSeries ℤ)^M) =
       (numerator M : PowerSeries ℤ) := by
   apply PowerSeries.ext
@@ -236,6 +237,121 @@ theorem X14_analytic_split (M p : ℕ) (hp : p.Prime) (hc : Nat.Coprime M p)
   rw [he] at hs
   exact (X13_hasSum_word (M*p) z hz).unique hs
 
+-- Finite recovery of one coefficient, using only the image and a known p.
+-- At each step the address strictly decreases, so n units of fuel suffice.
+noncomputable def recoverCoeff (p : ℕ) (D : PowerSeries ℤ) : ℕ → ℕ → ℤ
+  | 0, _ => 0
+  | fuel+1, n =>
+    if n=0 then 0 else
+      decodeWord D n + if p∣n then recoverCoeff p D fuel (n/p) else 0
+
+theorem X14_recoverCoeff (p : ℕ) (hp : 1<p) (F : PowerSeries ℤ)
+    (hF : decodeWord F 0=0) (fuel n : ℕ) (hn : n≤fuel) :
+    recoverCoeff p (F-dilate p F) fuel n = decodeWord F n := by
+  induction fuel generalizing n with
+  | zero =>
+    have he : n=0 := by omega
+    subst n
+    exact hF.symm
+  | succ fuel ih =>
+    by_cases hz : n=0
+    · subst n
+      simp only [recoverCoeff,if_pos rfl,hF]
+    · have hsub : decodeWord (F-dilate p F) n =
+          decodeWord F n-decodeWord (dilate p F) n :=
+        map_sub (PowerSeries.coeff ℤ n) _ _
+      rw [recoverCoeff,if_neg hz,hsub,dilate_coeff]
+      by_cases hd : p∣n
+      · have hlt : n/p<n := Nat.div_lt_self (Nat.pos_of_ne_zero hz) hp
+        simp only [if_pos hd,ih (n/p) (by omega)]
+        ring
+      · simp only [if_neg hd,sub_zero,add_zero]
+
+noncomputable def recoverSeries (p : ℕ) (D : PowerSeries ℤ) : PowerSeries ℤ :=
+  encodeWord (fun n => recoverCoeff p D n n)
+
+theorem X14_explicit_inverse (p : ℕ) (hp : 1<p) (F : PowerSeries ℤ)
+    (hF : decodeWord F 0=0) : recoverSeries p (F-dilate p F)=F := by
+  apply PowerSeries.ext
+  intro n
+  change decodeWord (recoverSeries p (F-dilate p F)) n = decodeWord F n
+  rw [recoverSeries,X13_inverse]
+  exact X14_recoverCoeff p hp F hF n n (le_refl n)
+
+theorem X14_raster_inverse (M p : ℕ) (hp : p.Prime) (hc : Nat.Coprime M p) :
+    recoverSeries p (rasterSeries (M*p))=rasterSeries M := by
+  rw [X14_formal_split M p hp hc]
+  apply X14_explicit_inverse p hp.one_lt
+  rw [rasterSeries,X13_inverse]
+  simp [positiveWord]
+
+-- The disk is closed under every positive integral power.
+theorem unitDisk_iff (z : ℂ) :
+    z ∈ EMetric.ball (0 : ℂ) 1 ↔ ‖z‖<1 := by
+  rw [← ENNReal.ofReal_one,Metric.emetric_ball,Metric.mem_ball,dist_zero_right]
+
+theorem unitDisk_pow (z : ℂ) (hz : ‖z‖<1) (k : ℕ) (hk : k≠0) :
+    z^k ∈ EMetric.ball (0 : ℂ) 1 := by
+  rw [unitDisk_iff,norm_pow]
+  exact pow_lt_one₀ (norm_nonneg _) hz hk
+
+theorem X14_analytic_split_disk (M p : ℕ) (hp : p.Prime) (hc : Nat.Coprime M p)
+    (z : ℂ) (hz : ‖z‖<1) :
+    analyticRaster (M*p) z = analyticRaster M z-analyticRaster M (z^p) :=
+  X14_analytic_split M p hp hc z ((unitDisk_iff z).mpr hz)
+    (unitDisk_pow z hz p hp.ne_zero)
+
+-- Finite telescoping identity, with its exact remaining term.
+theorem X14_analytic_inverse_partial (M p : ℕ) (hp : p.Prime)
+    (hc : Nat.Coprime M p) (z : ℂ) (hz : ‖z‖<1) (K : ℕ) :
+    (∑ k ∈ Finset.range K, analyticRaster (M*p) (z^(p^k))) +
+      analyticRaster M (z^(p^K)) = analyticRaster M z := by
+  induction K with
+  | zero => simp
+  | succ K ih =>
+    have hzK : ‖z^(p^K)‖<1 :=
+      (unitDisk_iff _).mp (unitDisk_pow z hz (p^K) (pow_ne_zero _ hp.ne_zero))
+    have h := X14_analytic_split_disk M p hp hc (z^(p^K)) hzK
+    rw [Finset.sum_range_succ,pow_succ p K,pow_mul,h]
+    have hi : (∑ k ∈ Finset.range K, analyticRaster (M*p) (z^(p^k))) +
+        analyticRaster M (z^(p^K)) = analyticRaster M z := ih
+    linear_combination hi
+
+theorem analyticRaster_zero (M : ℕ) : analyticRaster M 0=0 := by
+  have hs := X13_hasSum_word M 0 ((unitDisk_iff 0).mpr (by norm_num))
+  have he : (fun n : ℕ => (positiveWord M n : ℂ)*(0 : ℂ)^n) = fun _ => 0 := by
+    funext n
+    by_cases hn : n=0
+    · subst n
+      simp [positiveWord]
+    · simp [zero_pow hn]
+  rw [he] at hs
+  exact hs.unique hasSum_zero
+
+-- The explicit inverse series converges in its natural ordering.
+theorem X14_analytic_inverse_limit (M p : ℕ) (hp : p.Prime)
+    (hc : Nat.Coprime M p) (z : ℂ) (hz : ‖z‖<1) :
+    Filter.Tendsto
+      (fun K : ℕ => ∑ k ∈ Finset.range K, analyticRaster (M*p) (z^(p^k)))
+      Filter.atTop (nhds (analyticRaster M z)) := by
+  have hzlim : Filter.Tendsto (fun K : ℕ => z^(p^K)) Filter.atTop (nhds 0) :=
+    (tendsto_pow_atTop_nhds_zero_of_norm_lt_one hz).comp
+      (Nat.tendsto_pow_atTop_atTop_of_one_lt hp.one_lt)
+  have hcM := (X13_analytic_at_zero M).continuousAt
+  have hr : Filter.Tendsto (fun K : ℕ => analyticRaster M (z^(p^K)))
+      Filter.atTop (nhds (0 : ℂ)) := by
+    have hh := hcM.tendsto.comp hzlim
+    rw [analyticRaster_zero] at hh
+    exact hh
+  have he : (fun K : ℕ => ∑ k ∈ Finset.range K, analyticRaster (M*p) (z^(p^k))) =
+      fun K => analyticRaster M z-analyticRaster M (z^(p^K)) := by
+    funext K
+    exact eq_sub_of_add_eq (X14_analytic_inverse_partial M p hp hc z hz K)
+  rw [he]
+  simpa only [sub_zero] using (tendsto_const_nhds.sub hr :
+    Filter.Tendsto (fun K : ℕ => analyticRaster M z-analyticRaster M (z^(p^K)))
+      Filter.atTop (nhds (analyticRaster M z-0)))
+
 -- X.16: finite rational evaluation has an explicit nonzero polynomial kernel.
 noncomputable def sampleFactors : List (ℤ × ℤ) → Polynomial ℤ
   | [] => 1
@@ -302,6 +418,10 @@ theorem X16_sample_collision (xs : List (ℤ × ℤ)) (c d : ℤ)
 #print axioms X13_analytic_inverse
 #print axioms X13_hasSum_word
 #print axioms X14_analytic_split
+#print axioms X14_explicit_inverse
+#print axioms X14_raster_inverse
+#print axioms X14_analytic_inverse_partial
+#print axioms X14_analytic_inverse_limit
 #print axioms X16_polynomial_nonzero
 #print axioms X16_sample_collision
 
