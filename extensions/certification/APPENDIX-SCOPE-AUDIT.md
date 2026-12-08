@@ -20,6 +20,6 @@ Named theorem audit:
 - X.15: finite-period and matrix collision verified.
 - X.16: existential weighted collision verified. The text requires a prescribed period m >= number of samples + 1 and weighted analytic injectivity; both stronger statements verified at 6bfd38e.
 - X: two integrated theorems verified; complete conjunction with all named blocks and frozen genesis/phase inputs remains.
-- X.10 section on Dirichlet series: Generated Dirichlet zoom, finite product, nonzero factors, extension agreement and zero equivalence certified at 7d6acaf. Arbitrary positive modulus, prime-support invariance and holomorphic continuation off 1 submitted in DirichletTransfer; await CI. No RH claim follows from the present certification.
+- X.10 section on Dirichlet series: Generated Dirichlet zoom, finite product, nonzero factors, extension agreement and zero equivalence certified at 7d6acaf. Arbitrary positive modulus, prime-support invariance, extension agreement and zero equivalence passed at 1915caa (CI 48100569315). Both holomorphic declarations depend on one helper; explicit constant derivative repair submitted without altering either statement. Await green CI. No RH claim follows from the present certification.
 
 Do not change the frozen PDF, LaTeX archive or main branch. Close the mathematical gaps before marking the appendix text fully formalized.

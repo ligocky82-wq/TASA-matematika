@@ -266,7 +266,9 @@ theorem eulerFactor_differentiable (p : ℕ) (hp : p.Prime) (s : ℂ) :
   have hp0 : (p : ℂ)≠0 := by exact_mod_cast hp.ne_zero
   have hn : DifferentiableAt ℂ (fun t : ℂ => -t) s :=
     differentiableAt_id.neg
-  exact differentiableAt_const.sub (hn.const_cpow (Or.inl hp0))
+  have hconst : DifferentiableAt ℂ (fun _ : ℂ => (1 : ℂ)) s :=
+    differentiableAt_const (1 : ℂ)
+  exact hconst.sub (hn.const_cpow (Or.inl hp0))
 
 theorem supportEuler_differentiable (S : Finset ℕ)
     (hS : ∀ p ∈ S, p.Prime) (s : ℂ) :
