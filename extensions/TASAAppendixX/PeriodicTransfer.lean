@@ -33,7 +33,8 @@ theorem blockTerm_hasSum (m : ℕ) (hm : 0 < m) (w : ℕ → ℤ)
       ((w (r+1) : ℂ)*z^(r+1)*(1-z^m)⁻¹) := by
   have hi : Function.Injective (fun k : ℕ => r+1+m*k) := by
     intro i j he
-    have hh : m*i=m*j := by omega
+    change r+1+m*i=r+1+m*j at he
+    have hh : m*i=m*j := Nat.add_left_cancel he
     exact Nat.eq_of_mul_eq_mul_left hm hh
   have hout : ∀ n ∉ Set.range (fun k : ℕ => r+1+m*k), blockTerm m w z r n=0 := by
     intro n hn
@@ -42,6 +43,7 @@ theorem blockTerm_hasSum (m : ℕ) (hm : 0 < m) (w : ℕ → ℤ)
     rintro ⟨hnpos,hmod⟩
     apply hn
     refine ⟨(n-1)/m,?_⟩
+    change r+1+m*((n-1)/m)=n
     have hd := Nat.mod_add_div (n-1) m
     rw [hmod] at hd
     omega

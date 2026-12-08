@@ -77,9 +77,8 @@ noncomputable def primitiveAddressEquiv (n : ℕ) [NeZero n] :
 
 -- The actual matrix orbit carries a group structure from its finite order.
 noncomputable abbrev orbitGroup (n : ℕ) [NeZero n] : Group (G n) :=
-  Submonoid.groupPowers (NeZero.pos n) (by
-    rw [← MPH_exact_order n (NeZero.pos n)]
-    exact pow_orderOf_eq_one _)
+  Submonoid.groupPowers (x := MPH_modP (MPH_N n)) (NeZero.pos n) (by
+    exact (orderOf_dvd_iff_pow_eq_one).mp (by rw [MPH_exact_order n (NeZero.pos n)]))
 
 -- Work generically with one coherent group instance before specializing to matrices.
 theorem prime_subgroups_of_generator {A : Type*} [Group A] (n : ℕ)
