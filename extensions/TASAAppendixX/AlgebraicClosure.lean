@@ -13,7 +13,8 @@ def X4_evenHom (n : ℕ) : G n →* H n where
 
 theorem X4_evenHom_injective (n : ℕ) : Function.Injective (X4_evenHom n) := by
   intro u v h
-  exact Subtype.ext (congrArg Subtype.val h)
+  have hv := congrArg (fun w : H n => w.val) h
+  exact Subtype.ext hv
 
 theorem X4_evenHom_power (n k : ℕ) :
     X4_evenHom n (powerAt (MPH_modP (MPH_N n)) k) =
