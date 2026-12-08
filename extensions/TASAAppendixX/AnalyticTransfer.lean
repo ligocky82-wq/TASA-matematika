@@ -2,6 +2,7 @@ import TASAAppendixX.PhaseResidual
 import Mathlib.RingTheory.PowerSeries.Trunc
 import Mathlib.Analysis.Analytic.OfScalars
 import Mathlib.Analysis.Analytic.Constructions
+import Mathlib.Analysis.Analytic.Uniqueness
 
 namespace TASAAppendixX
 open scoped BigOperators
@@ -11,7 +12,7 @@ def positiveWord (M n : ℕ) : ℤ :=
   if n=0 then 0 else (occupancy M n : ℤ)
 
 def encodeWord (w : ℕ → ℤ) : PowerSeries ℤ := PowerSeries.mk w
-def decodeWord (F : PowerSeries ℤ) (n : ℕ) : ℤ := PowerSeries.coeff ℤ n F
+noncomputable def decodeWord (F : PowerSeries ℤ) (n : ℕ) : ℤ := PowerSeries.coeff ℤ n F
 
 theorem X13_inverse (w : ℕ → ℤ) : decodeWord (encodeWord w)=w := by
   funext n
@@ -43,7 +44,7 @@ theorem positiveWord_period (M n : ℕ) (hn : 0<n) :
   simp only [positiveWord,if_neg h,if_neg hn.ne',occupancy_period]
 
 -- The rational numerator is an actual finite polynomial.
-def numerator (M : ℕ) : Polynomial ℤ :=
+noncomputable def numerator (M : ℕ) : Polynomial ℤ :=
   PowerSeries.trunc (M+1) (rasterSeries M)
 
 theorem X13_numerator (M : ℕ) (hM : 0<M) :
@@ -52,7 +53,7 @@ theorem X13_numerator (M : ℕ) (hM : 0<M) :
   apply PowerSeries.ext
   intro n
   rw [mul_sub,mul_one,map_sub,PowerSeries.coeff_mul_X_pow',
-    PowerSeries.coeff_coe,numerator,PowerSeries.coeff_trunc]
+    Polynomial.coeff_coe,numerator,PowerSeries.coeff_trunc]
   change positiveWord M n -
     (if M≤n then positiveWord M (n-M) else 0) =
       if n<M+1 then positiveWord M n else 0
@@ -68,7 +69,7 @@ theorem X13_numerator (M : ℕ) (hM : 0<M) :
       simp only [if_pos hle,if_neg (show ¬n<M+1 by omega),hp,sub_self]
 
 -- Dilation is substitution X -> X^p, defined directly on coefficients.
-def dilate (p : ℕ) (F : PowerSeries ℤ) : PowerSeries ℤ :=
+noncomputable def dilate (p : ℕ) (F : PowerSeries ℤ) : PowerSeries ℤ :=
   encodeWord (fun n => if p∣n then decodeWord F (n/p) else 0)
 
 theorem dilate_coeff (p : ℕ) (F : PowerSeries ℤ) (n : ℕ) :
@@ -96,7 +97,9 @@ theorem X14_formal_split (M p : ℕ) (hp : p.Prime) (hc : Nat.Coprime M p) :
       simp only [if_pos hd,if_neg hdiv.ne']
       have h := X7_split_conservation M p n hp hc
       simp only [removedBranch,if_pos hd] at h
-      exact sub_eq_of_eq_add (by exact_mod_cast h.symm)
+      have hi : (occupancy (M*p) n : ℤ)+(occupancy M (n/p) : ℤ) =
+          (occupancy M n : ℤ) := by exact_mod_cast h
+      omega
     · simp only [if_neg hd,sub_zero]
       have h := X7_split_conservation M p n hp hc
       simp only [removedBranch,if_neg hd,add_zero] at h
@@ -157,12 +160,30 @@ theorem X13_complex_coeff (M n : ℕ) :
     (complexSeries M).coeff n = (positiveWord M n : ℂ) :=
   FormalMultilinearSeries.coeff_ofScalars
 
+-- Equality of analytic germs recovers the complete positive-address raster.
+theorem X13_analytic_faithful (M N : ℕ)
+    (h : ∀ᶠ z in nhds (0 : ℂ), analyticRaster M z = analyticRaster N z) :
+    positiveWord M = positiveWord N := by
+  have he := (X13_analytic_ball M).hasFPowerSeriesAt.eq_formalMultilinearSeries_of_eventually
+    (X13_analytic_ball N).hasFPowerSeriesAt h
+  funext n
+  have hc := congrArg (fun p : FormalMultilinearSeries ℂ ℂ ℂ => p.coeff n) he
+  rw [X13_complex_coeff,X13_complex_coeff] at hc
+  exact_mod_cast hc
+
+theorem X13_analytic_inverse (M N : ℕ)
+    (h : ∀ᶠ z in nhds (0 : ℂ), analyticRaster M z = analyticRaster N z)
+    (n : ℕ) (hn : 0<n) : occupancy M n=occupancy N n := by
+  have he := congrFun (X13_analytic_faithful M N h) n
+  simp only [positiveWord,if_neg hn.ne'] at he
+  exact_mod_cast he
+
 -- X.16: finite rational evaluation has an explicit nonzero polynomial kernel.
-def sampleFactors : List (ℤ × ℤ) → Polynomial ℤ
+noncomputable def sampleFactors : List (ℤ × ℤ) → Polynomial ℤ
   | [] => 1
   | (c,d)::xs => (Polynomial.C d*Polynomial.X-Polynomial.C c)*sampleFactors xs
 
-def collisionPolynomial (xs : List (ℤ × ℤ)) : Polynomial ℤ :=
+noncomputable def collisionPolynomial (xs : List (ℤ × ℤ)) : Polynomial ℤ :=
   Polynomial.X*sampleFactors xs
 
 theorem sampleFactors_nonzero (xs : List (ℤ × ℤ))
@@ -176,7 +197,10 @@ theorem sampleFactors_nonzero (xs : List (ℤ × ℤ))
     have hf : (Polynomial.C d*Polynomial.X-Polynomial.C c : Polynomial ℤ)≠0 := by
       intro hz
       have he := congrArg (fun P : Polynomial ℤ => P.coeff 1) hz
-      exact hd (by simpa [Polynomial.coeff_sub,Polynomial.coeff_C_mul] using he)
+      apply hd
+      simp only [Polynomial.coeff_sub,Polynomial.coeff_C_mul,Polynomial.coeff_X_one,
+        mul_one,Polynomial.coeff_C,one_ne_zero,if_false,sub_zero,Polynomial.coeff_zero] at he
+      exact he
     exact mul_ne_zero hf (ih ht)
 
 theorem X16_polynomial_nonzero (xs : List (ℤ × ℤ))
@@ -200,9 +224,9 @@ theorem sampleFactors_eval_zero (xs : List (ℤ × ℤ)) (c d : ℤ)
       have hdq : (d : ℚ)≠0 := by exact_mod_cast hd
       apply mul_eq_zero_of_left
       simp only [Polynomial.eval₂_sub,Polynomial.eval₂_mul,Polynomial.eval₂_C,
-        Polynomial.eval₂_X,Int.castRingHom_apply]
+        Polynomial.eval₂_X]
+      change (d : ℚ)*((c : ℚ)/(d : ℚ))-(c : ℚ)=0
       field_simp [hdq]
-      <;> ring
     · rw [ih ht,mul_zero]
 
 theorem X16_sample_collision (xs : List (ℤ × ℤ)) (c d : ℤ)
@@ -216,6 +240,8 @@ theorem X16_sample_collision (xs : List (ℤ × ℤ)) (c d : ℤ)
 #print axioms X14_zoom_injective
 #print axioms X13_analytic_ball
 #print axioms X13_complex_coeff
+#print axioms X13_analytic_faithful
+#print axioms X13_analytic_inverse
 #print axioms X16_polynomial_nonzero
 #print axioms X16_sample_collision
 
