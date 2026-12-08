@@ -1,5 +1,8 @@
 import TASAAppendixX.AnalyticHistory
 import Mathlib.NumberTheory.LSeries.Dirichlet
+import Mathlib.Data.Nat.PrimeFin
+import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+import Mathlib.Analysis.Complex.CauchyIntegral
 
 namespace TASAAppendixX
 open scoped BigOperators
@@ -158,6 +161,161 @@ theorem X_dirichlet_zero_equiv (J : ℕ) (s : ℂ) (hs : 0 < s.re) :
   unfold continuedRaster
   rw [mul_eq_zero]
   simp [X_finite_euler_nonzero J s hs]
+
+-- The prime support, rather than prime multiplicity, controls occupancy.
+def primeSupportProduct (S : Finset ℕ) : ℕ := ∏ p ∈ S, p
+
+theorem primeSupportProduct_pos_support (S : Finset ℕ)
+    (hS : ∀ p ∈ S, Nat.Prime p) :
+    0 < primeSupportProduct S ∧ (primeSupportProduct S).primeFactors = S := by
+  induction S using Finset.induction_on with
+  | empty => simp [primeSupportProduct]
+  | @insert p S hpS ih =>
+    have hp : p.Prime := hS p (Finset.mem_insert_self _ _)
+    have hsub : ∀ q ∈ S, Nat.Prime q :=
+      fun q hq => hS q (Finset.mem_insert_of_mem hq)
+    obtain ⟨hpos,hsupp⟩ := ih hsub
+    have he : primeSupportProduct (insert p S) = p*primeSupportProduct S := by
+      simp [primeSupportProduct,Finset.prod_insert hpS]
+    rw [he]
+    refine ⟨Nat.mul_pos hp.pos hpos,?_⟩
+    rw [Nat.primeFactors_mul hp.ne_zero hpos.ne',hp.primeFactors,hsupp]
+    ext q
+    simp
+
+theorem coprime_of_equal_support (M N : ℕ) (hM : 0 < M) (hN : 0 < N)
+    (h : M.primeFactors=N.primeFactors) (a : ℕ) :
+    Nat.Coprime M a ↔ Nat.Coprime N a := by
+  constructor
+  · intro hm
+    by_contra hn
+    obtain ⟨p,hp,hpn,hpa⟩ := Nat.Prime.not_coprime_iff_dvd.mp hn
+    have hmem : p ∈ N.primeFactors :=
+      (Nat.mem_primeFactors_of_ne_zero hN.ne').mpr ⟨hp,hpn⟩
+    rw [← h] at hmem
+    exact (Nat.Prime.not_coprime_iff_dvd.mpr
+      ⟨p,hp,Nat.dvd_of_mem_primeFactors hmem,hpa⟩) hm
+  · intro hn
+    by_contra hm
+    obtain ⟨p,hp,hpm,hpa⟩ := Nat.Prime.not_coprime_iff_dvd.mp hm
+    have hmem : p ∈ M.primeFactors :=
+      (Nat.mem_primeFactors_of_ne_zero hM.ne').mpr ⟨hp,hpm⟩
+    rw [h] at hmem
+    exact (Nat.Prime.not_coprime_iff_dvd.mpr
+      ⟨p,hp,Nat.dvd_of_mem_primeFactors hmem,hpa⟩) hn
+
+theorem X_dirichlet_support_invariant (M N : ℕ) (hM : 0 < M) (hN : 0 < N)
+    (h : M.primeFactors=N.primeFactors) :
+    dirichletWord M=dirichletWord N := by
+  funext a
+  unfold dirichletWord occupancy
+  simp only [coprime_of_equal_support M N hM hN h a]
+
+noncomputable def supportEulerFactor (S : Finset ℕ) (s : ℂ) : ℂ :=
+  ∏ p ∈ S, (1-(p : ℂ)^(-s))
+
+theorem X_dirichlet_support_product (S : Finset ℕ)
+    (hS : ∀ p ∈ S, Nat.Prime p) (s : ℂ) (hs : 1 < s.re) :
+    dirichletRaster (primeSupportProduct S) s =
+      riemannZeta s*supportEulerFactor S s := by
+  induction S using Finset.induction_on with
+  | empty => simpa [primeSupportProduct,supportEulerFactor] using X_dirichlet_root s hs
+  | @insert p S hpS ih =>
+    have hp : p.Prime := hS p (Finset.mem_insert_self _ _)
+    have hsub : ∀ q ∈ S, Nat.Prime q :=
+      fun q hq => hS q (Finset.mem_insert_of_mem hq)
+    obtain ⟨hpos,hsupp⟩ := primeSupportProduct_pos_support S hsub
+    have hnd : ¬ p ∣ primeSupportProduct S := by
+      intro hd
+      have hh := (Nat.mem_primeFactors_of_ne_zero hpos.ne').mpr ⟨hp,hd⟩
+      rw [hsupp] at hh
+      exact hpS hh
+    have hc : Nat.Coprime (primeSupportProduct S) p :=
+      (hp.coprime_iff_not_dvd.mpr hnd).symm
+    have he : primeSupportProduct (insert p S) = primeSupportProduct S*p := by
+      simp [primeSupportProduct,Finset.prod_insert hpS,mul_comm]
+    rw [he,X_dirichlet_zoom _ p hp hc s hs,ih hsub]
+    unfold supportEulerFactor
+    rw [Finset.prod_insert hpS]
+    ring
+
+-- Arbitrary positive modulus, including all nonsquarefree cases.
+theorem X_dirichlet_arbitrary_modulus (M : ℕ) (hM : 0 < M)
+    (s : ℂ) (hs : 1 < s.re) :
+    dirichletRaster M s=riemannZeta s*supportEulerFactor M.primeFactors s := by
+  have hp : ∀ p ∈ M.primeFactors, p.Prime :=
+    fun _ h => Nat.prime_of_mem_primeFactors h
+  obtain ⟨hpos,hsupp⟩ := primeSupportProduct_pos_support M.primeFactors hp
+  have he := X_dirichlet_support_invariant M (primeSupportProduct M.primeFactors)
+    hM hpos hsupp.symm
+  calc
+    dirichletRaster M s = dirichletRaster (primeSupportProduct M.primeFactors) s := by
+      unfold dirichletRaster
+      rw [he]
+    _ = _ := X_dirichlet_support_product M.primeFactors hp s hs
+
+theorem X_support_euler_nonzero (S : Finset ℕ) (hS : ∀ p ∈ S, p.Prime)
+    (s : ℂ) (hs : 0 < s.re) :
+    supportEulerFactor S s≠0 := by
+  unfold supportEulerFactor
+  exact Finset.prod_ne_zero_iff.mpr (fun p hp => X_euler_factor_nonzero p (hS p hp) s hs)
+
+-- Every finite Euler factor is entire; prove differentiability directly.
+theorem eulerFactor_differentiable (p : ℕ) (hp : p.Prime) (s : ℂ) :
+    DifferentiableAt ℂ (fun t : ℂ => 1-(p : ℂ)^(-t)) s := by
+  have hp0 : (p : ℂ)≠0 := by exact_mod_cast hp.ne_zero
+  have hn : DifferentiableAt ℂ (fun t : ℂ => -t) s :=
+    differentiableAt_id.neg
+  exact differentiableAt_const.sub (hn.const_cpow (Or.inl hp0))
+
+theorem supportEuler_differentiable (S : Finset ℕ)
+    (hS : ∀ p ∈ S, p.Prime) (s : ℂ) :
+    DifferentiableAt ℂ (supportEulerFactor S) s := by
+  unfold supportEulerFactor
+  exact DifferentiableAt.finset_prod (fun p hp => eulerFactor_differentiable p (hS p hp) s)
+
+noncomputable def continuedModulus (M : ℕ) (s : ℂ) : ℂ :=
+  riemannZeta s*supportEulerFactor M.primeFactors s
+
+theorem X_modulus_extension_agrees (M : ℕ) (hM : 0 < M) (s : ℂ) (hs : 1 < s.re) :
+    continuedModulus M s=dirichletRaster M s :=
+  (X_dirichlet_arbitrary_modulus M hM s hs).symm
+
+theorem X_modulus_holomorphic (M : ℕ) :
+    AnalyticOnNhd ℂ (continuedModulus M) ({1} : Set ℂ)ᶜ := by
+  have hd : DifferentiableOn ℂ (continuedModulus M) ({1} : Set ℂ)ᶜ := by
+    intro s hs
+    have hne : s≠1 := by simpa using hs
+    exact ((differentiableAt_riemannZeta hne).mul
+      (supportEuler_differentiable M.primeFactors
+        (fun _ hp => Nat.prime_of_mem_primeFactors hp) s)).differentiableWithinAt
+  exact hd.analyticOnNhd isClosed_singleton.isOpen_compl
+
+theorem X_modulus_zero_equiv (M : ℕ) (s : ℂ) (hs : 0 < s.re) :
+    continuedModulus M s=0 ↔ riemannZeta s=0 := by
+  unfold continuedModulus
+  rw [mul_eq_zero]
+  simp [X_support_euler_nonzero M.primeFactors
+    (fun _ hp => Nat.prime_of_mem_primeFactors hp) s hs]
+
+theorem X_generated_holomorphic (J : ℕ) :
+    AnalyticOnNhd ℂ (continuedRaster J) ({1} : Set ℂ)ᶜ := by
+  have hd : DifferentiableOn ℂ (continuedRaster J) ({1} : Set ℂ)ᶜ := by
+    intro s hs
+    have hne : s≠1 := by simpa using hs
+    have hf : DifferentiableAt ℂ (finiteEulerFactor J) s := by
+      unfold finiteEulerFactor
+      exact DifferentiableAt.finset_prod
+        (fun j _ => eulerFactor_differentiable _ (X9_zoom_prime j) s)
+    exact ((differentiableAt_riemannZeta hne).mul hf).differentiableWithinAt
+  exact hd.analyticOnNhd isClosed_singleton.isOpen_compl
+
+#print axioms X_dirichlet_support_invariant
+#print axioms X_dirichlet_arbitrary_modulus
+#print axioms X_modulus_extension_agrees
+#print axioms X_modulus_holomorphic
+#print axioms X_modulus_zero_equiv
+#print axioms X_generated_holomorphic
 
 #print axioms X_dirichlet_zoom
 #print axioms X_dirichlet_finite_product

@@ -1,6 +1,6 @@
 # Appendix X — scope audit against the final LaTeX source
 
-Certified reference: 6bfd38e386b2e21c03d9df4dcd1967eb6e2e8507, CI 48046522779 (all nine modules compiled).
+Certified reference: 7d6acafdc3975a95e810c1b24d0b11dc64d899d1, CI 48071994422 (all fourteen modules compiled).
 The table APPENDIX-CONCORDANCE.tsv records declaration-level status; compilation alone is not a claim of literal coverage of every textual identity.
 
 Source: TASA_6.2_Priloha_X_FINAL_LaTeX.zip, chapters/X02.tex–X12.tex (final 2026-12-07).
@@ -20,6 +20,6 @@ Named theorem audit:
 - X.15: finite-period and matrix collision verified.
 - X.16: existential weighted collision verified. The text requires a prescribed period m >= number of samples + 1 and weighted analytic injectivity; both stronger statements verified at 6bfd38e.
 - X: two integrated theorems verified; complete conjunction with all named blocks and frozen genesis/phase inputs remains.
-- X.10 section on Dirichlet series: Nonzero factors and zero equivalence passed at b20b7fe. Dirichlet zoom and finite product (with extension agreement) repaired after CI 48069060634. Arbitrary modulus and holomorphic continuation proof remain. No RH claim follows from the present certification.
+- X.10 section on Dirichlet series: Generated Dirichlet zoom, finite product, nonzero factors, extension agreement and zero equivalence certified at 7d6acaf. Arbitrary positive modulus, prime-support invariance and holomorphic continuation off 1 submitted in DirichletTransfer; await CI. No RH claim follows from the present certification.
 
 Do not change the frozen PDF, LaTeX archive or main branch. Close the mathematical gaps before marking the appendix text fully formalized.
