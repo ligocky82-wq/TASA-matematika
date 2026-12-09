@@ -55,7 +55,19 @@ theorem Y_zero_fibre {A F : Type*} [Field F] (f g : A → F)
 theorem Y_density_collision :
     Y_count 30 6 = 1 ∧ Y_count 30 12 - Y_count 30 6 = 2 := by
   simp only [Y_count, Finset.sum_range_succ, Finset.sum_range_zero]
-  norm_num [Y_bit_native _ _ (by omega : 0 < _)]
+  rw [Y_bit_native 1 30 (by decide),
+    Y_bit_native 2 30 (by decide),
+    Y_bit_native 3 30 (by decide),
+    Y_bit_native 4 30 (by decide),
+    Y_bit_native 5 30 (by decide),
+    Y_bit_native 6 30 (by decide),
+    Y_bit_native 7 30 (by decide),
+    Y_bit_native 8 30 (by decide),
+    Y_bit_native 9 30 (by decide),
+    Y_bit_native 10 30 (by decide),
+    Y_bit_native 11 30 (by decide),
+    Y_bit_native 12 30 (by decide)]
+  decide
 
 -- X.2: scalar determinant does not identify a state or its successor.
 theorem Y_scalar_collision :
