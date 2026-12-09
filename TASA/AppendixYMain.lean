@@ -92,8 +92,12 @@ theorem Y_count_mono (m x y : ℕ) (h : x ≤ y) :
 theorem Y_count_diff_bound (m r : ℕ) (hr : r ≤ m) :
     Y_count m m - Y_count m r ≤ (m : ℤ) - r := by
   have he : r+(m-r)=m := by omega
-  unfold Y_count
-  rw [← he, Finset.sum_range_add]
+  have hsum : Y_count m m = Y_count m r +
+      (∑ a ∈ Finset.range (m-r), Y_bit (r+a+1) m) := by
+    calc
+      Y_count m m = Y_count m (r+(m-r)) := congrArg (Y_count m) he.symm
+      _ = _ := by unfold Y_count; rw [Finset.sum_range_add]
+  rw [hsum]
   have hb : (∑ a ∈ Finset.range (m-r), Y_bit (r+a+1) m) ≤ ((m-r : ℕ) : ℤ) := by
     calc
       _ ≤ ∑ a ∈ Finset.range (m-r), (1 : ℤ) :=
@@ -113,16 +117,74 @@ theorem Y_prefix_bound (m r : ℕ) (hr : r ≤ m) :
   · have hd := Y_count_diff_bound m r hr
     linarith
 
--- The conjunction records the precise unconditional constructive result.
+theorem Y_bit_shift (a m : ℕ) (ha : 0 < a) :
+    Y_bit (a+m) m = Y_bit a m := by
+  rw [Y_bit_native (a+m) m (by omega), Y_bit_native a m ha]
+  simp only [Nat.gcd_add_self_left]
+
+theorem Y_count_period (m x : ℕ) :
+    Y_count m (m+x) = Y_count m m + Y_count m x := by
+  unfold Y_count
+  rw [Finset.sum_range_add]
+  congr 1
+  apply Finset.sum_congr rfl
+  intro a _
+  rw [show m+a+1 = a+1+m by omega, Y_bit_shift (a+1) m (by omega)]
+
+theorem Y_res_period_native (m x : ℕ) :
+    Y_res (m : ℤ) (Y_count m m) ((m+x : ℕ) : ℤ) (Y_count m (m+x)) =
+      Y_res (m : ℤ) (Y_count m m) (x : ℤ) (Y_count m x) := by
+  rw [Y_count_period, Nat.cast_add]
+  unfold Y_res
+  ring
+
+theorem Y_global_bound (m x : ℕ) (hm : 0 < m) :
+    |Y_res (m : ℤ) (Y_count m m) (x : ℤ) (Y_count m x)| ≤
+      Y_count m m * ((m : ℤ)-Y_count m m) := by
+  induction x using Nat.strong_induction_on with
+  | h x ih =>
+    by_cases hx : x ≤ m
+    · exact Y_prefix_bound m x hx
+    · have he : m+(x-m) = x := by omega
+      have hp := Y_res_period_native m (x-m)
+      rw [he] at hp
+      rw [hp]
+      exact ih (x-m) (by omega)
+
+def Y_horizonCount (h X : ℕ) : ℤ :=
+  ∑ a ∈ Finset.range X, Y_horizonBit h (a+1)
+
+def Y_primeCount (X : ℕ) : ℤ :=
+  ∑ a ∈ Finset.range X, if Nat.Prime (a+1) then 1 else 0
+
+theorem Y_count_primes (h X : ℕ) (hh : X < (h+1)^2) :
+    Y_horizonCount h X = Y_primeCount X := by
+  unfold Y_horizonCount Y_primeCount
+  apply Finset.sum_congr rfl
+  intro a ha
+  have ht := Finset.mem_range.mp ha
+  exact Y_horizonBit_correct (a+1) h (by omega)
+
+-- Unconditional reconstruction and global bounds; no analytic hypothesis.
 theorem Y_main (h X : ℕ) (hh : X < (h+1)^2) :
     (∀ a : ℕ, a ≤ X → Y_horizonBit h a = if Nat.Prime a then 1 else 0) ∧
-    (∀ m r : ℕ, r ≤ m →
-      |Y_res (m : ℤ) (Y_count m m) (r : ℤ) (Y_count m r)| ≤
+    (Y_horizonCount h X = Y_primeCount X) ∧
+    (∀ m x : ℕ, 0 < m →
+      |Y_res (m : ℤ) (Y_count m m) (x : ℤ) (Y_count m x)| ≤
         Y_count m m * ((m : ℤ)-Y_count m m)) := by
-  refine ⟨?_, Y_prefix_bound⟩
+  refine ⟨?_, Y_count_primes h X hh, Y_global_bound⟩
   intro a ha
   exact Y_horizonBit_correct a h (lt_of_le_of_lt ha hh)
 
+theorem Y_main_all (X : ℕ) :
+    (∀ a : ℕ, a ≤ X → Y_horizonBit (Nat.sqrt X) a = if Nat.Prime a then 1 else 0) ∧
+    (Y_horizonCount (Nat.sqrt X) X = Y_primeCount X) ∧
+    (∀ m x : ℕ, 0 < m →
+      |Y_res (m : ℤ) (Y_count m m) (x : ℤ) (Y_count m x)| ≤
+        Y_count m m * ((m : ℤ)-Y_count m m)) :=
+  Y_main (Nat.sqrt X) X (Nat.lt_succ_sqrt' X)
+
+#print axioms Y_main_all
 #print axioms Y_main
 #print axioms Y_prime_test
 #print axioms Y_prefix_bound
