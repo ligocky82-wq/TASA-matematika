@@ -36,7 +36,7 @@ def Y_bit (a m : ℕ) : ℤ :=
 theorem Y_bit_native (a m : ℕ) (ha : 0 < a) :
     Y_bit a m = if Nat.gcd a m = 1 then 1 else 0 := by
   unfold Y_bit
-  rw [Y_coprime a m ha]
+  simp only [Y_coprime a m ha]
 
 def Y_res (m c x s : ℤ) : ℤ := m*s-c*x
 
@@ -121,7 +121,7 @@ theorem Y_log_product (A : Finset ℕ) (c : ℕ → ℕ)
     intro p hp
     have h : (0 : ℝ) < (p : ℝ) := by exact_mod_cast hpos p hp
     exact pow_ne_zero _ (ne_of_gt h)
-  rw [Real.log_prod hn]
+  rw [Real.log_prod (s := A) (f := fun p : ℕ => (p : ℝ)^c p) hn]
   simp only [Real.log_pow]
 
 theorem Y_no_zeroinfo (a m p : ℕ)
@@ -132,6 +132,53 @@ theorem Y_no_zeroinfo (a m p : ℕ)
 theorem Y_concrete_split : Y_bit 7 30 = 1 ∧ Y_bit 7 210 = 0 := by
   simp [Y_bit_native 7 30 (by decide),Y_bit_native 7 210 (by decide)]
 
+-- Composition: the cleared coefficient ledger is a finite product readout.
+theorem Y_ledger (A K : Finset ℕ) (w : ℕ → ℕ → ℝ) (D : ℝ) (c : ℕ → ℕ)
+    (hpos : ∀ p ∈ A, 0 < p)
+    (hclear : ∀ p ∈ A, (c p : ℝ) = D * Y_coeff K w p) :
+    Real.log (∏ p ∈ A, (p : ℝ)^c p) =
+      D * (∑ p ∈ A, ∑ k ∈ K, w p k * Real.log (p : ℝ)) := by
+  rw [Y_log_product A c hpos, Y_collect_powers]
+  rw [Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro p hp
+  rw [hclear p hp]
+  ring
+
+def Y_local (p t : ℕ) : Finset ℕ :=
+  ((Finset.range p).erase 0).erase (t % p)
+
+theorem Y_local_card (p t : ℕ) (hp : 0 < p) :
+    (Y_local p t).card = if t % p = 0 then p-1 else p-2 := by
+  have h0 : 0 ∈ Finset.range p := Finset.mem_range.mpr hp
+  have ht : t % p ∈ Finset.range p := Finset.mem_range.mpr (Nat.mod_lt t hp)
+  by_cases h : t % p = 0
+  · simp [Y_local,h,Finset.card_erase_of_mem h0]
+  · have hmem : t % p ∈ (Finset.range p).erase 0 := Finset.mem_erase.mpr ⟨h,ht⟩
+    rw [Y_local,Finset.card_erase_of_mem hmem,Finset.card_erase_of_mem h0,
+      Finset.card_range,if_neg h]
+    omega
+
+theorem Y_product_card (A B : Finset ℕ) :
+    (A ×ˢ B).card = A.card * B.card := Finset.card_product A B
+
+theorem Y_centered_energy (A : Finset ℕ) (f : ℕ → ℤ) (M L : ℤ)
+    (hM : (A.card : ℤ) = M) (hS : (∑ a ∈ A, f a) = L) :
+    (∑ a ∈ A, (M*f a-L)^2) =
+      M^2*(∑ a ∈ A, (f a)^2)-M*L^2 := by
+  calc
+    _ = ∑ a ∈ A, (M^2*(f a)^2-(2*M*L)*f a+L^2) := by
+      apply Finset.sum_congr rfl
+      intro a ha
+      ring
+    _ = _ := by
+      simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum,
+        Finset.sum_const, nsmul_eq_mul, hM, hS]
+      ring
+
+#print axioms Y_ledger
+#print axioms Y_local_card
+#print axioms Y_centered_energy
 #print axioms Y_coprime
 #print axioms Y_cap_bound
 #print axioms Y_signed_branch_bound
