@@ -1,12 +1,25 @@
 # TASA — Typed Audit of Mixed Mathematical Apparatus
 
 **Author:** Marek Ligocký  
-**Formal mathematical corpus:** v1.0.0 release candidate  
+**Formal mathematical corpus:** v1.0.0 (published)  
 **Reference manuscript:** TASA 6.1 (6 December 2026)
 
 TASA studies the preservation and loss of mathematical operations under changes of representation. Its formal corpus brings together a discrete unit-word genesis, Pell-type recurrence, exact modular returns, reconstruction of integral bases, and typed transfer defects, with explicit witness constructions and compositional bridges.
 
 The guiding distinction is between a faithful transport of operations and a readout that preserves only part of the original structure. The repository provides reproducible Lean 4 proofs of the statements encoded in its source.
+
+## Current extended corpus (Appendix Y)
+
+The default branch preserves the original 461-declaration mathematical source. The [public Appendix Y branch](https://github.com/ligocky82-wq/TASA-matematika/tree/appendix-y-rh-audit-20261209) contains the complete extended corpus.
+
+| Metric | v1.0.0 | Added by Appendix Y | Combined |
+|---|---:|---:|---:|
+| Theorem/lemma declarations | 461 | 160 | **621** |
+| Definitions and constructions | 212 | 43 | **255** |
+| Lean files (including root) | 17 | 10 | **27** |
+| Source lines | 5048 | 1783 including root import lines | **6831** |
+
+Both the [standard verification](https://github.com/ligocky82-wq/TASA-matematika/actions/runs/48377224577) and [clean reproduction](https://github.com/ligocky82-wq/TASA-matematika/actions/runs/48377224429) passed for the exact extended source commit [1cc5a76ac73ca4a6b7fc7ac9a45fc8dd69199ec7](https://github.com/ligocky82-wq/TASA-matematika/tree/1cc5a76ac73ca4a6b7fc7ac9a45fc8dd69199ec7). See the [extended README](https://github.com/ligocky82-wq/TASA-matematika/blob/appendix-y-rh-audit-20261209/README.md), [certificate](https://github.com/ligocky82-wq/TASA-matematika/blob/appendix-y-rh-audit-20261209/CERTIFICATION_Y.md), [declaration index](https://github.com/ligocky82-wq/TASA-matematika/blob/appendix-y-rh-audit-20261209/THEOREM-INDEX-Y.md), and [publication package](https://github.com/ligocky82-wq/TASA-matematika/blob/appendix-y-rh-audit-20261209/PUBLICATION-PACKAGE.md). The new release and PDF binary upload remain pending.
 
 ## Mathematical core
 
@@ -42,7 +55,7 @@ Install Lean via [elan](https://github.com/leanprover/elan), then:
 git clone https://github.com/ligocky82-wq/TASA-matematika.git
 cd TASA-matematika
 git checkout main
-# For immutable reproduction use the v1.0.0 tag once created.
+# For immutable reproduction use git checkout v1.0.0
 # Do not run lake update: the dependency manifest is pinned.
 lake exe cache get
 lake build TASA
@@ -64,4 +77,4 @@ The root file `TASA.lean` imports the complete formal corpus. The toolchain and 
 
 Marek Ligocký, *TASA — Typed Audit of Mixed Mathematical Apparatus: Formal Mathematical Corpus*, mathematical source snapshot 253d030c66313031f3bf8909657442b08eaa082a, 2026.
 
-The manuscript TASA 6.2 will be prepared separately against the frozen formal corpus.
+TASA 6.2 and Appendices X–Y are prepared separately; see the extended branch publication manifest.
