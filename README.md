@@ -1,8 +1,9 @@
 # TASA — Typed Audit of Mixed Mathematical Apparatus
 
 **Author:** Marek Ligocký  
-**Formal mathematical corpus:** v1.0.0 (published)  
-**Reference manuscript:** TASA 6.1 (6 December 2026)
+**Latest release:** [v1.1.0 — Formal Mathematical Corpus and Appendix Y](https://github.com/ligocky82-wq/TASA-matematika/releases/tag/v1.1.0)  
+**Default-branch baseline:** v1.0.0 (unchanged source)  
+**Reference manuscripts for v1.1.0:** TASA 6.2 and Appendices X–Y
 
 TASA studies the preservation and loss of mathematical operations under changes of representation. Its formal corpus brings together a discrete unit-word genesis, Pell-type recurrence, exact modular returns, reconstruction of integral bases, and typed transfer defects, with explicit witness constructions and compositional bridges.
 
@@ -19,7 +20,7 @@ The default branch preserves the original 461-declaration mathematical source. T
 | Lean files (including root) | 17 | 10 | **27** |
 | Source lines | 5048 | 1783 including root import lines | **6831** |
 
-Both the [standard verification](https://github.com/ligocky82-wq/TASA-matematika/actions/runs/48377224577) and [clean reproduction](https://github.com/ligocky82-wq/TASA-matematika/actions/runs/48377224429) passed for the exact extended source commit [1cc5a76ac73ca4a6b7fc7ac9a45fc8dd69199ec7](https://github.com/ligocky82-wq/TASA-matematika/tree/1cc5a76ac73ca4a6b7fc7ac9a45fc8dd69199ec7). See the [extended README](https://github.com/ligocky82-wq/TASA-matematika/blob/appendix-y-rh-audit-20261209/README.md), [certificate](https://github.com/ligocky82-wq/TASA-matematika/blob/appendix-y-rh-audit-20261209/CERTIFICATION_Y.md), [declaration index](https://github.com/ligocky82-wq/TASA-matematika/blob/appendix-y-rh-audit-20261209/THEOREM-INDEX-Y.md), and [publication package](https://github.com/ligocky82-wq/TASA-matematika/blob/appendix-y-rh-audit-20261209/PUBLICATION-PACKAGE.md). The new release and PDF binary upload remain pending.
+Both the [standard verification](https://github.com/ligocky82-wq/TASA-matematika/actions/runs/48377224577) and [clean reproduction](https://github.com/ligocky82-wq/TASA-matematika/actions/runs/48377224429) passed for the exact extended source commit [1cc5a76ac73ca4a6b7fc7ac9a45fc8dd69199ec7](https://github.com/ligocky82-wq/TASA-matematika/tree/1cc5a76ac73ca4a6b7fc7ac9a45fc8dd69199ec7). See the [extended README](https://github.com/ligocky82-wq/TASA-matematika/blob/v1.1.0/README.md), [certificate](https://github.com/ligocky82-wq/TASA-matematika/blob/v1.1.0/CERTIFICATION_Y.md), [declaration index](https://github.com/ligocky82-wq/TASA-matematika/blob/v1.1.0/THEOREM-INDEX-Y.md), and [publication package](https://github.com/ligocky82-wq/TASA-matematika/blob/v1.1.0/PUBLICATION-PACKAGE.md). Download the complete, immutable [v1.1.0 release](https://github.com/ligocky82-wq/TASA-matematika/releases/tag/v1.1.0) or open the [three PDFs and checksum manifest](https://github.com/ligocky82-wq/TASA-matematika/tree/v1.1.0/docs). The original [v1.0.0 release](https://github.com/ligocky82-wq/TASA-matematika/releases/tag/v1.0.0) remains unchanged.
 
 ## Mathematical core
 
