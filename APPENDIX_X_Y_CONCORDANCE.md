@@ -64,3 +64,17 @@ New bridge declarations are certified only after the GitHub Lean and clean repro
 
 `TASA/AppendixYReference.lean` completes the connection between the actual prefix recurrence (37), capacity update (32), and integer residue transport (39) of X.8. The capacity and residue are defined from the real prefix counts of the Pell bits; they are not free input parameters. `capacity_zoom` is derived from the periodic prefix law and `Zoom.count_split`. `residue_zoom` instantiates the certified algebraic identity `Y_res_step` with that capacity and count update. `interval_balance` and `residue_recover_bit` give the integer forms of (40) and (34); `residue_bound` is (35).
 The next-generator results use the actual `BridgeX.nextGenerator`, rather than presupposing a list of primes. Minimality proves that the prefix just before p contains only the unit, and the prefix at p contains two addresses. For X >= p^2, `next_corrected_bound` bounds the difference in counts after accounting for the retained generator p. `square_boundary` gives the exact cancellation at the next prime square as in X.8.5, uniformly over positive starting registers with their least missing prime. In the successive primorial construction this is precisely the preservation of the prime-count ledger at the boundary. All these statements are internal reference laws, not an estimate against an externally prescribed trend. Certification is determined by the workflow results for the committed source.
+
+## Operations extension (Y5)
+
+`TASA/AppendixYOperations.lean` introduces actual Mathlib formal power series over the integers and L-series over the complex numbers. It imports the certified Reference layer. Its construction follows X.9.1–X.9.5 and X.10.3, not an independent assumed model.
+
+- `read_word`, `word_injective`: exact coefficient inverse (47).
+- `finite_period_numerator`, `native_period_numerator`: identity (46) in the ring of formal power series, with coefficients of the numerator supported in 1..M.
+- `formal_zoom`: coefficient realization of substitution and the split (50), directly from the native bit split (28).
+- `formal_zoom_commutes`: equality of the resulting native series for either order of the two integer factors.
+- `count_series_difference`: first difference recovers the occupancy series, the first identity (54).
+- `weighted_horizon_readout`: rational finite weighted count, using an arbitrary supplied sequence of integer horizons; specializing to integer kth roots gives the prime-power count.
+- `dirichlet_zoom`: actual L-series recurrence (58) for Re(s)>1, derived by a single-prime Dirichlet convolution and absolute summability, not an assumed analytic multiplier relation.
+
+The zero-set obstruction of Spectrum concerns the continued multiplier images in the critical strip. Operations links the coefficient recurrence to actual convergent L-series in the half-plane of absolute convergence; identification of their continuations with a finite product times zeta and multiplicities of zeros are separate statements. This is an audit of exact arithmetical outputs and their representations, not an implication of the RH asymptotic error bound. Verification of new declarations is recorded per commit by CI.
