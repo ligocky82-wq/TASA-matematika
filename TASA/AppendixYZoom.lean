@@ -39,7 +39,8 @@ theorem bit_split (a m p : ℕ) (ha : 0 < a) (hp : Nat.Prime p)
       calc
         Nat.Coprime a m ↔ Nat.Coprime (a/p*p) m := by rw [he]
         _ ↔ Nat.Coprime (a/p) m ∧ Nat.Coprime p m := by
-          simpa only [Nat.coprime_comm] using coprime_product m (a/p) p
+          rw [Nat.coprime_comm (a/p*p) m, coprime_product,
+            Nat.coprime_comm m (a/p), Nat.coprime_comm m p]
         _ ↔ _ := by simp [hc]
     rw [Y_bit_native a (m*p) ha, Y_bit_native a m ha,
       Y_bit_native (a/p) m hq, if_pos hd]
@@ -72,8 +73,7 @@ theorem count_split (m p X : ℕ) (hp : Nat.Prime p)
     rw [count_succ, ih, bit_split (x+1) m p (by omega) hp hc,
       count_succ m x]
     by_cases hd : p ∣ x+1
-    · rw [if_pos hd, Nat.succ_div_of_dvd hd, count_succ]
-      rw [Nat.succ_div_of_dvd hd]
+    · simp only [if_pos hd, Nat.succ_div_of_dvd hd, count_succ]
       ring
     · rw [if_neg hd, Nat.succ_div_of_not_dvd hd]
       ring
