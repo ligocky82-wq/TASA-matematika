@@ -244,9 +244,9 @@ theorem product_image_eq (ps : List ℕ) (hv : validLayers ps) (s : ℂ)
   | nil => exact dirichlet_unit s hs
   | cons p ps ih =>
     have h : Nat.Prime p ∧ Nat.Coprime p ps.prod ∧ validLayers ps := hv
-    rw [List.prod_cons, mul_comm p ps.prod,
-      dirichlet_zoom ps.prod p h.1 h.2.1 s hs, ih h.2.2]
-    rfl
+    change LSeries (dirCoeff (p*ps.prod)) s =
+      Spectrum.eulerFactor (p:ℝ) s * productImage ps s
+    rw [mul_comm p ps.prod, dirichlet_zoom ps.prod p h.1 h.2.1 s hs, ih h.2.2]
 
 theorem product_image_zero_set (ps : List ℕ) (hv : validLayers ps) :
     Spectrum.stripZeros (productImage ps) = Spectrum.stripZeros riemannZeta := by
@@ -265,16 +265,16 @@ theorem actual_layers (s : ℂ) (hs : 1 < s.re) :
     LSeries (dirCoeff 30) s = productImage [5,3,2] s ∧
     LSeries (dirCoeff 210) s = productImage [7,5,3,2] s := by
   constructor
-  · exact product_image_eq [5,3,2] (by decide) s hs
-  · exact product_image_eq [7,5,3,2] (by decide) s hs
+  · exact product_image_eq [5,3,2] (by simp only [validLayers]; decide) s hs
+  · exact product_image_eq [7,5,3,2] (by simp only [validLayers]; decide) s hs
 
 theorem actual_layer_zero_collision :
     Spectrum.stripZeros (productImage [5,3,2]) =
       Spectrum.stripZeros (productImage [7,5,3,2]) ∧
     Y_bit 7 30 ≠ Y_bit 7 210 := by
   constructor
-  · rw [product_image_zero_set [5,3,2] (by decide),
-      product_image_zero_set [7,5,3,2] (by decide)]
+  · rw [product_image_zero_set [5,3,2] (by simp only [validLayers]; decide),
+      product_image_zero_set [7,5,3,2] (by simp only [validLayers]; decide)]
   · rw [Y_concrete_split.1,Y_concrete_split.2]
     decide
 
