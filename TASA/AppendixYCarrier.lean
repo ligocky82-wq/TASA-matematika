@@ -44,7 +44,7 @@ theorem linear_scalar_not_injective {F : Type*} [Field F] (a b : F) :
     ¬ Function.Injective (fun v : F × F => a*v.1+b*v.2) := by
   intro hi
   by_cases ha : a = 0
-  · have he : (1,0 : F × F) = (0,0) :=
+  · have he : ((1,0) : F × F) = (0,0) :=
       hi (by simp [ha])
     have hf := congrArg Prod.fst he
     exact one_ne_zero hf
@@ -61,8 +61,6 @@ theorem real_ratio_no_sum :
   have h1 := h 1 1 3 2 (by norm_num) (by norm_num)
   have h2 := h 1 1 6 4 (by norm_num) (by norm_num)
   norm_num at h1 h2
-  have he : (6:ℝ)/4 = 3/2 := by norm_num
-  rw [he] at h2
   linarith
 
 -- X.2.1: adjacent rational addresses have a unit cross determinant.
