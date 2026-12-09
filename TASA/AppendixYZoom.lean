@@ -25,38 +25,44 @@ theorem bit_split (a m p : ℕ) (ha : 0 < a) (hp : Nat.Prime p)
       (if p ∣ a then Y_bit (a/p) m else 0) := by
   by_cases hd : p ∣ a
   · have he := Nat.div_mul_cancel hd
-    have hq : 0 < a/p := by
-      by_contra hn
-      have hz : a/p = 0 := by omega
-      rw [hz,zero_mul] at he
-      omega
+    have hq : 0 < a/p := Nat.pos_of_ne_zero (fun hz => by
+      have hh : a = 0 := by
+        calc
+          a = a/p*p := he.symm
+          _ = 0 := by rw [hz,zero_mul]
+      exact (Nat.ne_of_gt ha) hh)
     have hnot : ¬ Nat.Coprime a p := by
       intro h
       exact (hp.dvd_iff_not_coprime.mp hd) h.symm
     have hnot' : ¬ Nat.Coprime a (m*p) :=
       fun h => hnot ((coprime_product a m p).mp h).2
     have hh : Nat.Coprime a m ↔ Nat.Coprime (a/p) m := by
-      calc
-        Nat.Coprime a m ↔ Nat.Coprime (a/p*p) m := by rw [he]
-        _ ↔ Nat.Coprime (a/p) m ∧ Nat.Coprime p m := by
-          rw [Nat.coprime_comm (a/p*p) m, coprime_product,
-            Nat.coprime_comm m (a/p), Nat.coprime_comm m p]
-        _ ↔ _ := by simp [hc]
+      constructor
+      · intro h
+        exact h.coprime_dvd_left ⟨p,he.symm⟩
+      · intro h
+        have h' := (coprime_product m (a/p) p).mpr ⟨h.symm,hc.symm⟩
+        rw [he] at h'
+        exact h'.symm
     rw [Y_bit_native a (m*p) ha, Y_bit_native a m ha,
       Y_bit_native (a/p) m hq, if_pos hd]
     change (if Nat.Coprime a (m*p) then (1:ℤ) else 0) =
       (if Nat.Coprime a m then 1 else 0) -
       (if Nat.Coprime (a/p) m then 1 else 0)
-    rw [if_neg hnot', hh]
-    ring
+    by_cases h : Nat.Coprime a m
+    · simp only [if_neg hnot', if_pos h, if_pos (hh.mp h), sub_self]
+    · have hq' : ¬ Nat.Coprime (a/p) m := fun h' => h (hh.mpr h')
+      simp only [if_neg hnot', if_neg h, if_neg hq', sub_zero]
   · have hcp : Nat.Coprime a p := (hp.coprime_iff_not_dvd.mpr hd).symm
-    have hh : Nat.Coprime a (m*p) ↔ Nat.Coprime a m := by
-      rw [coprime_product]
-      simp [hcp]
     rw [Y_bit_native a (m*p) ha, Y_bit_native a m ha, if_neg hd]
     change (if Nat.Coprime a (m*p) then (1:ℤ) else 0) =
       (if Nat.Coprime a m then 1 else 0)-0
-    rw [hh, sub_zero]
+    by_cases h : Nat.Coprime a m
+    · have h' := (coprime_product a m p).mpr ⟨h,hcp⟩
+      simp only [if_pos h', if_pos h, sub_zero]
+    · have h' : ¬ Nat.Coprime a (m*p) :=
+        fun h' => h ((coprime_product a m p).mp h').1
+      simp only [if_neg h', if_neg h, sub_zero]
 
 theorem count_succ (m x : ℕ) :
     Y_count m (x+1) = Y_count m x + Y_bit (x+1) m := by
