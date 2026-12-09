@@ -3,7 +3,7 @@ import TASA.AppendixYZoom
 namespace TASA.AppendixY.Spectrum
 
 -- X.10.3: the actual Euler factor, not an arbitrary nonzero multiplier.
-def eulerFactor (p : ℝ) (s : ℂ) : ℂ :=
+noncomputable def eulerFactor (p : ℝ) (s : ℂ) : ℂ :=
   1 - (p : ℂ)^(-s)
 
 theorem power_norm_lt_one (p : ℝ) (hp : 1 < p) (s : ℂ)
@@ -43,7 +43,7 @@ theorem strip_zeros_invariant (f : ℂ → ℂ) (p : ℝ) (hp : 1 < p) :
 
 -- The two layers are labelled by their actual Pell bits.
 def layerBit (b : Bool) : ℤ := Y_bit 7 (if b then 210 else 30)
-def layerImage (f : ℂ → ℂ) (b : Bool) : ℂ → ℂ :=
+noncomputable def layerImage (f : ℂ → ℂ) (b : Bool) : ℂ → ℂ :=
   if b then (fun s => eulerFactor 7 s * f s) else f
 
 theorem layer_bits : layerBit false = 1 ∧ layerBit true = 0 := by
