@@ -142,6 +142,94 @@ theorem native_output_exact (X : ℕ) :
     Y_spec X (BridgeX.rootHorizonBit (Nat.sqrt X)) :=
   fun a ha => BridgeX.X12_root_exact X a ha
 
+-- Select the first layer whose next generator exceeds the horizon cutoff.
+theorem cutoff_exists (h : ℕ) : ∃ j, h < generator j :=
+  ⟨h,by have hg := generator_lower h; omega⟩
+
+def horizonLayer (h : ℕ) : ℕ := Nat.find (cutoff_exists h)
+
+theorem cutoff_next (h : ℕ) : h < generator (horizonLayer h) :=
+  Nat.find_spec (cutoff_exists h)
+
+theorem cutoff_previous (h k : ℕ) (hk : k < horizonLayer h) :
+    generator k ≤ h := by
+  by_contra hn
+  have he : h < generator k := by omega
+  have hmin : horizonLayer h ≤ k := Nat.find_min' (cutoff_exists h) he
+  omega
+
+-- The generated layer contains exactly the prime support of the cutoff.
+theorem cutoff_prime_support (h q : ℕ) (hq : Nat.Prime q) :
+    q ∣ modulus (horizonLayer h) ↔ q ≤ h := by
+  constructor
+  · intro hd
+    obtain ⟨k,hk,he⟩ := prime_divisor_origin q (horizonLayer h) hq hd
+    rw [← he]
+    exact cutoff_previous h k hk
+  · intro hl
+    by_contra hn
+    have hg := generator_least (horizonLayer h) q hq hn
+    have hc := cutoff_next h
+    omega
+
+theorem cutoff_coprime (h a : ℕ) :
+    Nat.Coprime a (modulus (horizonLayer h)) ↔ Nat.Coprime a h.factorial := by
+  constructor
+  · intro hc
+    by_contra hn
+    obtain ⟨q,hq,ha,hd⟩ := Nat.Prime.not_coprime_iff_dvd.mp hn
+    have hm := (cutoff_prime_support h q hq).mpr (hq.dvd_factorial.mp hd)
+    exact (Nat.Prime.not_coprime_iff_dvd.mpr ⟨q,hq,ha,hm⟩) hc
+  · intro hc
+    by_contra hn
+    obtain ⟨q,hq,ha,hd⟩ := Nat.Prime.not_coprime_iff_dvd.mp hn
+    have hm := hq.dvd_factorial.mpr ((cutoff_prime_support h q hq).mp hd)
+    exact (Nat.Prime.not_coprime_iff_dvd.mpr ⟨q,hq,ha,hm⟩) hc
+
+theorem cutoff_bit (h a : ℕ) (ha : 0 < a) :
+    Y_bit a (modulus (horizonLayer h)) = Y_bit a h.factorial := by
+  rw [Y_bit_native a _ ha, Y_bit_native a _ ha]
+  change (if Nat.Coprime a (modulus (horizonLayer h)) then (1:ℤ) else 0) =
+    (if Nat.Coprime a h.factorial then 1 else 0)
+  by_cases hc : Nat.Coprime a (modulus (horizonLayer h))
+  · simp only [if_pos hc, if_pos ((cutoff_coprime h a).mp hc)]
+  · have hn : ¬ Nat.Coprime a h.factorial := fun h' => hc ((cutoff_coprime h a).mpr h')
+    simp only [if_neg hc, if_neg hn]
+
+-- Literal X.12 count from the generated layer, not merely a parallel algorithm.
+theorem native_layer_count (h X : ℕ) (hh : 0 < h) (hle : h ≤ X)
+    (hhor : X < (h+1)^2) :
+    Y_primeCount X = Y_primeCount h - 1 + Y_count (modulus (horizonLayer h)) X := by
+  let m := modulus (horizonLayer h)
+  have he : h+(X-h)=X := by omega
+  have hs : Y_horizonCount h X =
+      Y_primeCount h + ∑ a ∈ Finset.range (X-h), Y_bit (h+a+1) m := by
+    calc
+      Y_horizonCount h X = Y_horizonCount h (h+(X-h)) := congrArg (Y_horizonCount h) he.symm
+      _ = _ := by
+        unfold Y_horizonCount Y_primeCount
+        rw [Finset.sum_range_add]
+        congr 1
+        · apply Finset.sum_congr rfl
+          intro a ha
+          have ht := Finset.mem_range.mp ha
+          simp [Y_horizonBit, show a+1 ≤ h by omega, Y_primeBit_correct]
+        · apply Finset.sum_congr rfl
+          intro a _
+          have ht : h < h+a+1 := by omega
+          simp only [Y_horizonBit, if_neg (not_le.mpr ht), if_pos (show 1 < h+a+1 by omega)]
+          exact (cutoff_bit h (h+a+1) (by omega)).symm
+  have hsplit : Y_count m X = Y_count m h +
+      ∑ a ∈ Finset.range (X-h), Y_bit (h+a+1) m := by
+    calc
+      Y_count m X = Y_count m (h+(X-h)) := congrArg (Y_count m) he.symm
+      _ = _ := by unfold Y_count; rw [Finset.sum_range_add]
+  have hone : Y_count m h = 1 :=
+    Reference.before_generator_count m (modulus_pos (horizonLayer h)) h hh (cutoff_next h)
+  rw [Y_count_primes h X hhor] at hs
+  change Y_primeCount X = Y_primeCount h - 1 + Y_count m X
+  linarith only [hs,hsplit,hone]
+
 -- Not only arbitrary multiplier images: the actual Euler-product extensions
 -- of two verified Dirichlet series have the same strip-zero locations.
 theorem actual_zero_decoder_obstruction :
@@ -180,6 +268,13 @@ structure Audit : Prop where
       ∀ a : ℕ, 0 < a →
         d (Spectrum.stripZeros (Operations.productImage ps)) a = Y_bit a ps.prod
   coefficientInverse : ∀ b : ℕ → ℤ, Operations.readWord (Operations.wordSeries b) = b
+  actualLayerCount : ∀ h X : ℕ, 0 < h → h ≤ X → X < (h+1)^2 →
+    Y_primeCount X = Y_primeCount h - 1 + Y_count (modulus (horizonLayer h)) X
+  residueTransfer : ∀ j X : ℕ,
+    Reference.residue (modulus (j+1)) X =
+      (generator j : ℤ) * (Reference.residue (modulus j) X -
+         Reference.residue (modulus j) (X/generator j)) +
+      Reference.capacity (modulus j) * ((X%generator j : ℕ) : ℤ)
   analyticImage : ∀ ps : List ℕ, Operations.validLayers ps →
     ∀ s : ℂ, 1 < s.re → LSeries (Operations.dirCoeff ps.prod) s = Operations.productImage ps s
 
@@ -187,7 +282,7 @@ theorem constructive_audit : Audit := by
   refine ⟨native_output_exact, native_count_exact, generator_complete, generator_strict,
     native_history, Reference.residue_bound, native_square_boundary,
     Carrier.no_scalar_time_decoder, ?_, actual_zero_decoder_obstruction,
-    Operations.read_word, Operations.product_image_eq⟩
+    Operations.read_word, native_layer_count, native_residue_transport, Operations.product_image_eq⟩
   intro L hL
   apply Y_periodic_obstruction (fun a : ℕ => a%L) L hL
   intro a
@@ -198,6 +293,8 @@ theorem constructive_audit : Audit := by
 #print axioms native_history
 #print axioms native_residue_transport
 #print axioms native_count_exact
+#print axioms native_layer_count
+#print axioms cutoff_prime_support
 #print axioms actual_zero_decoder_obstruction
 #print axioms constructive_audit
 
