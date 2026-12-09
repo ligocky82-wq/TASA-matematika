@@ -1,0 +1,49 @@
+# Appendix X → Appendix Y: proof concordance
+
+Author: Marek Ligocký
+
+The published TASA 6.2 and Appendix X remain unchanged. The frozen Lean base is
+`ff0ddc53bff7cebf2f52ab8b6836e6949e9a58b6` (v1.0.0).
+This branch adds an explicit bridge; it does not replace the original proofs.
+The identifiers X.1–X.16 below refer to theorem numbers, not section numbers.
+
+## Dependency chain
+
+`Core → Genesis → GenesisClosure → ClosureAudit → AppendixY → AppendixYMain → AppendixYConfrontation → AppendixYBridgeX`
+(the arrows describe the proof dependencies, not all imports).
+
+## Concordance
+
+| Appendix X | Lean declaration or bridge | Coverage |
+|---|---|---|
+| X.1 (section X.2.3) | `pell_invariant`, `G_det_form`, `BridgeX.X_orientation` | Concrete T orientation; general GL2 anisotropy equivalence not yet bridged |
+| X.2 (X.4.2) | `G_full_tick`, `G_tick_matrix`, `BridgeX.X_full_order` | Full-tick order; half-tick order 2n not yet bridged |
+| X.3 (X.4.3) | `BridgeX.X3_dvd`, `X3_equal`, `X3_coprime`, `X3_gcd` | Both directions of divisibility and equality; shared closure |
+| X.4 (X.5.1) | `BridgeX.X4_shift`, `MPH_exact_order` | Shift and order; explicit group isomorphisms not yet bridged |
+| X.5 (X.5.2) | `GC_N_dvd`, `BridgeX.X3_dvd` | Divisibility basis; full fibre cardinality and reductions not yet bridged |
+| X.6 (X.5.4) | `Y_product_card`, `GC_N_gcd` | Component facts; group fibre product not yet bridged |
+| X.7 (X.6.2–4) | `Y_local_card`, `Y_product_card`, `BridgeX.X7_scale_det` | Local cardinality facts and determinant identity; full zoom occupancy recurrence not yet bridged |
+| X.8 (X.7.1) | `MPH_exact_order`, `Y_prime_test` | Exact order and equivalent prime predicate; subgroup characterization not yet bridged |
+| X.9 (X.7.2) | `BridgeX.X9_exists`, `X9_next_spec`, `X9_next_min`, `X9_next_least_missing_prime` | Next generator exists and is least missing prime; infinite enumeration not yet bridged |
+| X.10 (X.8.1–2) | `BridgeX.X10_period`, `X10_bound`, `Y_res_decode`, `Y_density_collision` | Exact periodic count, residual bound and decoding; density update still needs its cardinality link |
+| X.11 (X.8.3) | `BridgeX.X11_transport` | Algebraic residual transport with supplied counts; pointwise sieve and count recurrence still to be linked |
+| X.12 (X.8.5) | `BridgeX.X12_root_exact`, `X12_root_count`, `Y_main_all` | Universal horizon classification and count via factorial common closure (equivalent support of primes); not literal primorial formula |
+| X.13 (X.9.1) | `Y_count_period` | Periodic base; full formal power series isomorphism not yet bridged |
+| X.14 (X.9.3) | `Y_res_step` | Related arithmetic identity; formal substitution/polynomial law not yet bridged |
+| X.15 (X.10.1) | `Y_periodic_obstruction` | General no-go for any positive-period observation; application to finite matrix tuple still to be linked |
+| X.16 (X.10.2) | `Y_point_collision` | Concrete two-point witness; arbitrary finite rational points not yet bridged |
+
+## Exact new bridge
+
+`rootN n` is defined from the original orbit at step 2n. `rootN_eq` identifies it with `MPH_N n`.
+`nextGenerator` is the least address greater than one sharing closure 2 with the current register. The predicate does not use primality.
+`rootHorizonBit` uses only the orbit-derived closure and the factorial horizon.
+`X12_root_exact` and `X12_root_count` connect that actual definition to the standard primality indicator and count.
+
+The determinant collision, periodic obstruction, density collision and zero-fibre algebra are already in the confrontation module.
+The actual analytic identity for the Dirichlet series and its continued zero set must be linked separately.
+The constructive specification concerns exact prime classification/count and period-dependent phase bounds, not the asymptotic error predicate of RH.
+
+## Verification
+
+New bridge declarations are certified only after the GitHub Lean and clean reproduction workflows succeed for the corresponding commit. This table is a dependency inventory, not a claim that every statement of X.1–X.16 is already formalized.
