@@ -9,9 +9,7 @@ def rootN (n : ℕ) : ℕ :=
   Int.gcd ((orbit (2*n)).1-1) (orbit (2*n)).2
 
 theorem rootN_eq (n : ℕ) : rootN n = MPH_N n := by
-  unfold rootN
-  rw [G_full_tick]
-  rfl
+  simp only [rootN, G_full_tick, MPH_N, MPH_x, MPH_y]
 
 theorem X_orientation (n : ℕ) :
     Q (orbit n) = (-1 : ℤ)^n ∧ Q (T (orbit n)) = -Q (orbit n) :=
@@ -25,7 +23,7 @@ theorem X_full_order (n : ℕ) (hn : 0 < n) :
 -- X.3: both directions of divisibility and equality.
 theorem X3_dvd (a b : ℕ) (ha : 0 < a) :
     rootN a ∣ rootN b ↔ a ∣ b := by
-  rw [rootN_eq, rootN_eq]
+  simp only [rootN_eq]
   constructor
   · intro h
     have hr := (MPH_mod_return_iff (MPH_N a) b).mpr h
