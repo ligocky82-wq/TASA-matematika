@@ -60,6 +60,10 @@ theorem X7_scale_det (m c p : ℤ) :
 def admissible (m a : ℕ) : Prop :=
   1 < a ∧ Nat.gcd (rootN a) (rootN m) = 2
 
+instance (m a : ℕ) : Decidable (admissible m a) := by
+  unfold admissible
+  infer_instance
+
 theorem X9_exists (m : ℕ) (hm : 0 < m) : ∃ a, admissible m a := by
   refine ⟨1+m, by omega, ?_⟩
   apply (X3_coprime (1+m) m (by omega)).2
