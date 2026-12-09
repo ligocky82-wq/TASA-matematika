@@ -17,9 +17,9 @@ The confrontation witnesses establish specific losses of information under scala
 ## Certification and reproducibility
 
 - Frozen baseline: `ff0ddc53bff7cebf2f52ab8b6836e6949e9a58b6`.
-- Standard-verified source: `1cc5a76ac73ca4a6b7fc7ac9a45fc8dd69199ec7`.
+- Certified source: `1cc5a76ac73ca4a6b7fc7ac9a45fc8dd69199ec7`.
 - [Standard verification: successful](https://github.com/ligocky82-wq/TASA-matematika/actions/runs/48377224577).
-- [Clean reproduction for this exact source](https://github.com/ligocky82-wq/TASA-matematika/actions/runs/48377224429): consult the run conclusion and checksum artifact.
+- [Clean reproduction for this exact source](https://github.com/ligocky82-wq/TASA-matematika/actions/runs/48377224429): SUCCESS; all eleven independently computed SHA-256 entries match the CI output.
 - New source inventory: 10 Lean modules, 160 theorem declarations, 42 definitions, 1 structure, 1763 lines by the counting rule in CERTIFICATION_Y.md.
 - The principal declaration depends only on `propext`, `Classical.choice`, and `Quot.sound`.
 
@@ -30,3 +30,7 @@ See CERTIFICATION_Y.md, SOURCE-Y-GIT-BLOBS.txt and APPENDIX_X_Y_CONCORDANCE.md. 
 The result establishes constructive redundancy of analytic inputs for the explicitly certified tasks of exact prime generation, reconstruction, finite count and internal phase control. The zero-set collision establishes non-injectivity for the class of filtered product images, not for the normalized zeta function with all its defining data. The internal phase bound is not the RH-equivalent uniform asymptotic error bound relative to the logarithmic integral. No proof or refutation of RH or world-priority claim is made. Holomorphic continuation and equality of zero multiplicities are not certified in the present corpus.
 
 The original TASA 6.2 book, Appendix X and original mathematical source modules remain unchanged. The new source is isolated on the Appendix Y branch.
+
+## Publication package
+
+See [PUBLICATION-PACKAGE.md](PUBLICATION-PACKAGE.md), [declaration index](THEOREM-INDEX-Y.md), and [PDF manifest](docs/README.md). The PDFs and new GitHub Release are not yet uploaded.
