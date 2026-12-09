@@ -55,33 +55,102 @@ theorem W0_exact_return (m : ℕ) [NeZero m] (x : F) :
 end W0
 
 -- IV.1: twelve-state factor onto the three-state register.
-def factor12 (f : ZMod 12 → ℚ) (j : ZMod 3) : ℚ :=
+section Factor
+variable {F : Type*} [Field F]
+
+def factor12 (f : ZMod 12 → F) (j : ZMod 3) : F :=
   f (j.val : ZMod 12)+f ((j.val+3 : ℕ) : ZMod 12)+
     f ((j.val+6 : ℕ) : ZMod 12)+f ((j.val+9 : ℕ) : ZMod 12)
 
-def section12 (f : ZMod 3 → ℚ) (j : ZMod 12) : ℚ :=
+def section12 (f : ZMod 3 → F) (j : ZMod 12) : F :=
   f (j.val : ZMod 3)/4
 
-theorem W0_factor_section (f : ZMod 3 → ℚ) :
+-- Separate finite index computation from field arithmetic.
+private theorem threeCases (j : ZMod 3) : j=0 ∨ j=1 ∨ j=2 := by
+  revert j
+  decide
+
+private theorem factorIndex (j : ZMod 3) (k : ℕ) (hk : k < 4) :
+    ((((j.val+3*k : ℕ) : ZMod 12).val : ℕ) : ZMod 3)=j := by
+  have hj := ZMod.val_lt j
+  rw [ZMod.val_natCast_of_lt (by omega : j.val+3*k < 12)]
+  rcases threeCases j with rfl | rfl | rfl
+  all_goals
+    have hk' : k=0 ∨ k=1 ∨ k=2 ∨ k=3 := by omega
+    rcases hk' with rfl | rfl | rfl | rfl <;> decide
+
+theorem W0_factor_section (h4 : (4 : F) ≠ 0) (f : ZMod 3 → F) :
     factor12 (section12 f)=f := by
   funext j
-  fin_cases j <;> norm_num [factor12,section12,ZMod.val] <;> ring
+  have h0 := factorIndex j 0 (by decide)
+  have h1 := factorIndex j 1 (by decide)
+  have h2 := factorIndex j 2 (by decide)
+  have h3 := factorIndex j 3 (by decide)
+  norm_num at h0 h1 h2 h3
+  unfold factor12 section12
+  rw [h0,h1,h2,h3]
+  field_simp
+  <;> ring
 
-theorem W0_factor_shift (f : ZMod 12 → ℚ) :
+theorem W0_factor_shift (f : ZMod 12 → F) :
     factor12 (cycleShift 12 f)=cycleShift 3 (factor12 f) := by
   funext j
-  fin_cases j <;> norm_num [factor12,cycleShift,ZMod.val] <;> ring
+  rcases threeCases j with rfl | rfl | rfl
+  · have h : (0 : ZMod 3)-1=2 := by decide
+    unfold cycleShift
+    change factor12 (fun k => f (k-1)) 0 = factor12 f (0-1)
+    rw [h]
+    unfold factor12
+    change f (0-1) + f (3-1) + f (6-1) + f (9-1) =
+      f 2 + f 5 + f 8 + f 11
+    have h0 : (0 : ZMod 12)-1=11 := by decide
+    have h1 : (3 : ZMod 12)-1=2 := by decide
+    have h2 : (6 : ZMod 12)-1=5 := by decide
+    have h3 : (9 : ZMod 12)-1=8 := by decide
+    rw [h0,h1,h2,h3]
+    ring
+  · have h : (1 : ZMod 3)-1=0 := by decide
+    unfold cycleShift
+    change factor12 (fun k => f (k-1)) 1 = factor12 f (1-1)
+    rw [h]
+    unfold factor12
+    change f (1-1) + f (4-1) + f (7-1) + f (10-1) =
+      f 0 + f 3 + f 6 + f 9
+    have h0 : (1 : ZMod 12)-1=0 := by decide
+    have h1 : (4 : ZMod 12)-1=3 := by decide
+    have h2 : (7 : ZMod 12)-1=6 := by decide
+    have h3 : (10 : ZMod 12)-1=9 := by decide
+    rw [h0,h1,h2,h3]
+  · have h : (2 : ZMod 3)-1=1 := by decide
+    unfold cycleShift
+    change factor12 (fun k => f (k-1)) 2 = factor12 f (2-1)
+    rw [h]
+    unfold factor12
+    change f (2-1) + f (5-1) + f (8-1) + f (11-1) =
+      f 1 + f 4 + f 7 + f 10
+    have h0 : (2 : ZMod 12)-1=1 := by decide
+    have h1 : (5 : ZMod 12)-1=4 := by decide
+    have h2 : (8 : ZMod 12)-1=7 := by decide
+    have h3 : (11 : ZMod 12)-1=10 := by decide
+    rw [h0,h1,h2,h3]
 
 theorem W0_factor_constant :
-    factor12 (fun _ => 1)=fun _ => 4 := by
+    factor12 (fun _ => (1 : F))=fun _ => 4 := by
   funext j
   norm_num [factor12]
 
 theorem W0_factor_alternating :
-    factor12 (fun j => (-1 : ℚ)^j.val)=fun _ => 0 := by
+    factor12 (fun j => (-1 : F)^j.val)=fun _ => 0 := by
   funext j
-  fin_cases j <;> decide
+  rcases threeCases j with rfl | rfl | rfl
+  · change (-1 : F)^0+(-1)^3+(-1)^6+(-1)^9=0
+    ring
+  · change (-1 : F)^1+(-1)^4+(-1)^7+(-1)^10=0
+    ring
+  · change (-1 : F)^2+(-1)^5+(-1)^8+(-1)^11=0
+    ring
 
+end Factor
 
 section W1
 variable {F : Type*} [Field F]

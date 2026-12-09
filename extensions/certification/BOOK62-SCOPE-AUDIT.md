@@ -14,3 +14,5 @@ Scope: only mathematical statements explicitly present in the final manuscript a
 - The other parts are not yet exhaustively compared. For example VIII, section Společný integrální mechanismus historických registrů, contains the general monic polynomial compatibility theorem (image and kernel); review its precise scope against frozen specific K15/K18/K30 before formalization.
 
 - CI 48154320804 passed all nine earlier book declarations. IV.1 subsection Faktor dvanácti stavů na tři explicitly gives qi=I, qS12=S3q, qu12=4u3, qa12=0. First concrete rational instance submitted; the manuscript is over fields of characteristic not two, so this instance alone does not close the general claim. Remaining general statement and reflection are still open.
+
+- CI 48239214273: constant transfer elaborated without sorryAx; three other factor identities failed in finite index normalization. Replaced automatic rational reduction with explicit modular index equalities and field arithmetic, directly at manuscript generality (4 nonzero for the section). Await green CI; previous nine declarations remain certified. No new manuscript target added.
