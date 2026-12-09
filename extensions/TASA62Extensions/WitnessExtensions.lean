@@ -54,6 +54,35 @@ theorem W0_exact_return (m : ℕ) [NeZero m] (x : F) :
 
 end W0
 
+-- IV.1: twelve-state factor onto the three-state register.
+def factor12 (f : ZMod 12 → ℚ) (j : ZMod 3) : ℚ :=
+  f (j.val : ZMod 12)+f ((j.val+3 : ℕ) : ZMod 12)+
+    f ((j.val+6 : ℕ) : ZMod 12)+f ((j.val+9 : ℕ) : ZMod 12)
+
+def section12 (f : ZMod 3 → ℚ) (j : ZMod 12) : ℚ :=
+  f (j.val : ZMod 3)/4
+
+theorem W0_factor_section (f : ZMod 3 → ℚ) :
+    factor12 (section12 f)=f := by
+  funext j
+  fin_cases j <;> norm_num [factor12,section12,ZMod.val] <;> ring
+
+theorem W0_factor_shift (f : ZMod 12 → ℚ) :
+    factor12 (cycleShift 12 f)=cycleShift 3 (factor12 f) := by
+  funext j
+  fin_cases j <;> norm_num [factor12,cycleShift,ZMod.val] <;> ring
+
+theorem W0_factor_constant :
+    factor12 (fun _ => 1)=fun _ => 4 := by
+  funext j
+  norm_num [factor12]
+
+theorem W0_factor_alternating :
+    factor12 (fun j => (-1 : ℚ)^j.val)=fun _ => 0 := by
+  funext j
+  fin_cases j <;> decide
+
+
 section W1
 variable {F : Type*} [Field F]
 
@@ -166,6 +195,10 @@ theorem W1_linearSection_spec {m : ℕ} (nodes : Fin m → F)
 end W1
 
 #print axioms W0_rank
+#print axioms W0_factor_section
+#print axioms W0_factor_shift
+#print axioms W0_factor_constant
+#print axioms W0_factor_alternating
 #print axioms cycleShift_iterate
 #print axioms W0_delayed_return
 #print axioms W0_exact_return

@@ -12,3 +12,5 @@ Scope: only mathematical statements explicitly present in the final manuscript a
 - First seven declarations certified at aee69f6884149332d834b13ca1ebd637bb756413, CI 48148694566; all have a manuscript target or direct proof-helper role.
 - Remaining explicit IVa identities include W0 factor 12 to 3, common period, spectral polynomial gcd; W1 barycentric matrix and jet algebra quotient (the joint kernel itself is already frozen). These are textual identities, not proposed new research.
 - The other parts are not yet exhaustively compared. For example VIII, section Společný integrální mechanismus historických registrů, contains the general monic polynomial compatibility theorem (image and kernel); review its precise scope against frozen specific K15/K18/K30 before formalization.
+
+- CI 48154320804 passed all nine earlier book declarations. IV.1 subsection Faktor dvanácti stavů na tři explicitly gives qi=I, qS12=S3q, qu12=4u3, qa12=0. First concrete rational instance submitted; the manuscript is over fields of characteristic not two, so this instance alone does not close the general claim. Remaining general statement and reflection are still open.
