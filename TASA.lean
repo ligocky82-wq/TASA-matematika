@@ -37,3 +37,5 @@ import TASA.AppendixYZoom
 import TASA.AppendixYSpectrum
 
 import TASA.AppendixYReference
+
+import TASA.AppendixYOperations
