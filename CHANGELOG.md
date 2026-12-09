@@ -1,13 +1,13 @@
 # Changelog
 
-## Proposed v1.1.0 — verified Appendix Y, publication pending
+## v1.1.0 — verified Appendix Y and publication documents
 
 - 160 additional theorem declarations, 42 definitions and one structure across ten new Lean modules.
 - Complete ordered prime generation, exact finite horizons, residue transport and formal analytic-image audit.
 - Unified theorem `TASA.AppendixY.Final.constructive_audit` certified in standard and clean workflows.
 - Combined inventory: 621 theorem/lemma declarations, 255 definitions/constructions, 27 Lean files.
 - Added separate declaration index, X–Y concordance, SHA-256 manifest and certificate.
-- The three PDF manuscripts are prepared; binary upload and v1.1.0 release are pending.
+- Added three unchanged, checksum-verified PDF manuscripts and a full v1.1.0 source checksum manifest.
 - No changes to the previously released mathematical modules.
 
 ## v1.0.0 — published

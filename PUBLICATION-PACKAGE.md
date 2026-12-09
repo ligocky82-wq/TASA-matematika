@@ -1,8 +1,8 @@
-# TASA — publication package, proposed v1.1.0
+# TASA — publication package, v1.1.0
 
 Author: Marek Ligocký
 Software license: MIT (LICENSE).
-Status: formal verification complete; publication assembly pending binary PDF upload and creation of a new GitHub release. The v1.0.0 release remains unchanged.
+Status: certified source and all three checksum-verified PDFs assembled for the [v1.1.0 release and downloads](https://github.com/ligocky82-wq/TASA-matematika/releases/tag/v1.1.0). The v1.0.0 release remains unchanged.
 
 ## Certified source
 
@@ -24,26 +24,28 @@ Status: formal verification complete; publication assembly pending binary PDF up
 | SOURCE-SHA256.txt | Original v1.0.0 manifest |
 | SOURCE-Y-SHA256.txt, SOURCE-Y-GIT-BLOBS.txt | Extended source identifiers |
 | APPENDIX_X_Y_CONCORDANCE.md, APPENDIX_Y_PUBLICATION.md | Present |
-| docs/TASA_6.2_FINAL.pdf | Binary upload pending |
-| docs/TASA_6.2_Priloha_X_FINAL.pdf | Binary upload pending |
-| docs/TASA_6.2_Priloha_Y_FINAL.pdf | Binary upload pending |
+| docs/TASA_6.2_FINAL.pdf | Uploaded; SHA-256 verified |
+| docs/TASA_6.2_Priloha_X_FINAL.pdf | Uploaded; SHA-256 verified |
+| docs/TASA_6.2_Priloha_Y_FINAL.pdf | Uploaded; SHA-256 verified |
 
-The selected PDFs total 240 pages. The [PDF manifest](docs/README.md) records filenames and expected digests. Verify actual bytes against it before publication. No separate manuscript-license grant is asserted.
+The selected PDFs total 240 pages. The [PDF manifest](docs/README.md) records filenames and expected digests. All three uploaded files match the manifest. No separate manuscript-license grant is asserted.
 
-## Release procedure
+## Freeze and verification
 
-1. Upload the three unchanged PDFs to the docs directory on the Appendix Y branch. Verify SHA-256 against the PDF manifest.
-2. Update the manifest status and confirm the mathematical source has not changed since the certified commit.
-3. Confirm the standard build and clean reproduction for the final release candidate (or record exact source equivalence to the already certified build).
-4. Create tag v1.1.0 at the final package commit, not at the earlier source-only snapshot; preserve v1.0.0. Publish the release with the three PDF assets, CERTIFICATION_Y.md and SOURCE-Y-SHA256.txt.
-5. Link the release from the default README. Protect the release/tag against accidental mutation where repository settings permit.
+The v1.1.0 tag points to the publication commit. All Lean files, the license, the workflows and the pinned dependencies are byte-identical to the certified source commit `1cc5a76ac73ca4a6b7fc7ac9a45fc8dd69199ec7`. `SOURCE-v1.1.0-SHA256.txt` covers the 27 Lean files and three pinned configuration files. `docs/PDF-SHA256.txt` covers the three unchanged PDFs.
 
-## Proposed release notes
+Appendix X is supplied as a manuscript. The Lean source in this release is the frozen corpus plus the ten Appendix Y modules; the separate Appendix X Lean development is not included in this tag.
+
+## Release notes
 
 **TASA — Formal Mathematical Corpus and Appendix Y v1.1.0**
 
 This extension adds ten Lean modules and 160 theorem declarations to the existing 461-declaration mathematical corpus. It provides complete ordered prime generation via Pell closing modules, exact finite-horizon counting and residue transport, faithful formal-series and Dirichlet-series representations, and a certified obstruction to reconstruction from strip-zero locations alone for the family of filtered images. The main theorem `TASA.AppendixY.Final.constructive_audit` combines fourteen properties. It establishes constructive sufficiency for the stated tasks without RH assumptions or zeta-zero inputs, not a proof or disproof of RH. Both standard and clean verification succeeded at the source commit above.
 
-## Remaining publication work
+**Author:** Marek Ligocký. **Toolchain:** Lean 4.19.0 / Mathlib v4.19.0. **Software license:** MIT.
 
-The current GitHub connector can write repository text files, but no direct binary file transfer or release-creation action is available in this session. The package is a documented release candidate, not an existing v1.1.0 release.
+Appendix X is supplied as a manuscript. The Lean source in this release is the frozen corpus plus the ten Appendix Y modules; the separate Appendix X Lean development is not included in this tag.
+
+- [Exact certified mathematical commit](https://github.com/ligocky82-wq/TASA-matematika/commit/1cc5a76ac73ca4a6b7fc7ac9a45fc8dd69199ec7)
+- [Standard verification](https://github.com/ligocky82-wq/TASA-matematika/actions/runs/48377224577) and [clean reproduction](https://github.com/ligocky82-wq/TASA-matematika/actions/runs/48377224429)
+- [PDF manifest](https://github.com/ligocky82-wq/TASA-matematika/blob/v1.1.0/docs/README.md)

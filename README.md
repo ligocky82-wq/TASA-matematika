@@ -1,7 +1,7 @@
 # TASA — Typed Audit of Mixed Mathematical Apparatus
 
 **Author:** Marek Ligocký  
-**Formal mathematical corpus:** v1.0.0 + verified Appendix Y (proposed v1.1.0)  
+**Formal mathematical corpus:** [v1.1.0 release and downloads](https://github.com/ligocky82-wq/TASA-matematika/releases/tag/v1.1.0)  
 **Reference manuscripts:** TASA 6.2 and Appendices X–Y (December 2026)
 
 TASA studies the preservation and loss of mathematical operations under changes of representation. Its formal corpus brings together a discrete unit-word genesis, Pell-type recurrence, exact modular returns, reconstruction of integral bases, and typed transfer defects, with explicit witness constructions and compositional bridges.
@@ -47,7 +47,7 @@ Install Lean via [elan](https://github.com/leanprover/elan), then:
 ```sh
 git clone https://github.com/ligocky82-wq/TASA-matematika.git
 cd TASA-matematika
-git checkout 1cc5a76ac73ca4a6b7fc7ac9a45fc8dd69199ec7
+git checkout v1.1.0
 # For the original release only: git checkout v1.0.0
 # Do not run lake update: the dependency manifest is pinned.
 lake exe cache get
@@ -55,13 +55,13 @@ lake build TASA
 lake env lean -DwarningAsError=true TASA.lean
 ```
 
-The root file `TASA.lean` imports the complete formal corpus. The toolchain and Mathlib version are specified in `lean-toolchain` and `lakefile.toml`; exact transitive revisions are recorded in `lake-manifest.json`. A clean reproduction should remove the project build directory `.lake/build` before building. The historical CI run used incremental build caching. Clean project reproduction #1 subsequently succeeded with locked dependencies. See CERTIFICATION.md for the immutable verified snapshot and run links. Verify the extended source against SOURCE-Y-SHA256.txt on the Appendix Y documentation branch; the original manifest SOURCE-SHA256.txt belongs to v1.0.0 (its root file differs because imports were added).
+The root file `TASA.lean` imports the complete formal corpus. The toolchain and Mathlib version are specified in `lean-toolchain` and `lakefile.toml`; exact transitive revisions are recorded in `lake-manifest.json`. A clean reproduction should remove the project build directory `.lake/build` before building. The historical CI run used incremental build caching. Clean project reproduction #1 subsequently succeeded with locked dependencies. See CERTIFICATION.md for the immutable verified snapshot and run links. Verify the full extended source and pinned dependencies with `sha256sum -c SOURCE-v1.1.0-SHA256.txt`; the original manifest SOURCE-SHA256.txt belongs to v1.0.0 (its root file differs because imports were added).
 
 ## Navigation
 
 - [Original declaration index](THEOREM-INDEX.md) and [Appendix Y index](THEOREM-INDEX-Y.md): exact source locations.
 - [Publication package](PUBLICATION-PACKAGE.md): release checklist and assets.
-- [Manuscript manifest](docs/README.md): intended PDFs and checksums; binary upload pending.
+- [Manuscript manifest](docs/README.md): three unchanged PDFs and their SHA-256 checksums.
 - [Certification](CERTIFICATION.md): verification and scope.
 - [Composition audit](RELEASE-AUDIT.md): correspondence with TASA 6.1.
 - [Citation](CITATION.cff): attribution.
@@ -72,4 +72,4 @@ The root file `TASA.lean` imports the complete formal corpus. The toolchain and 
 
 Marek Ligocký, *TASA — Typed Audit of Mixed Mathematical Apparatus: Formal Mathematical Corpus*, extended mathematical source snapshot 1cc5a76ac73ca4a6b7fc7ac9a45fc8dd69199ec7, 2026.
 
-The three manuscripts are prepared separately; see the publication manifest. The proposed v1.1.0 GitHub Release has not yet been created.
+Appendix X is supplied as a manuscript. The Lean source in this release is the frozen corpus plus the ten Appendix Y modules; the separate Appendix X Lean development is not included in this tag.

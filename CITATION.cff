@@ -8,3 +8,4 @@ type: software
 repository-code: "https://github.com/ligocky82-wq/TASA-matematika"
 commit: "1cc5a76ac73ca4a6b7fc7ac9a45fc8dd69199ec7"
 license: MIT
+version: "1.1.0"

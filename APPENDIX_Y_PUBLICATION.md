@@ -33,4 +33,4 @@ The original TASA 6.2 book, Appendix X and original mathematical source modules 
 
 ## Publication package
 
-See [PUBLICATION-PACKAGE.md](PUBLICATION-PACKAGE.md), [declaration index](THEOREM-INDEX-Y.md), and [PDF manifest](docs/README.md). The PDFs and new GitHub Release are not yet uploaded.
+See [PUBLICATION-PACKAGE.md](PUBLICATION-PACKAGE.md), [declaration index](THEOREM-INDEX-Y.md), and [PDF manifest](docs/README.md). The three PDFs are in [docs](docs/README.md), with verified SHA-256 digests. See the [v1.1.0 release and downloads](https://github.com/ligocky82-wq/TASA-matematika/releases/tag/v1.1.0) for the frozen publication package. Appendix X is supplied as a manuscript. The Lean source in this release is the frozen corpus plus the ten Appendix Y modules; the separate Appendix X Lean development is not included in this tag.
