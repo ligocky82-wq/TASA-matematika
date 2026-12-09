@@ -27,7 +27,7 @@ def prefixSeries (m : ℕ) (b : ℕ → ℤ) : PowerSeries ℤ :=
   wordSeries (fun n => if n ≤ m then b n else 0)
 
 -- Equation (46), in the actual ring of formal power series over Z.
-theorem finite_period_numerator (m : ℕ) (hm : 0 < m) (b : ℕ → ℤ)
+theorem finite_period_numerator (m : ℕ) (_hm : 0 < m) (b : ℕ → ℤ)
     (h0 : b 0 = 0) (hper : ∀ a : ℕ, 0 < a → b (a+m) = b a) :
     (1-(PowerSeries.X : PowerSeries ℤ)^m)*wordSeries b = prefixSeries m b := by
   apply PowerSeries.ext
@@ -151,6 +151,7 @@ theorem delta_convolution (p n : ℕ) (hp : 0 < p) (hn : n ≠ 0)
     (f : ℕ → ℂ) :
     LSeries.convolution (deltaAt p) f n = if p ∣ n then f (n/p) else 0 := by
   rw [LSeries.convolution_def]
+  change (∑ a ∈ n.divisorsAntidiagonal, deltaAt p a.1 * f a.2) = _
   by_cases hd : p ∣ n
   · rw [if_pos hd]
     have hprod : p*(n/p)=n := by rw [Nat.mul_comm, Nat.div_mul_cancel hd]
