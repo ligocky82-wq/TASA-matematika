@@ -208,6 +208,79 @@ theorem dirichlet_zoom (m p : ℕ) (hp : Nat.Prime p) (hc : Nat.Coprime p m)
   push_cast
   ring
 
+-- Start at the original unit register, not at an assumed filtered zeta.
+theorem dirichlet_unit (s : ℂ) (hs : 1 < s.re) :
+    LSeries (dirCoeff 1) s = riemannZeta s := by
+  have hs0 : s ≠ 0 := by
+    intro he
+    rw [he, Complex.zero_re] at hs
+    linarith
+  rw [zeta_eq_tsum_one_div_nat_cpow hs]
+  unfold LSeries
+  apply tsum_congr
+  intro n
+  by_cases hn : n=0
+  · subst n
+    simp [LSeries.term_def, Complex.zero_cpow hs0]
+  · have hb : Y_bit n 1 = 1 := by
+      simp [Y_bit_native n 1 (Nat.pos_of_ne_zero hn)]
+    simp [LSeries.term_def, hn, dirCoeff, nativeWord, hb]
+
+-- A list of distinct prime generators, stated as local admissibility.
+def validLayers : List ℕ → Prop
+  | [] => True
+  | p :: ps => Nat.Prime p ∧ Nat.Coprime p ps.prod ∧ validLayers ps
+
+def productImage : List ℕ → ℂ → ℂ
+  | [], s => riemannZeta s
+  | p :: ps, s => Spectrum.eulerFactor (p : ℝ) s * productImage ps s
+
+-- Identity (58) for an arbitrary finite admissible chain.
+theorem product_image_eq (ps : List ℕ) (hv : validLayers ps) (s : ℂ)
+    (hs : 1 < s.re) :
+    LSeries (dirCoeff ps.prod) s = productImage ps s := by
+  induction ps with
+  | nil => exact dirichlet_unit s hs
+  | cons p ps ih =>
+    have h : Nat.Prime p ∧ Nat.Coprime p ps.prod ∧ validLayers ps := hv
+    rw [List.prod_cons, mul_comm p ps.prod,
+      dirichlet_zoom ps.prod p h.1 h.2.1 s hs, ih h.2.2]
+    rfl
+
+theorem product_image_zero_set (ps : List ℕ) (hv : validLayers ps) :
+    Spectrum.stripZeros (productImage ps) = Spectrum.stripZeros riemannZeta := by
+  induction ps with
+  | nil => rfl
+  | cons p ps ih =>
+    have h : Nat.Prime p ∧ Nat.Coprime p ps.prod ∧ validLayers ps := hv
+    have hp : (1:ℝ) < (p:ℝ) := by exact_mod_cast h.1.one_lt
+    change Spectrum.stripZeros (fun s => Spectrum.eulerFactor (p:ℝ) s * productImage ps s) =
+      Spectrum.stripZeros riemannZeta
+    rw [Spectrum.strip_zeros_invariant (productImage ps) (p:ℝ) hp, ih h.2.2]
+
+-- Concrete family used in Spectrum: the products really represent the
+-- Pell coefficients 30 and 210 in the half-plane of absolute convergence.
+theorem actual_layers (s : ℂ) (hs : 1 < s.re) :
+    LSeries (dirCoeff 30) s = productImage [5,3,2] s ∧
+    LSeries (dirCoeff 210) s = productImage [7,5,3,2] s := by
+  constructor
+  · exact product_image_eq [5,3,2] (by decide) s hs
+  · exact product_image_eq [7,5,3,2] (by decide) s hs
+
+theorem actual_layer_zero_collision :
+    Spectrum.stripZeros (productImage [5,3,2]) =
+      Spectrum.stripZeros (productImage [7,5,3,2]) ∧
+    Y_bit 7 30 ≠ Y_bit 7 210 := by
+  constructor
+  · rw [product_image_zero_set [5,3,2] (by decide),
+      product_image_zero_set [7,5,3,2] (by decide)]
+  · rw [Y_concrete_split.1,Y_concrete_split.2]
+    decide
+
+#print axioms product_image_eq
+#print axioms actual_layers
+#print axioms actual_layer_zero_collision
+
 #print axioms finite_period_numerator
 #print axioms formal_zoom
 #print axioms count_series_difference
