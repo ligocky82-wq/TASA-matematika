@@ -254,7 +254,7 @@ structure Audit : Prop where
   exactCount : ∀ X, nativeCount X = Y_primeCount X
   completeGenesis : ∀ q, Nat.Prime q ↔ ∃ j, generator j = q
   orderedGenesis : StrictMono generator
-  history : ∀ X J, (X : ℤ) = Y_count (modulus J) X +
+  history : ∀ X J : ℕ, (X : ℤ) = Y_count (modulus J) X +
     ∑ j ∈ Finset.range J, Y_count (modulus j) (X/generator j)
   phaseBound : ∀ m X : ℕ, 0 < m →
     |Reference.residue m X| ≤ Reference.capacity m*((m : ℤ)-Reference.capacity m)
