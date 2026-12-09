@@ -9,7 +9,7 @@ Lean / Mathlib: v4.19.0
 ## Verification evidence
 
 - Standard verification: SUCCESS, run [48377224577](https://github.com/ligocky82-wq/TASA-matematika/actions/runs/48377224577), job 148565154832.
-- Clean reproduction: [48377224429](https://github.com/ligocky82-wq/TASA-matematika/actions/runs/48377224429), job 148565154542; in progress at the time of this record. Check its conclusion and source-checksum artifact directly. No clean-build certificate is asserted until it succeeds.
+- Clean reproduction: [48377224429](https://github.com/ligocky82-wq/TASA-matematika/actions/runs/48377224429), job 148565154542; SUCCESS. Clean build without project cache and root-file verification completed. The checksum artifact is [16322354383](https://github.com/ligocky82-wq/TASA-matematika/actions/runs/48377224429/artifacts/16322354383). All eleven entries in SOURCE-Y-SHA256.txt match the SHA-256 lines printed by this clean workflow.
 - The standard verification rejected unfinished proof placeholders and completed the full build and the root-file check.
 - The log of the standard build gives exactly `[propext, Classical.choice, Quot.sound]` for each of the nine printed declarations in AppendixYFinal, including `TASA.AppendixY.Final.constructive_audit`. There is no `sorryAx` dependency in those declarations.
 
@@ -54,4 +54,4 @@ lake build TASA
 lake env lean -DwarningAsError=true TASA.lean
 ```
 
-See the GitHub workflow logs for the precise clean-reproduction procedure, and SOURCE-Y-GIT-BLOBS.txt for the exact source identities. Git blob IDs are not SHA-256 file checksums.
+See the GitHub workflow logs for the precise clean-reproduction procedure, SOURCE-Y-SHA256.txt and SOURCE-Y-GIT-BLOBS.txt for the exact source identities. Git blob IDs are not SHA-256 file checksums.
