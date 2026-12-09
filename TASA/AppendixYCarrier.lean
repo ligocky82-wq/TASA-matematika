@@ -48,7 +48,7 @@ theorem linear_scalar_not_injective {F : Type*} [Field F] (a b : F) :
       hi (by simp [ha])
     have hf := congrArg Prod.fst he
     exact one_ne_zero hf
-  · have he : (b,-a) = (0,0 : F × F) :=
+  · have he : (b,-a) = ((0,0) : F × F) :=
       hi (by dsimp; ring)
     have hf := congrArg Prod.snd he
     exact ha (by simpa using hf)
