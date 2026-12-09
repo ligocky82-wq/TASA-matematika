@@ -82,3 +82,18 @@ The zero-set obstruction of Spectrum concerns the continued multiplier images in
 ### Explicit zeta-product link
 
 The Operations extension now also contains `dirichlet_unit`, `product_image_eq`, `product_image_zero_set`, `actual_layers`, and `actual_layer_zero_collision`. The finite product image is defined recursively starting at riemannZeta and using the concrete Euler factors. Local admissibility consists of primality and coprimality with the product of the other generators. Thus the product of the factors is linked to the L-series of the actual Pell coefficients in Re(s)>1. The equality of zero locations for the explicit product extensions is a separate theorem on the critical strip. This establishes the concrete layer witness 30 vs 210, subject to successful CI for these new declarations. Holomorphic continuation and equality of zero multiplicities have not yet been formalized in Operations.
+
+## Final extension (Y6)
+
+`TASA/AppendixYFinal.lean` completes the planned module architecture. It defines a concrete sequence of positive moduli starting at 1 and choosing the next generator solely by the least native admissible Pell address. The proof of positivity uses the existing generator theorem. No input sequence of primes is supplied.
+
+- `generator_prime`, `generator_missing`, `generator_least`, `generator_strict`, `generator_lower`: generator conditions and ordered growth.
+- `prime_eventually_included`, `prime_divisor_origin`, `generator_complete`, `generator_unique`: completeness and uniqueness of the enumeration (X.9).
+- `native_history`, `native_residue_transport`, `native_square_boundary`: exact history, residual transport and boundary compensation for the actual recursive sequence, with the local admissibility conditions discharged internally.
+- `native_output_exact`, `native_count_exact`: exact finite horizon classification and count from the original orbit (X.12).
+- `actual_zero_decoder_obstruction`: no single decoder on strip-zero locations alone can recover the addressed coefficient of every admissible filtered image; uses the concrete product extensions of the actual L-series for 30 and 210.
+- `constructive_audit`: an explicit proposition collecting exact reconstruction, complete ordered genesis, native history, phase bound, boundary compensation, scalar/periodic/zero-set obstructions, coefficient inversion, and actual analytic image.
+
+The root horizon algorithm uses the common factorial closure, while the actual prime-generation sequence uses primorial layers. Both outputs are connected to the same arithmetic specification; no equality of running-time complexity is asserted. The final proposition proves sufficiency and the specified information losses. It does not assert RH or its negation, nor the uniform error estimate relative to Li. The mathematical status of every new declaration is determined by the CI result for the exact source commit.
+
+The preceding Operations module contains 19 theorem declarations (not 20). The nine previously certified modules contain 131 theorem declarations; Final adds 22, yielding 153 when verified. The older intermediate source inventory is superseded by this actual count.
