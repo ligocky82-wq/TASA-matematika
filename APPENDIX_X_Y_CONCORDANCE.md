@@ -47,3 +47,7 @@ The constructive specification concerns exact prime classification/count and per
 ## Verification
 
 New bridge declarations are certified only after the GitHub Lean and clean reproduction workflows succeed for the corresponding commit. This table is a dependency inventory, not a claim that every statement of X.1–X.16 is already formalized.
+
+## Carrier extension (Y1)
+
+`TASA/AppendixYCarrier.lean` imports the BridgeX module. Its declarations connect X.2.1 (adjacent determinant and rational addresses), X.4 (time recovery), and X.12 (root horizon output). The scalar time and state decoder obstructions use orbit indices 2 and 4. The linear scalar obstruction holds over any field, and the ratio obstruction is an explicit real-valued analogue of K24. The optional third coordinate is a zero-coordinate embedding with a left inverse and commuting update. These are obstructions to the specified projections and a sufficiency result for the integer pair carrier, not a contradiction in the real numbers or a general ban on scalar encodings. Verification is recorded per commit by CI.
