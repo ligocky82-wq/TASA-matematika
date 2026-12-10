@@ -1,15 +1,56 @@
 # TASA — Typed Audit of Mixed Mathematical Apparatus
 
+### Generative Phase, Structural Differentiation and Mathematical Reconstruction
+
 **Author:** Marek Ligocký  
-**Latest release:** [v1.1.0 — Formal Mathematical Corpus and Appendix Y](https://github.com/ligocky82-wq/TASA-matematika/releases/tag/v1.1.0)  
-**Default-branch baseline:** v1.0.0 (unchanged source)  
-**Reference manuscripts for v1.1.0:** TASA 6.2 and Appendices X–Y
+**Reference manuscripts:** TASA 6.2 and Appendices X–Y (December 2026)  
+**Latest certified release:** [v1.1.0 — Formal Mathematical Corpus and Appendix Y](https://github.com/ligocky82-wq/TASA-matematika/releases/tag/v1.1.0)  
+**Default-branch baseline:** v1.0.0 (unchanged mathematical source)
 
-TASA studies the preservation and loss of mathematical operations under changes of representation. Its formal corpus brings together a discrete unit-word genesis, Pell-type recurrence, exact modular returns, reconstruction of integral bases, and typed transfer defects, with explicit witness constructions and compositional bridges.
+## Research overview
 
-The guiding distinction is between a faithful transport of operations and a readout that preserves only part of the original structure. The repository provides reproducible Lean 4 proofs of the statements encoded in its source.
+TASA develops a unified generative and reconstruction framework connecting arithmetic, geometry, algebra, discrete calculus, prime-number distribution and information preservation.
 
-## Current extended corpus (Appendix Y)
+Starting from unit differentiation and a specified integer renewal rule, the framework derives geometric orientation, arithmetic phase, discrete generative ticks and exact periodic structures.
+
+A central research contribution is the constructive function of mathematical differences, asymmetries and residues. TASA establishes concrete mathematical identities in which these quantities encode orientation, preserve generative history, enable reconstruction and participate in hierarchical structural differentiation.
+
+The research connects selected mathematical constructions historically associated with Euclid, Theon, Pell, Newton, Euler, Liouville, Dedekind and Riemann through explicit algebraic identities, reconstruction maps and operational audits.
+
+## Principal results
+
+- Derivation of arithmetic phase and discrete generative ticks within the specified update class.
+- Geometric interpretation of integer incommensurability and determinant orientation.
+- Exact construction of arbitrary finite periods through Pell closing modules.
+- Complete and ordered generation of prime numbers through periodic closure, without a predefined prime list.
+- Hierarchical differentiation of the arithmetic carrier through modular refinement.
+- Exact laws governing capacity, phase residues and their transport.
+- Reconstruction of discrete occupancy from residue histories.
+- Identification of hidden structural contributions under mathematical projection.
+- Explicit counterexamples to operational preservation under selected mathematical representations.
+- Constructive redundancy of the Riemann hypothesis as an input for exact prime generation, classification and counting.
+
+The unified theorem [TASA.AppendixY.Final.constructive_audit](https://github.com/ligocky82-wq/TASA-matematika/blob/1cc5a76ac73ca4a6b7fc7ac9a45fc8dd69199ec7/TASA/AppendixYFinal.lean) certifies fourteen properties. Its constructive sufficiency result is distinct from deciding the classical asymptotic statement of RH.
+
+## Research architecture and publications
+
+| Publication | Principal contribution | Documentation | PDF |
+|---|---|---|---|
+| TASA 6.2 | Generative algebra, reconstruction and transfer-defect laws | [Overview](docs/README-TASA-6.2.md) | [Read](https://github.com/ligocky82-wq/TASA-matematika/blob/v1.1.0/docs/TASA_6.2_FINAL.pdf) · [Download](https://github.com/ligocky82-wq/TASA-matematika/raw/refs/tags/v1.1.0/docs/TASA_6.2_FINAL.pdf) (171 pages) |
+| Appendix X | Arithmetic phase, generative time and prime-number genesis | [Overview](docs/README-Appendix-X.md) | [Read](https://github.com/ligocky82-wq/TASA-matematika/blob/v1.1.0/docs/TASA_6.2_Priloha_X_FINAL.pdf) · [Download](https://github.com/ligocky82-wq/TASA-matematika/raw/refs/tags/v1.1.0/docs/TASA_6.2_Priloha_X_FINAL.pdf) (52 pages) |
+| Appendix Y | Constructive arithmetic and the audit of analytical necessity | [Overview](docs/README-Appendix-Y.md) | [Read](https://github.com/ligocky82-wq/TASA-matematika/blob/v1.1.0/docs/TASA_6.2_Priloha_Y_FINAL.pdf) · [Download](https://github.com/ligocky82-wq/TASA-matematika/raw/refs/tags/v1.1.0/docs/TASA_6.2_Priloha_Y_FINAL.pdf) (17 pages) |
+
+All three final manuscripts (240 pages) are included in the public v1.1.0 release. See the [publication manifest and PDF checksums](https://github.com/ligocky82-wq/TASA-matematika/blob/v1.1.0/docs/README.md).
+
+## Research significance
+
+TASA establishes a common mathematical framework for investigating how structures emerge, differentiate, preserve information and change under representation.
+
+Its broader interpretation is that mathematical difference can be a constructive component of structural development rather than merely a measure of discrepancy. This interpretation is grounded in the specific proved identities; it is not a claim of a universal equivalence of all historical notions of error.
+
+**Difference, orientation, phase, generative ticks and reconstruction are studied as interconnected mathematical mechanisms.**
+
+## Formal verification — current extended corpus (Appendix Y)
 
 The default branch preserves the original 461-declaration mathematical source. The [public Appendix Y branch](https://github.com/ligocky82-wq/TASA-matematika/tree/appendix-y-rh-audit-20261209) contains the complete extended corpus.
 
@@ -21,6 +62,8 @@ The default branch preserves the original 461-declaration mathematical source. T
 | Source lines | 5048 | 1783 including root import lines | **6831** |
 
 Both the [standard verification](https://github.com/ligocky82-wq/TASA-matematika/actions/runs/48377224577) and [clean reproduction](https://github.com/ligocky82-wq/TASA-matematika/actions/runs/48377224429) passed for the exact extended source commit [1cc5a76ac73ca4a6b7fc7ac9a45fc8dd69199ec7](https://github.com/ligocky82-wq/TASA-matematika/tree/1cc5a76ac73ca4a6b7fc7ac9a45fc8dd69199ec7). See the [extended README](https://github.com/ligocky82-wq/TASA-matematika/blob/v1.1.0/README.md), [certificate](https://github.com/ligocky82-wq/TASA-matematika/blob/v1.1.0/CERTIFICATION_Y.md), [declaration index](https://github.com/ligocky82-wq/TASA-matematika/blob/v1.1.0/THEOREM-INDEX-Y.md), and [publication package](https://github.com/ligocky82-wq/TASA-matematika/blob/v1.1.0/PUBLICATION-PACKAGE.md). Download the complete, immutable [v1.1.0 release](https://github.com/ligocky82-wq/TASA-matematika/releases/tag/v1.1.0) or open the [three PDFs and checksum manifest](https://github.com/ligocky82-wq/TASA-matematika/tree/v1.1.0/docs). The original [v1.0.0 release](https://github.com/ligocky82-wq/TASA-matematika/releases/tag/v1.0.0) remains unchanged.
+
+The extended corpus uses Lean 4.19.0 and Mathlib v4.19.0. It covers all 17 original witness blocks, with full or partial formal counterparts of the 30 manuscript compositions, and fourteen unified properties in Appendix Y. The separate Appendix X Lean development is not included in v1.1.0; see the [X–Y concordance](https://github.com/ligocky82-wq/TASA-matematika/blob/v1.1.0/APPENDIX_X_Y_CONCORDANCE.md) for precise formal coverage.
 
 ## Mathematical core
 
@@ -50,6 +93,23 @@ The counts refer to source declarations, including auxiliary lemmas and computat
 
 ## Reproduce
 
+For the complete extended corpus, install Lean via [elan](https://github.com/leanprover/elan), then use the immutable release:
+
+```sh
+git clone https://github.com/ligocky82-wq/TASA-matematika.git
+cd TASA-matematika
+git checkout v1.1.0
+# Do not run lake update: the dependency manifest is pinned.
+lake exe cache get
+lake build TASA
+lake env lean -DwarningAsError=true TASA.lean
+sha256sum -c SOURCE-v1.1.0-SHA256.txt
+```
+
+For a clean reproduction remove `.lake/build` before building. See the [extended certification](https://github.com/ligocky82-wq/TASA-matematika/blob/v1.1.0/CERTIFICATION_Y.md) for the exact protocol.
+
+### Original frozen corpus
+
 Install Lean via [elan](https://github.com/leanprover/elan), then:
 
 ```sh
@@ -63,7 +123,7 @@ lake build TASA
 lake env lean -DwarningAsError=true TASA.lean
 ```
 
-The root file `TASA.lean` imports the complete formal corpus. The toolchain and Mathlib version are specified in `lean-toolchain` and `lakefile.toml`; exact transitive revisions are recorded in `lake-manifest.json`. A clean reproduction should remove the project build directory `.lake/build` before building. The historical CI run used incremental build caching. Clean project reproduction #1 subsequently succeeded with locked dependencies. See CERTIFICATION.md for the immutable verified snapshot and run links. Verify the source and configuration with `sha256sum -c SOURCE-SHA256.txt`.
+For the original baseline, the root file `TASA.lean` imports the original formal corpus. The toolchain and Mathlib version are specified in `lean-toolchain` and `lakefile.toml`; exact transitive revisions are recorded in `lake-manifest.json`. A clean reproduction should remove the project build directory `.lake/build` before building. The historical CI run used incremental build caching. Clean project reproduction #1 subsequently succeeded with locked dependencies. See CERTIFICATION.md for the immutable verified snapshot and run links. Verify the source and configuration with `sha256sum -c SOURCE-SHA256.txt`.
 
 ## Navigation
 
@@ -78,4 +138,4 @@ The root file `TASA.lean` imports the complete formal corpus. The toolchain and 
 
 Marek Ligocký, *TASA — Typed Audit of Mixed Mathematical Apparatus: Formal Mathematical Corpus*, mathematical source snapshot 253d030c66313031f3bf8909657442b08eaa082a, 2026.
 
-TASA 6.2 and Appendices X–Y are prepared separately; see the extended branch publication manifest.
+For the extended corpus, cite Marek Ligocký, *TASA — Typed Audit of Mixed Mathematical Apparatus: Formal Mathematical Corpus*, extended source snapshot [1cc5a76ac73ca4a6b7fc7ac9a45fc8dd69199ec7](https://github.com/ligocky82-wq/TASA-matematika/tree/1cc5a76ac73ca4a6b7fc7ac9a45fc8dd69199ec7), 2026. TASA 6.2 and Appendices X–Y are available in the v1.1.0 publication package.
