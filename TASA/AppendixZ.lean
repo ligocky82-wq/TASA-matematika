@@ -298,7 +298,7 @@ theorem next_difference_zero (ps : List ℤ) (x : ℤ) :
 -- Explicit offset phases: the forbidden phases are the negatives of the
 -- translated coordinates, not an arbitrary fitted collection.
 def forbiddenOffsets {p : ℕ} (H : Finset ℤ) : Finset (ZMod p) :=
-  H.image (fun h => -(h : ZMod p))
+  H.image (fun h : ℤ => -(h : ZMod p))
 
 theorem offset_allowed_iff {p : ℕ} [NeZero p] (H : Finset ℤ) (x : ZMod p) :
     x ∈ allowed (forbiddenOffsets H) ↔
