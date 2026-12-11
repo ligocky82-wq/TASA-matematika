@@ -295,6 +295,90 @@ theorem next_difference_zero (ps : List ℤ) (x : ℤ) :
   rw [delta_succ, top_difference, top_difference]
   ring
 
+-- Explicit offset phases: the forbidden phases are the negatives of the
+-- translated coordinates, not an arbitrary fitted collection.
+def forbiddenOffsets {p : ℕ} (H : Finset ℤ) : Finset (ZMod p) :=
+  H.image (fun h => -(h : ZMod p))
+
+theorem offset_allowed_iff {p : ℕ} [NeZero p] (H : Finset ℤ) (x : ZMod p) :
+    x ∈ allowed (forbiddenOffsets H) ↔
+      ∀ h ∈ H, x + (h : ZMod p) ≠ 0 := by
+  simp only [allowed, forbiddenOffsets, Finset.mem_sdiff, Finset.mem_univ,
+    true_and, Finset.mem_image]
+  constructor
+  · intro hn h hh he
+    apply hn
+    refine ⟨h,hh,?_⟩
+    calc
+      -(h : ZMod p) = (x+(h : ZMod p))-(h : ZMod p) := by rw [he, zero_sub]
+      _ = x := by abel
+  · intro hall he
+    obtain ⟨h,hh,hx⟩ := he
+    apply hall h hh
+    rw [← hx]
+    simp
+
+theorem offset_geometry {m p : ℕ} [NeZero p] (h : Nat.Coprime m p)
+    (s : Finset (ZMod m)) (H : Finset ℤ) :
+    (liftSet h s (allowed (forbiddenOffsets H))).card =
+      s.card*(p-(forbiddenOffsets (p:=p) H).card) :=
+  geometry_zoom h s (forbiddenOffsets H)
+
+-- The actual fiber is empty over a forbidden parent phase and has exactly
+-- the cardinality of the new allowed set over every allowed parent phase.
+def phaseFiber {m k : ℕ} (h : Nat.Coprime m k)
+    (s : Finset (ZMod m)) (t : Finset (ZMod k)) (x : ZMod m) :
+    Finset (ZMod (m*k)) :=
+  if x ∈ s then liftSet h ({x} : Finset (ZMod m)) t else ∅
+
+theorem phase_fiber_mem {m k : ℕ} (h : Nat.Coprime m k)
+    (s : Finset (ZMod m)) (t : Finset (ZMod k)) (x : ZMod m)
+    (y : ZMod (m*k)) :
+    y ∈ phaseFiber h s t x ↔
+      y ∈ liftSet h s t ∧ (ZMod.chineseRemainder h y).1 = x := by
+  by_cases hx : x ∈ s
+  · rw [phaseFiber, if_pos hx, lift_mem, lift_mem]
+    simp only [Finset.mem_singleton]
+    constructor
+    · rintro ⟨he,ht⟩
+      refine ⟨⟨?_,ht⟩,he⟩
+      rw [he]
+      exact hx
+    · rintro ⟨⟨_,ht⟩,he⟩
+      exact ⟨he,ht⟩
+  · rw [phaseFiber, if_neg hx, lift_mem]
+    constructor
+    · intro hy
+      simp at hy
+    · rintro ⟨⟨hs,_⟩,he⟩
+      exfalso
+      apply hx
+      rwa [he] at hs
+
+theorem phase_fiber_card {m k : ℕ} (h : Nat.Coprime m k)
+    (s : Finset (ZMod m)) (t : Finset (ZMod k)) (x : ZMod m) :
+    (phaseFiber h s t x).card = if x ∈ s then t.card else 0 := by
+  by_cases hx : x ∈ s <;> simp [phaseFiber,hx,fiber_card]
+
+-- Integer form of the exact density ratio D_{j+1}/D_j=(p-1)/p.
+theorem density_cross (j : ℕ) :
+    (Final.generator j : ℤ)*(Final.modulus j : ℤ)*
+      Reference.capacity (Final.modulus (j+1)) =
+    ((Final.generator j : ℤ)-1)*(Final.modulus (j+1) : ℤ)*
+      Reference.capacity (Final.modulus j) := by
+  rw [capacity_step, Final.modulus_step, Nat.cast_mul]
+  ring
+
+-- Iteration of a common single-step geometric order.
+theorem multi_zoom_chain (a : ℕ → ℤ) (p : ℕ → ℤ) (r : ℤ)
+    (hs : ∀ i, a (i+1) = (p i-r)*a i) (j k : ℕ) :
+    a (j+k) = a j * ∏ i ∈ Finset.range k, (p (j+i)-r) := by
+  induction k with
+  | zero => simp
+  | succ k ih =>
+    rw [Nat.add_succ, hs, ih, Finset.prod_range_succ]
+    ring
+
 #print axioms complete_iff
 #print axioms minimal_horizon_layer
 #print axioms prediction_monotone
@@ -302,6 +386,10 @@ theorem next_difference_zero (ps : List ℤ) (x : ℤ) :
 #print axioms geometry_zoom
 #print axioms fiber_card
 #print axioms top_difference
+#print axioms offset_allowed_iff
+#print axioms phase_fiber_mem
+#print axioms phase_fiber_card
+#print axioms multi_zoom_chain
 
 end
 end TASA.AppendixZ
