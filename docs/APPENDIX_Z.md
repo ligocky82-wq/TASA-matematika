@@ -3,7 +3,7 @@
 
 **Author:** Marek Ligocký  
 **Date:** 11 December 2026  
-**Status:** standard Lean verification passed for the new formal source; clean reproduction is tracked separately by GitHub Actions.  
+**Status:** standard Lean verification and clean reproduction both passed for the new formal source.  
 **Frozen input:** TASA v1.1.0, especially AppendixYFinal, AppendixYZoom and AppendixYReference. This branch extends, rather than replaces, the previously certified corpus.
 
 ### 0. Native carrier and notation
@@ -261,4 +261,4 @@ The formal module is [TASA/AppendixZ.lean](../TASA/AppendixZ.lean), imported fro
     lake env lean -DwarningAsError=true TASA/AppendixZ.lean
     python examples/tasa_z.py self-test
 
-The 395-line Appendix Z module contains 32 theorem declarations and 10 definitions. Standard Lean verification [run 215](https://github.com/ligocky82-wq/TASA-matematika/actions/runs/48872543749) passed for source commit [6b7458a](https://github.com/ligocky82-wq/TASA-matematika/commit/6b7458aebc04b7d48704426c4d8c683e6c091964). The printed audits for eleven key declarations contain only propext, Classical.choice and/or Quot.sound, with no sorryAx. The source blob is d83b8a5a7a4e99142e695085ac41d1950d043952. [Clean reproduction run 121](https://github.com/ligocky82-wq/TASA-matematika/actions/runs/48872543740) is tracked separately. Later documentation or example-only commits do not change this Lean source. No claim is made that every experimental observation, historic priority, or the executable itself follows from Lean verification. The formally certified Appendix Y already establishes the generator chain and exact finite reconstruction; Appendix Z adds the sharp first-error horizon, necessary depth, monotonic prediction, arbitrary offset phase counts, CRT fibers and finite-difference transport.
+The 395-line Appendix Z module contains 32 theorem declarations and 10 definitions. Standard Lean verification [run 215](https://github.com/ligocky82-wq/TASA-matematika/actions/runs/48872543749) passed for source commit [6b7458a](https://github.com/ligocky82-wq/TASA-matematika/commit/6b7458aebc04b7d48704426c4d8c683e6c091964). The printed audits for eleven key declarations contain only propext, Classical.choice and/or Quot.sound, with no sorryAx. The source blob is d83b8a5a7a4e99142e695085ac41d1950d043952. [Clean reproduction run 121](https://github.com/ligocky82-wq/TASA-matematika/actions/runs/48872543740) also passed, including source checksum recording. Later documentation or example-only commits do not change this Lean source. No claim is made that every experimental observation, historic priority, or the executable itself follows from Lean verification. The formally certified Appendix Y already establishes the generator chain and exact finite reconstruction; Appendix Z adds the sharp first-error horizon, necessary depth, monotonic prediction, arbitrary offset phase counts, CRT fibers and finite-difference transport.
