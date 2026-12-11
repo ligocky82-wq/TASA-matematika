@@ -146,12 +146,12 @@ theorem raw_monotone (j a : ℕ) (ha : 0 < a) :
 
 theorem prediction_monotone (j a : ℕ) : prediction (j+1) a ≤ prediction j a := by
   by_cases h : a < Final.generator (j+1)
-  · unfold prediction at *
-    rw [if_pos h, Y_primeBit_correct]
+  · have he : prediction (j+1) a = Y_primeBit a := by
+      unfold prediction
+      rw [if_pos h]
+    rw [he, Y_primeBit_correct]
     by_cases hp : Nat.Prime a
-    · have he := prediction_prime j a hp
-      unfold prediction at he
-      rw [if_pos hp, he]
+    · rw [if_pos hp, prediction_prime j a hp]
     · rw [if_neg hp]
       exact prediction_nonneg j a
   · have hh := Final.generator_growth j
@@ -229,7 +229,7 @@ def allowed {p : ℕ} [NeZero p] (H : Finset (ZMod p)) : Finset (ZMod p) :=
 
 theorem allowed_card {p : ℕ} [NeZero p] (H : Finset (ZMod p)) :
     (allowed H).card = p-H.card := by
-  rw [allowed, Finset.card_sdiff_of_subset (Finset.subset_univ H)]
+  rw [allowed, Finset.card_sdiff (Finset.subset_univ H)]
   simp
 
 theorem geometry_zoom {m p : ℕ} [NeZero p] (h : Nat.Coprime m p)
