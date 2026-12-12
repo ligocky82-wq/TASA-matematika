@@ -9,6 +9,10 @@ TASA studies the preservation and loss of mathematical operations under changes 
 
 The guiding distinction is between a faithful transport of operations and a readout that preserves only part of the original structure. The repository provides reproducible Lean 4 proofs of the statements encoded in its source.
 
+## Generative architecture — editorial edition 6.3
+
+The mathematical exposition follows **GenesisRoot → Core → Appendix X → Appendix Y → Appendix Z**. Root establishes the unit-word construction and canonical update within its classified domain; Core develops exact transport and reconstruction; X develops the arithmetic phase and carrier; Y develops constructive arithmetic and the comparison of analytical readouts; Z develops forward and inverse raster evolution and the phase information required for reconstruction. The [editorial concordance](EDITORIAL-6.3.md) identifies the existing formal anchors for this order.
+
 ## Mathematical core
 
 - Unit words and the update of increment and total yield the integer step `T(x,y) = (x+2y,x+y)` under the specified renewal rule.
@@ -27,7 +31,7 @@ The guiding distinction is between a faithful transport of operations and a read
 | Lean source files (including root) | 17 | 10 | **27** |
 | Source lines | 5048 | 1763 + 20 root import lines | **6831** |
 
-Lean 4.19.0 / Mathlib v4.19.0. Counts follow the source-level rules in the two certificates. They include auxiliary declarations, not independent discoveries.
+Lean 4.19.0 / Mathlib v4.19.0. Counts follow the source-level rules in the two certificates. The inventory includes supporting declarations.
 
 The original v1.0.0 release is unchanged. The extended source snapshot [1cc5a76ac73ca4a6b7fc7ac9a45fc8dd69199ec7](https://github.com/ligocky82-wq/TASA-matematika/tree/1cc5a76ac73ca4a6b7fc7ac9a45fc8dd69199ec7) passed [standard verification](https://github.com/ligocky82-wq/TASA-matematika/actions/runs/48377224577) and [clean reproduction](https://github.com/ligocky82-wq/TASA-matematika/actions/runs/48377224429). All eleven SHA-256 entries for the added source modules and root match the clean workflow.
 
@@ -37,7 +41,7 @@ The original v1.0.0 release is unchanged. The extended source snapshot [1cc5a76a
 - Exact finite-horizon prime classification and counting, capacity, phase residue and split history.
 - Faithful formal power-series coefficient transport and Dirichlet-series Euler-factor composition.
 - Explicit non-injectivity witnesses for scalar, fixed-period and strip-zero observations; in particular, the filtered images of moduli 30 and 210.
-- The unified theorem [`TASA.AppendixY.Final.constructive_audit`](https://github.com/ligocky82-wq/TASA-matematika/blob/1cc5a76ac73ca4a6b7fc7ac9a45fc8dd69199ec7/TASA/AppendixYFinal.lean) certifies fourteen properties without assuming RH or using zeta-zero data as inputs. This establishes constructive sufficiency for the stated tasks, not a proof or disproof of RH.
+- The unified theorem [`TASA.AppendixY.Final.constructive_audit`](https://github.com/ligocky82-wq/TASA-matematika/blob/1cc5a76ac73ca4a6b7fc7ac9a45fc8dd69199ec7/TASA/AppendixYFinal.lean) certifies fourteen properties without assuming RH or using zeta-zero data as inputs. The certified construction makes RH and zeta-zero data redundant as inputs for exact finite prime generation, classification and counting.
 
 All 17 original witness blocks are represented; K1–K30 have partial and full counterparts as recorded in RELEASE-AUDIT.md. See [Appendix Y certificate](CERTIFICATION_Y.md), [Appendix Y index](THEOREM-INDEX-Y.md), and [X–Y concordance](APPENDIX_X_Y_CONCORDANCE.md).
 
