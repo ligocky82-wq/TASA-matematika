@@ -1,0 +1,42 @@
+name: Editorial 6.3 - Appendix X compatibility
+on:
+  push:
+    branches: [editorial-6.3]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify identical mathematical sources
+        run: |
+          git diff --exit-code f4413fe41b05c2202299446317e30176cfdb6009 HEAD -- TASA TASA.lean lakefile.toml lake-manifest.json lean-toolchain
+          git fetch origin 372d5291f27cbd5cf10b40305b0663b7921282f4
+          git diff --exit-code 372d5291f27cbd5cf10b40305b0663b7921282f4 HEAD -- extensions/TASAAppendixX extensions/TASAAppendixX.lean extensions/TASA62Extensions.lean
+      - name: Install pinned Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Restore locked dependencies
+        working-directory: extensions
+        run: |
+          lean --version
+          lake exe cache get
+          test "$(git -C .lake/packages/tasa rev-parse HEAD)" = "f4413fe41b05c2202299446317e30176cfdb6009"
+          git diff --exit-code -- lake-manifest.json lean-toolchain lakefile.toml
+      - name: Reject unfinished proofs
+        working-directory: extensions
+        run: |
+          if grep -nRE '\b(sorry|admit|axiom)\b' TASAAppendixX TASAAppendixX.lean TASA62Extensions.lean --include='*.lean'; then exit 1; fi
+      - name: Verify X against the consolidated base
+        working-directory: extensions
+        run: |
+          lake build TASAAppendixX
+          lake build TASA62Extensions
+          lake env lean -DwarningAsError=true TASAAppendixX/ConcordanceAudit.lean | tee /tmp/tasa-x63-audit.log
+          if grep -F 'sorryAx' /tmp/tasa-x63-audit.log; then exit 1; fi
+          git diff --exit-code -- lake-manifest.json lean-toolchain lakefile.toml

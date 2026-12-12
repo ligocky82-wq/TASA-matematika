@@ -1,0 +1,17 @@
+import TASAAppendixX.TemporalDuality
+import TASAAppendixX.GenerativeIso
+import TASAAppendixX.GenerativeComposition
+import TASAAppendixX.PrimeZoom
+import TASAAppendixX.PhaseResidual
+import TASAAppendixX.AnalyticTransfer
+import TASAAppendixX.MainTheorem
+import TASAAppendixX.PrimitiveOrbit
+import TASAAppendixX.PeriodicTransfer
+import TASAAppendixX.AlgebraicClosure
+import TASAAppendixX.ResidualClosure
+import TASAAppendixX.AnalyticHistory
+import TASAAppendixX.AnalyticLimit
+import TASAAppendixX.DirichletTransfer
+import TASAAppendixX.ArithmeticClosure
+import TASAAppendixX.WordClosure
+import TASAAppendixX.Unified
