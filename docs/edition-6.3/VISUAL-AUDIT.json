@@ -1,0 +1,38 @@
+{
+  "Core": {
+    "pages": 171,
+    "outside_edit_pixel_diffs_over_15": [],
+    "max_outside_pixels": 0,
+    "source_links": 813,
+    "revised_links": 813,
+    "source_bookmarks": 264,
+    "revised_bookmarks": 264
+  },
+  "X": {
+    "pages": 52,
+    "outside_edit_pixel_diffs_over_15": [],
+    "max_outside_pixels": 0,
+    "source_links": 166,
+    "revised_links": 177,
+    "source_bookmarks": 16,
+    "revised_bookmarks": 16
+  },
+  "Y": {
+    "pages": 17,
+    "outside_edit_pixel_diffs_over_15": [],
+    "max_outside_pixels": 0,
+    "source_links": 22,
+    "revised_links": 23,
+    "source_bookmarks": 12,
+    "revised_bookmarks": 12
+  },
+  "Z": {
+    "pages": 12,
+    "outside_edit_pixel_diffs_over_15": [],
+    "max_outside_pixels": 0,
+    "source_links": 10,
+    "revised_links": 10,
+    "source_bookmarks": 9,
+    "revised_bookmarks": 9
+  }
+}
