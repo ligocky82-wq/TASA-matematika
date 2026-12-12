@@ -2,7 +2,7 @@
 
 **Author:** Marek Ligocký  
 **Published baseline:** [v1.2.0 release and downloads](https://github.com/ligocky82-wq/TASA-matematika/releases/tag/v1.2.0)  
-**Development branch:** certified GenesisRoot and expanded Appendix Z (v1.3.0 release candidate)  
+**Edition:** GenesisRoot and expanded Appendix Z ([v1.3.0](https://github.com/ligocky82-wq/TASA-matematika/releases/tag/v1.3.0))  
 **Reference manuscripts:** TASA 6.2 and Appendices X–Z (December 2026)
 
 TASA studies the preservation and loss of mathematical operations under changes of representation. Its formal corpus brings together a discrete unit-word genesis, Pell-type recurrence, exact modular returns, reconstruction of integral bases, and typed transfer defects, with explicit witness constructions and compositional bridges.
@@ -56,7 +56,7 @@ The independent [GenesisRoot](TASA/GenesisRoot.lean) starts from unit words and 
 
 The expanded Appendix Z module contains 49 theorems, 14 definitions and 646 lines. The independently certified root contains 25 theorems, 11 definitions and 292 lines. Counts include auxiliary declarations.
 
-[Certified mathematical source](https://github.com/ligocky82-wq/TASA-matematika/commit/f4413fe41b05c2202299446317e30176cfdb6009) — [standard verification PASS](https://github.com/ligocky82-wq/TASA-matematika/actions/runs/48974958516) and [clean reproduction PASS](https://github.com/ligocky82-wq/TASA-matematika/actions/runs/48974958498), Lean 4.19.0 / Mathlib v4.19.0. See [root certificate](CERTIFICATION_GENESIS_ROOT.md), [expanded Z certificate](CERTIFICATION_Z.md), [Z declaration index](THEOREM-INDEX-Z.md), and [release candidate notes](RELEASE-v1.3.0.md). The published v1.2.0 remains unchanged; the expanded PDF and release are pending publication.
+[Certified mathematical source](https://github.com/ligocky82-wq/TASA-matematika/commit/f4413fe41b05c2202299446317e30176cfdb6009) — [standard verification PASS](https://github.com/ligocky82-wq/TASA-matematika/actions/runs/48974958516) and [clean reproduction PASS](https://github.com/ligocky82-wq/TASA-matematika/actions/runs/48974958498), Lean 4.19.0 / Mathlib v4.19.0. See [root certificate](CERTIFICATION_GENESIS_ROOT.md), [expanded Z certificate](CERTIFICATION_Z.md), [Z declaration index](THEOREM-INDEX-Z.md), and [release notes](RELEASE-v1.3.0.md). [Expanded Appendix Z PDF](docs/TASA_6.2_Priloha_Z_ROZSIRENA.pdf). The published v1.2.0 remains unchanged.
 
 ## Reproduce
 
@@ -80,7 +80,7 @@ The root file `TASA.lean` imports the complete formal corpus. The toolchain and 
 
 - [Original declaration index](THEOREM-INDEX.md) and [Appendix Y index](THEOREM-INDEX-Y.md): exact source locations.
 - [Publication package](PUBLICATION-PACKAGE.md): release checklist and assets.
-- [Manuscript manifest](docs/README.md): three unchanged PDFs and their SHA-256 checksums.
+- [Manuscript manifest](docs/README.md): manuscript PDFs and their SHA-256 checksums.
 - [Certification](CERTIFICATION.md): verification and scope.
 - [Composition audit](RELEASE-AUDIT.md): correspondence with TASA 6.1.
 - [Citation](CITATION.cff): attribution.

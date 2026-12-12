@@ -12,4 +12,11 @@ The exact PDF files listed below have been selected and their SHA-256 digests co
 | [TASA_6.2_Priloha_X_FINAL.pdf](TASA_6.2_Priloha_X_FINAL.pdf) | 52 | `4dc0f3608bdb7f80f9b3185d5a4868f81342844dd98ba1867417bf27185065bb` |
 | [TASA_6.2_Priloha_Y_FINAL.pdf](TASA_6.2_Priloha_Y_FINAL.pdf) | 17 | `02ee6db37b68492a298c24f229f81159e5e16a67dfcc845be906f2823f4e0f40` |
 
-The PDFs are to be added unchanged. No new document-license grant is made by this manifest.
+The PDFs are provided unchanged. No new document-license grant is made by this manifest.
+
+
+## Expanded Appendix Z (v1.3.0)
+
+[TASA_6.2_Priloha_Z_ROZSIRENA.pdf](TASA_6.2_Priloha_Z_ROZSIRENA.pdf) · 12 A4 pages · 643868 bytes
+
+SHA-256: `7510496fb924ce00b2a2e0df88e8cdbb7c51f08be42b7a34d733ce80703b080a`. The [original Appendix Z PDF](TASA_6.2_Priloha_Z_FINAL.pdf) remains unchanged in [v1.2.0](https://github.com/ligocky82-wq/TASA-matematika/releases/tag/v1.2.0).

@@ -1,8 +1,8 @@
 # TASA v1.3.0 — Genesis Root and expanded Appendix Z
 
 Author: Marek Ligocký
-Status: release candidate; mathematical certification completed; PDF upload and release publication pending.
-Proposed tag: v1.3.0
+Status: mathematical certification completed; publication files for v1.3.0.
+Tag: v1.3.0
 Target branch: genesis-root-v1.3
 
 ## Release description
@@ -30,27 +30,12 @@ Lean 4.19.0 / Mathlib v4.19.0. Both standard verification and clean reproduction
 - [Expanded manuscript text](docs/APPENDIX_Z.md)
 - [MIT license](LICENSE)
 
-## Prepared PDF
+## Expanded PDF
 
-The locally prepared expanded Czech manuscript is named TASA_6.2_Priloha_Z_ROZSIRENA.pdf (12 A4 pages; 643868 bytes).
+The expanded Czech manuscript is available as [TASA_6.2_Priloha_Z_ROZSIRENA.pdf](docs/TASA_6.2_Priloha_Z_ROZSIRENA.pdf) (12 A4 pages; 643868 bytes).
 SHA-256:
 ```
 7510496fb924ce00b2a2e0df88e8cdbb7c51f08be42b7a34d733ce80703b080a  TASA_6.2_Priloha_Z_ROZSIRENA.pdf
 ```
 
-This checksum identifies the prepared binary, not a file already uploaded to GitHub. Preserve the existing historical PDF and upload the new file under docs/TASA_6.2_Priloha_Z_ROZSIRENA.pdf; also attach it to the new release.
-
-## Publication checklist
-
-- [x] Certified mathematical source
-- [x] Updated theorem index and certificates
-- [x] Updated expanded manuscript text and branch README
-- [x] Prepared and checksummed expanded PDF
-- [ ] Upload PDF to the target branch and verify checksum of the uploaded bytes
-- [ ] Update manuscript manifest and README link to the uploaded PDF; remove pending-publication wording
-- [ ] Verify no changes to Lean sources or dependency manifests since the certified revision
-- [ ] Create new tag v1.3.0 at final publication commit on genesis-root-v1.3
-- [ ] Publish GitHub release v1.3.0 with expanded PDF and release description
-- [ ] Verify public release and asset link
-
-Do not move historical tags, overwrite old releases, or substitute an unverified PDF.
+[Public GitHub release](https://github.com/ligocky82-wq/TASA-matematika/releases/tag/v1.3.0). Historical releases and the original Appendix Z PDF are preserved.
