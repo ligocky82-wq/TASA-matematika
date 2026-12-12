@@ -1,4 +1,5 @@
 import Mathlib
+import TASA.GenesisRoot
 
 namespace TASA
 
@@ -30,10 +31,20 @@ def T (v : ℤ × ℤ) : ℤ × ℤ := (v.1 + 2*v.2, v.1 + v.2)
 def Tinverse (v : ℤ × ℤ) : ℤ × ℤ := (-v.1 + 2*v.2, v.1 - v.2)
 def Q (v : ℤ × ℤ) : ℤ := v.1^2 - 2*v.2^2
 
+-- The historical Core definitions remain unchanged; their genesis is
+-- certified by the independent root before the downstream developments.
+theorem GR_core_step : T = GenesisRoot.step := rfl
+
+theorem GR_core_form (v : ℤ × ℤ) : Q v = GenesisRoot.phase v := by
+  rw [GenesisRoot.phase_explicit]
+  rfl
+
 theorem pell_invariant (v : ℤ × ℤ) : Q (T v) = -Q v := by
-  unfold Q T
-  dsimp
-  ring
+  rw [GR_core_form, GR_core_step, GR_core_form]
+  exact GenesisRoot.phase_transport v
+
+#print axioms GR_core_step
+#print axioms GR_core_form
 
 theorem T_inverse (v : ℤ × ℤ) : Tinverse (T v) = v := by
   rcases v with ⟨x,y⟩
