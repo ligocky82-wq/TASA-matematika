@@ -73,7 +73,7 @@ theorem additive_read_not_injective (f : (ℤ × ℤ) →+ ℤ) :
   have he : (fun v : ℤ × ℤ => f v) = scalarRead (f (1,0)) (f (0,1)) := by
     funext v
     rcases v with ⟨x,y⟩
-    exact additive_read_coordinates f x y
+    simpa [scalarRead, mul_comm] using additive_read_coordinates f x y
   intro hi
   apply scalar_read_not_injective (f (1,0)) (f (0,1))
   rw [← he]
