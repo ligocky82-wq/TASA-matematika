@@ -453,7 +453,10 @@ theorem inverse_bit_power (m p a k : ℕ) (hp : Nat.Prime p)
     calc
       Y_bit (a*p^(k+1)) m = Y_bit (a*p^k) m := by
         rw [pow_succ, ← mul_assoc, Y_bit_native _ _ hpos',
-          Y_bit_native _ _ hpos, hcp]
+          Y_bit_native _ _ hpos]
+        change (if Nat.Coprime (a*p^k*p) m then (1:ℤ) else 0) =
+          (if Nat.Coprime (a*p^k) m then 1 else 0)
+        rw [hcp]
       _ = _ := ih
 
 -- Z.14: projection to the old phase does not determine future capacity.
