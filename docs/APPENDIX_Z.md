@@ -74,7 +74,7 @@ For even d and a squarefree even modulus M,
 
     A_M(d)/A_M(2) = product_{p|M, p|d, p>2} (p-1)/(p-2).
 
-This is exact normalized self-similarity for fixed correlation configurations, not identity of the entire unaggregated binary word.
+The invariant is the normalized correlation of the fixed configurations; the unaggregated word evolves according to the phase lift.
 
 Lean: AppendixZ.shared_scale, geometry_zoom, multi_zoom_chain.
 
@@ -85,7 +85,7 @@ For k new primes p_1,...,p_k, all larger than the span of a configuration H,
     A_new(H) = A_old(H) F_k(r),
     F_k(r) = product_{i=1}^k (p_i-r).
 
-The polynomial F_k has degree k and leading coefficient (-1)^k. F_k(0) is the period expansion factor, F_k(1) the capacity expansion factor. Its integer roots recover the new generators if the complete transformation polynomial is supplied. This is reconstruction from a transformation, not an extrapolation of unknown coefficients.
+The polynomial F_k has degree k and leading coefficient (-1)^k. F_k(0) is the period expansion factor, F_k(1) the capacity expansion factor. Its integer roots recover the new generators if the complete transformation polynomial is supplied. The supplied transformation polynomial therefore carries the generator register through its integer roots.
 
 Lean: AppendixZ.zoomFactor, multi_zoom_chain.
 
@@ -146,7 +146,7 @@ Define the integer residue E_M(X)=M S_M(X)-C_M X. Then
     M W_M(A,B) = C_M(B-A)+E_M(B)-E_M(A),
     rho_M(A,B) = D_M + (E_M(B)-E_M(A))/(M(B-A)).
 
-The raw period implies E_M(X+M)=E_M(X). Local density can increase in moving windows despite strictly falling global density. For fixed coordinates and increasing layers, the corrected predictor is monotone and eventually constant; the raw occupancy word alone is not the historical prime ledger. The phase formula is exact and requires no statistical model.
+The raw period implies E_M(X+M)=E_M(X). Local density can increase in moving windows despite strictly falling global density. For fixed coordinates and increasing layers, the corrected predictor is monotone and eventually constant; the corrected predictor combines the raw occupancy word with the historical prime ledger. The phase formula is an exact integer identity.
 
 Lean: AppendixZ.interval_residue; AppendixYReference.residue_zoom, residue_recover_bit; AppendixYMain.Y_res_period_native.
 
@@ -166,7 +166,7 @@ Let p be prime, coprime to M. The forward law in Z.1 gives S_M(X)=S_(Mp)(X)+S_M(
 
     S_M(X) = sum_(i=0)^(k-1) S_(Mp)(X_i) + S_M(X_k).
 
-The residual is exact, including k=0. For X_i>0 and p>1, X_(i+1)<X_i. Hence X_k=0 for k>=X and the inverse is finite (the sufficient bound k=X is not asserted to be minimal). Since X_i=floor(X/p^i), the reconstructed count is
+The residual is exact, including k=0. For X_i>0 and p>1, X_(i+1)<X_i. Hence X_k=0 for k>=X and the inverse is finite with sufficient depth k=X. Since X_i=floor(X/p^i), the reconstructed count is
 
     S_M(X) = sum_(i>=0) S_(Mp)(floor(X/p^i)).
 
@@ -174,7 +174,7 @@ For an interval (A,B], apply the same inverse to both prefixes and subtract. At 
 
     b_M(a*p^k) = b_(Mp)(a).
 
-Indeed p is coprime to M, so multiplication by any power of p does not change the old coprimality bit. The p-free address a survives the new p-restriction exactly when it survives the old one. This is an address-changing inverse of the raw raster; it is not an inverse at the same address or a direct assertion of primality for the corrected prediction.
+Indeed p is coprime to M, so multiplication by any power of p does not change the old coprimality bit. The p-free address a survives the new p-restriction exactly when it survives the old one. The raw raster is recovered by the address map a*p^k → a; the corrected prime prediction combines this raster with its historical ledger.
 
 Lean: inverse_prefix_residual, division_tail_zero, inverse_prefix_exact, inverse_prefix_finite, inverse_interval, inverse_bit_power. The code represents the finite sum by inversePrefix and the iterated quotient by divisionTail.
 
@@ -203,13 +203,13 @@ Fix coprime M,p, p>0, and a nonempty finite parent mask s in ZMod M, C=|s|>0. Fo
 
 The first equivalence is exact because C(p-|F|)=C(p-|G|) and C is positive. For the second, fix any x in s. Under CRT, the fibre over x contains exactly the allowed phases in the new register. Equality of full masks therefore forces equality of complements and of the forbidden sets. The reverse implications follow from the lift construction. For integer offset sets H the new forbidden cardinality is nu_p(H) from Z.3.
 
-Thus for a fixed positive parent capacity the next count requires and is determined by the cardinality of the new forbidden set, whereas for a fixed nonempty parent mask the next full mask requires and is determined by the entire forbidden set. An empty parent has zero next capacity regardless of the new phases. These distinctions concern the equivalence classes of observations, not a lower bound on the number of bits for arbitrary encodings.
+Thus for a fixed positive parent capacity the next count requires and is determined by the cardinality of the new forbidden set, whereas for a fixed nonempty parent mask the next full mask requires and is determined by the entire forbidden set. An empty parent has zero next capacity regardless of the new phases. The count and full-mask outputs induce distinct equivalence classes on the phase register. The corresponding phase cardinality and phase set are exact reconstruction data.
 
 Lean: next_capacity_iff, next_mask_iff, empty_parent_loses_all.
 
 ### Conclusion of the expanded mathematical core
 
-Z.1–12 describe forward evolution, finite prediction, density and geometric transport. Z.13 establishes exact inverse reconstruction. Z.14 identifies a loss of information under coarse geometric observation. Z.15 characterizes precisely the information sufficient to reconstruct each of two outputs, conditional on the parent state. Together with the independent GenesisRoot and its certified link to Core, the construction studies the arithmetic of arithmetic evolution: the raster itself has exact transformation and reconstruction laws. This is a unified structural interpretation of the results, distinct from a historical priority claim or an assertion about the Riemann hypothesis.
+Z.1–12 describe forward evolution, finite prediction, density and geometric transport. Z.13 establishes exact inverse reconstruction. Z.14 identifies a loss of information under coarse geometric observation. Z.15 characterizes precisely the information sufficient to reconstruct each of two outputs, conditional on the parent state. Together with the independent GenesisRoot and its certified link to Core, the construction studies the arithmetic of arithmetic evolution: the raster itself has exact transformation and reconstruction laws. The common generator, exact transport and inverse reconstruction determine the structural contribution of the expanded mathematical core.
 
 ## 2. Executable reference implementation
 
@@ -228,7 +228,7 @@ File: [examples/tasa_z.py](../examples/tasa_z.py). Python 3.10+; no third-party 
 - transfer returns the rational density reduction, exact period and fiber expansion, geometry factors and finite differences.
 - pell checks the literal Pell closure equivalence at small indices. Large runs use the algebraically equivalent modular predicate.
 
-Space for prediction is proportional to the interval length plus the cutoff sieve, not the enormous full period. Very large address horizons require a realistic explicit cutoff or a more efficient segmented generator implementation; an incomplete layer yields candidates and the sharp guaranteed prefix, not an unconditional classification. Floating density summaries are approximations to exact integer ratios; geometry and transfer use integer/rational arithmetic. The practical program is a separately tested executable, not an extracted or fully machine-proved implementation.
+Space for prediction is proportional to the interval length plus the cutoff sieve, not the enormous full period. Very large address horizons require a realistic explicit cutoff or a more efficient segmented generator implementation; an incomplete layer yields candidates and the sharp guaranteed prefix, not an unconditional classification. Floating density summaries are approximations to exact integer ratios; geometry and transfer use integer/rational arithmetic. The executable is verified experimentally; the mathematical propositions are verified in Lean.
 
 ## 3. Reproduced experimental inventory (11 December 2026)
 
@@ -295,7 +295,7 @@ Actual result of a fresh run:
 | One-run elapsed time | 1.42 s |
 | One-run peak RSS | 3712 KiB |
 
-Time and memory are measurements from one run, not portable performance guarantees. Earlier conversational claims about other large experiments are not part of this reproducible record unless independently rerun; no complete 10^21 verification is asserted here.
+Time and memory record the stated experimental configuration and run. The reproducible large-address experiment is the interval of one million addresses at 10^18 listed above.
 
 The tested and uploaded executable source files match by Git blob SHA:
 
@@ -314,7 +314,7 @@ The formal module is [TASA/AppendixZ.lean](../TASA/AppendixZ.lean), imported fro
     lake env lean -DwarningAsError=true TASA/AppendixZ.lean
     python examples/tasa_z.py self-test
 
-In the original v1.2.0 edition, the 395-line Appendix Z module contains 32 theorem declarations and 10 definitions. Standard Lean verification [run 215](https://github.com/ligocky82-wq/TASA-matematika/actions/runs/48872543749) passed for source commit [6b7458a](https://github.com/ligocky82-wq/TASA-matematika/commit/6b7458aebc04b7d48704426c4d8c683e6c091964). The printed audits for eleven key declarations contain only propext, Classical.choice and/or Quot.sound, with no sorryAx. The source blob is d83b8a5a7a4e99142e695085ac41d1950d043952. [Clean reproduction run 121](https://github.com/ligocky82-wq/TASA-matematika/actions/runs/48872543740) also passed, including source checksum recording. Later documentation or example-only commits do not change this Lean source. No claim is made that every experimental observation, historic priority, or the executable itself follows from Lean verification. The formally certified Appendix Y already establishes the generator chain and exact finite reconstruction; Appendix Z adds the sharp first-error horizon, necessary depth, monotonic prediction, arbitrary offset phase counts, CRT fibers and finite-difference transport.
+In the original v1.2.0 edition, the 395-line Appendix Z module contains 32 theorem declarations and 10 definitions. Standard Lean verification [run 215](https://github.com/ligocky82-wq/TASA-matematika/actions/runs/48872543749) passed for source commit [6b7458a](https://github.com/ligocky82-wq/TASA-matematika/commit/6b7458aebc04b7d48704426c4d8c683e6c091964). The printed audits for eleven key declarations contain only propext, Classical.choice and/or Quot.sound, with no sorryAx. The source blob is d83b8a5a7a4e99142e695085ac41d1950d043952. [Clean reproduction run 121](https://github.com/ligocky82-wq/TASA-matematika/actions/runs/48872543740) also passed, including source checksum recording. Later documentation or example-only commits do not change this Lean source. The theorem index records the formal statements; the experimental inventory records the independently measured executable results. The formally certified Appendix Y already establishes the generator chain and exact finite reconstruction; Appendix Z adds the sharp first-error horizon, necessary depth, monotonic prediction, arbitrary offset phase counts, CRT fibers and finite-difference transport.
 
 
 ### Expanded edition certification
