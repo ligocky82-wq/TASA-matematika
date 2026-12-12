@@ -2,7 +2,7 @@
 ## Predictive dynamics, density and calendar self-similarity of the arithmetic raster
 
 **Author:** Marek Ligocký  
-**Date:** 11 December 2026  
+**Date:** 11 December 2026; expanded edition 12 December 2026  
 **Status:** standard Lean verification and clean reproduction both passed for the new formal source.  
 **Frozen input:** TASA v1.1.0, especially AppendixYFinal, AppendixYZoom and AppendixYReference. This branch extends, rather than replaces, the previously certified corpus.
 
@@ -16,7 +16,7 @@ Write q_j for the next (not yet activated) generator at layer j, starting q_0=2.
 
 Use S_M(X)=sum_{1<=a<=X} b_M(a), C_M=S_M(M), D_M=C_M/M. The executable uses half-open address intervals [lo,hi); manuscript prefix differences use (A,B].
 
-## 1. Mathematical core (Z.1–Z.12)
+## 1. Mathematical core (Z.1–Z.15)
 
 ### Z.1 — Layer transport
 
@@ -158,6 +158,57 @@ This remains valid for any finite distance between layers. Dividing by K gives t
 
 Lean: AppendixZ.liftSet, lift_mem, lift_card, fiber_card, phaseFiber, phase_fiber_mem, phase_fiber_card. The new allowed phase set is explicitly constructed by forbiddenOffsets; the count for a prime is p-nu_p(H), with products under iteration.
 
+### Z.13 — Inverse hierarchical transport
+
+Let p be prime, coprime to M. The forward law in Z.1 gives S_M(X)=S_(Mp)(X)+S_M(floor(X/p)). Set X_0=X and X_(i+1)=floor(X_i/p). Repeated substitution gives, for any depth k,
+
+    S_M(X) = sum_(i=0)^(k-1) S_(Mp)(X_i) + S_M(X_k).
+
+The residual is exact, including k=0. For X_i>0 and p>1, X_(i+1)<X_i. Hence X_k=0 for k>=X and the inverse is finite (the sufficient bound k=X is not asserted to be minimal). Since X_i=floor(X/p^i), the reconstructed count is
+
+    S_M(X) = sum_(i>=0) S_(Mp)(floor(X/p^i)).
+
+For an interval (A,B], apply the same inverse to both prefixes and subtract. At the individual positive address a*p^k with p not dividing a,
+
+    b_M(a*p^k) = b_(Mp)(a).
+
+Indeed p is coprime to M, so multiplication by any power of p does not change the old coprimality bit. The p-free address a survives the new p-restriction exactly when it survives the old one. This is an address-changing inverse of the raw raster; it is not an inverse at the same address or a direct assertion of primality for the corrected prediction.
+
+Lean: inverse_prefix_residual, division_tail_zero, inverse_prefix_exact, inverse_prefix_finite, inverse_interval, inverse_bit_power. The code represents the finite sum by inversePrefix and the iterated quotient by divisionTail.
+
+### Z.14 — Geometric fibre obstruction
+
+For positive M and p>1 with gcd(M,p)=1, use two distinct three-point sets
+
+    H_A={0,M,2Mp}, H_B={0,Mp,2Mp}.
+
+Both have cardinality three, minimum 0, maximum 2Mp and the same residue image {0} modulo M. Thus the old allowed mask for these offsets is the same. Their forbidden phase sets modulo p differ: F_A={0,-M mod p}, F_B={0}. Since M is nonzero modulo p, their cardinalities are two and one. For a common nonempty parent mask s of cardinality C, Z.3 yields
+
+    C_A=C(p-2), C_B=C(p-1), C_B-C_A=C>0.
+
+Therefore no deterministic decoder of the next capacity can depend only on the common old mask, number of points and span. This is a geometric instance of the TASA fibre obstruction: equal observations have unequal transformed outputs. The Lean results establish the witnesses, their equal endpoints and cardinalities, phase images and capacity difference; the decoder impossibility follows directly.
+
+Example: M=30, p=7, H_A={0,30,420}, H_B={0,210,420}. The common parent has C=8 (all offsets are multiples of 30). The next capacities are 40 and 48 respectively.
+
+Lean: geometry_fibre_obstruction, pattern_old_phase, pattern_new_A, pattern_new_B, pattern_new_cards, offset_fibre_obstruction, pattern_shape, pattern_capacity_difference.
+
+### Z.15 — Necessary and sufficient information for the next zoom
+
+Fix coprime M,p, p>0, and a nonempty finite parent mask s in ZMod M, C=|s|>0. For forbidden phase sets F,G in ZMod p define the next masks by the CRT lift of s and the complements of F,G. Then
+
+    |lift(s,F^c)| = |lift(s,G^c)| iff |F|=|G|,
+    lift(s,F^c) = lift(s,G^c) iff F=G.
+
+The first equivalence is exact because C(p-|F|)=C(p-|G|) and C is positive. For the second, fix any x in s. Under CRT, the fibre over x contains exactly the allowed phases in the new register. Equality of full masks therefore forces equality of complements and of the forbidden sets. The reverse implications follow from the lift construction. For integer offset sets H the new forbidden cardinality is nu_p(H) from Z.3.
+
+Thus for a fixed positive parent capacity the next count requires and is determined by the cardinality of the new forbidden set, whereas for a fixed nonempty parent mask the next full mask requires and is determined by the entire forbidden set. An empty parent has zero next capacity regardless of the new phases. These distinctions concern the equivalence classes of observations, not a lower bound on the number of bits for arbitrary encodings.
+
+Lean: next_capacity_iff, next_mask_iff, empty_parent_loses_all.
+
+### Conclusion of the expanded mathematical core
+
+Z.1–12 describe forward evolution, finite prediction, density and geometric transport. Z.13 establishes exact inverse reconstruction. Z.14 identifies a loss of information under coarse geometric observation. Z.15 characterizes precisely the information sufficient to reconstruct each of two outputs, conditional on the parent state. Together with the independent GenesisRoot and its certified link to Core, the construction studies the arithmetic of arithmetic evolution: the raster itself has exact transformation and reconstruction laws. This is a unified structural interpretation of the results, distinct from a historical priority claim or an assertion about the Riemann hypothesis.
+
 ## 2. Executable reference implementation
 
 File: [examples/tasa_z.py](../examples/tasa_z.py). Python 3.10+; no third-party dependency.
@@ -262,3 +313,8 @@ The formal module is [TASA/AppendixZ.lean](../TASA/AppendixZ.lean), imported fro
     python examples/tasa_z.py self-test
 
 The 395-line Appendix Z module contains 32 theorem declarations and 10 definitions. Standard Lean verification [run 215](https://github.com/ligocky82-wq/TASA-matematika/actions/runs/48872543749) passed for source commit [6b7458a](https://github.com/ligocky82-wq/TASA-matematika/commit/6b7458aebc04b7d48704426c4d8c683e6c091964). The printed audits for eleven key declarations contain only propext, Classical.choice and/or Quot.sound, with no sorryAx. The source blob is d83b8a5a7a4e99142e695085ac41d1950d043952. [Clean reproduction run 121](https://github.com/ligocky82-wq/TASA-matematika/actions/runs/48872543740) also passed, including source checksum recording. Later documentation or example-only commits do not change this Lean source. No claim is made that every experimental observation, historic priority, or the executable itself follows from Lean verification. The formally certified Appendix Y already establishes the generator chain and exact finite reconstruction; Appendix Z adds the sharp first-error horizon, necessary depth, monotonic prediction, arbitrary offset phase counts, CRT fibers and finite-difference transport.
+
+
+### Expanded edition certification
+
+The new sections Z.13–Z.15 are certified at commit [f4413fe41b05c2202299446317e30176cfdb6009](https://github.com/ligocky82-wq/TASA-matematika/commit/f4413fe41b05c2202299446317e30176cfdb6009). See [CERTIFICATION_Z.md](../CERTIFICATION_Z.md) and [THEOREM-INDEX-Z.md](../THEOREM-INDEX-Z.md) for updated evidence and the declaration index. The earlier reproduction section records the original Z.1–Z.12 version; to reproduce the expansion, checkout the new immutable commit instead. Both standard and clean builds passed. The expanded module has 49 theorems, 14 definitions and 646 lines. The original published v1.2.0 remains unchanged.
