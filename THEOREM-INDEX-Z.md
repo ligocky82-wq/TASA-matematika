@@ -58,3 +58,32 @@ All names are in `TASA.AppendixZ`. Source lines refer to the [immutable certifie
 - AppendixYBridgeX: equivalence of Pell closure and modular classification.
 
 The general CRT lift and fiber statements certify the finite phase-set construction. Manuscript specializations to arbitrary offset sets and totient products use these lemmas plus the stated arithmetic identifications; not every specialization is a separately named Lean theorem.
+
+
+## Expanded edition (Z.13–Z.15)
+
+Certified revision [`f4413fe41b05c2202299446317e30176cfdb6009`](https://github.com/ligocky82-wq/TASA-matematika/commit/f4413fe41b05c2202299446317e30176cfdb6009). The original 42 declarations above retain their original immutable links. The expanded module adds 17 theorems and four definitions.
+
+| Composition | Kind | Declaration | Line |
+|---|---|---|---:|
+| Z.13 | def | `divisionTail` | [383](https://github.com/ligocky82-wq/TASA-matematika/blob/f4413fe41b05c2202299446317e30176cfdb6009/TASA/AppendixZ.lean#L383) |
+| Z.13 | def | `inversePrefix` | [387](https://github.com/ligocky82-wq/TASA-matematika/blob/f4413fe41b05c2202299446317e30176cfdb6009/TASA/AppendixZ.lean#L387) |
+| Z.13 | theorem | `inverse_prefix_residual` | [391](https://github.com/ligocky82-wq/TASA-matematika/blob/f4413fe41b05c2202299446317e30176cfdb6009/TASA/AppendixZ.lean#L391) |
+| Z.13 | theorem | `division_tail_zero` | [402](https://github.com/ligocky82-wq/TASA-matematika/blob/f4413fe41b05c2202299446317e30176cfdb6009/TASA/AppendixZ.lean#L402) |
+| Z.13 | theorem | `inverse_prefix_exact` | [416](https://github.com/ligocky82-wq/TASA-matematika/blob/f4413fe41b05c2202299446317e30176cfdb6009/TASA/AppendixZ.lean#L416) |
+| Z.13 | theorem | `inverse_prefix_finite` | [422](https://github.com/ligocky82-wq/TASA-matematika/blob/f4413fe41b05c2202299446317e30176cfdb6009/TASA/AppendixZ.lean#L422) |
+| Z.13 | theorem | `inverse_interval` | [427](https://github.com/ligocky82-wq/TASA-matematika/blob/f4413fe41b05c2202299446317e30176cfdb6009/TASA/AppendixZ.lean#L427) |
+| Z.13 | theorem | `inverse_bit_power` | [436](https://github.com/ligocky82-wq/TASA-matematika/blob/f4413fe41b05c2202299446317e30176cfdb6009/TASA/AppendixZ.lean#L436) |
+| Z.13 | theorem | `geometry_fibre_obstruction` | [465](https://github.com/ligocky82-wq/TASA-matematika/blob/f4413fe41b05c2202299446317e30176cfdb6009/TASA/AppendixZ.lean#L465) |
+| Z.14 | def | `offsetPatternA` | [484](https://github.com/ligocky82-wq/TASA-matematika/blob/f4413fe41b05c2202299446317e30176cfdb6009/TASA/AppendixZ.lean#L484) |
+| Z.14 | def | `offsetPatternB` | [487](https://github.com/ligocky82-wq/TASA-matematika/blob/f4413fe41b05c2202299446317e30176cfdb6009/TASA/AppendixZ.lean#L487) |
+| Z.14 | theorem | `pattern_old_phase` | [490](https://github.com/ligocky82-wq/TASA-matematika/blob/f4413fe41b05c2202299446317e30176cfdb6009/TASA/AppendixZ.lean#L490) |
+| Z.14 | theorem | `pattern_new_A` | [496](https://github.com/ligocky82-wq/TASA-matematika/blob/f4413fe41b05c2202299446317e30176cfdb6009/TASA/AppendixZ.lean#L496) |
+| Z.14 | theorem | `pattern_new_B` | [502](https://github.com/ligocky82-wq/TASA-matematika/blob/f4413fe41b05c2202299446317e30176cfdb6009/TASA/AppendixZ.lean#L502) |
+| Z.14 | theorem | `pattern_new_cards` | [507](https://github.com/ligocky82-wq/TASA-matematika/blob/f4413fe41b05c2202299446317e30176cfdb6009/TASA/AppendixZ.lean#L507) |
+| Z.14 | theorem | `offset_fibre_obstruction` | [517](https://github.com/ligocky82-wq/TASA-matematika/blob/f4413fe41b05c2202299446317e30176cfdb6009/TASA/AppendixZ.lean#L517) |
+| Z.14 | theorem | `pattern_shape` | [530](https://github.com/ligocky82-wq/TASA-matematika/blob/f4413fe41b05c2202299446317e30176cfdb6009/TASA/AppendixZ.lean#L530) |
+| Z.14 | theorem | `pattern_capacity_difference` | [565](https://github.com/ligocky82-wq/TASA-matematika/blob/f4413fe41b05c2202299446317e30176cfdb6009/TASA/AppendixZ.lean#L565) |
+| Z.14 | theorem | `next_capacity_iff` | [577](https://github.com/ligocky82-wq/TASA-matematika/blob/f4413fe41b05c2202299446317e30176cfdb6009/TASA/AppendixZ.lean#L577) |
+| Z.15 | theorem | `next_mask_iff` | [588](https://github.com/ligocky82-wq/TASA-matematika/blob/f4413fe41b05c2202299446317e30176cfdb6009/TASA/AppendixZ.lean#L588) |
+| Z.15 | theorem | `empty_parent_loses_all` | [618](https://github.com/ligocky82-wq/TASA-matematika/blob/f4413fe41b05c2202299446317e30176cfdb6009/TASA/AppendixZ.lean#L618) |
