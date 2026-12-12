@@ -456,7 +456,9 @@ theorem inverse_bit_power (m p a k : ℕ) (hp : Nat.Prime p)
           Y_bit_native _ _ hpos]
         change (if Nat.Coprime (a*p^k*p) m then (1:ℤ) else 0) =
           (if Nat.Coprime (a*p^k) m then 1 else 0)
-        rw [hcp]
+        by_cases h : Nat.Coprime (a*p^k) m
+        · exact (if_pos (hcp.mpr h)).trans (if_pos h).symm
+        · exact (if_neg (fun h' => h (hcp.mp h'))).trans (if_neg h).symm
       _ = _ := ih
 
 -- Z.14: projection to the old phase does not determine future capacity.
