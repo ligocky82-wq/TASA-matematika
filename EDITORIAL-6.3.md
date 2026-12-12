@@ -4,7 +4,7 @@ Author: Marek Ligocký
 Editorial branch: editorial-6.3
 Frozen publication baseline: [v1.3.0](https://github.com/ligocky82-wq/TASA-matematika/releases/tag/v1.3.0), commit `f9658ceeb1e925e92a1587f6facbbe2102906b1e`.
 Certified mathematical baseline: `f4413fe41b05c2202299446317e30176cfdb6009`.
-Status: all three Lean checks passed on the complete editorial source revision; four revised manuscripts prepared and visually validated. Publication of the binary assets awaits upload. Existing release tags remain immutable.
+Status: all three Lean checks passed on the complete editorial source revision; four revised manuscripts prepared and visually validated. The revised binary assets and audits are included in [docs/edition-6.3](docs/edition-6.3/README.md). Existing release tags remain immutable.
 
 ## Editorial architecture
 
@@ -73,6 +73,6 @@ The X compatibility log contains 880 printed dependency reports, with no sorryAx
 - [x] Original mathematical core standard and clean Lean builds passed on the editorial branch ([standard](https://github.com/ligocky82-wq/TASA-matematika/actions/runs/48991508986), [clean](https://github.com/ligocky82-wq/TASA-matematika/actions/runs/48991508999)).
 - [x] Appendix X historical complete build and declaration audit passed ([historical CI](https://github.com/ligocky82-wq/TASA-matematika/actions/runs/48142020884)); original proof sources restored verbatim.
 - [x] Restored X compatibility build against v1.3.0 ([CI](https://github.com/ligocky82-wq/TASA-matematika/actions/runs/48991509044)).
-- [ ] Upload prepared PDF assets and audit package; publish final links and release.
+- [x] Include prepared PDF assets, checksums and audit package in the edition directory.
 
 The X package's direct dependency pin and build configuration are updated to the certified v1.3.0 mathematical source. Its transitive dependency revisions and proof files are unchanged. This is a package consolidation, not a change to the original TASA mathematical definitions or theorems.

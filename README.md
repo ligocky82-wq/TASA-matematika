@@ -3,7 +3,7 @@
 **Author:** Marek Ligocký  
 **Published baseline:** [v1.2.0 release and downloads](https://github.com/ligocky82-wq/TASA-matematika/releases/tag/v1.2.0)  
 **Edition:** GenesisRoot and expanded Appendix Z ([v1.3.0](https://github.com/ligocky82-wq/TASA-matematika/releases/tag/v1.3.0))  
-**Editorial edition:** TASA 6.3 and Appendices X–Z — [publication manifest](EDITORIAL-6.3.md)
+**Editorial edition:** TASA 6.3 and Appendices X–Z — [PDFs and audit](docs/edition-6.3/README.md) · [certification](EDITORIAL-6.3.md)
 
 TASA studies the preservation and loss of mathematical operations under changes of representation. Its formal corpus brings together a discrete unit-word genesis, Pell-type recurrence, exact modular returns, reconstruction of integral bases, and typed transfer defects, with explicit witness constructions and compositional bridges.
 
