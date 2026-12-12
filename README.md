@@ -1,8 +1,9 @@
 # TASA — Typed Audit of Mixed Mathematical Apparatus
 
 **Author:** Marek Ligocký  
-**Formal mathematical corpus:** [v1.1.0 release and downloads](https://github.com/ligocky82-wq/TASA-matematika/releases/tag/v1.1.0)  
-**Reference manuscripts:** TASA 6.2 and Appendices X–Y (December 2026)
+**Published baseline:** [v1.2.0 release and downloads](https://github.com/ligocky82-wq/TASA-matematika/releases/tag/v1.2.0)  
+**Development branch:** certified GenesisRoot and expanded Appendix Z (v1.3.0 release candidate)  
+**Reference manuscripts:** TASA 6.2 and Appendices X–Z (December 2026)
 
 TASA studies the preservation and loss of mathematical operations under changes of representation. Its formal corpus brings together a discrete unit-word genesis, Pell-type recurrence, exact modular returns, reconstruction of integral bases, and typed transfer defects, with explicit witness constructions and compositional bridges.
 
@@ -17,7 +18,7 @@ The guiding distinction is between a faithful transport of operations and a read
 - For linear insertion i and readout p with pi = I, the compressed composition defect is pA(I−ip)Bi. The history module records the propagation of hidden contributions.
 - The witness registry W0–W16 includes finite cycles, interpolation, projected products, history, holonomy, commutators, incidence, discrete differentiation, local rounding, Gram energy, derivations, tensor transport, spectra, finite fields of states, rational brackets, Euler readouts and discrete calculus.
 
-## Verified source inventory
+## Historical source inventory through v1.1.0
 
 | Metric | Frozen v1.0.0 | Appendix Y | Combined |
 |---|---:|---:|---:|
@@ -40,6 +41,23 @@ The original v1.0.0 release is unchanged. The extended source snapshot [1cc5a76a
 
 All 17 original witness blocks are represented; K1–K30 have partial and full counterparts as recorded in RELEASE-AUDIT.md. See [Appendix Y certificate](CERTIFICATION_Y.md), [Appendix Y index](THEOREM-INDEX-Y.md), and [X–Y concordance](APPENDIX_X_Y_CONCORDANCE.md).
 
+## Certified extension: GenesisRoot and Appendix Z.1–Z.15
+
+The independent [GenesisRoot](TASA/GenesisRoot.lean) starts from unit words and derives parity, the obstruction to additive scalar readout, and uniqueness of the canonical generator among additive pair updates satisfying the stated first activation, accumulation, full reversibility and nonconstant renewal conditions. Core is connected through GR_core_step and GR_core_form, and its phase invariant follows from the root. No project-specific trusted assumptions are declared.
+
+[Appendix Z](docs/APPENDIX_Z.md) establishes the sharp finite prediction horizon, exact density and geometric transport, inverse hierarchical reconstruction (Z.13), an equal-span geometric information-loss witness (Z.14), and necessary and sufficient phase information for capacity versus full-mask reconstruction (Z.15). These are exact structural laws of the arithmetic raster.
+
+| Extension relative to published v1.2.0 | Theorems | Definitions |
+|---|---:|---:|
+| GenesisRoot | 25 | 11 |
+| Core links | 2 | 0 |
+| Z.13–Z.15 | 17 | 4 |
+| Total new declarations | 44 | 15 |
+
+The expanded Appendix Z module contains 49 theorems, 14 definitions and 646 lines. The independently certified root contains 25 theorems, 11 definitions and 292 lines. Counts include auxiliary declarations.
+
+[Certified mathematical source](https://github.com/ligocky82-wq/TASA-matematika/commit/f4413fe41b05c2202299446317e30176cfdb6009) — [standard verification PASS](https://github.com/ligocky82-wq/TASA-matematika/actions/runs/48974958516) and [clean reproduction PASS](https://github.com/ligocky82-wq/TASA-matematika/actions/runs/48974958498), Lean 4.19.0 / Mathlib v4.19.0. See [root certificate](CERTIFICATION_GENESIS_ROOT.md), [expanded Z certificate](CERTIFICATION_Z.md), [Z declaration index](THEOREM-INDEX-Z.md), and [release candidate notes](RELEASE-v1.3.0.md). The published v1.2.0 remains unchanged; the expanded PDF and release are pending publication.
+
 ## Reproduce
 
 Install Lean via [elan](https://github.com/leanprover/elan), then:
@@ -47,7 +65,8 @@ Install Lean via [elan](https://github.com/leanprover/elan), then:
 ```sh
 git clone https://github.com/ligocky82-wq/TASA-matematika.git
 cd TASA-matematika
-git checkout v1.1.0
+# Verified expanded mathematical source:
+git checkout f4413fe41b05c2202299446317e30176cfdb6009
 # For the original release only: git checkout v1.0.0
 # Do not run lake update: the dependency manifest is pinned.
 lake exe cache get
@@ -55,7 +74,7 @@ lake build TASA
 lake env lean -DwarningAsError=true TASA.lean
 ```
 
-The root file `TASA.lean` imports the complete formal corpus. The toolchain and Mathlib version are specified in `lean-toolchain` and `lakefile.toml`; exact transitive revisions are recorded in `lake-manifest.json`. A clean reproduction should remove the project build directory `.lake/build` before building. The historical CI run used incremental build caching. Clean project reproduction #1 subsequently succeeded with locked dependencies. See CERTIFICATION.md for the immutable verified snapshot and run links. Verify the full extended source and pinned dependencies with `sha256sum -c SOURCE-v1.1.0-SHA256.txt`; the original manifest SOURCE-SHA256.txt belongs to v1.0.0 (its root file differs because imports were added).
+The root file `TASA.lean` imports the complete formal corpus. The toolchain and Mathlib version are specified in `lean-toolchain` and `lakefile.toml`; exact transitive revisions are recorded in `lake-manifest.json`. A clean reproduction should remove the project build directory `.lake/build` before building. The historical CI run used incremental build caching. Clean project reproduction #1 subsequently succeeded with locked dependencies. See CERTIFICATION.md for the immutable verified snapshot and run links. For this expanded source, use the checksum artifact linked in CERTIFICATION_Z.md. SOURCE-v1.1.0-SHA256.txt and SOURCE-SHA256.txt apply only to their corresponding historical releases.
 
 ## Navigation
 
@@ -72,4 +91,4 @@ The root file `TASA.lean` imports the complete formal corpus. The toolchain and 
 
 Marek Ligocký, *TASA — Typed Audit of Mixed Mathematical Apparatus: Formal Mathematical Corpus*, extended mathematical source snapshot 1cc5a76ac73ca4a6b7fc7ac9a45fc8dd69199ec7, 2026.
 
-Appendix X is supplied as a manuscript. The Lean source in this release is the frozen corpus plus the ten Appendix Y modules; the separate Appendix X Lean development is not included in this tag.
+Appendix X is supplied as a manuscript; the separate Appendix X Lean development is not part of this source snapshot. The historical v1.1.0 inventory above does not include Appendix Z or GenesisRoot.
