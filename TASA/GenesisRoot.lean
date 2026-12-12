@@ -12,8 +12,6 @@ abbrev GWord := List Unit
 def Gzero : GWord := []
 def Gone : GWord := [()]
 def Gword (n : ℕ) : GWord := List.replicate n ()
-def Gupdate (U V : GWord) : GWord × GWord :=
-  (V ++ (V ++ U), V ++ U)
 
 theorem G_unit_lengths : Gzero.length=0 ∧ Gone.length=1 := by decide
 
@@ -28,12 +26,6 @@ theorem G_parity (n : ℕ) :
   rcases h with h | h
   · exact Or.inl ⟨n/2, by omega⟩
   · exact Or.inr ⟨n/2, by omega⟩
-
-theorem G_word_step (U V : GWord) :
-    ((Gupdate U V).1.length : ℤ)= (U.length : ℤ)+2*(V.length : ℤ) ∧
-    ((Gupdate U V).2.length : ℤ)= (U.length : ℤ)+(V.length : ℤ) := by
-  simp only [Gupdate,List.length_append,Nat.cast_add]
-  constructor <;> ring
 
 
 theorem parity_unique (n : ℤ) :
@@ -80,7 +72,8 @@ theorem additive_read_not_injective (f : (ℤ × ℤ) →+ ℤ) :
     ¬ Function.Injective f := by
   have he : (fun v : ℤ × ℤ => f v) = scalarRead (f (1,0)) (f (0,1)) := by
     funext v
-    exact additive_read_coordinates f v.1 v.2
+    rcases v with ⟨x,y⟩
+    exact additive_read_coordinates f x y
   intro hi
   apply scalar_read_not_injective (f (1,0)) (f (0,1))
   rw [← he]
@@ -189,6 +182,59 @@ theorem injective_not_surjective_example :
     change v.1+v.2=0 at h2
     omega
 
+-- Classify arbitrary additive updates before specifying the word renewal.
+-- Accumulation and the first activation determine the coordinate family.
+theorem additive_update_coordinates
+    (f : (ℤ × ℤ) →+ (ℤ × ℤ))
+    (hfirst : f (1,0) = (1,1))
+    (hacc : ∀ v : ℤ × ℤ, (f v).2 = v.1+v.2) :
+    (fun v => f v) = G_A (f (0,1)).1 := by
+  funext v
+  rcases v with ⟨x,y⟩
+  have hv : ((x,y) : ℤ × ℤ) =
+      x • ((1,0) : ℤ × ℤ) + y • ((0,1) : ℤ × ℤ) := by
+    apply Prod.ext <;> simp
+  have hcoords : f (x,y) = x • f (1,0) + y • f (0,1) := by
+    calc
+      f (x,y) = f (x • ((1,0) : ℤ × ℤ) + y • ((0,1) : ℤ × ℤ)) :=
+        congrArg f hv
+      _ = _ := by rw [map_add, map_zsmul, map_zsmul]
+  apply Prod.ext
+  · have hh := congrArg Prod.fst hcoords
+    rw [hfirst] at hh
+    change (f (x,y)).1 = x + (f (0,1)).1*y
+    simpa [zsmul_eq_mul, mul_comm] using hh
+  · exact hacc (x,y)
+
+theorem additive_update_unique
+    (f : (ℤ × ℤ) →+ (ℤ × ℤ))
+    (hfirst : f (1,0) = (1,1))
+    (hacc : ∀ v : ℤ × ℤ, (f v).2 = v.1+v.2)
+    (hb : Function.Bijective f)
+    (hn : ∃ v : ℤ × ℤ, (f v).1 ≠ v.1) :
+    (fun v => f v) = step := by
+  have hf := additive_update_coordinates f hfirst hacc
+  have hb' : Function.Bijective (G_A (f (0,1)).1) := by
+    rw [← hf]
+    exact hb
+  have hn' : ∃ v : ℤ × ℤ, (G_A (f (0,1)).1 v).1 ≠ v.1 := by
+    rw [← hf]
+    exact hn
+  have hc := G_generator_unique (f (0,1)).1 hb' hn'
+  rw [hc] at hf
+  exact hf
+
+-- Word-level realization of the now classified canonical update.
+def Gupdate (U V : GWord) : GWord × GWord :=
+  (V ++ (V ++ U), V ++ U)
+
+
+theorem G_word_step (U V : GWord) :
+    ((Gupdate U V).1.length : ℤ)= (U.length : ℤ)+2*(V.length : ℤ) ∧
+    ((Gupdate U V).2.length : ℤ)= (U.length : ℤ)+(V.length : ℤ) := by
+  simp only [Gupdate,List.length_append,Nat.cast_add]
+  constructor <;> ring
+
 theorem word_to_step (U V : GWord) :
     (((Gupdate U V).1.length : ℤ),((Gupdate U V).2.length : ℤ)) =
       step ((U.length : ℤ),(V.length : ℤ)) := by
@@ -235,6 +281,8 @@ theorem antiform_unique (a b c : ℚ)
 #print axioms scalar_read_not_injective
 #print axioms additive_read_not_injective
 #print axioms unique_admissible
+#print axioms additive_update_coordinates
+#print axioms additive_update_unique
 #print axioms injective_not_surjective_example
 #print axioms word_to_step
 #print axioms orientation_transport
