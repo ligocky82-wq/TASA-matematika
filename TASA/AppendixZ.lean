@@ -379,6 +379,203 @@ theorem multi_zoom_chain (a : ℕ → ℤ) (p : ℕ → ℤ) (r : ℤ)
     rw [Nat.add_succ, hs, ih, Finset.prod_range_succ]
     ring
 
+-- Z.13: exact inverse transport. Fuel is a finite division depth.
+def divisionTail (p : ℕ) : ℕ → ℕ → ℕ
+  | 0, X => X
+  | k+1, X => divisionTail p k (X/p)
+
+def inversePrefix (m p : ℕ) : ℕ → ℕ → ℤ
+  | 0, _ => 0
+  | k+1, X => Y_count (m*p) X + inversePrefix m p k (X/p)
+
+theorem inverse_prefix_residual (m p k X : ℕ) (hp : Nat.Prime p)
+    (hc : Nat.Coprime p m) :
+    Y_count m X = inversePrefix m p k X +
+      Y_count m (divisionTail p k X) := by
+  induction k generalizing X with
+  | zero => simp [inversePrefix,divisionTail]
+  | succ k ih =>
+    rw [inversePrefix,divisionTail, ← add_assoc, add_assoc,
+      ← ih (X/p)]
+    have h := Zoom.count_split m p X hp hc
+    omega
+
+theorem division_tail_zero (p k X : ℕ) (hp : 1 < p) (hX : X ≤ k) :
+    divisionTail p k X = 0 := by
+  induction k generalizing X with
+  | zero =>
+    have h : X = 0 := by omega
+    simp [divisionTail,h]
+  | succ k ih =>
+    rw [divisionTail]
+    apply ih
+    by_cases hz : X = 0
+    · simp [hz]
+    · have hlt : X/p < X := Nat.div_lt_self (by omega) hp
+      omega
+
+theorem inverse_prefix_exact (m p k X : ℕ) (hp : Nat.Prime p)
+    (hc : Nat.Coprime p m) (hzero : divisionTail p k X = 0) :
+    Y_count m X = inversePrefix m p k X := by
+  rw [inverse_prefix_residual m p k X hp hc, hzero]
+  simp [Y_count]
+
+theorem inverse_prefix_finite (m p X : ℕ) (hp : Nat.Prime p)
+    (hc : Nat.Coprime p m) :
+    Y_count m X = inversePrefix m p X X :=
+  inverse_prefix_exact m p X X hp hc (division_tail_zero p X X hp.one_lt (le_refl X))
+
+theorem inverse_interval (m p k A B : ℕ) (hp : Nat.Prime p)
+    (hc : Nat.Coprime p m)
+    (ha : divisionTail p k A = 0) (hb : divisionTail p k B = 0) :
+    Y_count m B - Y_count m A =
+      inversePrefix m p k B - inversePrefix m p k A := by
+  rw [inverse_prefix_exact m p k B hp hc hb,
+      inverse_prefix_exact m p k A hp hc ha]
+
+-- The inverse changes the address: remove powers of the new generator.
+theorem inverse_bit_power (m p a k : ℕ) (hp : Nat.Prime p)
+    (hc : Nat.Coprime p m) (ha : 0 < a) (hn : ¬ p ∣ a) :
+    Y_bit (a*p^k) m = Y_bit a (m*p) := by
+  have hbase := Zoom.bit_split a m p ha hp hc
+  rw [if_neg hn, sub_zero] at hbase
+  rw [hbase]
+  induction k with
+  | zero => simp
+  | succ k ih =>
+    have hpos : 0 < a*p^k := Nat.mul_pos ha (pow_pos hp.pos _)
+    have hpos' : 0 < a*p^k*p := Nat.mul_pos hpos hp.pos
+    have hcp : Nat.Coprime (a*p^k*p) m ↔ Nat.Coprime (a*p^k) m := by
+      constructor
+      · intro h
+        exact h.coprime_dvd_left (dvd_mul_right _ _)
+      · intro h
+        exact ((Zoom.coprime_product m (a*p^k) p).mpr ⟨h.symm,hc.symm⟩).symm
+    rw [pow_succ, ← mul_assoc, Y_bit_native _ _ hpos',
+      Y_bit_native _ _ hpos, hcp]
+    rw [← Y_bit_native _ _ hpos]
+    exact ih
+
+-- Z.14: projection to the old phase does not determine future capacity.
+theorem geometry_fibre_obstruction {m p : ℕ} [NeZero p]
+    (h : Nat.Coprime m p) (s : Finset (ZMod m)) (hs : 0 < s.card)
+    (H K : Finset (ZMod p)) (hne : H.card ≠ K.card) :
+    (liftSet h s (allowed H)).card ≠ (liftSet h s (allowed K)).card := by
+  have hH : H.card ≤ p := by
+    simpa using Finset.card_le_univ H
+  have hK : K.card ≤ p := by
+    simpa using Finset.card_le_univ K
+  rw [geometry_zoom,geometry_zoom]
+  intro he
+  rcases lt_or_gt_of_ne hne with hlt | hgt
+  · have hh : p-K.card < p-H.card := by omega
+    have hh' := Nat.mul_lt_mul_of_pos_left hh hs
+    omega
+  · have hh : p-H.card < p-K.card := by omega
+    have hh' := Nat.mul_lt_mul_of_pos_left hh hs
+    omega
+
+-- General family of three integer offsets with identical old phase image.
+def offsetPatternA (m p : ℕ) : Finset ℤ :=
+  {0, (m : ℤ), 2*(m : ℤ)*(p : ℤ)}
+
+def offsetPatternB (m p : ℕ) : Finset ℤ :=
+  {0, (m : ℤ)*(p : ℤ), 2*(m : ℤ)*(p : ℤ)}
+
+theorem pattern_old_phase (m p : ℕ) :
+    forbiddenOffsets (p:=m) (offsetPatternA m p) =
+      forbiddenOffsets (p:=m) (offsetPatternB m p) := by
+  ext x
+  simp [forbiddenOffsets,offsetPatternA,offsetPatternB]
+
+theorem pattern_new_A (m p : ℕ) :
+    forbiddenOffsets (p:=p) (offsetPatternA m p) =
+      {0, -(m : ZMod p)} := by
+  ext x
+  simp [forbiddenOffsets,offsetPatternA,or_comm]
+
+theorem pattern_new_B (m p : ℕ) :
+    forbiddenOffsets (p:=p) (offsetPatternB m p) = {0} := by
+  ext x
+  simp [forbiddenOffsets,offsetPatternB]
+
+theorem pattern_new_cards (m p : ℕ) (hm : (m : ZMod p) ≠ 0) :
+    (forbiddenOffsets (p:=p) (offsetPatternA m p)).card = 2 ∧
+    (forbiddenOffsets (p:=p) (offsetPatternB m p)).card = 1 := by
+  rw [pattern_new_A,pattern_new_B]
+  have hn : (0 : ZMod p) ≠ -(m : ZMod p) := by
+    intro he
+    apply hm
+    exact neg_eq_zero.mp he.symm
+  simp [hn]
+
+theorem offset_fibre_obstruction {m p : ℕ} [NeZero p]
+    (h : Nat.Coprime m p) (hm : (m : ZMod p) ≠ 0)
+    (s : Finset (ZMod m)) (hs : 0 < s.card) :
+    forbiddenOffsets (p:=m) (offsetPatternA m p) =
+      forbiddenOffsets (p:=m) (offsetPatternB m p) ∧
+    (liftSet h s (allowed (forbiddenOffsets (offsetPatternA m p)))).card ≠
+      (liftSet h s (allowed (forbiddenOffsets (offsetPatternB m p)))).card := by
+  refine ⟨pattern_old_phase m p, ?_⟩
+  apply geometry_fibre_obstruction h s hs
+  rw [(pattern_new_cards m p hm).1,(pattern_new_cards m p hm).2]
+  decide
+
+-- Z.15: necessary and sufficient data for the next capacity and full mask.
+theorem next_capacity_iff {m p : ℕ} [NeZero p] (h : Nat.Coprime m p)
+    (s : Finset (ZMod m)) (hs : 0 < s.card) (H K : Finset (ZMod p)) :
+    (liftSet h s (allowed H)).card = (liftSet h s (allowed K)).card ↔
+      H.card = K.card := by
+  constructor
+  · intro he
+    by_contra hn
+    exact geometry_fibre_obstruction h s hs H K hn he
+  · intro he
+    rw [geometry_zoom,geometry_zoom,he]
+
+theorem next_mask_iff {m p : ℕ} [NeZero p] (h : Nat.Coprime m p)
+    (s : Finset (ZMod m)) (hs : 0 < s.card) (H K : Finset (ZMod p)) :
+    liftSet h s (allowed H) = liftSet h s (allowed K) ↔ H = K := by
+  constructor
+  · intro he
+    obtain ⟨x,hx⟩ := Finset.card_pos.mp hs
+    have ha : allowed H = allowed K := by
+      ext y
+      let z := (ZMod.chineseRemainder h).symm (x,y)
+      have hz : (ZMod.chineseRemainder h) z = (x,y) :=
+        (ZMod.chineseRemainder h).apply_symm_apply (x,y)
+      have hH := lift_mem h s (allowed H) z
+      have hK := lift_mem h s (allowed K) z
+      rw [hz] at hH hK
+      constructor
+      · intro hy
+        have hmem := hH.mpr ⟨hx,hy⟩
+        rw [he] at hmem
+        exact (hK.mp hmem).2
+      · intro hy
+        have hmem := hK.mpr ⟨hx,hy⟩
+        rw [← he] at hmem
+        exact (hH.mp hmem).2
+    ext y
+    have hy : y ∈ allowed H ↔ y ∈ allowed K := by rw [ha]
+    simp only [allowed,Finset.mem_sdiff,Finset.mem_univ,true_and] at hy
+    tauto
+  · intro he
+    rw [he]
+
+theorem empty_parent_loses_all {m p : ℕ} [NeZero p]
+    (h : Nat.Coprime m p) (H : Finset (ZMod p)) :
+    (liftSet h (∅ : Finset (ZMod m)) (allowed H)).card = 0 := by
+  rw [geometry_zoom]
+  simp
+
+#print axioms inverse_prefix_exact
+#print axioms inverse_interval
+#print axioms inverse_bit_power
+#print axioms offset_fibre_obstruction
+#print axioms next_capacity_iff
+#print axioms next_mask_iff
+
 #print axioms complete_iff
 #print axioms minimal_horizon_layer
 #print axioms prediction_monotone
