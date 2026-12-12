@@ -3,7 +3,7 @@
 **Author:** Marek Ligocký  
 **Published baseline:** [v1.2.0 release and downloads](https://github.com/ligocky82-wq/TASA-matematika/releases/tag/v1.2.0)  
 **Edition:** GenesisRoot and expanded Appendix Z ([v1.3.0](https://github.com/ligocky82-wq/TASA-matematika/releases/tag/v1.3.0))  
-**Reference manuscripts:** TASA 6.2 and Appendices X–Z (December 2026)
+**Editorial edition:** TASA 6.3 and Appendices X–Z — [publication manifest](EDITORIAL-6.3.md)
 
 TASA studies the preservation and loss of mathematical operations under changes of representation. Its formal corpus brings together a discrete unit-word genesis, Pell-type recurrence, exact modular returns, reconstruction of integral bases, and typed transfer defects, with explicit witness constructions and compositional bridges.
 
@@ -95,4 +95,4 @@ The root file `TASA.lean` imports the complete formal corpus. The toolchain and 
 
 Marek Ligocký, *TASA — Typed Audit of Mixed Mathematical Apparatus: Formal Mathematical Corpus*, extended mathematical source snapshot 1cc5a76ac73ca4a6b7fc7ac9a45fc8dd69199ec7, 2026.
 
-Appendix X is supplied as a manuscript; the separate Appendix X Lean development is not part of this source snapshot. The historical v1.1.0 inventory above does not include Appendix Z or GenesisRoot.
+The previously certified Appendix X Lean development is now included in `extensions/` on this editorial branch, with unchanged proof files and its dependency pinned to the certified v1.3.0 mathematical baseline. See [X certification concordance](extensions/certification/APPENDIX-CONCORDANCE.tsv) and [editorial manifest](EDITORIAL-6.3.md). Build the extension from `extensions/` using `lake exe cache get` and `lake build`. The historical v1.1.0 inventory above does not include Appendix Z or GenesisRoot.

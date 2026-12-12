@@ -4,7 +4,7 @@ Author: Marek Ligocký
 Editorial branch: editorial-6.3
 Frozen publication baseline: [v1.3.0](https://github.com/ligocky82-wq/TASA-matematika/releases/tag/v1.3.0), commit `f9658ceeb1e925e92a1587f6facbbe2102906b1e`.
 Certified mathematical baseline: `f4413fe41b05c2202299446317e30176cfdb6009`.
-Status: editorial work in progress. Existing release tags remain immutable.
+Status: four revised manuscripts prepared and visually validated; publication of the binary assets awaits upload and final X compatibility verification. Existing release tags remain immutable.
 
 ## Editorial architecture
 
@@ -40,15 +40,27 @@ The immutable v1.3.0 manifest identifies the following PDFs as the redaction bas
 - TASA_6.2_Priloha_Y_FINAL.pdf, 17 pp., 02ee6db37b68492a298c24f229f81159e5e16a67dfcc845be906f2823f4e0f40
 - TASA_6.2_Priloha_Z_ROZSIRENA.pdf, 12 pp., 7510496fb924ce00b2a2e0df88e8cdbb7c51f08be42b7a34d733ce80703b080a
 
-The final 6.3 PDF set is a new editorial edition of these four manuscripts. The existing PDFs remain the baseline until individually redacted, checked against their mathematical content, and rendered for verification.
+The four revised 6.3 PDFs retain the original 252 pages, numbering and bookmarks. Forty-seven targeted content edits and version/header updates are recorded in the accompanying editorial audit. All pages were rendered; comparison outside the edited regions found no pixel differences above the audit threshold. The original source documents and release remain unchanged.
+
+## Revised PDF manifest (prepared assets)
+
+| File | Pages | SHA-256 |
+|---|---:|---|
+| TASA_6.3_FINAL.pdf | 171 | deb3b764960b365a3d6d39a067f8039154bf543913f9f4ac35eaefff46a674ee |
+| TASA_6.3_Priloha_X.pdf | 52 | 70da9d5c5d1d165ff2f6cb5024809c430c33ccdeb582dc1a8ed3fadc5514f1ce |
+| TASA_6.3_Priloha_Y.pdf | 17 | 3a61337a3a46317bdf3456432737ab42eaacaeb1af0928c6fe19fcda96cd9d91 |
+| TASA_6.3_Priloha_Z.pdf | 12 | 626ee1ff34ffad5e26ff9607fce26fb509c4839338ffcc2c4a98a2ff27f492e1 |
 
 ## Completion gates
 
 - [x] Branch created from published v1.3.0.
-- [x] Existing Root–Core–X–Y–Z narrative and formal anchors mapped.
-- [x] First positive-language pass of README, Appendix Z text and three certificates.
-- [ ] Page-by-page editorial revision and visual validation of the four PDFs.
-- [ ] Final publication links and checksums for the revised PDFs.
-- [ ] Confirm zero changes to Lean and dependency manifests against certified source.
-- [ ] Standard and clean Lean build on the editorial branch.
-- [ ] Publish only after editorial and source-integrity checks.
+- [x] Root–Core–X–Y–Z narrative and formal anchors mapped.
+- [x] Four PDFs revised, all 252 pages rendered and regression-checked outside edit areas.
+- [x] Prepared PDF checksums verified.
+- [x] All 32 mathematical baseline files/configuration entries and all 20 restored historical X Lean files match their respective certified Git blobs.
+- [x] Original mathematical core standard and clean Lean builds passed on the editorial branch ([standard](https://github.com/ligocky82-wq/TASA-matematika/actions/runs/48991508986), [clean](https://github.com/ligocky82-wq/TASA-matematika/actions/runs/48991508999)).
+- [x] Appendix X historical complete build and declaration audit passed ([historical CI](https://github.com/ligocky82-wq/TASA-matematika/actions/runs/48142020884)); original proof sources restored verbatim.
+- [ ] Restored X compatibility build against v1.3.0 ([CI](https://github.com/ligocky82-wq/TASA-matematika/actions/runs/48991509044)).
+- [ ] Upload prepared PDF assets and audit package; publish final links after compatibility verification.
+
+The X package's direct dependency pin and build configuration are updated to the certified v1.3.0 mathematical source. Its transitive dependency revisions and proof files are unchanged. This is a package consolidation, not a change to the original TASA mathematical definitions or theorems.
