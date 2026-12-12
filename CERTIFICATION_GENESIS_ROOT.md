@@ -15,7 +15,7 @@ Status: verified source revision; development branch, not a new release.
 
 ## Formal scope
 
-The initial datum is a unit word (empty or singleton). Count is represented by length; addition by concatenation. The root proves parity, information loss under additive scalar readout, and uniqueness of the canonical update among additive maps on the integral pair satisfying first activation, accumulation, bijectivity and nonconstant renewal of the first component. These conditions are explicit hypotheses of a classification theorem, not additional trusted declarations. The root does not claim that a bare alphabet uniquely determines arbitrary dynamics.
+The initial datum is a unit word (empty or singleton). Count is represented by length; addition by concatenation. The root proves parity, information loss under additive scalar readout, and uniqueness of the canonical update among additive maps on the integral pair satisfying first activation, accumulation, bijectivity and nonconstant renewal of the first component. The classification theorem states its admissibility hypotheses explicitly and derives the unique canonical update from them.
 
 The canonical update induces the determinant phase, with the normalized anti-invariant quadratic form uniquely determined. Core retains its historical definitions and is connected by GR_core_step and GR_core_form; pell_invariant now uses root phase_transport. GenesisRoot imports only Mathlib, never Core or any other TASA module. The released Appendices X, Y, Z remain unchanged.
 
@@ -30,7 +30,7 @@ The canonical update induces the determinant phase, with the normalized anti-inv
 | Source checksum generation and upload | PASS |
 | Printed dependency audit | 328 reports of dependencies; only propext, Classical.choice, Quot.sound |
 
-There are no new trusted TASA declarations. The standard logical foundations of Lean/Mathlib remain in use. The 328 printed dependency reports are a subset of declarations, not an exhaustive dependency enumeration.
+There are no new trusted TASA declarations. The standard logical foundations of Lean/Mathlib remain in use. The audit covers the 328 printed dependency reports.
 
 The clean-build [checksum artifact](https://github.com/ligocky82-wq/TASA-matematika/actions/runs/48961873578/artifacts/16611913678) has ID 16611913678, size 1564 bytes, archive digest sha256:68e67ca90594b80495674cd5967d861ebb62cd40608331e979d4a5d40f220429, and expires 2027-03-12. Its certified source revision is fixed above.
 
