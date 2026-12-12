@@ -395,8 +395,7 @@ theorem inverse_prefix_residual (m p k X : ℕ) (hp : Nat.Prime p)
   induction k generalizing X with
   | zero => simp [inversePrefix,divisionTail]
   | succ k ih =>
-    rw [inversePrefix,divisionTail, ← add_assoc, add_assoc,
-      ← ih (X/p)]
+    rw [inversePrefix,divisionTail, add_assoc, ← ih (X/p)]
     have h := Zoom.count_split m p X hp hc
     omega
 
@@ -451,10 +450,11 @@ theorem inverse_bit_power (m p a k : ℕ) (hp : Nat.Prime p)
         exact h.coprime_dvd_left (dvd_mul_right _ _)
       · intro h
         exact ((Zoom.coprime_product m (a*p^k) p).mpr ⟨h.symm,hc.symm⟩).symm
-    rw [pow_succ, ← mul_assoc, Y_bit_native _ _ hpos',
-      Y_bit_native _ _ hpos, hcp]
-    rw [← Y_bit_native _ _ hpos]
-    exact ih
+    calc
+      Y_bit (a*p^(k+1)) m = Y_bit (a*p^k) m := by
+        rw [pow_succ, ← mul_assoc, Y_bit_native _ _ hpos',
+          Y_bit_native _ _ hpos, hcp]
+      _ = _ := ih
 
 -- Z.14: projection to the old phase does not determine future capacity.
 theorem geometry_fibre_obstruction {m p : ℕ} [NeZero p]
@@ -521,6 +521,53 @@ theorem offset_fibre_obstruction {m p : ℕ} [NeZero p]
   rw [(pattern_new_cards m p hm).1,(pattern_new_cards m p hm).2]
   decide
 
+-- Same cardinality, same endpoints and old phase, different new capacity.
+theorem pattern_shape (m p : ℕ) (hm : 0 < m) (hp : 1 < p) :
+    (offsetPatternA m p).card = 3 ∧
+    (offsetPatternB m p).card = 3 ∧
+    0 ∈ offsetPatternA m p ∧ 0 ∈ offsetPatternB m p ∧
+    2*(m : ℤ)*(p : ℤ) ∈ offsetPatternA m p ∧
+    2*(m : ℤ)*(p : ℤ) ∈ offsetPatternB m p ∧
+    (∀ x ∈ offsetPatternA m p, 0 ≤ x ∧ x ≤ 2*(m : ℤ)*(p : ℤ)) ∧
+    (∀ x ∈ offsetPatternB m p, 0 ≤ x ∧ x ≤ 2*(m : ℤ)*(p : ℤ)) := by
+  have hm' : (0 : ℤ) < m := by exact_mod_cast hm
+  have hp' : (1 : ℤ) < p := by exact_mod_cast hp
+  have hmp : (m : ℤ) < (m : ℤ)*(p : ℤ) := by
+    nlinarith [mul_pos hm' (sub_pos.mpr hp')]
+  have hmp' : (0 : ℤ) < (m : ℤ)*(p : ℤ) :=
+    lt_trans hm' hmp
+  have htop : (m : ℤ)*(p : ℤ) < 2*(m : ℤ)*(p : ℤ) := by
+    nlinarith
+  have ha : (0 : ℤ) ≠ m := ne_of_lt hm'
+  have hb : (0 : ℤ) ≠ (m : ℤ)*p := ne_of_lt hmp'
+  have hc : (0 : ℤ) ≠ 2*(m : ℤ)*p := ne_of_lt (lt_trans hmp' htop)
+  have hd : (m : ℤ) ≠ 2*(m : ℤ)*p := ne_of_lt (lt_trans hmp htop)
+  have he : (m : ℤ)*p ≠ 2*(m : ℤ)*p := ne_of_lt htop
+  refine ⟨?_,?_,?_,?_,?_,?_,?_,?_⟩
+  · simp [offsetPatternA,ha,hc,hd]
+  · simp [offsetPatternB,hb,hc,he]
+  · simp [offsetPatternA]
+  · simp [offsetPatternB]
+  · simp [offsetPatternA]
+  · simp [offsetPatternB]
+  · intro x hx
+    simp only [offsetPatternA,Finset.mem_insert,Finset.mem_singleton] at hx
+    rcases hx with rfl | rfl | rfl <;> constructor <;> nlinarith
+  · intro x hx
+    simp only [offsetPatternB,Finset.mem_insert,Finset.mem_singleton] at hx
+    rcases hx with rfl | rfl | rfl <;> constructor <;> nlinarith
+
+theorem pattern_capacity_difference {m p : ℕ} [NeZero p]
+    (h : Nat.Coprime m p) (hp : 2 ≤ p) (hm : (m : ZMod p) ≠ 0)
+    (s : Finset (ZMod m)) :
+    (liftSet h s (allowed (forbiddenOffsets (offsetPatternB m p)))).card =
+      (liftSet h s (allowed (forbiddenOffsets (offsetPatternA m p)))).card +
+      s.card := by
+  rw [offset_geometry,offset_geometry,
+    (pattern_new_cards m p hm).1,(pattern_new_cards m p hm).2]
+  have he : p-1 = p-2+1 := by omega
+  rw [he,Nat.mul_add,Nat.mul_one]
+
 -- Z.15: necessary and sufficient data for the next capacity and full mask.
 theorem next_capacity_iff {m p : ℕ} [NeZero p] (h : Nat.Coprime m p)
     (s : Finset (ZMod m)) (hs : 0 < s.card) (H K : Finset (ZMod p)) :
@@ -573,6 +620,8 @@ theorem empty_parent_loses_all {m p : ℕ} [NeZero p]
 #print axioms inverse_interval
 #print axioms inverse_bit_power
 #print axioms offset_fibre_obstruction
+#print axioms pattern_shape
+#print axioms pattern_capacity_difference
 #print axioms next_capacity_iff
 #print axioms next_mask_iff
 
