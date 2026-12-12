@@ -32,3 +32,16 @@ Toolchain: Lean 4.19.0 / Mathlib v4.19.0
 Certification establishes the propositions in the source, including the necessary and sufficient finite prefix horizon, monotonic prediction, exact window count, CRT lift/fiber identities, and finite differences. It does not certify empirical performance measurements or the executable implementation as a Lean-extracted program. No claim of historical priority, cryptographic weakness, or decision of RH is certified.
 
 Practical examples and experimental evidence are separate from this formal certificate. The v1.0.0 and v1.1.0 releases remain unchanged.
+
+## Expanded edition Z.13–Z.15 (12 December 2026)
+
+Certified source: [`f4413fe41b05c2202299446317e30176cfdb6009`](https://github.com/ligocky82-wq/TASA-matematika/commit/f4413fe41b05c2202299446317e30176cfdb6009); module blob `2f4399b24bd5df41596233ad48c9056891b780b3`. Base release v1.2.0 is unchanged. The expanded module has 646 lines, 49 theorems and 14 definitions; the 32 earlier theorems and 10 definitions remain intact. The same source revision includes the certified GenesisRoot/Core connection.
+
+- [Standard verification](https://github.com/ligocky82-wq/TASA-matematika/actions/runs/48974958516): PASS.
+- [Clean reproduction](https://github.com/ligocky82-wq/TASA-matematika/actions/runs/48974958498): PASS, including strict source gate and checksum artifact.
+- [Checksum archive](https://github.com/ligocky82-wq/TASA-matematika/actions/runs/48974958498/artifacts/16618055582): SHA256 `50b1b966f71812ee62627b31d4761424362580a5a111686c4b7251eaaf6af69d`, 1563 bytes, expires 2027-03-12.
+- All 336 printed dependency reports in the clean log list only standard Lean foundations (propext, Classical.choice, Quot.sound); no sorryAx. Nineteen reports refer to Appendix Z, including eight additional reports for Z.13–15. This is an audit of printed reports, not an exhaustive dependency listing.
+
+New scope: inverse prefix with exact remainder and finite termination, inverse interval and address transport for a positive p-free part, parametric equal-span geometry witness with different next capacity, necessary and sufficient phase cardinality for the next capacity and phase-set equality for the full next mask, with a fixed nonempty parent. Empty parent capacity is zero. No new historical priority or performance claim follows from the certificate.
+
+Reproduce using the earlier commands with checkout replaced by `f4413fe41b05c2202299446317e30176cfdb6009`.
