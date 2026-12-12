@@ -152,7 +152,7 @@ theorem G_generator_unique (c : ℤ)
   · exact h
 
 
--- The candidate is selected by the classification, not a phase axiom.
+-- The candidate is selected by the classification, without assuming phase.
 def step (v : ℤ × ℤ) : ℤ × ℤ := G_A 2 v
 
 theorem step_bijective : Function.Bijective step :=
