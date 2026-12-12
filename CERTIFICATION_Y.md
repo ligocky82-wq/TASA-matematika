@@ -37,7 +37,7 @@ Counts are source declarations beginning with theorem, def or noncomputable def,
 
 Its fourteen fields establish exact prime classification/count, complete ordered native genesis, actual recursive history, period-dependent phase bound, boundary compensation, scalar and fixed-period observation obstructions, a zero-set decoder obstruction for filtered product images, coefficient inversion, exact count from the generated layer, actual residue transport, and equality of L-series with the finite Euler product image in Re(s)>1.
 
-The constructive outputs use no RH hypothesis or zeta-zero data. The zero-set witness concerns the family of filtered images; it does not assert nonuniqueness of the normalized zeta function. The certified proposition is not the RH asymptotic error estimate, and does not assert RH or its negation. Holomorphic continuation and preservation of zero multiplicities are not certified by these declarations.
+The constructive outputs are exact finite arithmetical classification and counting without RH or zeta-zero data as inputs. The zero-set witness proves non-injectivity of the zero-location observation on the family of filtered images. The formal certificate covers the stated finite constructions, multiplier identities and zero-location sets. Holomorphic continuation and zero multiplicities belong to separate analytic specifications.
 
 ## Preservation of the baseline
 
