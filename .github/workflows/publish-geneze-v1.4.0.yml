@@ -1,0 +1,31 @@
+name: Publish certified Geneze v1.4.0
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/publish-geneze-v1.4.0.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Confirm exact certified mathematical source
+        run: |
+          set -euo pipefail
+          git diff --exit-code 7c6c4ee664ac742f400eedfa6e81d4f3d6fc4504 HEAD -- TASA TASA.lean lean-toolchain lakefile.toml lake-manifest.json extensions
+          sha256sum -c SOURCE-GENEZE-SHA256.txt
+          git merge-base --is-ancestor 7c6c4ee664ac742f400eedfa6e81d4f3d6fc4504 HEAD
+      - name: Publish new release without moving existing tags
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if git ls-remote --exit-code --tags origin refs/tags/v1.4.0 >/dev/null 2>&1; then
+            echo "v1.4.0 already exists; refusing to replace it"
+            exit 1
+          fi
+          gh release create v1.4.0 --target "$GITHUB_SHA" --title "TASA v1.4.0 — Geneze aritmetického programu" --notes-file RELEASE-v1.4.0.md CERTIFICATION_GENEZE.md THEOREM-INDEX-GENEZE.md SOURCE-GENEZE-SHA256.txt TASA/GenezeDual.lean

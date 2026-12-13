@@ -1,0 +1,4255 @@
+{
+  "files": {
+    "Core": {
+      "file": "TASA_6.3_FINAL.pdf",
+      "pages": 171,
+      "sha256": "deb3b764960b365a3d6d39a067f8039154bf543913f9f4ac35eaefff46a674ee",
+      "size": 1966586,
+      "source_sha256": "fb7203aff7eae95047879fda2a36f83a7292c3bd401520e935df8e38aca1d54e",
+      "edited_pages": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171
+      ]
+    },
+    "X": {
+      "file": "TASA_6.3_Priloha_X.pdf",
+      "pages": 52,
+      "sha256": "70da9d5c5d1d165ff2f6cb5024809c430c33ccdeb582dc1a8ed3fadc5514f1ce",
+      "size": 1193989,
+      "source_sha256": "4dc0f3608bdb7f80f9b3185d5a4868f81342844dd98ba1867417bf27185065bb",
+      "edited_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52
+      ]
+    },
+    "Y": {
+      "file": "TASA_6.3_Priloha_Y.pdf",
+      "pages": 17,
+      "sha256": "3a61337a3a46317bdf3456432737ab42eaacaeb1af0928c6fe19fcda96cd9d91",
+      "size": 1256029,
+      "source_sha256": "02ee6db37b68492a298c24f229f81159e5e16a67dfcc845be906f2823f4e0f40",
+      "edited_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    "Z": {
+      "file": "TASA_6.3_Priloha_Z.pdf",
+      "pages": 12,
+      "sha256": "626ee1ff34ffad5e26ff9607fce26fb509c4839338ffcc2c4a98a2ff27f492e1",
+      "size": 1203659,
+      "source_sha256": "7510496fb924ce00b2a2e0df88e8cdbb7c51f08be42b7a34d733ce80703b080a",
+      "edited_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
+    }
+  },
+  "changes": [
+    {
+      "document": "Core",
+      "page": 1,
+      "block": 7,
+      "before": "7. prosince 2026",
+      "after": "12. prosince 2026 • redakce původního vydání",
+      "font_size": 9.309099578857428,
+      "rect": [
+        56.69300079345703,
+        643.17529296875,
+        133.14398193359375,
+        654.0844116210938
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 1,
+      "block": 5,
+      "before": "Formální matematický korpus Lean 1.0.0",
+      "after": "Formální základ Lean 1.0.0 • rozšířený korpus v1.3.0",
+      "font_size": 9.309099578857428,
+      "rect": [
+        56.69300079345703,
+        606.11328125,
+        252.5767822265625,
+        617.0223999023438
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 1,
+      "block": 4,
+      "before": "Uzavřené konsolidované vydání — I až IX (W0–W16, K1–K30)",
+      "after": "Redakční vydání 6.3 — části I až IX (W0–W16, K1–K30)",
+      "font_size": 9.309099578857428,
+      "rect": [
+        56.69300079345703,
+        587.583251953125,
+        373.340576171875,
+        598.4923706054688
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 11,
+      "kind": "added architecture in blank region",
+      "after": "Jednotkové slovo. Prázdné slovo a jednoprvkové slovo určují délky 0 a 1. Zřetězení realizuje součet a parita určuje jediný tvar 2k nebo 2k+1. Dvojice přírůstek–úhrn uchovává informaci, kterou aditivní skalární odečet ztotožňuje.\n\nKlasifikace aktualizace. V aditivní třídě celočíselných dvojic se zachováním první aktivace (1,0) → (1,1) a úhrnu y′ = x+y má aktualizace tvar A_c(x,y) = (x+cy,x+y). Bijektivita dává c = 0 nebo 2; skutečná obnova první složky vybírá c = 2. Výsledný T(x,y) = (x+2y,x+y) má determinant −1.\n\nFáze a přenos. Q(v) = det(v,Tv) = x²−2y² a Q(Tv) = −Q(v). Věty GR_core_step a GR_core_form identifikují krok a formu kořene s Core; pell_invariant přebírá fázový zákon.\n\nGeneze → Core → X (perioda a aritmetický nosič) → Y (rekonstrukce a audit odečtů) → Z (vývoj, inverze a kritéria informace). Nové znění používá existující certifikované věty GenesisRoot; následující části I–IX zachovávají jejich původní konstrukční a svědecký registr."
+    },
+    {
+      "document": "Core",
+      "page": 170,
+      "kind": "added editorial provenance"
+    },
+    {
+      "document": "Core",
+      "page": 1,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        192.8205108642578,
+        280.35430908203125,
+        242.6337127685547
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 3,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 4,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 5,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 6,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 7,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 8,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 9,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 10,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 11,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 12,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 13,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 14,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 15,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 16,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 17,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 18,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 19,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 20,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 21,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 22,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 23,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 24,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 25,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 26,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 27,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 28,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 29,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 30,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 31,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 32,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 33,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 34,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 35,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 36,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 37,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 38,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 39,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 40,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 41,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 42,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 43,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 44,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 45,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 46,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 47,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 48,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 49,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 50,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 51,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 52,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 53,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 54,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 55,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 56,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 57,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 58,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 59,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 60,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 61,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 62,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 63,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 64,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 65,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 66,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 67,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 68,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 69,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 70,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 71,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 72,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 73,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 74,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 75,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 76,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 77,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 78,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 79,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 80,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 81,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 82,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 83,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 84,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 85,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 86,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 87,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 88,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 89,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 90,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 91,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 92,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 93,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 94,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 95,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 96,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 97,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 98,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 99,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 100,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 101,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 102,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 103,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 104,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 105,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 106,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 107,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 108,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 109,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 110,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 111,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 112,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 113,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 114,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 115,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 116,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 117,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 118,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 119,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 120,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 121,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 122,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 123,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 124,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 125,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 126,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 127,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 128,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 129,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 130,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 131,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 132,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 133,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 134,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 135,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 136,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 137,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 138,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 139,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 140,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 141,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 142,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 143,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 144,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 145,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 146,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 147,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 148,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 149,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 150,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 151,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 152,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 153,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 154,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 155,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 156,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 157,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 158,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 159,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 160,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 161,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 162,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 163,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 164,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 165,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 166,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 167,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 168,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 169,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 170,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Core",
+      "page": 171,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "X",
+      "page": 52,
+      "block": 5,
+      "before": "Kontext a historická rozhraní. Následující odkazy přebíráme ze zmrazeného konfrontačního záznamu ze 7. prosince 2026. Slouží jako kontext pro konstrukční a reprezentační otázky, nikoli jako doklad světové priority celé kompozice.",
+      "after": "Kontext a historická rozhraní. Odkazy vycházejí z konfrontačního registru 7. prosince 2026 a vymezují konkrétní konstrukční a reprezentační vztahy.",
+      "font_size": 10.509099578857423,
+      "rect": [
+        56.6929931640625,
+        200.8262176513672,
+        445.04608154296875,
+        238.83331298828125
+      ]
+    },
+    {
+      "document": "X",
+      "page": 51,
+      "block": 5,
+      "before": "Důkazový stav. Konečné testy doplňují obecné textové důkazy. Nový Lean kor- pus nebyl v této edici vytvářen ani kompilován. Původní kniha, zdrojový archiv a Lean revize jsou oddělené neměnné vstupy. Výkonnostní převaha nad klasickými síty a světová priorita celé kompozice nejsou předmětem certifikačního tvrzení této edice.",
+      "after": "Důkazový stav. Konečné testy doplňují obecné důkazy. Samostatný korpus X byl sestaven a jeho konkordance ověřena v revizi 372d5291f27cbd5cf10b40305b0663b7921282f4; běh 48142020884 je úspěšný. Vydání 6.3 přebírá totožné důkazové soubory a propojuje jejich výsledky s kořenem, Y a Z.",
+      "font_size": 10.909099578857422,
+      "rect": [
+        56.69300079345703,
+        429.5332336425781,
+        445.04888916015625,
+        494.63934326171875
+      ]
+    },
+    {
+      "document": "X",
+      "page": 48,
+      "block": 6,
+      "before": "Věrnost a audit. Příloha spojuje konstrukci věrných reprezentací s přesnými svědky neúplných odečtů. Hlavním výsledkem je kompozice těchto mechanismů do jednoho generativního řetězce. Jednotlivé použité algebraické nástroje mají samo- statnou matematickou historii: cyklické grupy, čínská zbytková věta, dynamické kolo, formální řady a Eulerův součin. Předmětem dalšího posouzení novosti je je- jich konkrétní sjednocení s Pellovou inverzní periodou, geometrickou fází a TASA.",
+      "after": "Věrnost a audit. Autorský konstrukční přínos spočívá v propojení věrných reprezentací a přesných svědků neúplných odečtů do jediného generativního řetězce. Cyklické grupy, čínská zbytková věta, dynamické kolo, formální řady a Eulerův součin získávají společnou návaznost přes Pellovu inverzní periodu, geometrickou fázi a zákon TASA.",
+      "font_size": 10.909099578857422,
+      "rect": [
+        56.69300079345703,
+        351.08721923828125,
+        445.04730224609375,
+        429.7423400878906
+      ]
+    },
+    {
+      "document": "X",
+      "page": 45,
+      "block": 8,
+      "before": "Vazba na původní svědky a kompozice. K20: geometrická fáze; K21: změna normy při půltiku a úplném tiku; K24: orientované racionální adresy; K25: věrný přenos mocnin; W1, W12 a W15: vlákna odečtu. K7 a K8 poskytují tematickou vazbu na zachování historie a skrytý návrat. Tyto vazby vymezují strukturu pou- žitých a souvisejících principů, nikoli novou certifikaci všech původních svědků.",
+      "after": "Vazba na původní svědky a kompozice. K20: geometrická fáze; K21: změna normy při půltiku a úplném tiku; K24: orientované racionální adresy; K25: věrný přenos mocnin; W1, W12 a W15: vlákna odečtu. K7 a K8 propojují zachování historie se skrytým návratem. Tyto vztahy vymezují společný konstrukční registr.",
+      "font_size": 10.909099578857422,
+      "rect": [
+        56.6929931640625,
+        385.34625244140625,
+        445.0460205078125,
+        450.4523620605469
+      ]
+    },
+    {
+      "document": "X",
+      "page": 44,
+      "block": 9,
+      "before": "Význam. Generativní vysvětlení prvočíselné nepravidelnosti je přesné na každém konečném horizontu. Analytické identity vyjadřují tutéž aritmetickou informaci v dalším typu reprezentace. Odvození X.10–X.14 řeší konstrukci a rekonstrukci distribuce; asymptotické odhady rozdílu vůči logaritmickému integrálu tvoří sa- mostatný předmět analytické teorie čísel.",
+      "after": "Význam. Generativní vysvětlení prvočíselné nepravidelnosti je přesné na každém konečném horizontu. Odvození X.10–X.14 konstruuje distribuci a její věrný analytický obraz. Příloha Y prokazuje spor mezi úplným koeficientovým registrem a redukovaným nulovým odečtem: změna vrstvy mění obsazenost a zachovává množinu nul v otevřeném kritickém pásu.",
+      "font_size": 10.109099578857425,
+      "rect": [
+        56.693115234375,
+        405.1142578125,
+        445.046142578125,
+        470.2203674316406
+      ]
+    },
+    {
+      "document": "X",
+      "page": 35,
+      "block": 5,
+      "before": "Levá strana je odchylka prvočíselného počtu od zvolené reprezentace. Pravá strana odděluje příspěvek dříve nalezených prvočísel, hustotu konečného rozlišení, srov- návací trend a přesnou fázovou polohu. Pro volbu L(X) = Li(X) je to přesný dis- krétní rozklad analytické odchylky. Konečný generativní mechanismus vypočítává všechny prvočíselné adresy i počet bez znalosti nul zeta-funkce; analytické vztahy k těmto nulám jsou dalším odečtem téže aritmetiky. Rovnice (45) je identita pro konečný horizont, nikoli odhad asymptotického růstu její levé strany.",
+      "after": "Levá strana je odchylka prvočíselného počtu od zvolené reprezentace. Pravá strana odděluje příspěvek dříve nalezených prvočísel, hustotu konečného rozlišení, srovnávací trend a přesnou fázovou polohu. Pro L(X) = Li(X) jde o přesný diskrétní rozklad analytické odchylky. Konečný generativní mechanismus vypočítává všechny prvočíselné adresy i počet bez znalosti nul zeta-funkce. Rovnice (45) vyjadřuje přesnou bilanci každého konečného horizontu; analytické vztahy vznikají jako další odečet téhož registru.",
+      "font_size": 9.909099578857425,
+      "rect": [
+        56.6929931640625,
+        195.47021484375,
+        445.04608154296875,
+        287.67431640625
+      ]
+    },
+    {
+      "document": "X",
+      "page": 2,
+      "block": 3,
+      "before": "Výsledek. Šestnáct vět spojuje genezi času, prvočíselné štěpení a vratný analy- tický obraz. Konfrontační svědci určují hranice konečných odečtů; závěrečná kon- kordance připravuje samostatný formální doplněk.",
+      "after": "Výsledek. Šestnáct vět spojuje genezi času, prvočíselné štěpení a vratný analytický obraz. Konfrontační svědci určují hranice konečných odečtů; závěrečná konkordance odkazuje na certifikovaný korpus TASAAppendixX.",
+      "font_size": 10.109099578857425,
+      "rect": [
+        56.69300079345703,
+        250.0412139892578,
+        445.0459899902344,
+        288.0483093261719
+      ]
+    },
+    {
+      "document": "X",
+      "page": 1,
+      "block": 8,
+      "before": "7. prosince 2026",
+      "after": "12. prosince 2026 • redakce vydání 1.0",
+      "font_size": 9.309099578857428,
+      "rect": [
+        56.69300079345703,
+        643.17529296875,
+        133.14398193359375,
+        654.0844116210938
+      ]
+    },
+    {
+      "document": "X",
+      "page": 1,
+      "block": 7,
+      "before": "Návaznost na zmrazený formální korpus Lean 1.0.0",
+      "after": "Formální korpus TASAAppendixX • ověřený zdroj",
+      "font_size": 9.309099578857428,
+      "rect": [
+        56.69300079345703,
+        624.644287109375,
+        300.6859436035156,
+        635.5534057617188
+      ]
+    },
+    {
+      "document": "X",
+      "page": 1,
+      "block": 6,
+      "before": "Šestnáct vět a sjednocující důkaz: X.1–X.12",
+      "after": "Šestnáct vět a sjednocující důkaz: X.1–X.16",
+      "font_size": 9.309099578857428,
+      "rect": [
+        56.69300079345703,
+        606.11328125,
+        265.9077453613281,
+        617.0223999023438
+      ]
+    },
+    {
+      "document": "X",
+      "page": 1,
+      "block": 5,
+      "before": "Uzavřené textové vydání 1.0",
+      "after": "Redakční vydání 6.3 • certifikovaná Příloha X",
+      "font_size": 9.309099578857428,
+      "rect": [
+        56.69300079345703,
+        587.583251953125,
+        198.62039184570312,
+        598.4923706054688
+      ]
+    },
+    {
+      "document": "X",
+      "page": 49,
+      "kind": "replace outdated concordance",
+      "before": "X.12 Formální konkordance a reprodukce X.12.1 Neměnný základ a rozšiřující důkazový registr Formální vstupy pocházejí ze zmrazeného korpusu TASA Lean 1.0.0, commit ff0ddc53bff7cebf2f52ab8b6836e6949e9a58b6. Příloha má šestnáct nových číslova- ných vět a závěrečnou kompozici. Jejich důkazový status je textový algebraický, s analytickými argumenty v X.9 a X.10 a s reprodukčními kontrolami. Nová kompi- lace Lean je samostatná následující etapa. Věta Výstup pro formalizaci Vstup / závislost X.1 Determinantová forma a ekvivalence nenulové stopy G_det_form; obecný argument vlastních hodnot X.2 Přesné řády 2n, n MPH_exact_order; sudost Nn X.3 Dělitelnost, injektivita, nesoudělnost GC_N_dvd, GC_N_gcd; X.2 X.4 Izomorfismus a konjugace posunu MPH_mod_return_iff; X.2 X.5 Redukce, vlákna, kompatibilita X.3–X.4; K20_quotientIso X.6 Kompozice a společný návrat X.4–X.5; zobecněná čínská zbyt- ková věta X.7 Štěpení vláken a počet adres X.3–X.6 X.8 Elementární cyklus právě pro prvočí- selný index X.4; řád a podgrupy cyklické grupy X.9 Existence a správnost rekurze nových generátorů X.3, X.7–X.8; minimální dělitel",
+      "after": [
+        [
+          "X.1",
+          "Determinantová forma a nenulová stopa",
+          "TemporalDuality: X1_classification"
+        ],
+        [
+          "X.2",
+          "Přesný řád půltiku a úplného tiku",
+          "TemporalDuality: X2_return_iff, X2_order"
+        ],
+        [
+          "X.3",
+          "Dělitelnost, rovnost, společný uzávěr",
+          "TemporalDuality: X3_dvd_iff, X3_eq_iff, X3_gcd_iff"
+        ],
+        [
+          "X.4",
+          "Cyklický izomorfismus a posun",
+          "GenerativeIso: Psi, Theta, X4_tick, X4_evenHom_injective"
+        ],
+        [
+          "X.5",
+          "Redukce, vlákna a kompatibilita",
+          "GenerativeIso: X5_surjective, X5_comp, X5_fiberAddress, X5_full_card, X5_half_card"
+        ],
+        [
+          "X.6",
+          "Kompozice a společný návrat",
+          "GenerativeIso: X6_address_CRT, X6_fullIso, X6_halfIso, X6_coprimeIso"
+        ],
+        [
+          "X.7",
+          "Štěpení vláken a počet adres",
+          "PrimeZoom: X7_zoom_fiber_card, X7_pell_split, X7_retained_count, X7_determinant_zoom"
+        ],
+        [
+          "X.8",
+          "Elementární prvočíselný cyklus",
+          "PrimeZoom: X8_prime_return, X8_prime_subgroups, X8_prime_maximal_order"
+        ],
+        [
+          "X.9",
+          "Rekurze a úplnost generátorů",
+          "PrimeZoom: X9_next_prime, X9_no_skip, X9_all_primes, X9_modular_admission"
+        ]
+      ]
+    },
+    {
+      "document": "X",
+      "page": 50,
+      "kind": "replace outdated concordance",
+      "before": "Věta Výstup pro formalizaci Vstup / závislost X.10 Periodický součet, hustota a reziduum X.7; konečné součty X.11 Bodová a součtová rekurence zoomu; inverze rezidua X.7, X.10; celočíselné dělení X.12 Počítací zákon pro konečný horizont X.9–X.11; malý prvočíselný dělitel X.13 Obraz periodického slova, koeficientová inverze, analytická konvergence Formální mocninné řady; abso- lutní konvergence X.14 Zoom jako substituce a rozdíl; historie a reziduum X.7, X.11–X.13 X.15 Kolize konečného fázového odečtu Konečné řády; X.4–X.6 X.16 Kolize konečného racionálního odečtu vážených slov X.13; explicitní polynom X Sjednocující kompozice Vstupní věty a X.1–X.16 X.12.2 Struktura doplňujícího korpusu Navržený samostatný jmenný prostor TASAAppendixX importuje původní knihovnu na uzamčené revizi. Názvy níže jsou plánované soubory, nikoli již existující formální deklarace. Modul Důkazové bloky TemporalDuality.lean X.1–X.3 GenerativeIso.lean X.4–X.6 PrimeZoom.lean X.7–X.9, X.15 PhaseResidual.lean X.10–X.12 AnalyticTransfer.lean X.13–X.14, X.16 MainTheorem.lean Kompozice X Formální koeficientové identity je vhodné nejprve dokázat nad mocninnými řa- dami, a poté zvlášť přidat interpretaci v analytických funkcích. Obdobně je třeba rozlišit konečný cyklický izomorfismus a nekonečnou dopřednou orbitu. Kontrola typů je součástí plánované certifikace.",
+      "after": [
+        [
+          "X.10",
+          "Periodický počet, hustota a reziduum",
+          "PhaseResidual: X10_count, X10_residual_inverse, X10_density_zoom, X10_residual_bound"
+        ],
+        [
+          "X.11",
+          "Bodový a součtový zoom, historie",
+          "PhaseResidual: X11_count_zoom, X11_residual_zoom, X11_history_count"
+        ],
+        [
+          "X.12",
+          "Přesný konečný horizont a počet",
+          "PhaseResidual: X12_exact_count, X12_primorial_count, X12_lcm_count, X12_zoom_horizon"
+        ],
+        [
+          "X.13",
+          "Koeficientová inverze a analytický obraz",
+          "AnalyticTransfer: X13_inverse, X13_numerator, X13_analytic_faithful, X13_minimum_period"
+        ],
+        [
+          "X.14",
+          "Substituce, inverze, historie a limit",
+          "AnalyticTransfer: X14_formal_split, X14_raster_inverse, X14_analytic_limit, X14_prime_prefix"
+        ],
+        [
+          "X.15",
+          "Kolize konečného odečtu",
+          "PrimeZoom: X15_collision, X15_no_fixed_period, X15_matrix_collision"
+        ],
+        [
+          "X.16",
+          "Konečné racionální odečty",
+          "AnalyticTransfer: X16_sample_collision, X16_fixed_period_collision"
+        ],
+        [
+          "X",
+          "Sjednocující kompozice",
+          "Unified: X_unified, unified_genesis, unified_phase, unified_arithmetic, unified_residual, unified_analytic, unified_observation, unified_dirichlet"
+        ]
+      ]
+    },
+    {
+      "document": "X",
+      "page": 1,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        184.67550659179688,
+        262.461181640625,
+        230.5036163330078
+      ]
+    },
+    {
+      "document": "X",
+      "page": 3,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "X",
+      "page": 4,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "X",
+      "page": 5,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "X",
+      "page": 6,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "X",
+      "page": 7,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "X",
+      "page": 8,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "X",
+      "page": 9,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "X",
+      "page": 10,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "X",
+      "page": 11,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "X",
+      "page": 12,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "X",
+      "page": 13,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "X",
+      "page": 14,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "X",
+      "page": 15,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "X",
+      "page": 16,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "X",
+      "page": 17,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "X",
+      "page": 18,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "X",
+      "page": 19,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "X",
+      "page": 20,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "X",
+      "page": 21,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "X",
+      "page": 22,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "X",
+      "page": 23,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "X",
+      "page": 24,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "X",
+      "page": 25,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "X",
+      "page": 26,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "X",
+      "page": 27,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "X",
+      "page": 28,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "X",
+      "page": 29,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "X",
+      "page": 30,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "X",
+      "page": 31,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "X",
+      "page": 32,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "X",
+      "page": 33,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "X",
+      "page": 34,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "X",
+      "page": 35,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "X",
+      "page": 36,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "X",
+      "page": 37,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "X",
+      "page": 38,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "X",
+      "page": 39,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "X",
+      "page": 40,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "X",
+      "page": 41,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "X",
+      "page": 42,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "X",
+      "page": 43,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "X",
+      "page": 44,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "X",
+      "page": 45,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "X",
+      "page": 46,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "X",
+      "page": 47,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "X",
+      "page": 48,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "X",
+      "page": 49,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "X",
+      "page": 50,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "X",
+      "page": 51,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "X",
+      "page": 52,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        56.69300079345703,
+        23.00310707092285,
+        97.51973724365234,
+        32.96570587158203
+      ]
+    },
+    {
+      "document": "Y",
+      "page": 16,
+      "block": 10,
+      "before": "Porovnání proti zmrazenému základu prokázalo, že původní matematické moduly nejsou změněny. Do kořenového souboru TASA.lean byly v samostatné větvi přidány importy deseti nových modulů. Certifikace je technická reprodukovatelnost, nikoli nezávislá recenze nebo rozhodnutí Clayova institutu.",
+      "after": "Porovnání proti zmrazenému základu prokázalo totožnost původních matematických modulů. Kořenový soubor TASA.lean rozšiřuje jejich registr importy deseti modulů Y. Certifikace je technická reprodukovatelnost konkrétních matematických deklarací a jejich zdrojových závislostí.",
+      "font_size": 10.709099578857423,
+      "rect": [
+        68.03099822998047,
+        532.0343017578125,
+        529.5792846679688,
+        583.5048217773438
+      ]
+    },
+    {
+      "document": "Y",
+      "page": 15,
+      "block": 6,
+      "before": "Zásada konkordance. Věty X jsou zdrojem konstrukce. Příloha Y neprohlašuje automaticky každý jejich obecný analytický nebo grupový důkaz za novou Lean větu. Tabulka rozlišuje přesnou formální vazbu od textové návaznosti. Explicitní produktové obrazy a rovnost jejich množin nul navazují na X.10.3; násobnosti nul nejsou součástí certifikované verze.",
+      "after": "Zásada konkordance. Věty X jsou zdrojem konstrukce; tabulka identifikuje jejich realizaci v modulech Y. Samostatný korpus X v revizi 372d5291f27cbd5cf10b40305b0663b7921282f4 certifikuje obecné grupové, koeficientové a analytické deklarace. Explicitní produktové obrazy a rovnost množin nul navazují na X.10.3. Násobnosti jsou doloženy lokálním textovým argumentem X.",
+      "font_size": 8.930895805358894,
+      "rect": [
+        68.03099822998047,
+        476.69000244140625,
+        527.7938842773438,
+        528.3318481445312
+      ]
+    },
+    {
+      "document": "Y",
+      "page": 14,
+      "block": 26,
+      "before": "Toto je odlišná energie od EM(H). W15 a Příloha X poskytují přesný aritmetický nosič pro studium fluktuací, zatímco kritérium vyjadřuje konkrétní asymptotickou vlastnost. V Y je certifikována zde uvedená konstrukční kompozice, nikoli nová verifikace všech tvrzení W15 ani odvození tohoto asymptotického kritéria bez jeho dodatečné růstové věty.",
+      "after": "Gramova energie W15 a fázová energie E_M(H) sledují dva různé registry fluktuace. W15 a Příloha X poskytují přesný aritmetický nosič pro jejich výpočet. Uvedené asymptotické kritérium je růstovou podmínkou Gramovy energie; zde certifikovaná kompozice spojuje konstrukci nosiče s jeho odečty.",
+      "font_size": 10.8214750289917,
+      "rect": [
+        67.63899993896484,
+        727.3788452148438,
+        527.4805297851562,
+        779.0897827148438
+      ]
+    },
+    {
+      "document": "Y",
+      "page": 14,
+      "block": 21,
+      "before": "Důkaz je konečné přeskupení podle prvočísel a logaritmus součinu. Při vahách daných kongruencí a kvadratickým charakterem se příslušný predikát vyhodnocuje z celočíselných zbytků. Pro kladná celá u, v, z je S(X) ≤u−1 log(v/z) ekvivalentní AuzD ≤vD. Zápis ve formě exponentů je přesná reprezentace, nikoli odhad složitosti. Ve srovnání s v0.1 tato formulace nepotřebuje žádnou konkrétní zprávu o jiném důkazu RH; neověřenou historickou vazbu na listopad 2026 nepřebíráme.",
+      "after": "Důkaz je konečné přeskupení podle prvočísel a logaritmus součinu. Při vahách daných kongruencí a kvadratickým charakterem se příslušný predikát vyhodnocuje z celočíselných zbytků. Pro kladná celá u,v,z je S(X) ≤ u⁻¹ log(v/z) ekvivalentní Aᵘzᴰ ≤ vᴰ. Exponentový registr je přesnou konečnou aritmetickou reprezentací vážených součtů.",
+      "font_size": 10.909099578857422,
+      "rect": [
+        68.03099822998047,
+        528.7041015625,
+        529.5791015625,
+        593.7177124023438
+      ]
+    },
+    {
+      "document": "Y",
+      "page": 12,
+      "block": 4,
+      "before": "Význam. Konfrontace má dvě části: pozitivní důkaz existence úplné konstrukce bez auditovaného vstupu a negativní důkaz nemožnosti univerzální rekonstrukce z konkrétního redukovaného odečtu. V této přesné operační formulaci je analytický aparát pro generování, počítání a vnitřní fázovou kontrolu nadbytečný. Samostatnou matematickou vlastností zůstává kvantitativní asymptotika vůči pevně určenému Li. RH není logickým předpokladem zde certifikovaných vět. Závěr není tvrzením, že RH je logicky nezávislá na základních axiomech.",
+      "after": "Význam. Konfrontace spojuje úplnou konstrukci požadovaných výstupů s vláknovým důkazem nemožnosti jejich univerzální rekonstrukce z konkrétního redukovaného odečtu. Analytický aparát je pro přesné generování, počítání a vnitřní fázovou kontrolu konstrukčně nadbytečný. Požadované výstupy vznikají přímo z celočíselné geneze a jsou certifikovány větou constructive_audit. Kvantitativní asymptotika vůči Li je samostatná specifikace analytického odečtu.",
+      "font_size": 10.909099578857422,
+      "rect": [
+        67.55500030517578,
+        306.5732421875,
+        529.606201171875,
+        385.1427917480469
+      ]
+    },
+    {
+      "document": "Y",
+      "page": 11,
+      "block": 7,
+      "before": "Polynom H(z) = z −5z2 + 6z3 = z(2z −1)(3z −1) splňuje H(1/2) = H(1/3) = 0 a H(1) = 2 ̸= 0. Pro periodu 3 je odpovídající analytický obraz H(z)/(1 −z3); jeho hodnoty v uvedených dvou bodech jsou stejné jako u nulového slova, koeficienty však shodné nejsou. Obecná textová věta X.16 konstruuje pro konečně mnoho racionálních bodů ci/di polynom z Q i(diz −ci); při dostatečné periodě dává stejnou kolizi. Formálně je v Y doložen konkrétní dvoubodový svědek, nikoli obecný součin pro libovolný seznam bodů. Plná koeficientová inverze je certifikována v Operations.",
+      "after": "Polynom H(z) = z−5z²+6z³ = z(2z−1)(3z−1) splňuje H(1/2) = H(1/3) = 0 a H(1) = 2 ≠ 0. Pro periodu 3 má obraz H(z)/(1−z³) stejné hodnoty v obou bodech jako nulové slovo, avšak jiné koeficienty. Obecná věta X.16 pro konečný seznam racionálních bodů cᵢ/dᵢ konstruuje polynom z∏ᵢ(dᵢz−cᵢ); pro dostatečnou periodu vzniká kolize. Y obsahuje dvoubodového svědka a koeficientovou inverzi. Korpus X certifikuje obecnou konstrukci ve větách X16_sample_collision a X16_fixed_period_collision.",
+      "font_size": 10.709099578857423,
+      "rect": [
+        67.62799835205078,
+        277.291259765625,
+        529.363037109375,
+        359.8197937011719
+      ]
+    },
+    {
+      "document": "Y",
+      "page": 10,
+      "block": 22,
+      "before": "Rozsah analytické identifikace. Certifikována je rovnost konvergentních L-řad s produktovým obrazem v ℜs > 1 a rovnost množin nul explicitních produktových obrazů v kritickém pásu. V textu X.10.3 je dále použito analytické pokračování a fakt, že holomorfní nenulový násobitel zachovává násobnost nuly (lokálně F(s) = (s −s0)kU(s), U(s0) ̸= 0). Formální věta o pokračování a násobnostech nebyla do tohoto korpusu zahrnuta. Kolize se týká rodiny filtrovaných obrazů; není protipříkladem k jednoznačnosti jedné normalizované funkce ζ s jejími dalšími daty.",
+      "after": "Analytická identifikace. Operations dokládá rovnost konvergentních L-řad s produktovým obrazem při Re(s)>1 a rovnost množin nul explicitních produktových obrazů v kritickém pásu. Korpus X (DirichletTransfer) formálně dokládá X_modulus_extension_agrees, X_modulus_holomorphic a X_modulus_zero_equiv. Lokální textový argument X.10.3 používá rozklad F(s) = (s−s₀)ᵏU(s), U(s₀) ≠ 0: nenulový holomorfní násobitel zachovává násobnost nuly. Konstrukční spor je nejednoznačnost rekonstrukce filtrovaných koeficientů z jejich nulových množin.",
+      "font_size": 9.509099578857427,
+      "rect": [
+        68.03099822998047,
+        700.5031127929688,
+        528.9674682617188,
+        779.0897827148438
+      ]
+    },
+    {
+      "document": "Y",
+      "page": 10,
+      "block": 10,
+      "before": "To je skutečná identita L-řad z původních koeficientů, nikoli předpokládaná podobnost operátorů.",
+      "after": "Identita L-řad je odvozena z původních koeficientů a jejich aritmetického štěpení.",
+      "font_size": 9.221475028991705,
+      "rect": [
+        67.63899993896484,
+        314.0740661621094,
+        529.5790405273438,
+        324.8955383300781
+      ]
+    },
+    {
+      "document": "Y",
+      "page": 9,
+      "block": 10,
+      "before": "Analogicky pro JM(z) = P X≥0 RM(X)zX vychází textová identita (1 −z)JM(z) = MFM(z) − CMz/(1−z) z definice RM. První z těchto dvou řadových identit je v Operations přímo certifikována, druhá je textový důsledek dřívější reziduální rovnice a geometrické řady.",
+      "after": "Pro J_M(z) = Σ R_M(X)z^X, X ≥ 0, plyne z definice R_M identita (1−z)J_M(z) = M F_M(z) − C_M z/(1−z). Formální oporu poskytují Operations.count_series_difference a X14_residual_generating v modulu AnalyticHistory korpusu X. Druhá identita vzniká jejich spojením s geometrickou řadou.",
+      "font_size": 9.109099578857428,
+      "rect": [
+        67.62799835205078,
+        367.04498291015625,
+        528.939453125,
+        409.0957946777344
+      ]
+    },
+    {
+      "document": "Y",
+      "page": 8,
+      "block": 14,
+      "before": "Tato identita poskytuje úplný výpočet odchylky pro dané L. Parametrická mez |RM| ≤CM(M − CM) nemá sama o sobě charakter uniformní asymptotické meze pro π(X) −Li(X) při růstu M s X. Rozlišení obou referencí je součástí přesného zadání důkazu.",
+      "after": "Identita rozkládá odchylku pro dané L na příspěvek historického registru, hustotu a fázi. Mez |R_M| ≤ C_M(M − C_M) je přesným zákonem daného modulu. Při růstu M s X určuje tento zákon závislost meze na vyvíjejícím se rastru; asymptotická reference má vlastní proměnnou a kvantifikaci.",
+      "font_size": 8.909099578857429,
+      "rect": [
+        67.63899993896484,
+        516.871826171875,
+        527.2462768554688,
+        555.0338134765625
+      ]
+    },
+    {
+      "document": "Y",
+      "page": 8,
+      "block": 12,
+      "before": "Předchozí vrstva slouží jako přesná reference změny SM(X) −SMp(X) = SM(q). Vnější hladká funkce není nutná pro určení změny ani pro vnitřní fázovou mez. Pokud je však úlohou konkrétní odchylka vůči L(X), platí samostatná identita X.8.7",
+      "after": "Předchozí vrstva je přesnou vnitřní referencí změny S_M(X) − S_Mp(X) = S_M(q). Z této reference vychází změna obsazenosti i fázová mez. Odchylku vůči libovolně zvolenému srovnávacímu trendu L(X) lze přímo vyjádřit identitou X.8.7.",
+      "font_size": 10.709099578857423,
+      "rect": [
+        68.03099822998047,
+        440.7568359375,
+        527.4965209960938,
+        478.9197998046875
+      ]
+    },
+    {
+      "document": "Y",
+      "page": 4,
+      "block": 29,
+      "before": "Vložení i(x, y) = (x, y, 0), projekce p(x, y, z) = (x, y) a aktualizace T3(x, y, z) = (x + 2y, x + y, z) splňují p ◦i = I, T3 ◦i = i ◦T. Třetí souřadnice je pro realizaci této dynamiky volitelná. R3 není požadavkem oficiální definice RH; tento svědek audituje reprezentaci generativního nosiče.",
+      "after": "Vložení i(x,y) = (x,y,0), projekce p(x,y,z) = (x,y) a aktualizace T₃(x,y,z) = (x+2y,x+y,z) splňují p ◦ i = I a T₃ ◦ i = i ◦ T. Dvojice je úplným nosičem této dynamiky; třetí souřadnice přidává volitelný registr s přesnou retrakcí.",
+      "font_size": 10.509099578857423,
+      "rect": [
+        67.62799835205078,
+        709.5404663085938,
+        528.5218505859375,
+        747.56982421875
+      ]
+    },
+    {
+      "document": "Y",
+      "page": 4,
+      "block": 28,
+      "before": "Druhá nerovnost následuje indukcí z kladného růstu druhé souřadnice. Rozlišení je tedy libovolně jemné bez numerické aproximace reálnou kompletací; nejde o tvrzení, že iracionální limita je racionální číslo.",
+      "after": "Druhá nerovnost následuje indukcí z kladného růstu druhé souřadnice. Přesný racionální odskok poskytuje libovolně jemné rozlišení prostřednictvím celočíselné aktualizace a odvozené determinantové orientace.",
+      "font_size": 10.509099578857423,
+      "rect": [
+        68.03099822998047,
+        664.0010986328125,
+        527.5020141601562,
+        701.9407958984375
+      ]
+    },
+    {
+      "document": "Y",
+      "page": 4,
+      "block": 12,
+      "before": "Obecný svědek. Nad libovolným tělesem F není lineární skalární zobrazení f : F 2 →F, f(x, y) = ax + by, injektivní. Pro a ̸= 0 má nenulový vektor (b, −a) stejný obraz jako nula; pro a = 0 stačí (1, 0). Rozšíření tělesa na Q, R nebo C tuto konkrétní ztrátu informace neodstraní. Nejde o zákaz všech možných skalárních kódů, nýbrž o přesně určenou třídu projekcí.",
+      "after": "Obecný svědek. Nad libovolným tělesem F je lineární skalární zobrazení f : F² → F, f(x,y) = ax+by, neinjektivní. Pro a ≠ 0 má nenulový vektor (b,−a) stejný obraz jako nula; pro a = 0 stačí (1,0). Stejná vláknová překážka tedy platí nad Q, R i C. Konstrukční náhradou je párový registr zachovávající obě souřadnice.",
+      "font_size": 10.909099578857422,
+      "rect": [
+        68.03099822998047,
+        340.4038391113281,
+        529.461181640625,
+        396.07379150390625
+      ]
+    },
+    {
+      "document": "Y",
+      "page": 3,
+      "block": 4,
+      "before": "V oficiálním vymezení Riemannovy hypotézy [3] je předmětem vlastnost netriviálních nul pevně definované funkce ζ(s): jejich reálná část je 1/2. Bombieri uvádí ekvivalentní formulaci pomocí odchylky π(x) = Li(x) + O(√x log x). Tato formulace nepostuluje, že neexistuje jiný přesný algoritmus počítání prvočísel. Konfrontace se proto zaměřuje na nezbytnost analytických prostředků pro přesně specifikované konstrukční výstupy, nikoli na změnu definice původního problému.",
+      "after": "Riemannova hypotéza [3] vyjadřuje vlastnost netriviálních nul funkce ζ(s): jejich reálná část je 1/2. Bombieri uvádí ekvivalentní asymptotickou formulaci π(x) = Li(x) + O(√x log x). Předmětem konstrukční konfrontace TASA je nezbytnost analytických vstupů pro úplnou klasifikaci a přesný počet prvočísel na každém konečném horizontu. Rozhodujícím kritériem je existence věrné konstrukce požadovaných výstupů.",
+      "font_size": 10.309099578857424,
+      "rect": [
+        67.62799835205078,
+        160.81317138671875,
+        527.7880249023438,
+        225.92779541015625
+      ]
+    },
+    {
+      "document": "Y",
+      "page": 2,
+      "block": 3,
+      "before": "Konfrontační část dokazuje informační kolize skalárního odečtu, pevného periodového rozlišení, průměrné hustoty a nulového spektra filtrovaných Dirichletových obrazů. Úplná formální moc- ninná řada má naopak přesnou koeficientovou inverzi. Dirichletův obraz je odvozen ze štěpení prostřednictvím konvoluce a konečných Eulerových faktorů. Výsledkem je důkaz konstrukční nadbytečnosti RH jako vstupního předpokladu pro uvedené přesné aritmetické operace, nikoli výrok o pravdivosti RH nebo o její ekvivalentní asymptotické nerovnosti.",
+      "after": "Konfrontační část dokazuje informační kolize skalárního odečtu, pevného periodového rozlišení, průměrné hustoty a nulového spektra filtrovaných Dirichletových obrazů. Úplná formální mocninná řada má přesnou koeficientovou inverzi. Dirichletův obraz je odvozen ze štěpení prostřednictvím konvoluce a konečných Eulerových faktorů. Výsledkem je konstrukční nadbytečnost RH jako vstupního předpokladu pro uvedené přesné aritmetické operace.",
+      "font_size": 11.017650604248047,
+      "rect": [
+        67.74800109863281,
+        202.4165496826172,
+        529.279052734375,
+        281.1268310546875
+      ]
+    },
+    {
+      "document": "Y",
+      "page": 1,
+      "block": 11,
+      "before": "Samostatný doplněk k TASA 6.2 a Příloze X. Původní monografie, Příloha X i původní matematický korpus zůstávají zmrazené.",
+      "after": "Příloha Y navazuje na certifikovanou genezi Přílohy X a předává aritmetický nosič Příloze Z. Matematický korpus a důkazové vztahy jsou zachovány.",
+      "font_size": 9.762599754333497,
+      "rect": [
+        68.03099822998047,
+        755.4484252929688,
+        527.3870849609375,
+        778.8818359375
+      ]
+    },
+    {
+      "document": "Y",
+      "page": 1,
+      "block": 8,
+      "before": "9. prosince 2026",
+      "after": "12. prosince 2026 • redakce vydání 1.0",
+      "font_size": 9.309099578857428,
+      "rect": [
+        68.03099822998047,
+        687.084716796875,
+        144.5146942138672,
+        697.9938354492188
+      ]
+    },
+    {
+      "document": "Y",
+      "page": 1,
+      "block": 7,
+      "before": "Formálně certifikované vydání 1.0",
+      "after": "Redakční vydání 6.3 • certifikovaná Příloha Y",
+      "font_size": 9.955200195312507,
+      "rect": [
+        68.03099822998047,
+        667.75341796875,
+        266.41558837890625,
+        679.7086181640625
+      ]
+    },
+    {
+      "document": "Y",
+      "page": 15,
+      "kind": "updated X–Y concordance table",
+      "before": "Věta X Formální návaznost v Y Rozsah X.1 BridgeX, Carrier Orientace konkrétního T; obecná ekvivalence anizotropie není znovu formalizována. X.2 BridgeX Úplný tik a řád; půltikový řád 2n převzat z textu X. X.3 BridgeX Věrná dělitelnost, rovnost, společný uzávěr. X.4 BridgeX Řád a posun; explicitní grupový izomorfismus v X. X.5 BridgeX Dělitelnostní základ redukcí; celé vlákno v X. X.6 AppendixY Lokální a produktové kapacity; grupový součin s kompatibilitou v X. X.7 Zoom, Reference Bodové štěpení a kapacitní rekurence. X.8 Main, BridgeX Řád a prvočíselný predikát; podgrupová formu- lace v X. X.9 BridgeX, Final Existence, minimalita, úplnost a pořadí geneze. X.10 Main, Reference Periodicita, reziduum, mez, kapacita a inverze. X.11 Zoom, Reference, Final Skutečný přenos počtu a rezidua. X.12 Main, BridgeX, Final Přesná klasifikace a počet ze skutečně genero- vané vrstvy. X.13 Operations Formální řada a konečný čitatel, koeficientová inverze. X.14 Operations Koeficientový zoom a výsledná komutace. X.15 Confrontation, Final Obecná překážka pevného periodového odečtu. X.16 Confrontation, Operations Konkrétní dvoubodová kolize a úplný koeficien- tový návrat.",
+      "rect": [
+        67.0,
+        160.0,
+        530.0,
+        471.0
+      ]
+    },
+    {
+      "document": "Y",
+      "page": 1,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        67.13199615478516,
+        206.56211853027344,
+        178.45086669921875,
+        231.34922790527344
+      ]
+    },
+    {
+      "document": "Y",
+      "page": 2,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        67.69300079345703,
+        34.58689880371094,
+        108.52970123291016,
+        44.54949951171875
+      ]
+    },
+    {
+      "document": "Y",
+      "page": 3,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        67.69300079345703,
+        34.58689880371094,
+        108.52970123291016,
+        44.54949951171875
+      ]
+    },
+    {
+      "document": "Y",
+      "page": 4,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        67.69300079345703,
+        34.58689880371094,
+        108.52970123291016,
+        44.54949951171875
+      ]
+    },
+    {
+      "document": "Y",
+      "page": 5,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        67.69300079345703,
+        34.58689880371094,
+        108.52970123291016,
+        44.54949951171875
+      ]
+    },
+    {
+      "document": "Y",
+      "page": 6,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        67.69300079345703,
+        34.58689880371094,
+        108.52970123291016,
+        44.54949951171875
+      ]
+    },
+    {
+      "document": "Y",
+      "page": 7,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        67.69300079345703,
+        34.58689880371094,
+        108.52970123291016,
+        44.54949951171875
+      ]
+    },
+    {
+      "document": "Y",
+      "page": 8,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        67.69300079345703,
+        34.58689880371094,
+        108.52970123291016,
+        44.54949951171875
+      ]
+    },
+    {
+      "document": "Y",
+      "page": 9,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        67.69300079345703,
+        34.58689880371094,
+        108.52970123291016,
+        44.54949951171875
+      ]
+    },
+    {
+      "document": "Y",
+      "page": 10,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        67.69300079345703,
+        34.58689880371094,
+        108.52970123291016,
+        44.54949951171875
+      ]
+    },
+    {
+      "document": "Y",
+      "page": 11,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        67.69300079345703,
+        34.58689880371094,
+        108.52970123291016,
+        44.54949951171875
+      ]
+    },
+    {
+      "document": "Y",
+      "page": 12,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        67.69300079345703,
+        34.58689880371094,
+        108.52970123291016,
+        44.54949951171875
+      ]
+    },
+    {
+      "document": "Y",
+      "page": 13,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        67.69300079345703,
+        34.58689880371094,
+        108.52970123291016,
+        44.54949951171875
+      ]
+    },
+    {
+      "document": "Y",
+      "page": 14,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        67.69300079345703,
+        34.58689880371094,
+        108.52970123291016,
+        44.54949951171875
+      ]
+    },
+    {
+      "document": "Y",
+      "page": 15,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        67.69300079345703,
+        34.58689880371094,
+        108.52970123291016,
+        44.54949951171875
+      ]
+    },
+    {
+      "document": "Y",
+      "page": 16,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        67.69300079345703,
+        34.58689880371094,
+        108.52970123291016,
+        44.54949951171875
+      ]
+    },
+    {
+      "document": "Y",
+      "page": 17,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        67.69300079345703,
+        34.58689880371094,
+        108.52970123291016,
+        44.54949951171875
+      ]
+    },
+    {
+      "document": "Z",
+      "page": 12,
+      "block": 6,
+      "before": "Z.13–Z.15 přidávají inverzi vývoje, překážku redukovaného geometrického odečtu a přesná kritéria rekonstrukce. V propojení s nezávislým kořenem GenesisRoot jde o aritmetiku aritmetického vý- voje: rastr je samostatným matematickým objektem s vlastními transformačními a rekonstrukčními zákony. To je základ využitelnosti pro komprimované reprezentace, diskrétní geometrii a genera- tivní výpočty. Klasické sítové metody mají ekvivalentní čtvercovou hranici a modulární korelační faktory; historická priorita sjednoceného aparátu vyžaduje samostatnou rešerši. Certifikace se vzta- huje k formulovaným matematickým větám, nikoli k historické prioritě ani ke kryptografickým či asymptotickým tvrzením.",
+      "after": "Z.13–Z.15 přidávají inverzi vývoje, překážku redukovaného geometrického odečtu a přesná kritéria rekonstrukce. V propojení s nezávislým kořenem GenesisRoot jde o aritmetiku aritmetického vývoje: rastr je samostatným matematickým objektem s vlastními transformačními a rekonstrukčními zákony. Společný generátor, přesná změna rozlišení a inverze poskytují matematický základ kompaktních reprezentací, diskrétní geometrie a generativních výpočtů. Certifikovaný informační zákon rozlišuje registry potřebné pro počet a pro úplnou geometrii.",
+      "font_size": 10.909099578857422,
+      "rect": [
+        65.19699096679688,
+        328.84075927734375,
+        530.3175048828125,
+        434.5939025878906
+      ]
+    },
+    {
+      "document": "Z",
+      "page": 12,
+      "block": 4,
+      "before": "Certifikovaná revize: f4413fe41b05c2202299446317e30176cfdb6009. Standardní Lean kontrola 48974958516 a čistá reprodukce 48974958498: úspěšné. Čistý běh zahr- nuje kontrolu neuzavřených důkazů a vlastních axiomů. Všech 336 vypsaných závislostí korpusu používá pouze standardní základy Lean; žádný výpis neobsahuje sorryAx. Nejde o úplnou enume- raci všech závislostí. Archiv kontrolních součtů; podrobnosti v CERTIFICATION_Z.md.",
+      "after": "Certifikovaná revize: f4413fe41b05c2202299446317e30176cfdb6009. Standardní Lean kontrola 48974958516 a čistá reprodukce 48974958498: úspěšné. Kontrola zahrnuje neuzavřené důkazy a vlastní axiomy; 336 vypsaných závislostí používá výhradně standardní základy Lean. Archiv kontrolních součtů a úplný index deklarací jsou v CERTIFICATION_Z.md.",
+      "font_size": 10.909099578857422,
+      "rect": [
+        65.19699096679688,
+        181.36685180664062,
+        530.3065795898438,
+        246.49981689453125
+      ]
+    },
+    {
+      "document": "Z",
+      "page": 11,
+      "block": 12,
+      "before": "Význam a využitelnost. Pro pevný rodičovský stav jsou určeny přesné třídy informační ekviva- lence. Agregovaný počet nevyžaduje rekonstrukci celé nové masky; úplná geometrie však vyžaduje přesný fázový obraz. Kritérium se týká informačního rozlišení výstupů, nikoli obecné dolní meze počtu bitů libovolného kódování.",
+      "after": "Význam a využitelnost. Pro pevný rodičovský stav jsou určeny přesné třídy informační ekvivalence. Agregovaný počet vyžaduje počet nových zakázaných fází; úplná geometrie vyžaduje jejich množinu. Odvoditelná část registru se rekonstruuje z tohoto přesně určeného informačního nosiče. Objem potřebných dat je tak vázán na požadovaný typ výstupu.",
+      "font_size": 9.709099578857426,
+      "rect": [
+        65.1969985961914,
+        472.09686279296875,
+        530.3175659179688,
+        523.6798706054688
+      ]
+    },
+    {
+      "document": "Z",
+      "page": 9,
+      "block": 15,
+      "before": "Význam a využitelnost. Inverze pracuje s menšími adresními horizonty a zachovává přesné počty. Jde o rekonstrukci surového rastru po změně adresy, nikoli o inverzi v téže adrese ani o přímý výrok o prvočíselnosti korigovaného bitu.",
+      "after": "Význam a využitelnost. Inverze pracuje s menšími adresními horizonty a zachovává přesné počty. Z jemnějšího rastru obnovuje původní stav změnou adresy a odstraněním mocnin nového generátoru. Historický registr doplňuje surový rastr na korigovaný prvočíselný bit.",
+      "font_size": 9.909099578857425,
+      "rect": [
+        65.197021484375,
+        456.8678894042969,
+        530.2845458984375,
+        494.90185546875
+      ]
+    },
+    {
+      "document": "Z",
+      "page": 9,
+      "block": 8,
+      "before": "Důkaz. Pro k = 0 je součet prázdný. Indukční krok nahradí poslední zbytek SM(Xk) dopředným zákonem. Pro kladné Xi a p > 1 je Xi+1 < Xi, takže nejpozději po X krocích je zbytek nulový. Tato mez je postačující, nikoli minimální. Protože Xi = ⌊X/pi⌋, dostáváme konečný součet",
+      "after": "Důkaz. Pro k = 0 je součet prázdný. Indukční krok nahradí poslední zbytek S_M(X_k) dopředným zákonem. Pro kladné X_i a p > 1 platí X_(i+1) < X_i, takže nejpozději po X krocích je zbytek nulový. Hloubka k = X postačuje. Protože X_i = ⌊X/pⁱ⌋, dostáváme konečný součet",
+      "font_size": 9.709099578857426,
+      "rect": [
+        65.19696044921875,
+        247.73782348632812,
+        530.1580200195312,
+        287.40777587890625
+      ]
+    },
+    {
+      "document": "Z",
+      "page": 8,
+      "block": 9,
+      "before": "Standardní běh #215 a čistá reprodukce #121 byly dokončeny pro commit uvedený na titulní straně. Kontrola jedenácti hlavních deklarací vykazuje pouze standardní závislosti propext, Classical.choice a/nebo Quot.sound; bez sorryAx. Obecné CRT věty jsou formálně ověřené; některé specializace textu jsou jejich odvozenými důsledky s využitím dříve certifikovaných vět, nikoli samostatně pojmenovanými deklaracemi. Praktické programy mají samostatné numerické testy, nikoli formální důkaz ekvivalence jejich strojového provedení.",
+      "after": "Standardní běh #215 a čistá reprodukce #121 uspěly pro původní zdrojovou revizi 6b7458aebc04b7d48704426c4d8c683e6c091964. Jedenáct výpisů závislostí uvádí standardní základy Lean: propext, Classical.choice a Quot.sound. Obecné CRT věty jsou formálně ověřené; jejich specializace vyplývají z těchto a dříve certifikovaných vět. Chování praktických programů dokládají samostatné numerické testy.",
+      "font_size": 10.958080291748047,
+      "rect": [
+        68.03099822998047,
+        477.26300048828125,
+        529.0643310546875,
+        556.0028076171875
+      ]
+    },
+    {
+      "document": "Z",
+      "page": 8,
+      "block": 6,
+      "before": "Úplný experiment byl při dokončení znovu spuštěn v C++17. Poslední generátor je 999 999 937, následující 1 000 000 007. Znovu bylo dosaženo nulového počtu chyb, s přibližnou globální hustotou 2,7093154869871 %. Jeden opakovaný běh trval 1,48 s s maximální rezidentní pamětí 3708 KiB. Jde o konkrétní měření daného prostředí, nikoli obecnou výkonnostní záruku. Záznam nezahrnuje nereprodukované historické experimenty u 1021.",
+      "after": "Úplný experiment byl při dokončení znovu spuštěn v C++17. Poslední generátor je 999 999 937, následující 1 000 000 007. Bylo dosaženo nulového počtu chyb s přibližnou globální hustotou 2,7093154869871 %. Jeden opakovaný běh trval 1,48 s s maximální rezidentní pamětí 3708 KiB. Jde o zaznamenané měření uvedeného experimentu.",
+      "font_size": 10.909099578857422,
+      "rect": [
+        67.74800109863281,
+        279.094970703125,
+        529.5032958984375,
+        344.22979736328125
+      ]
+    },
+    {
+      "document": "Z",
+      "page": 4,
+      "block": 13,
+      "before": "Příklad: pro M = 210 mají vzdálenosti 2, 6, 10, 30 četnosti 15, 30, 20, 40. Jejich poměry zůstávají při dalších prvočíselných rozšířeních stejné, protože žádné další prvočíslo nedělí tyto vzdálenosti. Přesná normalizace se týká zvolených korelací, nikoli neagregované posloupnosti bitů.",
+      "after": "Příklad: pro M = 210 mají vzdálenosti 2, 6, 10, 30 četnosti 15, 30, 20, 40. Žádné další prvočíslo nedělí tyto vzdálenosti, takže jejich poměry zůstávají stejné. Invariantem je normalizovaná korelace zvolených konfigurací.",
+      "font_size": 10.51455364227295,
+      "rect": [
+        68.03099822998047,
+        451.11767578125,
+        529.6853637695312,
+        489.1418151855469
+      ]
+    },
+    {
+      "document": "Z",
+      "page": 1,
+      "block": 5,
+      "before": "Matematický korpus: Lean 4.19.0 / Mathlib v4.19.0. Příloha Z: 49 důkazových deklarací, 14 definic, 646 řádků. Standardní ověření a čistá reprodukce: úspěšné. Certifikovaná revize: f4413fe41b05c2202299446317e30176cfdb6009. Navazuje na vydání v1.2.0; připraveno pro společné rozšíření s GenesisRoot.",
+      "after": "Matematický korpus: Lean 4.19.0 / Mathlib v4.19.0.\nPříloha Z: 49 důkazových deklarací, 14 definic, 646 řádků.\nStandardní ověření a čistá reprodukce: úspěšné.\nCertifikovaná revize: f4413fe41b05c2202299446317e30176cfdb6009.\nRedakční vydání 6.3 navazuje na GenesisRoot, Core a přílohy X a Y.",
+      "font_size": 9.962599754333496,
+      "rect": [
+        65.19699096679688,
+        714.9427490234375,
+        397.47943115234375,
+        784.7058715820312
+      ]
+    },
+    {
+      "document": "Z",
+      "page": 1,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        65.1969985961914,
+        167.71646118164062,
+        115.6001205444336,
+        179.67166137695312
+      ]
+    },
+    {
+      "document": "Z",
+      "page": 2,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        65.1969985961914,
+        30.701679229736328,
+        112.17158508300781,
+        41.61077880859375
+      ]
+    },
+    {
+      "document": "Z",
+      "page": 3,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        67.63899993896484,
+        30.547687530517578,
+        114.61358642578125,
+        41.456787109375
+      ]
+    },
+    {
+      "document": "Z",
+      "page": 4,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        67.63899993896484,
+        30.547687530517578,
+        114.61358642578125,
+        41.456787109375
+      ]
+    },
+    {
+      "document": "Z",
+      "page": 5,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        67.63899993896484,
+        30.547687530517578,
+        114.61358642578125,
+        41.456787109375
+      ]
+    },
+    {
+      "document": "Z",
+      "page": 6,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        67.63899993896484,
+        30.547687530517578,
+        114.61358642578125,
+        41.456787109375
+      ]
+    },
+    {
+      "document": "Z",
+      "page": 7,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        67.63899993896484,
+        30.547687530517578,
+        114.61358642578125,
+        41.456787109375
+      ]
+    },
+    {
+      "document": "Z",
+      "page": 8,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        67.63899993896484,
+        30.547687530517578,
+        114.61358642578125,
+        41.456787109375
+      ]
+    },
+    {
+      "document": "Z",
+      "page": 9,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        65.1969985961914,
+        30.701679229736328,
+        112.17158508300781,
+        41.61077880859375
+      ]
+    },
+    {
+      "document": "Z",
+      "page": 10,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        65.1969985961914,
+        30.701679229736328,
+        112.17158508300781,
+        41.61077880859375
+      ]
+    },
+    {
+      "document": "Z",
+      "page": 11,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        65.1969985961914,
+        30.701679229736328,
+        112.17158508300781,
+        41.61077880859375
+      ]
+    },
+    {
+      "document": "Z",
+      "page": 12,
+      "before": "TASA 6.2",
+      "after": "TASA 6.3",
+      "kind": "title/header",
+      "rect": [
+        65.1969985961914,
+        30.701679229736328,
+        112.17158508300781,
+        41.61077880859375
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+# Git blob SHA-1 identities (not file SHA-256)
+# source commit 1cc5a76ac73ca4a6b7fc7ac9a45fc8dd69199ec7
+c8079b1dfa73c8140131143e188e85bd8bd93f81  TASA/AppendixY.lean
+21cd02e4f0b290b3c99ed33fbf25f4c3c3fc1744  TASA/AppendixYMain.lean
+c8bd616ea3a78b2abb5d4a555031bda49fdd7aa6  TASA/AppendixYConfrontation.lean
+3b6edb156c1772ed359408f6d010d942b7b3ebfa  TASA/AppendixYBridgeX.lean
+a02231b1fd45da58969bda99fd15179ec36f35c7  TASA/AppendixYCarrier.lean
+3ad2d3c7f47ed4cdf1e50724116fc507f887efef  TASA/AppendixYZoom.lean
+f9eddba650d2fbe19b6505adadb1316d608e551e  TASA/AppendixYSpectrum.lean
+7753c44f34f528b76843257f670ab99915c8fd85  TASA/AppendixYReference.lean
+c91253c61994ddc8027e054a3438976f9f0982c9  TASA/AppendixYOperations.lean
+da27fbf35145aff5f99fd86640c9796285128f92  TASA/AppendixYFinal.lean
