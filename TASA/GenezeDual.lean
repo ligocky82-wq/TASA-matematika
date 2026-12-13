@@ -163,7 +163,8 @@ theorem density_injective (S T : Finset ℕ) (hS : primeSet S) (hT : primeSet T)
     rfl
 
 theorem generator_from_branches (C r : ℚ) (hC : C ≠ 0) :
-    1+((r-1)*C)/C=r := by field_simp [hC]; <;> ring
+    1+((r-1)*C)/C=r := by
+  field_simp [hC] <;> ring
 
 def chainSet : ℕ → Finset ℕ
   | 0 => ∅
@@ -224,7 +225,7 @@ theorem nativeAF_isUnit (m : ℕ) : IsUnit (nativeAF m) := by
 theorem nativeAF_inverse_exists (m : ℕ) :
     ∃ u : ArithmeticFunction ℤ, nativeAF m*u=1 := by
   obtain ⟨u,hu⟩ := nativeAF_isUnit m
-  refine ⟨↑u⁻¹,?_⟩
+  refine ⟨↑(u⁻¹),?_⟩
   rw [← hu]
   simp
 
@@ -514,8 +515,9 @@ theorem native_pair_read (m n : ℕ) : pairRead m n ↔
       rw [Reference.bit_of_not_coprime b m (by omega) h] at hbb
       omega
 
-def correctedPair (j n : ℕ) : ℤ :=
-  if n < Final.generator j then TASA.AppendixZ.prediction j n
+def correctedPair (j n : ℕ) : ℤ := by
+  classical
+  exact if n < Final.generator j then TASA.AppendixZ.prediction j n
   else if Nat.Coprime n (Final.modulus j) ∧ ¬ pairRead (Final.modulus j) n then 1 else 0
 
 theorem corrected_pair_exact (j n : ℕ) :
