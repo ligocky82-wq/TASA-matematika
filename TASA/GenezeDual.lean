@@ -152,11 +152,11 @@ theorem density_injective (S T : Finset ℕ) (hS : primeSet S) (hT : primeSet T)
     apply cross_injective_bounded ((S ∪ T).sup id + 1) S T hS hT
     · intro a ha
       have hh : a ∈ S ∪ T := Finset.mem_union.mpr (Or.inl ha)
-      have hle : a ≤ (S ∪ T).sup id := Finset.le_sup hh
+      have hle : a ≤ (S ∪ T).sup id := Finset.le_sup (f := id) hh
       omega
     · intro a ha
       have hh : a ∈ S ∪ T := Finset.mem_union.mpr (Or.inr ha)
-      have hle : a ≤ (S ∪ T).sup id := Finset.le_sup hh
+      have hle : a ≤ (S ∪ T).sup id := Finset.le_sup (f := id) hh
       omega
     · exact hn
   · rintro rfl
@@ -164,7 +164,7 @@ theorem density_injective (S T : Finset ℕ) (hS : primeSet S) (hT : primeSet T)
 
 theorem generator_from_branches (C r : ℚ) (hC : C ≠ 0) :
     1+((r-1)*C)/C=r := by
-  field_simp [hC] <;> ring
+  field_simp [hC]
 
 def chainSet : ℕ → Finset ℕ
   | 0 => ∅
@@ -217,10 +217,77 @@ def nativeAF (m : ℕ) : ArithmeticFunction ℤ :=
 def impulse (r : ℕ) (hr : 0 < r) : ArithmeticFunction ℤ :=
   ⟨fun n => if n=r then 1 else 0, by simp [Nat.ne_of_lt hr]⟩
 
+-- Restriction to the native coprime support preserves Dirichlet multiplication.
+-- Mathlib v4.19 has the Möbius inverse of zeta but not the newer general unit criterion.
+def restrictAF (m : ℕ) (f : ArithmeticFunction ℤ) : ArithmeticFunction ℤ :=
+  ⟨fun n => if Nat.Coprime n m then f n else 0, by simp⟩
+
+theorem restrictAF_mul (m : ℕ) (f g : ArithmeticFunction ℤ) :
+    restrictAF m (f*g) = restrictAF m f * restrictAF m g := by
+  ext n
+  change (if Nat.Coprime n m then (f*g) n else 0) =
+    (restrictAF m f * restrictAF m g) n
+  simp only [ArithmeticFunction.mul_apply]
+  by_cases hc : Nat.Coprime n m
+  · rw [if_pos hc]
+    apply Finset.sum_congr rfl
+    intro a ha
+    have hprod := (Nat.mem_divisorsAntidiagonal.mp ha).1
+    have hh : Nat.Coprime m (a.1*a.2) := by rw [hprod]; exact hc.symm
+    have hab := (Zoom.coprime_product m a.1 a.2).mp hh
+    change f a.1*g a.2 =
+      (if Nat.Coprime a.1 m then f a.1 else 0) *
+        (if Nat.Coprime a.2 m then g a.2 else 0)
+    rw [if_pos hab.1.symm,if_pos hab.2.symm]
+  · rw [if_neg hc]
+    symm
+    apply Finset.sum_eq_zero
+    intro a ha
+    have hprod := (Nat.mem_divisorsAntidiagonal.mp ha).1
+    change (if Nat.Coprime a.1 m then f a.1 else 0) *
+      (if Nat.Coprime a.2 m then g a.2 else 0) = 0
+    by_cases h1 : Nat.Coprime a.1 m
+    · have h2 : ¬ Nat.Coprime a.2 m := by
+        intro h2
+        apply hc
+        rw [← hprod]
+        exact ((Zoom.coprime_product m a.1 a.2).mpr ⟨h1.symm,h2.symm⟩).symm
+      simp [h2]
+    · simp [h1]
+
+theorem restrictAF_one (m : ℕ) : restrictAF m 1 = 1 := by
+  ext n
+  change (if Nat.Coprime n m then (1:ArithmeticFunction ℤ) n else 0) =
+    (1:ArithmeticFunction ℤ) n
+  by_cases h : n=1
+  · subst n
+    simp
+  · simp [ArithmeticFunction.one_apply,h]
+
+theorem nativeAF_restrict (m : ℕ) :
+    nativeAF m = restrictAF m (↑ArithmeticFunction.zeta : ArithmeticFunction ℤ) := by
+  ext n
+  change Operations.nativeWord m n =
+    if Nat.Coprime n m then (↑ArithmeticFunction.zeta : ArithmeticFunction ℤ) n else 0
+  by_cases hn : n=0
+  · subst n
+    simp [Operations.nativeWord]
+  · by_cases hc : Nat.Coprime n m
+    · rw [if_pos hc,ArithmeticFunction.natCoe_apply,ArithmeticFunction.zeta_apply_ne hn]
+      simp [Operations.nativeWord,hn,Reference.bit_of_coprime n m (Nat.pos_of_ne_zero hn) hc]
+    · rw [if_neg hc]
+      simp [Operations.nativeWord,hn,Reference.bit_of_not_coprime n m (Nat.pos_of_ne_zero hn) hc]
+
+theorem nativeAF_moebius_inverse (m : ℕ) :
+    nativeAF m * restrictAF m ArithmeticFunction.moebius = 1 := by
+  rw [nativeAF_restrict,← restrictAF_mul,ArithmeticFunction.coe_zeta_mul_moebius,
+    restrictAF_one]
+
 theorem nativeAF_isUnit (m : ℕ) : IsUnit (nativeAF m) := by
-  apply ArithmeticFunction.isUnit_iff_isUnit_apply_one.mpr
-  change IsUnit (Operations.nativeWord m 1)
-  simp [Operations.nativeWord,Reference.bit_one]
+  refine ⟨⟨nativeAF m,restrictAF m ArithmeticFunction.moebius,
+    nativeAF_moebius_inverse m,?_⟩,rfl⟩
+  rw [mul_comm]
+  exact nativeAF_moebius_inverse m
 
 theorem nativeAF_inverse_exists (m : ℕ) :
     ∃ u : ArithmeticFunction ℤ, nativeAF m*u=1 := by
@@ -350,8 +417,9 @@ theorem all_branch_zeros (f : ℂ → ℂ) (xs : List (ℝ × Bool))
   | cons x xs ih =>
     rcases x with ⟨r,b⟩
     change Spectrum.stripZeros (fun s => branchFactor r b s*branchImage f xs s) = _
-    rw [branch_zero_set _ r (h _ (by simp)) b]
-    exact ih (fun x hx => h x (by simp [hx]))
+    have hr : 1 < r := h (r,b) (List.mem_cons_self ..)
+    rw [branch_zero_set _ r hr b]
+    exact ih (fun x hx => h x (List.mem_cons_of_mem _ hx))
 
 theorem branch_sum (r : ℝ) (f : ℂ → ℂ) (s : ℂ) :
     branchFactor r false s*f s+branchFactor r true s*f s=f s := by
@@ -388,9 +456,8 @@ theorem removed_residue_law (m r X : ℕ) :
   have hx : (X:ℤ)=(r:ℤ)*((X/r:ℕ):ℤ)+((X%r:ℕ):ℤ) := by
     exact_mod_cast (Nat.div_add_mod X r).symm
   unfold removedResidue Reference.residue Y_res
-  push_cast
-  rw [hx]
-  ring
+  simp only [Nat.cast_mul]
+  linear_combination -Reference.capacity m * hx
 
 theorem paired_residue (m r X : ℕ) (hp : Nat.Prime r) (hc : Nat.Coprime r m) :
     Reference.residue (m*r) X =
