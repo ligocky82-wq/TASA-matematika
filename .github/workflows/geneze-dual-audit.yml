@@ -1,0 +1,48 @@
+name: Geneze G1-G7 formal audit
+on:
+  push:
+    branches:
+      - geneze-dual-invariants-audit-20261213
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          use-mathlib-cache: true
+      - name: Strict Lean build and axiom report
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake build TASA
+          lake env lean -DwarningAsError=true TASA/GenezeDual.lean 2>&1 | tee geneze-axioms.log
+          if grep -nE '(^|[[:space:]])(sorry|admit|axiom|constant)([[:space:]]|$)' TASA/GenezeDual.lean; then
+            echo "Uncertified source declaration found"
+            exit 1
+          fi
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          log=Path("geneze-axioms.log").read_text()
+          reports=re.findall(r"depends on axioms:\s*\[([^\]]*)\]",log)
+          independent=log.count("does not depend on any axioms")
+          assert len(reports)+independent >= 17, "Missing axiom reports"
+          allowed={"propext","Classical.choice","Quot.sound"}
+          used={a.strip() for line in reports for a in line.split(",") if a.strip()}
+          assert used <= allowed, f"Unexpected axioms: {used-allowed}"
+          print("Axiom reports:",len(reports)+independent,"Dependencies:",sorted(used))
+          PY
+          sha256sum TASA/GenezeDual.lean > geneze-SHA256.txt
+          git rev-parse HEAD > geneze-commit.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: geneze-proof-audit
+          path: |
+            geneze-axioms.log
+            geneze-SHA256.txt
+            geneze-commit.txt
