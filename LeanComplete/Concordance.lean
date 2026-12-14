@@ -79,3 +79,4 @@ end TASA.LeanComplete
 #print axioms TASA.LeanComplete.generator_agrees
 #print axioms TASA.LeanComplete.genealogy_address_agrees
 #print axioms TASA.LeanComplete.prediction_agrees
+#print axioms TASA.LeanComplete.generator_agrees_of_state

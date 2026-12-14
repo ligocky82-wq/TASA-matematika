@@ -3,3 +3,4 @@ import TASAAppendixX
 import TASAAppendixX.ConcordanceAudit
 import TASA62Extensions
 import LeanComplete.Concordance
+import LeanComplete.Composition

@@ -48,12 +48,13 @@ jobs:
         run: |
           set -euo pipefail
           lake env lean -DwarningAsError=true LeanComplete/Concordance.lean 2>&1 | tee complete-axioms.log
+          lake env lean -DwarningAsError=true LeanComplete/Composition.lean 2>&1 | tee composition-axioms.log
           lake env lean -DwarningAsError=true extensions/TASAAppendixX/ConcordanceAudit.lean 2>&1 | tee x-axioms.log
           lake env lean -DwarningAsError=true TASA/GenezeDual.lean 2>&1 | tee geneze-axioms.log
           python3 - <<'PY'
           import re
           from pathlib import Path
-          for name, minimum in [('complete-axioms.log', 7), ('x-axioms.log', 1), ('geneze-axioms.log', 17)]:
+          for name, minimum in [('complete-axioms.log', 8), ('composition-axioms.log', 13), ('x-axioms.log', 165), ('geneze-axioms.log', 17)]:
               log = Path(name).read_text()
               reports = re.findall(r"depends on axioms:\s*\[([^\]]*)\]", log)
               independent = log.count("does not depend on any axioms")
