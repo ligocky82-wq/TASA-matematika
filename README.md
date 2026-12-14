@@ -8,6 +8,38 @@
 
 The default branch now contains the complete buildable root corpus, the separate locked Appendix X extension, and the publication documents. The certified mathematical source is preserved byte for byte.
 
+## Lean Complete — for media and AI verification / Pro média a AI kontrolu
+
+**Complete unified formal corpus:** 53 Lean files · 12,820 physical source lines · 470,202 UTF-8 bytes (459.18 KiB) · Lean 4.19.0 / Mathlib v4.19.0.
+
+[**Open Lean Complete**](https://github.com/ligocky82-wq/TASA-matematika/tree/lean-complete) · [**Certified source — immutable commit**](https://github.com/ligocky82-wq/TASA-matematika/tree/d9be16de0f7cf5ee5a1a336de063b5c92c4883e6) · [**Certificate**](https://github.com/ligocky82-wq/TASA-matematika/blob/7fe0045a09a3b8643648fb36af9abf304797e0bc/CERTIFICATION-LEAN-COMPLETE.md) · [**AI review guide**](https://github.com/ligocky82-wq/TASA-matematika/blob/7fe0045a09a3b8643648fb36af9abf304797e0bc/AI-REVIEW.md) · [**Machine-readable source index (JSON)**](https://github.com/ligocky82-wq/TASA-matematika/blob/7fe0045a09a3b8643648fb36af9abf304797e0bc/AI-SOURCE-INDEX.json) · [**Clean verification log**](https://github.com/ligocky82-wq/TASA-matematika/actions/runs/49338755709).
+
+All three verification workflows passed on the certified commit. The original 50 Lean files (12,584 lines) are preserved unchanged. The unified project integrates the audit framework, Appendices X, Y, Z, Geneze G.1–G.7, and 21 cross-module concordance theorems (LC1–LC10). The clean audit recorded 203 successful explicit axiom-dependency reports; no project-specific axioms or unfinished proof placeholders were found in the checked source. Lean's standard logical foundations remain in use.
+
+### For media / Pro média
+
+TASA is Marek Ligocký's generative mathematical framework and formal audit of mathematical representations. It starts with empty and unit words, classifies the admissible reversible additive generator, derives its determinant phase and connects modular closure, prime genealogy, finite prediction and inverse reconstruction. The generator is uniquely determined **within the stated admissibility conditions**, without a freely adjustable generator coefficient. The formal statements are independently reproducible; Lean verification is distinct from historical priority or peer review.
+
+Česky: TASA je genealogický matematický aparát a audit matematických reprezentací. Z prázdného a jednotkového slova a explicitních konstrukčních podmínek odvozuje jednoznačný generátor, determinantovou fázi a návazné aritmetické konstrukce. Matematický korpus je veřejný, strojově ověřený a reprodukovatelný. Pro mediální orientaci jsou níže uvedeny knihy a přílohy; přesný rozsah tvrzení určují formální důkazy a certifikát.
+
+### For AI-assisted independent review / Pro nezávislou AI kontrolu
+
+Do not paste all 12,820 lines into a single prompt. Start with the [AI review guide](https://github.com/ligocky82-wq/TASA-matematika/blob/7fe0045a09a3b8643648fb36af9abf304797e0bc/AI-REVIEW.md) and the [JSON index](https://github.com/ligocky82-wq/TASA-matematika/blob/7fe0045a09a3b8643648fb36af9abf304797e0bc/AI-SOURCE-INDEX.json), which enumerates **all 53 source files** with immutable raw URLs, exact sizes, line counts and Git blob identifiers.
+
+| Review block | Files | Lines |
+|---|---:|---:|
+| TASA audit core and witnesses | 18 | 5,375 |
+| Appendix X | 20 | 4,108 |
+| Appendix Y | 10 | 1,763 |
+| Appendix Z | 1 | 646 |
+| Geneze G.1–G.7 | 1 | 692 |
+| Lean Complete concordance | 3 | 236 |
+| **Total** | **53** | **12,820** |
+
+Review one module at a time; split large files into theorem-sized ranges if needed, follow imports and retain the exact hypotheses. The download is small (about 470 kB of Lean text), but the token budget depends on the AI model. The full repository archive also includes PDFs; the Lean toolchain and Mathlib build dependencies are separate downloads. [Full source snapshot ZIP](https://github.com/ligocky82-wq/TASA-matematika/archive/d9be16de0f7cf5ee5a1a336de063b5c92c4883e6.zip) · [Published releases](https://github.com/ligocky82-wq/TASA-matematika/releases).
+
+AI assessment is a reading aid, not a substitute for checking proof terms with Lean. For reproducible verification, use the commands in the [complete guide](https://github.com/ligocky82-wq/TASA-matematika/blob/7fe0045a09a3b8643648fb36af9abf304797e0bc/LEAN-COMPLETE.md). Report exact declaration names and any unreviewed sources.
+
 ## New results: Geneze G.1–G.7
 
 | Block | Result |
