@@ -1,0 +1,474 @@
+{
+  "name": "TASA Lean Complete",
+  "certified_commit": "d9be16de0f7cf5ee5a1a336de063b5c92c4883e6",
+  "source_files": 53,
+  "physical_lines": 12820,
+  "source_bytes": 470202,
+  "lean": "4.19.0",
+  "mathlib": "v4.19.0",
+  "verified_workflow": "https://github.com/ligocky82-wq/TASA-matematika/actions/runs/49338755709",
+  "groups": [
+    {
+      "group": "TASA",
+      "files": 18,
+      "lines": 5375,
+      "bytes": 177586
+    },
+    {
+      "group": "X",
+      "files": 20,
+      "lines": 4108,
+      "bytes": 164953
+    },
+    {
+      "group": "Y",
+      "files": 10,
+      "lines": 1763,
+      "bytes": 65584
+    },
+    {
+      "group": "Z",
+      "files": 1,
+      "lines": 646,
+      "bytes": 24318
+    },
+    {
+      "group": "G",
+      "files": 1,
+      "lines": 692,
+      "bytes": 27446
+    },
+    {
+      "group": "LC",
+      "files": 3,
+      "lines": 236,
+      "bytes": 10315
+    }
+  ],
+  "files": [
+    {
+      "path": "LeanComplete.lean",
+      "group": "LC",
+      "lines": 6,
+      "bytes": 159,
+      "git_blob_sha": "329fa24200f13910246ab68b469d4b469a6c002d",
+      "raw_url": "https://raw.githubusercontent.com/ligocky82-wq/TASA-matematika/d9be16de0f7cf5ee5a1a336de063b5c92c4883e6/LeanComplete.lean"
+    },
+    {
+      "path": "LeanComplete/Composition.lean",
+      "group": "LC",
+      "lines": 148,
+      "bytes": 6700,
+      "git_blob_sha": "03a523255094a712019248c4bc964c6627654c38",
+      "raw_url": "https://raw.githubusercontent.com/ligocky82-wq/TASA-matematika/d9be16de0f7cf5ee5a1a336de063b5c92c4883e6/LeanComplete/Composition.lean"
+    },
+    {
+      "path": "LeanComplete/Concordance.lean",
+      "group": "LC",
+      "lines": 82,
+      "bytes": 3456,
+      "git_blob_sha": "8a3f5498743b5e6cfe8bc3de0b27fb3ed369fd37",
+      "raw_url": "https://raw.githubusercontent.com/ligocky82-wq/TASA-matematika/d9be16de0f7cf5ee5a1a336de063b5c92c4883e6/LeanComplete/Concordance.lean"
+    },
+    {
+      "path": "TASA.lean",
+      "group": "TASA",
+      "lines": 47,
+      "bytes": 644,
+      "git_blob_sha": "e342ba26de9ac0d9c8ed48a74767a6dc57e8c376",
+      "raw_url": "https://raw.githubusercontent.com/ligocky82-wq/TASA-matematika/d9be16de0f7cf5ee5a1a336de063b5c92c4883e6/TASA.lean"
+    },
+    {
+      "path": "TASA/AppendixY.lean",
+      "group": "Y",
+      "lines": 188,
+      "bytes": 6518,
+      "git_blob_sha": "c8079b1dfa73c8140131143e188e85bd8bd93f81",
+      "raw_url": "https://raw.githubusercontent.com/ligocky82-wq/TASA-matematika/d9be16de0f7cf5ee5a1a336de063b5c92c4883e6/TASA/AppendixY.lean"
+    },
+    {
+      "path": "TASA/AppendixYBridgeX.lean",
+      "group": "Y",
+      "lines": 172,
+      "bytes": 5814,
+      "git_blob_sha": "3b6edb156c1772ed359408f6d010d942b7b3ebfa",
+      "raw_url": "https://raw.githubusercontent.com/ligocky82-wq/TASA-matematika/d9be16de0f7cf5ee5a1a336de063b5c92c4883e6/TASA/AppendixYBridgeX.lean"
+    },
+    {
+      "path": "TASA/AppendixYCarrier.lean",
+      "group": "Y",
+      "lines": 121,
+      "bytes": 4298,
+      "git_blob_sha": "a02231b1fd45da58969bda99fd15179ec36f35c7",
+      "raw_url": "https://raw.githubusercontent.com/ligocky82-wq/TASA-matematika/d9be16de0f7cf5ee5a1a336de063b5c92c4883e6/TASA/AppendixYCarrier.lean"
+    },
+    {
+      "path": "TASA/AppendixYConfrontation.lean",
+      "group": "Y",
+      "lines": 97,
+      "bytes": 3423,
+      "git_blob_sha": "c8bd616ea3a78b2abb5d4a555031bda49fdd7aa6",
+      "raw_url": "https://raw.githubusercontent.com/ligocky82-wq/TASA-matematika/d9be16de0f7cf5ee5a1a336de063b5c92c4883e6/TASA/AppendixYConfrontation.lean"
+    },
+    {
+      "path": "TASA/AppendixYFinal.lean",
+      "group": "Y",
+      "lines": 302,
+      "bytes": 12615,
+      "git_blob_sha": "da27fbf35145aff5f99fd86640c9796285128f92",
+      "raw_url": "https://raw.githubusercontent.com/ligocky82-wq/TASA-matematika/d9be16de0f7cf5ee5a1a336de063b5c92c4883e6/TASA/AppendixYFinal.lean"
+    },
+    {
+      "path": "TASA/AppendixYMain.lean",
+      "group": "Y",
+      "lines": 192,
+      "bytes": 6727,
+      "git_blob_sha": "21cd02e4f0b290b3c99ed33fbf25f4c3c3fc1744",
+      "raw_url": "https://raw.githubusercontent.com/ligocky82-wq/TASA-matematika/d9be16de0f7cf5ee5a1a336de063b5c92c4883e6/TASA/AppendixYMain.lean"
+    },
+    {
+      "path": "TASA/AppendixYOperations.lean",
+      "group": "Y",
+      "lines": 292,
+      "bytes": 10932,
+      "git_blob_sha": "c91253c61994ddc8027e054a3438976f9f0982c9",
+      "raw_url": "https://raw.githubusercontent.com/ligocky82-wq/TASA-matematika/d9be16de0f7cf5ee5a1a336de063b5c92c4883e6/TASA/AppendixYOperations.lean"
+    },
+    {
+      "path": "TASA/AppendixYReference.lean",
+      "group": "Y",
+      "lines": 182,
+      "bytes": 7013,
+      "git_blob_sha": "7753c44f34f528b76843257f670ab99915c8fd85",
+      "raw_url": "https://raw.githubusercontent.com/ligocky82-wq/TASA-matematika/d9be16de0f7cf5ee5a1a336de063b5c92c4883e6/TASA/AppendixYReference.lean"
+    },
+    {
+      "path": "TASA/AppendixYSpectrum.lean",
+      "group": "Y",
+      "lines": 89,
+      "bytes": 3517,
+      "git_blob_sha": "f9eddba650d2fbe19b6505adadb1316d608e551e",
+      "raw_url": "https://raw.githubusercontent.com/ligocky82-wq/TASA-matematika/d9be16de0f7cf5ee5a1a336de063b5c92c4883e6/TASA/AppendixYSpectrum.lean"
+    },
+    {
+      "path": "TASA/AppendixYZoom.lean",
+      "group": "Y",
+      "lines": 128,
+      "bytes": 4727,
+      "git_blob_sha": "3ad2d3c7f47ed4cdf1e50724116fc507f887efef",
+      "raw_url": "https://raw.githubusercontent.com/ligocky82-wq/TASA-matematika/d9be16de0f7cf5ee5a1a336de063b5c92c4883e6/TASA/AppendixYZoom.lean"
+    },
+    {
+      "path": "TASA/AppendixZ.lean",
+      "group": "Z",
+      "lines": 646,
+      "bytes": 24318,
+      "git_blob_sha": "2f4399b24bd5df41596233ad48c9056891b780b3",
+      "raw_url": "https://raw.githubusercontent.com/ligocky82-wq/TASA-matematika/d9be16de0f7cf5ee5a1a336de063b5c92c4883e6/TASA/AppendixZ.lean"
+    },
+    {
+      "path": "TASA/ClosureAudit.lean",
+      "group": "TASA",
+      "lines": 128,
+      "bytes": 4621,
+      "git_blob_sha": "1b411248ff3ab06fce5492a9d94a209340456502",
+      "raw_url": "https://raw.githubusercontent.com/ligocky82-wq/TASA-matematika/d9be16de0f7cf5ee5a1a336de063b5c92c4883e6/TASA/ClosureAudit.lean"
+    },
+    {
+      "path": "TASA/Core.lean",
+      "group": "TASA",
+      "lines": 2662,
+      "bytes": 86358,
+      "git_blob_sha": "a30ff7196ba635ad393588fd3dba941c02783e34",
+      "raw_url": "https://raw.githubusercontent.com/ligocky82-wq/TASA-matematika/d9be16de0f7cf5ee5a1a336de063b5c92c4883e6/TASA/Core.lean"
+    },
+    {
+      "path": "TASA/Genesis.lean",
+      "group": "TASA",
+      "lines": 160,
+      "bytes": 5027,
+      "git_blob_sha": "30aafc16de6dfd25becdc6c8e90212d2c84b5e80",
+      "raw_url": "https://raw.githubusercontent.com/ligocky82-wq/TASA-matematika/d9be16de0f7cf5ee5a1a336de063b5c92c4883e6/TASA/Genesis.lean"
+    },
+    {
+      "path": "TASA/GenesisClosure.lean",
+      "group": "TASA",
+      "lines": 132,
+      "bytes": 4385,
+      "git_blob_sha": "13dc91f64d501d580cd7312e0f8cf0548e352aaf",
+      "raw_url": "https://raw.githubusercontent.com/ligocky82-wq/TASA-matematika/d9be16de0f7cf5ee5a1a336de063b5c92c4883e6/TASA/GenesisClosure.lean"
+    },
+    {
+      "path": "TASA/GenesisRoot.lean",
+      "group": "TASA",
+      "lines": 292,
+      "bytes": 9336,
+      "git_blob_sha": "7cf9077f89b54451ad23a82b7b7413bf3d4de124",
+      "raw_url": "https://raw.githubusercontent.com/ligocky82-wq/TASA-matematika/d9be16de0f7cf5ee5a1a336de063b5c92c4883e6/TASA/GenesisRoot.lean"
+    },
+    {
+      "path": "TASA/GenezeDual.lean",
+      "group": "G",
+      "lines": 692,
+      "bytes": 27446,
+      "git_blob_sha": "4bd9b2dff2f76f397a7a3129fd6d7ffb1653d780",
+      "raw_url": "https://raw.githubusercontent.com/ligocky82-wq/TASA-matematika/d9be16de0f7cf5ee5a1a336de063b5c92c4883e6/TASA/GenezeDual.lean"
+    },
+    {
+      "path": "TASA/MetaHistory.lean",
+      "group": "TASA",
+      "lines": 96,
+      "bytes": 3572,
+      "git_blob_sha": "bf5ef774fcc6478b4427b541f0a8776d20ffb243",
+      "raw_url": "https://raw.githubusercontent.com/ligocky82-wq/TASA-matematika/d9be16de0f7cf5ee5a1a336de063b5c92c4883e6/TASA/MetaHistory.lean"
+    },
+    {
+      "path": "TASA/MetaPellHistory.lean",
+      "group": "TASA",
+      "lines": 297,
+      "bytes": 10456,
+      "git_blob_sha": "08ab81b7faac1f26f6d82310f2c4d3dc2d693424",
+      "raw_url": "https://raw.githubusercontent.com/ligocky82-wq/TASA-matematika/d9be16de0f7cf5ee5a1a336de063b5c92c4883e6/TASA/MetaPellHistory.lean"
+    },
+    {
+      "path": "TASA/MetaPellW11.lean",
+      "group": "TASA",
+      "lines": 39,
+      "bytes": 1089,
+      "git_blob_sha": "e4c823a1e690bad6494dc9ab4da64c74573cdf20",
+      "raw_url": "https://raw.githubusercontent.com/ligocky82-wq/TASA-matematika/d9be16de0f7cf5ee5a1a336de063b5c92c4883e6/TASA/MetaPellW11.lean"
+    },
+    {
+      "path": "TASA/MetaReturn.lean",
+      "group": "TASA",
+      "lines": 105,
+      "bytes": 3918,
+      "git_blob_sha": "26ecc11e252f059822aa30d7323145446a1d1b31",
+      "raw_url": "https://raw.githubusercontent.com/ligocky82-wq/TASA-matematika/d9be16de0f7cf5ee5a1a336de063b5c92c4883e6/TASA/MetaReturn.lean"
+    },
+    {
+      "path": "TASA/W10Rank.lean",
+      "group": "TASA",
+      "lines": 374,
+      "bytes": 12286,
+      "git_blob_sha": "9f339bee322ed0b5516d3239ab251c3156684025",
+      "raw_url": "https://raw.githubusercontent.com/ligocky82-wq/TASA-matematika/d9be16de0f7cf5ee5a1a336de063b5c92c4883e6/TASA/W10Rank.lean"
+    },
+    {
+      "path": "TASA/W11.lean",
+      "group": "TASA",
+      "lines": 151,
+      "bytes": 5318,
+      "git_blob_sha": "a97601d0a867e6d29a6c2aa637912212932a22ca",
+      "raw_url": "https://raw.githubusercontent.com/ligocky82-wq/TASA-matematika/d9be16de0f7cf5ee5a1a336de063b5c92c4883e6/TASA/W11.lean"
+    },
+    {
+      "path": "TASA/W11Rank.lean",
+      "group": "TASA",
+      "lines": 134,
+      "bytes": 4182,
+      "git_blob_sha": "8c8e09fa01432548e77482a25308053e2eaddd3f",
+      "raw_url": "https://raw.githubusercontent.com/ligocky82-wq/TASA-matematika/d9be16de0f7cf5ee5a1a336de063b5c92c4883e6/TASA/W11Rank.lean"
+    },
+    {
+      "path": "TASA/W12.lean",
+      "group": "TASA",
+      "lines": 82,
+      "bytes": 3012,
+      "git_blob_sha": "7c4802cb92f16731cbaaaf918ec75428c1e6bb5a",
+      "raw_url": "https://raw.githubusercontent.com/ligocky82-wq/TASA-matematika/d9be16de0f7cf5ee5a1a336de063b5c92c4883e6/TASA/W12.lean"
+    },
+    {
+      "path": "TASA/W13.lean",
+      "group": "TASA",
+      "lines": 214,
+      "bytes": 7345,
+      "git_blob_sha": "430c67f0ef8411412cf7612ce8b602e5a81a1c5d",
+      "raw_url": "https://raw.githubusercontent.com/ligocky82-wq/TASA-matematika/d9be16de0f7cf5ee5a1a336de063b5c92c4883e6/TASA/W13.lean"
+    },
+    {
+      "path": "TASA/W14.lean",
+      "group": "TASA",
+      "lines": 211,
+      "bytes": 7770,
+      "git_blob_sha": "4240cf5494dd7650c82b35c0f4f2307a31a4824c",
+      "raw_url": "https://raw.githubusercontent.com/ligocky82-wq/TASA-matematika/d9be16de0f7cf5ee5a1a336de063b5c92c4883e6/TASA/W14.lean"
+    },
+    {
+      "path": "TASA/W15.lean",
+      "group": "TASA",
+      "lines": 120,
+      "bytes": 4037,
+      "git_blob_sha": "da35814772afae395397b83dd7e673677a50fff0",
+      "raw_url": "https://raw.githubusercontent.com/ligocky82-wq/TASA-matematika/d9be16de0f7cf5ee5a1a336de063b5c92c4883e6/TASA/W15.lean"
+    },
+    {
+      "path": "TASA/W16.lean",
+      "group": "TASA",
+      "lines": 131,
+      "bytes": 4230,
+      "git_blob_sha": "94d9683a308553d1af3acb1da236ce8ca7657949",
+      "raw_url": "https://raw.githubusercontent.com/ligocky82-wq/TASA-matematika/d9be16de0f7cf5ee5a1a336de063b5c92c4883e6/TASA/W16.lean"
+    },
+    {
+      "path": "extensions/TASA62Extensions.lean",
+      "group": "X",
+      "lines": 2,
+      "bytes": 108,
+      "git_blob_sha": "ac7421dcf1f38d1e9012379e749003bb2919215b",
+      "raw_url": "https://raw.githubusercontent.com/ligocky82-wq/TASA-matematika/d9be16de0f7cf5ee5a1a336de063b5c92c4883e6/extensions/TASA62Extensions.lean"
+    },
+    {
+      "path": "extensions/TASAAppendixX.lean",
+      "group": "X",
+      "lines": 17,
+      "bytes": 613,
+      "git_blob_sha": "351b11996fbdd05c374edb16150a92ed2f834c2f",
+      "raw_url": "https://raw.githubusercontent.com/ligocky82-wq/TASA-matematika/d9be16de0f7cf5ee5a1a336de063b5c92c4883e6/extensions/TASAAppendixX.lean"
+    },
+    {
+      "path": "extensions/TASAAppendixX/AlgebraicClosure.lean",
+      "group": "X",
+      "lines": 181,
+      "bytes": 7197,
+      "git_blob_sha": "6c1a26a5e32d75e76cc933f88ab3173161a45351",
+      "raw_url": "https://raw.githubusercontent.com/ligocky82-wq/TASA-matematika/d9be16de0f7cf5ee5a1a336de063b5c92c4883e6/extensions/TASAAppendixX/AlgebraicClosure.lean"
+    },
+    {
+      "path": "extensions/TASAAppendixX/AnalyticHistory.lean",
+      "group": "X",
+      "lines": 164,
+      "bytes": 6052,
+      "git_blob_sha": "1c2f5afaeb8be5957e42ad6a18ca14d806bc4a74",
+      "raw_url": "https://raw.githubusercontent.com/ligocky82-wq/TASA-matematika/d9be16de0f7cf5ee5a1a336de063b5c92c4883e6/extensions/TASAAppendixX/AnalyticHistory.lean"
+    },
+    {
+      "path": "extensions/TASAAppendixX/AnalyticLimit.lean",
+      "group": "X",
+      "lines": 176,
+      "bytes": 7641,
+      "git_blob_sha": "c22e3ce6ecefaf7451e095bfa737fc58bbce3a5a",
+      "raw_url": "https://raw.githubusercontent.com/ligocky82-wq/TASA-matematika/d9be16de0f7cf5ee5a1a336de063b5c92c4883e6/extensions/TASAAppendixX/AnalyticLimit.lean"
+    },
+    {
+      "path": "extensions/TASAAppendixX/AnalyticTransfer.lean",
+      "group": "X",
+      "lines": 428,
+      "bytes": 18110,
+      "git_blob_sha": "69612179e16feaaf9ad1263db93484b1d87855a5",
+      "raw_url": "https://raw.githubusercontent.com/ligocky82-wq/TASA-matematika/d9be16de0f7cf5ee5a1a336de063b5c92c4883e6/extensions/TASAAppendixX/AnalyticTransfer.lean"
+    },
+    {
+      "path": "extensions/TASAAppendixX/ArithmeticClosure.lean",
+      "group": "X",
+      "lines": 176,
+      "bytes": 6608,
+      "git_blob_sha": "06f4d58e062a6d9eaf8a74505f0669fd2848e0cc",
+      "raw_url": "https://raw.githubusercontent.com/ligocky82-wq/TASA-matematika/d9be16de0f7cf5ee5a1a336de063b5c92c4883e6/extensions/TASAAppendixX/ArithmeticClosure.lean"
+    },
+    {
+      "path": "extensions/TASAAppendixX/ConcordanceAudit.lean",
+      "group": "X",
+      "lines": 172,
+      "bytes": 5380,
+      "git_blob_sha": "9a827d1d2cafd2b3a2f690998d9d7c167427ebfd",
+      "raw_url": "https://raw.githubusercontent.com/ligocky82-wq/TASA-matematika/d9be16de0f7cf5ee5a1a336de063b5c92c4883e6/extensions/TASAAppendixX/ConcordanceAudit.lean"
+    },
+    {
+      "path": "extensions/TASAAppendixX/DirichletTransfer.lean",
+      "group": "X",
+      "lines": 328,
+      "bytes": 13950,
+      "git_blob_sha": "31509a1b4e3c26c26d51b214c4aed7dd1b868b24",
+      "raw_url": "https://raw.githubusercontent.com/ligocky82-wq/TASA-matematika/d9be16de0f7cf5ee5a1a336de063b5c92c4883e6/extensions/TASAAppendixX/DirichletTransfer.lean"
+    },
+    {
+      "path": "extensions/TASAAppendixX/GenerativeComposition.lean",
+      "group": "X",
+      "lines": 263,
+      "bytes": 11637,
+      "git_blob_sha": "b650e5ffb9952446e6f82d208e6ea7135c4ec3ac",
+      "raw_url": "https://raw.githubusercontent.com/ligocky82-wq/TASA-matematika/d9be16de0f7cf5ee5a1a336de063b5c92c4883e6/extensions/TASAAppendixX/GenerativeComposition.lean"
+    },
+    {
+      "path": "extensions/TASAAppendixX/GenerativeIso.lean",
+      "group": "X",
+      "lines": 293,
+      "bytes": 11746,
+      "git_blob_sha": "57a5d33c6c20c781c6fec817bbb60db5cca1c71d",
+      "raw_url": "https://raw.githubusercontent.com/ligocky82-wq/TASA-matematika/d9be16de0f7cf5ee5a1a336de063b5c92c4883e6/extensions/TASAAppendixX/GenerativeIso.lean"
+    },
+    {
+      "path": "extensions/TASAAppendixX/MainTheorem.lean",
+      "group": "X",
+      "lines": 45,
+      "bytes": 1931,
+      "git_blob_sha": "f6b0564fc56d38776b42e25114feb9cf61a27ab0",
+      "raw_url": "https://raw.githubusercontent.com/ligocky82-wq/TASA-matematika/d9be16de0f7cf5ee5a1a336de063b5c92c4883e6/extensions/TASAAppendixX/MainTheorem.lean"
+    },
+    {
+      "path": "extensions/TASAAppendixX/PeriodicTransfer.lean",
+      "group": "X",
+      "lines": 339,
+      "bytes": 14868,
+      "git_blob_sha": "c62dcc1cf60f88e19a50ae8ac54c1fda7ad323bb",
+      "raw_url": "https://raw.githubusercontent.com/ligocky82-wq/TASA-matematika/d9be16de0f7cf5ee5a1a336de063b5c92c4883e6/extensions/TASAAppendixX/PeriodicTransfer.lean"
+    },
+    {
+      "path": "extensions/TASAAppendixX/PhaseResidual.lean",
+      "group": "X",
+      "lines": 315,
+      "bytes": 10963,
+      "git_blob_sha": "f297115bb1de248e0af4e8143a8a76576777759d",
+      "raw_url": "https://raw.githubusercontent.com/ligocky82-wq/TASA-matematika/d9be16de0f7cf5ee5a1a336de063b5c92c4883e6/extensions/TASAAppendixX/PhaseResidual.lean"
+    },
+    {
+      "path": "extensions/TASAAppendixX/PrimeZoom.lean",
+      "group": "X",
+      "lines": 296,
+      "bytes": 11444,
+      "git_blob_sha": "513aa97e08ceed9005b2a6354e8c4f0295ee0808",
+      "raw_url": "https://raw.githubusercontent.com/ligocky82-wq/TASA-matematika/d9be16de0f7cf5ee5a1a336de063b5c92c4883e6/extensions/TASAAppendixX/PrimeZoom.lean"
+    },
+    {
+      "path": "extensions/TASAAppendixX/PrimitiveOrbit.lean",
+      "group": "X",
+      "lines": 135,
+      "bytes": 5599,
+      "git_blob_sha": "445126d5d8d4af6ac57baf904008cf09ccfcfcaf",
+      "raw_url": "https://raw.githubusercontent.com/ligocky82-wq/TASA-matematika/d9be16de0f7cf5ee5a1a336de063b5c92c4883e6/extensions/TASAAppendixX/PrimitiveOrbit.lean"
+    },
+    {
+      "path": "extensions/TASAAppendixX/ResidualClosure.lean",
+      "group": "X",
+      "lines": 142,
+      "bytes": 5640,
+      "git_blob_sha": "ff9cf107e6162b44144a210a5653d8e163e1046d",
+      "raw_url": "https://raw.githubusercontent.com/ligocky82-wq/TASA-matematika/d9be16de0f7cf5ee5a1a336de063b5c92c4883e6/extensions/TASAAppendixX/ResidualClosure.lean"
+    },
+    {
+      "path": "extensions/TASAAppendixX/TemporalDuality.lean",
+      "group": "X",
+      "lines": 216,
+      "bytes": 7303,
+      "git_blob_sha": "3dd01d978cf6d3e620da21fd543dcca32340c1a4",
+      "raw_url": "https://raw.githubusercontent.com/ligocky82-wq/TASA-matematika/d9be16de0f7cf5ee5a1a336de063b5c92c4883e6/extensions/TASAAppendixX/TemporalDuality.lean"
+    },
+    {
+      "path": "extensions/TASAAppendixX/Unified.lean",
+      "group": "X",
+      "lines": 168,
+      "bytes": 8076,
+      "git_blob_sha": "3e4e9482c2553b1c74e2b5a255e9a8f93a3459b3",
+      "raw_url": "https://raw.githubusercontent.com/ligocky82-wq/TASA-matematika/d9be16de0f7cf5ee5a1a336de063b5c92c4883e6/extensions/TASAAppendixX/Unified.lean"
+    },
+    {
+      "path": "extensions/TASAAppendixX/WordClosure.lean",
+      "group": "X",
+      "lines": 252,
+      "bytes": 10087,
+      "git_blob_sha": "9f5a679b6c099b040ed31ea285a5c1b8db102f4d",
+      "raw_url": "https://raw.githubusercontent.com/ligocky82-wq/TASA-matematika/d9be16de0f7cf5ee5a1a336de063b5c92c4883e6/extensions/TASAAppendixX/WordClosure.lean"
+    }
+  ]
+}

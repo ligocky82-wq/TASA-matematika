@@ -1,0 +1,51 @@
+name: Publish Lean Complete v1.0.0
+on:
+  push:
+    branches: [lean-complete]
+    paths: ['.github/workflows/publish-lean-complete.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Confirm exact certified source and recover original audit manifests
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          certified=d9be16de0f7cf5ee5a1a336de063b5c92c4883e6
+          git diff --exit-code "$certified" HEAD -- TASA TASA.lean extensions LeanComplete LeanComplete.lean lean-toolchain lakefile.toml lake-manifest.json
+          test "$(gh run view 49338755709 --json conclusion,headSha --jq '.conclusion')" = success
+          test "$(gh run view 49338755709 --json headSha --jq '.headSha')" = "$certified"
+          gh run download 49338755709 --name lean-complete-audit --dir "$RUNNER_TEMP/complete-audit"
+          test "$(cat "$RUNNER_TEMP/complete-audit/LEAN-COMPLETE-COMMIT.txt")" = "$certified"
+          sha256sum -c "$RUNNER_TEMP/complete-audit/SOURCE-LEAN-COMPLETE-SHA256.txt"
+          test "$(git ls-files '*.lean' | wc -l)" = 53
+          test "$(git ls-files '*.lean' | xargs wc -l | tail -1 | awk '{print $1}')" = 12820
+          cp "$RUNNER_TEMP/complete-audit/"{SOURCE-LEAN-COMPLETE-SHA256.txt,LEAN-COMPLETE-INVENTORY.txt,LEAN-COMPLETE-COMMIT.txt} .
+      - name: Freeze publication metadata and release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=lean-complete-v1.0.0
+          if git ls-remote --exit-code --tags origin "refs/tags/$tag" >/dev/null 2>&1; then
+            echo "Tag already exists; refusing to replace it"
+            exit 1
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add SOURCE-LEAN-COMPLETE-SHA256.txt LEAN-COMPLETE-INVENTORY.txt LEAN-COMPLETE-COMMIT.txt
+          git commit -m "Archive original Lean Complete verification manifests"
+          git push origin HEAD:refs/heads/lean-complete
+          publication=$(git rev-parse HEAD)
+          mapfile -t sources < <(git ls-files '*.lean')
+          git archive --format=zip --prefix=TASA-Lean-Complete/ -o "$RUNNER_TEMP/TASA-Lean-Complete-v1.0.0-source.zip" "$publication" -- "${sources[@]}" lean-toolchain lakefile.toml lake-manifest.json LICENSE LEAN-COMPLETE.md CERTIFICATION-LEAN-COMPLETE.md AI-REVIEW.md AI-SOURCE-INDEX.json SOURCE-LEAN-COMPLETE-SHA256.txt LEAN-COMPLETE-INVENTORY.txt LEAN-COMPLETE-COMMIT.txt
+          (cd "$RUNNER_TEMP" && sha256sum TASA-Lean-Complete-v1.0.0-source.zip > TASA-Lean-Complete-v1.0.0-source.zip.sha256)
+          gh release create "$tag" --target "$publication" --title "TASA — Lean Complete v1.0.0" --notes-file CERTIFICATION-LEAN-COMPLETE.md "$RUNNER_TEMP/TASA-Lean-Complete-v1.0.0-source.zip" "$RUNNER_TEMP/TASA-Lean-Complete-v1.0.0-source.zip.sha256" CERTIFICATION-LEAN-COMPLETE.md AI-REVIEW.md AI-SOURCE-INDEX.json SOURCE-LEAN-COMPLETE-SHA256.txt LEAN-COMPLETE-INVENTORY.txt LEAN-COMPLETE-COMMIT.txt
