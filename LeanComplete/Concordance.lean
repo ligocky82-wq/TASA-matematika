@@ -27,8 +27,14 @@ theorem generator_agrees_of_state (j : ℕ)
     (h : TASAAppendixX.zoomLevel j = AppendixY.Final.state j) :
     TASAAppendixX.zoomPrime j = AppendixY.Final.generator j := by
   unfold TASAAppendixX.zoomPrime AppendixY.Final.generator
-  rw [h]
-  exact next_generator_agrees _ _
+  calc
+    TASAAppendixX.nextAddress (TASAAppendixX.zoomLevel j).val
+        (TASAAppendixX.zoomLevel j).property =
+      AppendixY.BridgeX.nextGenerator (TASAAppendixX.zoomLevel j).val
+        (TASAAppendixX.zoomLevel j).property := next_generator_agrees _ _
+    _ = AppendixY.BridgeX.nextGenerator (AppendixY.Final.state j).val
+        (AppendixY.Final.state j).property :=
+      congrArg (fun s : {m : ℕ // 0 < m} => AppendixY.BridgeX.nextGenerator s.val s.property) h
 
 -- LC4: induction establishes identity of every layer, not a finite test.
 theorem state_agrees (j : ℕ) :
