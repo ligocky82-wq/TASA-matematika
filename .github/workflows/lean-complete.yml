@@ -1,0 +1,84 @@
+name: Lean Complete - unified clean verification
+on:
+  push:
+    branches: [lean-complete]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify-complete:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Confirm unchanged historical proof sources
+        shell: bash
+        run: |
+          set -euo pipefail
+          git diff --exit-code 3b59fe7b4d55718f486cc24208f08b8624afb499 HEAD -- TASA TASA.lean extensions lean-toolchain lake-manifest.json
+          test "$(git ls-tree -r --name-only 3b59fe7b4d55718f486cc24208f08b8624afb499 | grep -c '\.lean$')" = 50
+      - name: Install pinned Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Restore locked Mathlib dependencies
+        run: |
+          lean --version
+          lake exe cache get
+          git diff --exit-code -- lake-manifest.json lean-toolchain lakefile.toml
+      - name: Reject incomplete declarations
+        shell: bash
+        run: |
+          if grep -nRE '\b(sorry|admit|axiom)\b' TASA TASA.lean extensions/TASAAppendixX extensions/TASAAppendixX.lean extensions/TASA62Extensions.lean LeanComplete LeanComplete.lean --include='*.lean'; then exit 1; fi
+      - name: Build all modules in one environment
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf .lake/build
+          lake build TASA TASAAppendixX TASA62Extensions LeanComplete
+          while IFS= read -r f; do
+            p="${f#extensions/}"
+            test -f ".lake/build/lib/lean/${p%.lean}.olean" || { echo "Missing compiled module: $f"; exit 1; }
+          done < <(git ls-files '*.lean')
+          test ! -d .lake/packages/tasa
+      - name: Audit cross-module proofs and historical axiom reports
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env lean -DwarningAsError=true LeanComplete/Concordance.lean 2>&1 | tee complete-axioms.log
+          lake env lean -DwarningAsError=true extensions/TASAAppendixX/ConcordanceAudit.lean 2>&1 | tee x-axioms.log
+          lake env lean -DwarningAsError=true TASA/GenezeDual.lean 2>&1 | tee geneze-axioms.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          for name, minimum in [('complete-axioms.log', 7), ('x-axioms.log', 1), ('geneze-axioms.log', 17)]:
+              log = Path(name).read_text()
+              reports = re.findall(r"depends on axioms:\s*\[([^\]]*)\]", log)
+              independent = log.count("does not depend on any axioms")
+              assert len(reports)+independent >= minimum, (name, "missing reports")
+              used = {a.strip() for line in reports for a in line.split(",") if a.strip()}
+              allowed = {"propext", "Classical.choice", "Quot.sound"}
+              assert used <= allowed, (name, used-allowed)
+              assert "sorryAx" not in log
+              print(name, len(reports)+independent, sorted(used))
+          PY
+      - name: Record complete source inventory
+        shell: bash
+        run: |
+          set -euo pipefail
+          { git ls-files '*.lean'; printf '%s\n' lean-toolchain lakefile.toml lake-manifest.json; } | sort | xargs sha256sum > SOURCE-LEAN-COMPLETE-SHA256.txt
+          git ls-files '*.lean' | xargs wc -l > LEAN-COMPLETE-INVENTORY.txt
+          git rev-parse HEAD > LEAN-COMPLETE-COMMIT.txt
+          git diff --exit-code -- lakefile.toml lake-manifest.json lean-toolchain
+          cat LEAN-COMPLETE-INVENTORY.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lean-complete-audit
+          path: |
+            *-axioms.log
+            SOURCE-LEAN-COMPLETE-SHA256.txt
+            LEAN-COMPLETE-INVENTORY.txt
+            LEAN-COMPLETE-COMMIT.txt

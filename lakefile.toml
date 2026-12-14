@@ -1,6 +1,6 @@
 name = "tasa"
 version = "0.1.0"
-defaultTargets = ["TASA"]
+defaultTargets = ["TASA", "TASAAppendixX", "TASA62Extensions", "LeanComplete"]
 
 [[require]]
 name = "mathlib"
@@ -9,4 +9,18 @@ rev = "v4.19.0"
 
 [[lean_lib]]
 name = "TASA"
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "TASAAppendixX"
+srcDir = "extensions"
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "TASA62Extensions"
+srcDir = "extensions"
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "LeanComplete"
 leanOptions = { warningAsError = true }
