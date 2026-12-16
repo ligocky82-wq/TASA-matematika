@@ -33,7 +33,11 @@ theorem signed_difference (r n : ℕ) (a : ℤ) :
 theorem complement_reconstruct (r n : ℕ) (a : ℤ) :
     a + signed r n a = 2 * kept r n a ∧
     a - signed r n a = 2 * cut r n a := by
-  constructor <;> unfold signed kept <;> ring
+  constructor
+  · unfold signed kept
+    ring
+  · unfold signed
+    ring
 
 theorem signed_square (r n : ℕ) (a : ℤ) (ha : a = 0 ∨ a = 1) :
     signed r n a ^ 2 = a := by
@@ -108,7 +112,10 @@ theorem native_removed_lift (M r n : ℕ) (hn : 0 < n) (hc : Nat.Coprime r M) :
       Y_bit_native (n/r) M hq]
     change (if Nat.Coprime n M then (1:ℤ) else 0) =
       (if Nat.Coprime (n/r) M then 1 else 0)
-    rw [hh]
+    by_cases h : Nat.Coprime n M
+    · simp only [if_pos h, if_pos (hh.mp h)]
+    · have h' : ¬ Nat.Coprime (n/r) M := fun hq' => h (hh.mpr hq')
+      simp only [if_neg h, if_neg h']
   · simp [cut, liftWord, hd]
 
 theorem native_signed_lift (M r n : ℕ) (hn : 0 < n) (hc : Nat.Coprime r M) :
@@ -133,7 +140,8 @@ theorem signed_prefix_exact (M r X : ℕ) :
     (∑ i ∈ Finset.range X, signedLift r (fun a => Y_bit a M) (i+1)) =
       signedPrefix M r X := by
   simp only [signedLift, Finset.sum_sub_distrib]
-  rw [← Finset.mul_sum, lift_prefix] <;> rfl
+  rw [← Finset.mul_sum, lift_prefix]
+  rfl
 
 theorem signed_capacity (M r : ℕ) (hr : 0 < r) :
     signedPrefix M r (M*r) = ((r:ℤ)-2)*Reference.capacity M := by
@@ -166,7 +174,8 @@ theorem signed_residue_transport (M r X : ℕ) :
   linear_combination 2*Reference.capacity M*hx
 
 theorem signed_capacity_dyadic (M : ℕ) : signedPrefix M 2 (M*2) = 0 := by
-  rw [signed_capacity M 2 (by decide)] <;> norm_num
+  rw [signed_capacity M 2 (by decide)]
+  norm_num
 
 theorem signed_capacity_zero_iff (M r : ℕ) (hr : 0 < r)
     (hc : Reference.capacity M ≠ 0) :
@@ -259,40 +268,47 @@ theorem H_image_parity (w : Pair) : (∃ v : Pair, H v = w) ↔ 2 ∣ w.1-w.2 :=
   constructor
   · rintro ⟨v,rfl⟩
     refine ⟨v.2,?_⟩
-    simp [H] <;> ring
+    simp [H]
+    ring
   · rintro ⟨d,hd⟩
     refine ⟨(w.2+d,d),?_⟩
-    apply Prod.ext <;> simp [H] <;> omega
+    apply Prod.ext <;> simp [H]
+    omega
 
 theorem U_from_sum_difference (w : Pair) :
     U w = (w.1+(H w).1,w.2+(H w).2) := by
-  apply Prod.ext <;> simp [U,H] <;> ring
+  apply Prod.ext <;> simp [U,H]
+  ring
 
 theorem U_left_inverse (w : Pair) : Uinv (U w) = w := by
-  apply Prod.ext <;> simp [U,Uinv] <;> ring
+  apply Prod.ext <;> simp [U,Uinv]
 
 theorem U_right_inverse (w : Pair) : U (Uinv w) = w := by
-  apply Prod.ext <;> simp [U,Uinv] <;> ring
+  apply Prod.ext <;> simp [U,Uinv]
 
 theorem basis_inverse (v : Pair) : Binv (B v) = v := by
-  apply Prod.ext <;> simp [B,Binv] <;> ring
+  apply Prod.ext <;> simp [B,Binv]
 
 theorem basis_inverse_other (w : Pair) : B (Binv w) = w := by
-  apply Prod.ext <;> simp [B,Binv] <;> ring
+  apply Prod.ext <;> simp [B,Binv]
 
 -- Uses the original operator, not a newly postulated Pell map.
 theorem pell_intertwining (v : Pair) : U (B v) = B (GenesisRoot.step v) := by
-  apply Prod.ext <;> simp [U,B,GenesisRoot.step,GenesisRoot.G_A] <;> ring
+  apply Prod.ext <;> simp [U,B,GenesisRoot.step,GenesisRoot.G_A]
+  ring
 
 theorem norm_intertwining (v : Pair) : QH (B v) = GenesisRoot.phase v := by
   rw [GenesisRoot.phase_explicit]
-  simp [QH,B] <;> ring
+  simp [QH,B]
+  ring
 
 theorem determinant_form (w : Pair) : det w (U w) = QH w := by
-  simp [det,U,QH] <;> ring
+  simp [det,U,QH]
+  ring
 
 theorem orientation_flip (w : Pair) : QH (U w) = -QH w := by
-  simp [QH,U] <;> ring
+  simp [QH,U]
+  ring
 
 theorem full_return (w : Pair) : QH (U (U w)) = QH w := by
   rw [orientation_flip,orientation_flip,neg_neg]
@@ -350,7 +366,8 @@ theorem capacity_pell_intersection (p r C : ℤ) (hC : 0 < C) :
     have hp : 2-p=0 := (mul_eq_zero.mp hz2).resolve_left (ne_of_gt hC)
     exact ⟨by omega,hr2⟩
   · rintro ⟨rfl,rfl⟩
-    apply Prod.ext <;> simp [U,capState] <;> ring
+    apply Prod.ext <;> simp [U,capState]
+    ring
 
 -- Joint certificate of the established bridges, with explicit domains.
 theorem algebra_core (M r n X : ℕ) (hn : 0 < n) (hr : 0 < r)
