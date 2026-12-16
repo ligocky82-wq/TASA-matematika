@@ -160,7 +160,7 @@ theorem generator_common (k h j : ℕ) (hk : 0 < k) (hh : 0 < h) :
   congr 1
   push_cast
   field_simp [hkC,hhC]
-  <;> ring
+  ring
 
 theorem root_address_iff (k j h l : ℕ) (hk : 0 < k) (hh : 0 < h)
     (hj : j < 4*k) (hl : l < 4*h) :
@@ -232,7 +232,6 @@ theorem B_to_A_even (m j : ℕ) (hm : m%2=0) :
 theorem B_stays_B_odd (m j : ℕ) (hm : m%2=1) (hj : j%2=1) :
     (m*j)%2=1 := by
   rw [Nat.mul_mod m j 2,hm,hj]
-  decide
 
 theorem A0_absorbs (m j : ℕ) (hj : phaseIndex j=0) :
     phaseIndex (m*j)=0 := by

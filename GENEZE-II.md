@@ -21,6 +21,9 @@ The full rational rotation residual and later spectral modules remain subsequent
 ## G.20–G.21 — submitted for strict verification
 [Inheritance.lean](TASA/GenezeII/Inheritance.lean): 28 additional theorem declarations. Complex roots of the binomial carrier, unique index and exact cardinality; parity classification; cross-depth equality by exact rational address; phase multiplication table and one-way polarity transport. This closes the intended root parametrization subject to successful compilation. The full common-factor classification, tensor/quotient realization and explicit limit formulation remain separate obligations.
 
+## G.22–G.23 — submitted for strict verification
+[PrimePattern.lean](TASA/GenezeII/PrimePattern.lean): 19 additional theorem declarations. Actual first-root indices, total primitive birth capacity, maximal prime capacity, equal odd-layer phase counts, even-layer exclusion and reflection symmetry, finite cumulative asymmetry. The asymptotic ratio is a separate remaining obligation. The preceding run 49866752611 reported clean dependencies for all 164 public declarations but failed on two redundant tactics in Inheritance; these are repaired in this commit.
+
 ## Reproduce
 ```sh
 lake exe cache get
@@ -30,7 +33,8 @@ lake env lean -DwarningAsError=true -o .lake/build/lib/lean/TASA/GenezeII/Algebr
 lake env lean -DwarningAsError=true -o .lake/build/lib/lean/TASA/GenezeII/Phase.olean TASA/GenezeII/Phase.lean
 lake env lean -DwarningAsError=true -o .lake/build/lib/lean/TASA/GenezeII/Spectrum.olean TASA/GenezeII/Spectrum.lean
 lake env lean -DwarningAsError=true -o .lake/build/lib/lean/TASA/GenezeII/Polarization.olean TASA/GenezeII/Polarization.lean
-lake env lean -DwarningAsError=true TASA/GenezeII/Inheritance.lean
+lake env lean -DwarningAsError=true -o .lake/build/lib/lean/TASA/GenezeII/Inheritance.olean TASA/GenezeII/Inheritance.lean
+lake env lean -DwarningAsError=true TASA/GenezeII/PrimePattern.lean
 ```
 
-All 164 theorem dependencies must be reported; no project-specific axioms or unfinished proofs.
+All 183 theorem dependencies must be reported; no project-specific axioms or unfinished proofs.
