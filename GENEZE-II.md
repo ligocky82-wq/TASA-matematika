@@ -18,6 +18,9 @@ The full rational rotation residual and later spectral modules remain subsequent
 ## G.17–G.19 — submitted for strict verification
 [Polarization.lean](TASA/GenezeII/Polarization.lean): 24 additional theorem declarations. Four pair-state ladders with coefficient 34 (distinct from the four scalar ladders with coefficient 6); polarity table, zero-norm separator, exact rational gap, strict shrinkage, quantitative upper bound and squared ratio defects. Norm separation equals 2; ratio separation is positive at each finite index but has no positive uniform lower bound by the stated upper bound. These are Pell coordinates, not a claim of a gap in the complex root circle. A direct limit formulation remains to be added.
 
+## G.20–G.21 — submitted for strict verification
+[Inheritance.lean](TASA/GenezeII/Inheritance.lean): 28 additional theorem declarations. Complex roots of the binomial carrier, unique index and exact cardinality; parity classification; cross-depth equality by exact rational address; phase multiplication table and one-way polarity transport. This closes the intended root parametrization subject to successful compilation. The full common-factor classification, tensor/quotient realization and explicit limit formulation remain separate obligations.
+
 ## Reproduce
 ```sh
 lake exe cache get
@@ -25,8 +28,9 @@ lake build TASA
 mkdir -p .lake/build/lib/lean/TASA/GenezeII
 lake env lean -DwarningAsError=true -o .lake/build/lib/lean/TASA/GenezeII/Algebra.olean TASA/GenezeII/Algebra.lean
 lake env lean -DwarningAsError=true -o .lake/build/lib/lean/TASA/GenezeII/Phase.olean TASA/GenezeII/Phase.lean
-lake env lean -DwarningAsError=true TASA/GenezeII/Spectrum.lean
-lake env lean -DwarningAsError=true TASA/GenezeII/Polarization.lean
+lake env lean -DwarningAsError=true -o .lake/build/lib/lean/TASA/GenezeII/Spectrum.olean TASA/GenezeII/Spectrum.lean
+lake env lean -DwarningAsError=true -o .lake/build/lib/lean/TASA/GenezeII/Polarization.olean TASA/GenezeII/Polarization.lean
+lake env lean -DwarningAsError=true TASA/GenezeII/Inheritance.lean
 ```
 
-All 136 theorem dependencies must be reported; no project-specific axioms or unfinished proofs.
+All 164 theorem dependencies must be reported; no project-specific axioms or unfinished proofs.

@@ -138,8 +138,8 @@ theorem sameAddress_scale (k j m : ℕ) :
   unfold sameAddress
   ring
 
-theorem address_scale_in_range (k j m : ℕ) (hj : j<4*k) (hm : 0<m) :
-    m*j<4*(m*k) := by
+theorem address_scale_in_range (k j m : ℕ) (hj : j < 4*k) (hm : 0 < m) :
+    m*j < 4*(m*k) := by
   have h := Nat.mul_lt_mul_of_pos_left hj hm
   nlinarith only [h]
 
@@ -219,7 +219,7 @@ theorem sector_unique (k r s a b : ℕ) (hk : 0<k)
   exact ⟨Nat.eq_of_mul_eq_mul_left hk hs,hm⟩
 
 def freshSectors (k : ℕ) : Finset (ℕ × ℕ) :=
-  (Finset.range 4).product ((Finset.range k).filter (fun a => Nat.Coprime k a))
+  (Finset.range 4) ×ˢ ((Finset.range k).filter (fun a => Nat.Coprime k a))
 
 theorem fresh_sectors_card (k : ℕ) : (freshSectors k).card=4*k.totient := by
   rw [freshSectors,Finset.card_product,Finset.card_range,Nat.totient_eq_card_coprime]
