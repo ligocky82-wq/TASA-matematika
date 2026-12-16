@@ -1,0 +1,59 @@
+name: Geneze II - strict Lean audit
+on:
+  push:
+    branches: [geneze-ii]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify unchanged certified baseline
+        shell: bash
+        run: |
+          set -euo pipefail
+          git diff --exit-code f6b37240922ac39023dbc02f49f99e0ac753f118 HEAD -- TASA ':!TASA/GenezeII/**' TASA.lean extensions LeanComplete LeanComplete.lean lean-toolchain lake-manifest.json lakefile.toml
+      - name: Install pinned Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Restore locked dependencies
+        run: |
+          lean --version
+          lake exe cache get
+          git diff --exit-code -- lean-toolchain lake-manifest.json lakefile.toml
+      - name: Build certified baseline
+        run: lake build TASA
+      - name: Strict Geneze II audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          if grep -nRE '^\s*(axiom|sorry|admit)\b|\b(sorry|admit)\b' TASA/GenezeII --include='*.lean'; then exit 1; fi
+          lake env lean -DwarningAsError=true TASA/GenezeII/Algebra.lean 2>&1 | tee geneze-ii-algebra.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s = Path('geneze-ii-algebra.log').read_text()
+          reports = re.findall(r"depends on axioms:\s*\[([^\]]*)\]", s)
+          independent = s.count("does not depend on any axioms")
+          assert len(reports)+independent == 41, (len(reports), independent)
+          used = {a.strip() for line in reports for a in line.split(",") if a.strip()}
+          assert used <= {"propext", "Classical.choice", "Quot.sound"}, used
+          assert "sorryAx" not in s
+          print("PASS: 41 theorem dependency reports", sorted(used))
+          PY
+          sha256sum TASA/GenezeII/Algebra.lean > GENEZE-II-SHA256.txt
+          git rev-parse HEAD > GENEZE-II-COMMIT.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: geneze-ii-audit
+          path: |
+            geneze-ii-algebra.log
+            GENEZE-II-SHA256.txt
+            GENEZE-II-COMMIT.txt
