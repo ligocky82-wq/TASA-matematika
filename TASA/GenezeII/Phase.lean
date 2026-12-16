@@ -218,13 +218,13 @@ theorem dyadic_exact_order (m : ℕ) : orderOf (tickMat (2^m))=2^m := by
     have hd := orderOf_dvd_of_pow_eq_one (dyadic_tick_return (m+1))
     obtain ⟨e,he,ho⟩ := (Nat.dvd_prime_pow Nat.prime_two).mp hd
     by_contra hn
-    have hel : e≤m := by
+    have hexp_le : e ≤ m := by
       by_contra hh
       have heq : e=m+1 := by omega
       exact hn (by simpa [heq] using ho)
     have hdiv : orderOf (tickMat (2^(m+1))) ∣ 2^m := by
       rw [ho]
-      exact pow_dvd_pow _ hel
+      exact pow_dvd_pow _ hexp_le
     obtain ⟨t,ht⟩ := hdiv
     apply dyadic_tick_half m
     rw [ht,pow_mul,pow_orderOf_eq_one,one_pow]
@@ -313,17 +313,17 @@ theorem G_square (k : ℕ) (v : Quad ℚ) :
   · have hh : k%2=0 := by omega
     simpa [G,rightPhase,h,hh] using mix_square v
   · have hh : k%2≠0 := by omega
-    simp only [G,rightPhase,h,hh,if_pos,if_neg]
+    simp [G,rightPhase,h,hh]
     refine Prod.ext ?_ (Prod.ext ?_ (Prod.ext ?_ ?_))
     all_goals simp only [mix,rightJ,scale]
     all_goals ring
   · have hh : k%2=0 := by omega
-    simp only [G,rightPhase,h,hh,if_pos,if_neg]
+    simp [G,rightPhase,h,hh]
     refine Prod.ext ?_ (Prod.ext ?_ (Prod.ext ?_ ?_))
     all_goals simp only [mix,rightJ,scale]
     all_goals ring
   · have hh : k%2≠0 := by omega
-    simp only [G,rightPhase,h,hh,if_pos,if_neg]
+    simp [G,rightPhase,h,hh]
     refine Prod.ext ?_ (Prod.ext ?_ (Prod.ext ?_ ?_))
     all_goals simp only [mix,rightJ,scale]
     all_goals ring
@@ -332,10 +332,12 @@ theorem G_fourth (k : ℕ) (v : Quad ℚ) :
     G k (G k (G k (G k v)))=scale (1/4) v := by
   rw [G_square k (G k (G k v)),G_square k v]
   by_cases h : k%2=0
-  · simp only [h,if_pos,scale]
+  · rw [if_pos h]
+    simp only [scale]
     refine Prod.ext ?_ (Prod.ext ?_ (Prod.ext ?_ ?_))
     all_goals ring
-  · simp only [h,if_neg,scale]
+  · rw [if_neg h]
+    simp only [scale]
     refine Prod.ext ?_ (Prod.ext ?_ (Prod.ext ?_ ?_))
     all_goals ring
 
