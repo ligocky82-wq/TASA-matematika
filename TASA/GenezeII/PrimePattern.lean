@@ -45,7 +45,8 @@ theorem birth_card (k : ℕ) (hk : 0 < k) : (births k).card=4*k.totient := by
       rw [← he]
       exact hc
     refine ⟨(r,a),?_,he.symm⟩
-    simp [freshSectors,hr,ha,hc']
+    exact Finset.mem_product.mpr ⟨Finset.mem_range.mpr hr,
+      Finset.mem_filter.mpr ⟨Finset.mem_range.mpr ha,hc'⟩⟩
 
 theorem prime_maximum (k : ℕ) (hk : 0 < k) :
     (births k).card=4*(k-1) ↔ Nat.Prime k := by
@@ -79,6 +80,7 @@ private theorem odd_residue_table :
     | refine ⟨(3:Fin 4),by decide,?_⟩
   all_goals intro t ht
   all_goals fin_cases t <;> norm_num at ht ⊢
+  all_goals decide
 
 theorem odd_sector_unique (k a r : ℕ) (hk : k%2=1) (hr : r < 4) :
     ∃! t : ℕ, t < 4 ∧ (a+k*t)%4=r := by
