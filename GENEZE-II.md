@@ -22,7 +22,11 @@ The full rational rotation residual and later spectral modules remain subsequent
 [Inheritance.lean](TASA/GenezeII/Inheritance.lean): 28 additional theorem declarations. Complex roots of the binomial carrier, unique index and exact cardinality; parity classification; cross-depth equality by exact rational address; phase multiplication table and one-way polarity transport. This closes the intended root parametrization subject to successful compilation. The full common-factor classification, tensor/quotient realization and explicit limit formulation remain separate obligations.
 
 ## G.22–G.23 — submitted for strict verification
+The previous audit 49870308455 compiled the first five modules (164 public declarations) without errors or disallowed dependencies. Three proof elaboration problems in PrimePattern are repaired in the current revision.
 [PrimePattern.lean](TASA/GenezeII/PrimePattern.lean): 19 additional theorem declarations. Actual first-root indices, total primitive birth capacity, maximal prime capacity, equal odd-layer phase counts, even-layer exclusion and reflection symmetry, finite cumulative asymmetry. The asymptotic ratio is a separate remaining obligation. The preceding run 49866752611 reported clean dependencies for all 164 public declarations but failed on two redundant tactics in Inheritance; these are repaired in this commit.
+
+## G.24–G.25 — submitted for strict verification
+[Unified.lean](TASA/GenezeII/Unified.lean): 18 additional public theorem declarations. Common residue carrier (20, 30, 60 and phase 4), exact projection and reconstruction of residue tuples, original native rootBit iff actual primitive complex root birth, horizon primality output iff maximal birth capacity, norm/phase transport and the joint generation theorem. Register reconstruction is of residues, not of unrestricted integer states. The original modulo-20 physical interpretation and remaining quotient/tensor and limit obligations require separate completion.
 
 ## Reproduce
 ```sh
@@ -34,7 +38,8 @@ lake env lean -DwarningAsError=true -o .lake/build/lib/lean/TASA/GenezeII/Phase.
 lake env lean -DwarningAsError=true -o .lake/build/lib/lean/TASA/GenezeII/Spectrum.olean TASA/GenezeII/Spectrum.lean
 lake env lean -DwarningAsError=true -o .lake/build/lib/lean/TASA/GenezeII/Polarization.olean TASA/GenezeII/Polarization.lean
 lake env lean -DwarningAsError=true -o .lake/build/lib/lean/TASA/GenezeII/Inheritance.olean TASA/GenezeII/Inheritance.lean
-lake env lean -DwarningAsError=true TASA/GenezeII/PrimePattern.lean
+lake env lean -DwarningAsError=true -o .lake/build/lib/lean/TASA/GenezeII/PrimePattern.olean TASA/GenezeII/PrimePattern.lean
+lake env lean -DwarningAsError=true TASA/GenezeII/Unified.lean
 ```
 
-All 183 theorem dependencies must be reported; no project-specific axioms or unfinished proofs.
+All 201 theorem dependencies must be reported; no project-specific axioms or unfinished proofs.

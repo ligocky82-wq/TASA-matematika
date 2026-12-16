@@ -27,6 +27,7 @@ theorem birth_is_first_root (k j : ℕ) (hk : 0 < k) (hj : j < 4*k) :
 
 theorem birth_card (k : ℕ) (hk : 0 < k) : (births k).card=4*k.totient := by
   rw [← fresh_sectors_card]
+  symm
   apply Finset.card_bij (fun x _ => x.2+k*x.1)
   · rintro ⟨r,a⟩ hx
     simp only [freshSectors,Finset.mem_product,Finset.mem_range,Finset.mem_filter] at hx
@@ -67,7 +68,17 @@ theorem mem_phaseBirths (k r j : ℕ) :
 -- For an odd k the four lifts of each reduced residue visit each phase once.
 private theorem odd_residue_table :
     ∀ a b r : Fin 4, b.val%2=1 →
-      ∃! t : Fin 4, (a.val+b.val*t.val)%4=r.val := by decide
+      ∃! t : Fin 4, (a.val+b.val*t.val)%4=r.val := by
+  intro a b r hb
+  fin_cases a <;> fin_cases b <;> fin_cases r
+  all_goals norm_num at hb
+  all_goals first
+    | refine ⟨(0:Fin 4),by decide,?_⟩
+    | refine ⟨(1:Fin 4),by decide,?_⟩
+    | refine ⟨(2:Fin 4),by decide,?_⟩
+    | refine ⟨(3:Fin 4),by decide,?_⟩
+  all_goals intro t ht
+  all_goals fin_cases t <;> norm_num at ht ⊢
 
 theorem odd_sector_unique (k a r : ℕ) (hk : k%2=1) (hr : r < 4) :
     ∃! t : ℕ, t < 4 ∧ (a+k*t)%4=r := by
@@ -141,11 +152,15 @@ theorem even_birth_is_odd (k j : ℕ) (hk : k%2=0) (hj : j ∈ births k) : j%2=1
 
 theorem even_phase_zero (k r : ℕ) (hk : k%2=0) (hr : r%2=0) :
     phaseBirths k r=∅ := by
-  apply Finset.eq_empty_iff_forall_notMem.mpr
-  intro j hj
-  have h := (mem_phaseBirths k r j).mp hj
-  have ho := even_birth_is_odd k j hk ((mem_births k j).mpr ⟨h.1,h.2.1⟩)
-  omega
+  ext j
+  constructor
+  · intro hj
+    have h := (mem_phaseBirths k r j).mp hj
+    have ho := even_birth_is_odd k j hk ((mem_births k j).mpr ⟨h.1,h.2.1⟩)
+    exfalso
+    omega
+  · intro hj
+    simp at hj
 
 -- Reflection exchanges phases 1 and 3 while preserving primitivity.
 theorem reflection_coprime (k j : ℕ) (hj : j≤4*k) (hc : Nat.Coprime k j) :
