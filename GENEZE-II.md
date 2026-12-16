@@ -28,6 +28,11 @@ The previous audit 49870308455 compiled the first five modules (164 public decla
 ## G.24–G.25 — submitted for strict verification
 [Unified.lean](TASA/GenezeII/Unified.lean): 18 additional public theorem declarations. Common residue carrier (20, 30, 60 and phase 4), exact projection and reconstruction of residue tuples, original native rootBit iff actual primitive complex root birth, horizon primality output iff maximal birth capacity, norm/phase transport and the joint generation theorem. Register reconstruction is of residues, not of unrestricted integer states. The original modulo-20 physical interpretation and remaining quotient/tensor and limit obligations require separate completion.
 
+## G.26 — submitted for strict verification
+[AnalyticConfrontation.lean](TASA/GenezeII/AnalyticConfrontation.lean): 19 additional public theorem declarations. Native residual recovery of actual first-root birth; exact residual transfer; explicit collisions of depth-free root, birth and polarity observations; logarithmic critical-line property of the native binomial carrier; Euler-derivative depth readout; exact historical analytic zero-decoder and spectral-limit obstructions and W15/K29. These are separate from the RH asymptotic error predicate and from identification of native and zeta zeros.
+
+All planned numbered blocks now have a source module. Completion still requires strict compilation, the remaining detailed common-factor/tensor/quotient and limit results, verification of original modulo-20 interpretation, and the independent three-million-layer reproduction.
+
 ## Reproduce
 ```sh
 lake exe cache get
@@ -39,7 +44,8 @@ lake env lean -DwarningAsError=true -o .lake/build/lib/lean/TASA/GenezeII/Spectr
 lake env lean -DwarningAsError=true -o .lake/build/lib/lean/TASA/GenezeII/Polarization.olean TASA/GenezeII/Polarization.lean
 lake env lean -DwarningAsError=true -o .lake/build/lib/lean/TASA/GenezeII/Inheritance.olean TASA/GenezeII/Inheritance.lean
 lake env lean -DwarningAsError=true -o .lake/build/lib/lean/TASA/GenezeII/PrimePattern.olean TASA/GenezeII/PrimePattern.lean
-lake env lean -DwarningAsError=true TASA/GenezeII/Unified.lean
+lake env lean -DwarningAsError=true -o .lake/build/lib/lean/TASA/GenezeII/Unified.olean TASA/GenezeII/Unified.lean
+lake env lean -DwarningAsError=true TASA/GenezeII/AnalyticConfrontation.lean
 ```
 
-All 201 theorem dependencies must be reported; no project-specific axioms or unfinished proofs.
+All 220 theorem dependencies must be reported; no project-specific axioms or unfinished proofs.
