@@ -207,20 +207,22 @@ theorem ratio_squared_defect (n : ℕ) (hn : 0<n) :
 theorem even_ratio_above_squared (n : ℕ) (hn : 0<n) :
     2<ratio (2*n)^2 := by
   have h := ratio_squared_defect (2*n) (by omega)
-  rw [pow_mul] at h
-  norm_num at h
+  have hs : (-1:ℚ)^(2*n)=1 := by rw [pow_mul]; norm_num
+  rw [hs] at h
   have hq : (q (2*n):ℚ)≠0 := by
     exact_mod_cast (ne_of_gt (denominator_positive (2*n) (by omega)))
-  have hp := one_div_pos.mpr (sq_pos_of_ne_zero hq)
+  have hp : (0:ℚ)<1/(q (2*n):ℚ)^2 := one_div_pos.mpr (sq_pos_of_ne_zero hq)
   linarith only [h,hp]
 
 theorem odd_ratio_below_squared (n : ℕ) : ratio (2*n+1)^2<2 := by
   have h := ratio_squared_defect (2*n+1) (by omega)
-  rw [pow_succ,pow_mul] at h
-  norm_num at h
+  have hs : (-1:ℚ)^(2*n+1)= -1 := by
+    rw [pow_succ (-1:ℚ) (2*n),pow_mul]
+    norm_num
+  rw [hs,neg_div] at h
   have hq : (q (2*n+1):ℚ)≠0 := by
     exact_mod_cast (ne_of_gt (denominator_positive (2*n+1) (by omega)))
-  have hp := one_div_pos.mpr (sq_pos_of_ne_zero hq)
+  have hp : (0:ℚ)<1/(q (2*n+1):ℚ)^2 := one_div_pos.mpr (sq_pos_of_ne_zero hq)
   linarith only [h,hp]
 
 end TASA.GenezeII.Polarization
