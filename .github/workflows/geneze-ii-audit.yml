@@ -38,17 +38,19 @@ jobs:
           mkdir -p .lake/build/lib/lean/TASA/GenezeII
           lake env lean -DwarningAsError=true -o .lake/build/lib/lean/TASA/GenezeII/Algebra.olean TASA/GenezeII/Algebra.lean > /dev/null
           lake env lean -DwarningAsError=true TASA/GenezeII/Phase.lean 2>&1 | tee geneze-ii-phase.log
+          lake env lean -DwarningAsError=true -o .lake/build/lib/lean/TASA/GenezeII/Phase.olean TASA/GenezeII/Phase.lean > /dev/null
+          lake env lean -DwarningAsError=true TASA/GenezeII/Spectrum.lean 2>&1 | tee geneze-ii-spectrum.log
           python3 - <<'PY'
           import re
           from pathlib import Path
-          s = Path('geneze-ii-algebra.log').read_text() + '\n' + Path('geneze-ii-phase.log').read_text()
+          s = Path('geneze-ii-algebra.log').read_text() + '\n' + Path('geneze-ii-phase.log').read_text() + '\n' + Path('geneze-ii-spectrum.log').read_text()
           reports = re.findall(r"depends on axioms:\s*\[([^\]]*)\]", s)
           independent = s.count("does not depend on any axioms")
-          assert len(reports)+independent == 77, (len(reports), independent)
+          assert len(reports)+independent == 112, (len(reports), independent)
           used = {a.strip() for line in reports for a in line.split(",") if a.strip()}
           assert used <= {"propext", "Classical.choice", "Quot.sound"}, used
           assert "sorryAx" not in s
-          print("PASS: 77 theorem dependency reports", sorted(used))
+          print("PASS: 112 theorem dependency reports", sorted(used))
           PY
           sha256sum TASA/GenezeII/*.lean > GENEZE-II-SHA256.txt
           git rev-parse HEAD > GENEZE-II-COMMIT.txt
@@ -59,5 +61,6 @@ jobs:
           path: |
             geneze-ii-algebra.log
             geneze-ii-phase.log
+            geneze-ii-spectrum.log
             GENEZE-II-SHA256.txt
             GENEZE-II-COMMIT.txt

@@ -12,13 +12,17 @@ Complementary registers, native signed residue, exact inverse, integral reversib
 Original tick and frozen two-step orbit; four scalar ladders; mod-4 phase table; dyadic coefficient witnesses and exact modular order; four-channel integer phase readout and scaled inverse; rational phase operator, square/fourth power and energy law.
 The full rational rotation residual and later spectral modules remain subsequent obligations. No identification with zeta zeros is assumed.
 
+## G.12 continuation and G.13–G.16 — submitted for strict verification
+[Spectrum.lean](TASA/GenezeII/Spectrum.lean): 35 additional theorem declarations. Exact rational rotation residual; complementary binomial factors and descendant sign laws; rational address birth iff coprime, quarter-sector parametrization and totient capacity; the frozen return modulus and full tick order. Complex root completeness, full common-factor classification, and tensor/quotient realization remain separate obligations.
+
 ## Reproduce
 ```sh
 lake exe cache get
 lake build TASA
 mkdir -p .lake/build/lib/lean/TASA/GenezeII
 lake env lean -DwarningAsError=true -o .lake/build/lib/lean/TASA/GenezeII/Algebra.olean TASA/GenezeII/Algebra.lean
-lake env lean -DwarningAsError=true TASA/GenezeII/Phase.lean
+lake env lean -DwarningAsError=true -o .lake/build/lib/lean/TASA/GenezeII/Phase.olean TASA/GenezeII/Phase.lean
+lake env lean -DwarningAsError=true TASA/GenezeII/Spectrum.lean
 ```
 
-All 77 theorem dependencies must be reported; no project-specific axioms or unfinished proofs.
+All 112 theorem dependencies must be reported; no project-specific axioms or unfinished proofs.
