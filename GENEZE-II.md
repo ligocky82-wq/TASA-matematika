@@ -15,6 +15,9 @@ The full rational rotation residual and later spectral modules remain subsequent
 ## G.12 continuation and G.13–G.16 — submitted for strict verification
 [Spectrum.lean](TASA/GenezeII/Spectrum.lean): 35 additional theorem declarations. Exact rational rotation residual; complementary binomial factors and descendant sign laws; rational address birth iff coprime, quarter-sector parametrization and totient capacity; the frozen return modulus and full tick order. Complex root completeness, full common-factor classification, and tensor/quotient realization remain separate obligations.
 
+## G.17–G.19 — submitted for strict verification
+[Polarization.lean](TASA/GenezeII/Polarization.lean): 24 additional theorem declarations. Four pair-state ladders with coefficient 34 (distinct from the four scalar ladders with coefficient 6); polarity table, zero-norm separator, exact rational gap, strict shrinkage, quantitative upper bound and squared ratio defects. Norm separation equals 2; ratio separation is positive at each finite index but has no positive uniform lower bound by the stated upper bound. These are Pell coordinates, not a claim of a gap in the complex root circle. A direct limit formulation remains to be added.
+
 ## Reproduce
 ```sh
 lake exe cache get
@@ -23,6 +26,7 @@ mkdir -p .lake/build/lib/lean/TASA/GenezeII
 lake env lean -DwarningAsError=true -o .lake/build/lib/lean/TASA/GenezeII/Algebra.olean TASA/GenezeII/Algebra.lean
 lake env lean -DwarningAsError=true -o .lake/build/lib/lean/TASA/GenezeII/Phase.olean TASA/GenezeII/Phase.lean
 lake env lean -DwarningAsError=true TASA/GenezeII/Spectrum.lean
+lake env lean -DwarningAsError=true TASA/GenezeII/Polarization.lean
 ```
 
-All 112 theorem dependencies must be reported; no project-specific axioms or unfinished proofs.
+All 136 theorem dependencies must be reported; no project-specific axioms or unfinished proofs.
