@@ -31,7 +31,11 @@ The previous audit 49870308455 compiled the first five modules (164 public decla
 ## G.26 — submitted for strict verification
 [AnalyticConfrontation.lean](TASA/GenezeII/AnalyticConfrontation.lean): 19 additional public theorem declarations. Native residual recovery of actual first-root birth; exact residual transfer; explicit collisions of depth-free root, birth and polarity observations; logarithmic critical-line property of the native binomial carrier; Euler-derivative depth readout; exact historical analytic zero-decoder and spectral-limit obstructions and W15/K29. These are separate from the RH asymptotic error predicate and from identification of native and zeta zeros.
 
-All planned numbered blocks now have a source module. Completion still requires strict compilation, the remaining detailed common-factor/tensor/quotient and limit results, verification of original modulo-20 interpretation, and the independent three-million-layer reproduction.
+All planned numbered blocks now have a source module. Completion still requires strict compilation, the remaining detailed common-factor/tensor/quotient and limit results, verification of original modulo-20 interpretation, and the independent three-million-layer reproduction (implemented below; CI verification pending).
+
+## Independent numerical reproduction
+Run `node audits/geneze-ii-audit.js 3000000`. The reference computation inverts the divisor-sum identity using exact safe integers; an independent proper-divisor flag checks prime capacity and direct reduced-fraction enumeration verifies first-root addresses through depth 128. Aggregation of all descendants uses exact multiplier residue counts, not explicit enumeration of trillions of roots. This numerical reference is not a replacement for the native Pell generator or a Lean proof. [Expected output](audits/geneze-ii-3000000.json); [source](audits/geneze-ii-audit.js).
+The numerical output was reproduced before commit; a separate workflow compares the complete JSON and records checksums.
 
 ## Reproduce
 ```sh
