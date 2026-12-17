@@ -22,10 +22,10 @@ The full rational rotation residual and later spectral modules remain subsequent
 [Inheritance.lean](TASA/GenezeII/Inheritance.lean): 28 additional theorem declarations. Complex roots of the binomial carrier, unique index and exact cardinality; parity classification; cross-depth equality by exact rational address; phase multiplication table and one-way polarity transport. This closes the intended root parametrization subject to successful compilation. The full common-factor classification, tensor/quotient realization and explicit limit formulation remain separate obligations.
 
 ## G.22–G.23 — compiled under strict verification
-[Audit 49891102546](https://github.com/ligocky82-wq/TASA-matematika/actions/runs/49891102546) compiled the first six modules (183 public declarations) without errors or disallowed dependencies. The complete strict audit stopped in Unified; this revision corrects the two reported proof errors.
+[Audit 49891102546](https://github.com/ligocky82-wq/TASA-matematika/actions/runs/49891102546) compiled the first six modules (183 public declarations) without errors or disallowed dependencies. [Audit 50100429935](https://github.com/ligocky82-wq/TASA-matematika/actions/runs/50100429935) subsequently compiled all first seven modules (201 public declarations) and reported all 220 dependencies without disallowed axioms. The sole reported error was a real-part normalization in AnalyticConfrontation, corrected in this revision.
 [PrimePattern.lean](TASA/GenezeII/PrimePattern.lean): 19 additional theorem declarations. Actual first-root indices, total primitive birth capacity, maximal prime capacity, equal odd-layer phase counts, even-layer exclusion and reflection symmetry, finite cumulative asymmetry. The asymptotic ratio is a separate remaining obligation. 
 
-## G.24–G.25 — submitted for strict verification
+## G.24–G.25 — compiled under strict verification
 [Unified.lean](TASA/GenezeII/Unified.lean): 18 additional public theorem declarations. Common residue carrier (20, 30, 60 and phase 4), exact projection and reconstruction of residue tuples, original native rootBit iff actual primitive complex root birth, horizon primality output iff maximal birth capacity, norm/phase transport and the joint generation theorem. Register reconstruction is of residues, not of unrestricted integer states. The original modulo-20 physical interpretation and remaining quotient/tensor and limit obligations require separate completion.
 
 ## G.26 — submitted for strict verification

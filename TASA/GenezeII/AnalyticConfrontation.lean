@@ -117,7 +117,13 @@ theorem carrier_critical_line (k : ℕ) (hk : 0 < k) (s : ℂ)
       ‖Complex.exp 0‖ := by rw [he,Complex.exp_zero]
   have hr := Complex.norm_exp_eq_iff_re_eq.mp hn
   have hR : (2*(k:ℝ))*(Real.log 2*(1-2*s.re))=0 := by
-    simpa [Complex.mul_re,Complex.sub_re,Nat.cast_mul] using hr
+    have htwoR : (2:ℂ).re=2 := rfl
+    have htwoI : (2:ℂ).im=0 := rfl
+    simp only [Complex.mul_re,Complex.sub_re,Complex.natCast_re,Complex.natCast_im,
+      Complex.ofReal_re,Complex.ofReal_im,Complex.one_re,Complex.zero_re,
+      htwoR,htwoI,zero_mul,mul_zero,sub_zero] at hr
+    push_cast at hr
+    exact hr
   have hkR : (0:ℝ)<k := by exact_mod_cast hk
   have hl := Real.log_pos (by norm_num : (1:ℝ)<2)
   have h1 := (mul_eq_zero.mp hR).resolve_left (by positivity)
