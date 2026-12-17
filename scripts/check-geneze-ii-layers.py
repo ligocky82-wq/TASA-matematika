@@ -50,7 +50,7 @@ tail = """  ]
   let mut count : Nat := 0
   for name in state.visited do
     count := count + 1
-    if forbidden.any (fun prefix => prefix.isPrefixOf name) then
+    if forbidden.any (fun ns => ns.isPrefixOf name) then
       blocked := blocked.push name
   logInfo m!"Native dependency roots: {roots.length}; visited declarations: {count}"
   unless blocked.isEmpty do
