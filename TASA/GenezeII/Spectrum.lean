@@ -18,11 +18,13 @@ def rotate (u v : ℚ) (x : Phase.Quad ℚ) : Phase.Quad ℚ :=
 def subQuad (x y : Phase.Quad ℚ) : Phase.Quad ℚ :=
   (x.1-y.1,x.2.1-y.2.1,x.2.2.1-y.2.2.1,x.2.2.2-y.2.2.2)
 
+attribute [-instance] Rat.instNormedField in
 theorem rotation_energy (u v : ℚ) (x : Phase.Quad ℚ) :
     Phase.energy (rotate u v x)=(u^2+v^2)*Phase.energy x := by
   simp only [rotate,Phase.energy]
   ring
 
+attribute [-instance] Rat.instNormedField in
 theorem rotation_residual (u v : ℚ) (x : Phase.Quad ℚ)
     (h : u^2+v^2=1) :
     Phase.energy (subQuad x (rotate u v (rotate u v x))) =
@@ -33,6 +35,7 @@ theorem rotation_residual (u v : ℚ) (x : Phase.Quad ℚ)
       ring
     _ = _ := by rw [h]; ring
 
+attribute [-instance] Rat.instNormedField in
 theorem rational_rotation_unit (a b : ℚ) (h : a^2+b^2≠0) :
     ((a^2-b^2)/(a^2+b^2))^2+((2*a*b)/(a^2+b^2))^2=1 := by
   field_simp [h]
@@ -138,6 +141,7 @@ theorem sameAddress_scale (k j m : ℕ) :
   unfold sameAddress
   ring
 
+attribute [-instance] Int.instNormedCommRing in
 theorem address_scale_in_range (k j m : ℕ) (hj : j < 4*k) (hm : 0 < m) :
     m*j < 4*(m*k) := by
   have h := Nat.mul_lt_mul_of_pos_left hj hm
@@ -155,6 +159,7 @@ theorem coprime_fresh (k j : ℕ) (hc : Nat.Coprime k j) : fresh k j := by
   intro h l hh hlt _ he
   exact (not_le_of_gt hlt) (coprime_minimum_depth k j h l hh hc he)
 
+attribute [-instance] Int.instNormedCommRing in
 theorem common_divisor_earlier (k j g h l : ℕ)
     (hk : k=g*h) (hj : j=g*l) (hg : 1<g) (hh : 0<h)
     (hr : j<4*k) : ¬ fresh k j := by
@@ -194,6 +199,7 @@ theorem fresh_iff_coprime (k j : ℕ) (hk : 0<k) (hj : j<4*k) :
   · exact coprime_fresh k j
 
 -- Each address j has a unique quarter-sector r and remainder a.
+attribute [-instance] Int.instNormedCommRing in
 theorem sector_address_range (k r a : ℕ) (hr : r<4) (ha : a<k) :
     a+k*r<4*k := by
   have hb := Nat.mul_le_mul_left k (show r≤3 by omega)
@@ -236,6 +242,7 @@ theorem modulus_coordinates (k : ℕ) :
     (orbitModulus k : ℤ)=2*Phase.q (2*k) := by
   rw [orbitModulus,BridgeX.rootN_eq,MPH_N_even,(Phase.frozen_ladder k).2]
 
+attribute [-instance] Int.instNormedCommRing in
 theorem modulus_divisibility (d k : ℕ) (hd : 0<d) :
     orbitModulus d ∣ orbitModulus k ↔ d ∣ k := by
   rw [orbitModulus,orbitModulus,BridgeX.X3_dvd _ _ (by omega)]

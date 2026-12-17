@@ -8,6 +8,7 @@ def MPH_y (n : ℕ) : ℤ := (pellPair n).2
 def MPH_P : Matrix (Fin 2) (Fin 2) ℤ := !![3,4;2,3]
 def MPH_matrix (n : ℕ) : Matrix (Fin 2) (Fin 2) ℤ :=
   !![MPH_x n,2*MPH_y n;MPH_y n,MPH_x n]
+attribute [-instance] Int.instNormedCommRing in
 def MPH_H (n : ℕ) : Matrix (Fin 2) (Fin 2) ℤ := MPH_P^n-1
 def MPH_N (n : ℕ) : ℕ := Int.gcd (MPH_x n-1) (MPH_y n)
 
@@ -39,6 +40,7 @@ theorem MPH_power (n : ℕ) : MPH_P^n=MPH_matrix n := by
       norm_num [MPH_matrix,MPH_P,Matrix.mul_apply,Fin.sum_univ_succ,
         (MPH_step n).1,(MPH_step n).2] <;> ring
 
+attribute [-instance] Int.instNormedCommRing in
 theorem MPH_return_entries (n : ℕ) :
     MPH_H n=!![MPH_x n-1,2*MPH_y n;MPH_y n,MPH_x n-1] := by
   rw [MPH_H,MPH_power]
@@ -91,6 +93,7 @@ theorem MPH_y_growth (n : ℕ) : MPH_y n<MPH_y (n+1) := by
   have h := MPH_positive n
   omega
 
+attribute [-instance] Int.instNormedCommRing in
 theorem MPH_pair_add (n m : ℕ) :
     MPH_x (n+m)=MPH_x n*MPH_x m+2*MPH_y n*MPH_y m ∧
     MPH_y (n+m)=MPH_y n*MPH_x m+MPH_x n*MPH_y m := by
@@ -101,6 +104,7 @@ theorem MPH_pair_add (n m : ℕ) :
   norm_num [MPH_matrix,Matrix.mul_apply,Fin.sum_univ_succ] at hx hy
   constructor <;> nlinarith
 
+attribute [-instance] Int.instNormedCommRing in
 theorem MPH_even_entries (m : ℕ) :
     MPH_x (2*m)-1=4*MPH_y m^2 ∧
     MPH_y (2*m)=2*MPH_x m*MPH_y m := by
@@ -110,6 +114,7 @@ theorem MPH_even_entries (m : ℕ) :
   have h := MPH_norm m
   constructor <;> nlinarith
 
+attribute [-instance] Int.instNormedCommRing in
 theorem MPH_odd_entries (m : ℕ) :
     MPH_x (2*m+1)-1=2*(MPH_x m+2*MPH_y m)^2 ∧
     MPH_y (2*m+1)=2*(MPH_x m+2*MPH_y m)*(MPH_x m+MPH_y m) := by
@@ -135,6 +140,7 @@ theorem MPH_return_norm (n : ℕ) :
 #print axioms MPH_return_norm
 
 -- Bezout certificates are obtained directly from the unit norm.
+attribute [-instance] Int.instNormedCommRing in
 theorem MPH_coprime_even (m : ℕ) : Int.gcd (2*MPH_y m) (MPH_x m)=1 := by
   have h := MPH_norm m
   have hg : (Int.gcd (2*MPH_y m) (MPH_x m) : ℤ) ∣ (1 : ℤ) := by
@@ -146,6 +152,7 @@ theorem MPH_coprime_even (m : ℕ) : Int.gcd (2*MPH_y m) (MPH_x m)=1 := by
   have hn : Int.gcd (2*MPH_y m) (MPH_x m) ∣ 1 := by exact_mod_cast hg
   exact Nat.dvd_one.mp hn
 
+attribute [-instance] Int.instNormedCommRing in
 theorem MPH_coprime_odd (m : ℕ) :
     Int.gcd (MPH_x m+2*MPH_y m) (MPH_x m+MPH_y m)=1 := by
   have h := MPH_norm m

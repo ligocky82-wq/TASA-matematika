@@ -21,6 +21,7 @@ theorem complement_sum (r n : ℕ) (a : ℤ) :
   unfold kept
   ring
 
+attribute [-instance] Int.instNormedCommRing in
 theorem complement_product (r n : ℕ) (a : ℤ) :
     kept r n a * cut r n a = 0 := by
   by_cases h : r ∣ n <;> simp [kept, cut, h]
@@ -39,6 +40,7 @@ theorem complement_reconstruct (r n : ℕ) (a : ℤ) :
   · unfold signed
     ring
 
+attribute [-instance] Int.instNormedCommRing in
 theorem signed_square (r n : ℕ) (a : ℤ) (ha : a = 0 ∨ a = 1) :
     signed r n a ^ 2 = a := by
   rcases ha with ha | ha <;> subst a <;>
@@ -67,6 +69,7 @@ theorem chain_nested (p n j : ℕ) (a : ℤ) (ha : a = 0 ∨ a = 1) :
     · simpa [layer, chain, cut, h, h'] using ha
     · simp [layer, chain, cut, h, h']
 
+attribute [-instance] Int.instNormedCommRing in
 theorem chain_history (p n : ℕ) (a : ℤ) (J : ℕ) :
     (∑ j ∈ Finset.range J, layer p n a j) + chain p n a J = a := by
   induction J with
@@ -136,6 +139,7 @@ theorem lift_prefix (M r X : ℕ) :
 
 def signedPrefix (M r X : ℕ) : ℤ := Y_count M X - 2 * Y_count M (X/r)
 
+attribute [-instance] Int.instNormedCommRing in
 theorem signed_prefix_exact (M r X : ℕ) :
     (∑ i ∈ Finset.range X, signedLift r (fun a => Y_bit a M) (i+1)) =
       signedPrefix M r X := by
@@ -173,10 +177,12 @@ theorem signed_residue_transport (M r X : ℕ) :
   push_cast only [Nat.cast_mul]
   linear_combination 2*Reference.capacity M*hx
 
+attribute [-instance] Int.instNormedCommRing in
 theorem signed_capacity_dyadic (M : ℕ) : signedPrefix M 2 (M*2) = 0 := by
   rw [signed_capacity M 2 (by decide)]
   norm_num
 
+attribute [-instance] Int.instNormMulClass Int.instNormedCommRing in
 theorem signed_capacity_zero_iff (M r : ℕ) (hr : 0 < r)
     (hc : Reference.capacity M ≠ 0) :
     signedPrefix M r (M*r) = 0 ↔ r = 2 := by
@@ -190,6 +196,7 @@ theorem signed_capacity_zero_iff (M r : ℕ) (hr : 0 < r)
     left
     norm_num
 
+attribute [-instance] Int.instNormedCommRing in
 theorem signedLift_injective (r : ℕ) (hr : 1 < r) :
     Function.Injective (signedLift r) := by
   intro f g heq
@@ -214,6 +221,7 @@ def inversePartial (r : ℕ) (d : ℕ → ℤ) : ℕ → ℕ → ℤ
   | 0, n => d n
   | t+1, n => d n + 2 * liftWord r (inversePartial r d t) n
 
+attribute [-instance] Int.instNormedCommRing in
 theorem finite_inverse (r : ℕ) (a : ℕ → ℤ) (hr : 1 < r) :
     ∀ t n : ℕ, 0 < n → n ≤ t+1 → inversePartial r (signedLift r a) t n = a n := by
   intro t
@@ -244,6 +252,7 @@ theorem finite_inverse (r : ℕ) (a : ℕ → ℤ) (hr : 1 < r) :
 
 def unitWord (n : ℕ) : ℤ := if n=1 then 1 else 0
 
+attribute [-instance] Int.instNormedCommRing in
 theorem zoom_is_not_iteration :
     signedLift 4 unitWord ≠ signedLift 2 (signedLift 2 unitWord) := by
   intro h
@@ -310,12 +319,14 @@ theorem orientation_flip (w : Pair) : QH (U w) = -QH w := by
   simp [QH,U]
   ring
 
+attribute [-instance] Int.instNormedCommRing in
 theorem full_return (w : Pair) : QH (U (U w)) = QH w := by
   rw [orientation_flip,orientation_flip,neg_neg]
 
 -- Determinant of I+cH; among nonnegative c only c=1 is nontrivial and unimodular.
 theorem sum_difference_det (c : ℤ) : (1+c)*(1-c)-c*c = 1-2*c^2 := by ring
 
+attribute [-instance] Int.instNormedCommRing in
 theorem unimodular_classification (c : ℤ) :
     (1-2*c^2 = 1 ∨ 1-2*c^2 = -1) ↔ (c = -1 ∨ c = 0 ∨ c = 1) := by
   constructor
@@ -348,6 +359,7 @@ theorem genealogy_defect (p r C : ℤ) :
   apply Prod.ext <;> simp [U,capState] <;> ring
 
 -- The raw capacity pair is NOT in general the next Pell state.
+attribute [-instance] Int.instNormMulClass Int.instNormedCommRing in
 theorem capacity_pell_intersection (p r C : ℤ) (hC : 0 < C) :
     U (capState C r) = capState C (p*r) ↔ p = 2 ∧ r = 2 := by
   constructor

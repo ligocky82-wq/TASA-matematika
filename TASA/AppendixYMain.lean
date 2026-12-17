@@ -105,6 +105,7 @@ theorem Y_count_diff_bound (m r : ℕ) (hr : r ≤ m) :
       _ = _ := by simp
   omega
 
+attribute [-instance] Int.instNormedCommRing in
 theorem Y_prefix_bound (m r : ℕ) (hr : r ≤ m) :
     |Y_res (m : ℤ) (Y_count m m) (r : ℤ) (Y_count m r)| ≤
       Y_count m m * ((m : ℤ)-Y_count m m) := by

@@ -10,6 +10,7 @@ def capacity (m : ℕ) : ℤ := Y_count m m
 def residue (m X : ℕ) : ℤ :=
   Y_res (m : ℤ) (capacity m) (X : ℤ) (Y_count m X)
 
+attribute [-instance] Int.instNormedCommRing in
 theorem count_blocks (m k : ℕ) :
     Y_count m (m*k) = (k : ℤ)*capacity m := by
   induction k with
@@ -30,6 +31,7 @@ theorem capacity_zoom (m p : ℕ) (hp : Nat.Prime p)
   ring
 
 -- X.11 (39) over the actual count and capacity definitions.
+attribute [-instance] Int.instNormedCommRing in
 theorem residue_zoom (m p X : ℕ) (hp : Nat.Prime p)
     (hc : Nat.Coprime p m) :
     residue (m*p) X =

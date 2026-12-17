@@ -16,6 +16,7 @@ theorem residue_native_read (m n : ℕ) :
   rw [BridgeX.rootBit_eq]
   exact Reference.residue_recover_bit m n
 
+attribute [-instance] Int.instNormMulClass Int.instNormedCommRing in
 theorem residue_determines_birth (k n : ℕ) (hk : 0 < k) (hn : n+1 < 4*k) :
     Reference.residue k (n+1)-Reference.residue k n+Reference.capacity k = (k:ℤ)
       ↔ n+1 ∈ births k := by

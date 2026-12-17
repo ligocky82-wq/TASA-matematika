@@ -1,0 +1,623 @@
+{
+  "base": "21752d725d497ec3ebcdffaf97b0921b652140ac",
+  "baseline_run": 50134735783,
+  "local_scopes": [
+    {
+      "path": "TASA/AppendixY.lean",
+      "decl": "TASA.AppendixY.Y_cap_upper",
+      "header": "theorem Y_cap_upper (m c r s : ℤ) (hc : 0 ≤ c) (hcm : c ≤ m)",
+      "line": 60,
+      "instances": [
+        "Int.instNormedCommRing"
+      ]
+    },
+    {
+      "path": "TASA/AppendixY.lean",
+      "decl": "TASA.AppendixY.Y_cap_bound",
+      "header": "theorem Y_cap_bound (m c r s : ℤ) (hc : 0 ≤ c) (hcm : c ≤ m)",
+      "line": 67,
+      "instances": [
+        "Int.instNormedCommRing"
+      ]
+    },
+    {
+      "path": "TASA/AppendixYMain.lean",
+      "decl": "TASA.AppendixY.Y_prefix_bound",
+      "header": "theorem Y_prefix_bound (m r : ℕ) (hr : r ≤ m) :",
+      "line": 108,
+      "instances": [
+        "Int.instNormedCommRing"
+      ]
+    },
+    {
+      "path": "TASA/AppendixYReference.lean",
+      "decl": "TASA.AppendixY.Reference.count_blocks",
+      "header": "theorem count_blocks (m k : ℕ) :",
+      "line": 13,
+      "instances": [
+        "Int.instNormedCommRing"
+      ]
+    },
+    {
+      "path": "TASA/AppendixYReference.lean",
+      "decl": "TASA.AppendixY.Reference.residue_zoom",
+      "header": "theorem residue_zoom (m p X : ℕ) (hp : Nat.Prime p)",
+      "line": 33,
+      "instances": [
+        "Int.instNormedCommRing"
+      ]
+    },
+    {
+      "path": "TASA/GenezeII/Algebra.lean",
+      "decl": "TASA.GenezeII.complement_product",
+      "header": "theorem complement_product (r n : ℕ) (a : ℤ) :",
+      "line": 24,
+      "instances": [
+        "Int.instNormedCommRing"
+      ]
+    },
+    {
+      "path": "TASA/GenezeII/Algebra.lean",
+      "decl": "TASA.GenezeII.signed_square",
+      "header": "theorem signed_square (r n : ℕ) (a : ℤ) (ha : a = 0 ∨ a = 1) :",
+      "line": 42,
+      "instances": [
+        "Int.instNormedCommRing"
+      ]
+    },
+    {
+      "path": "TASA/GenezeII/Algebra.lean",
+      "decl": "TASA.GenezeII.chain_history",
+      "header": "theorem chain_history (p n : ℕ) (a : ℤ) (J : ℕ) :",
+      "line": 70,
+      "instances": [
+        "Int.instNormedCommRing"
+      ]
+    },
+    {
+      "path": "TASA/GenezeII/Algebra.lean",
+      "decl": "TASA.GenezeII.signed_prefix_exact",
+      "header": "theorem signed_prefix_exact (M r X : ℕ) :",
+      "line": 139,
+      "instances": [
+        "Int.instNormedCommRing"
+      ]
+    },
+    {
+      "path": "TASA/GenezeII/Algebra.lean",
+      "decl": "TASA.GenezeII.signed_capacity_dyadic",
+      "header": "theorem signed_capacity_dyadic (M : ℕ) : signedPrefix M 2 (M*2) = 0 := by",
+      "line": 176,
+      "instances": [
+        "Int.instNormedCommRing"
+      ]
+    },
+    {
+      "path": "TASA/GenezeII/Algebra.lean",
+      "decl": "TASA.GenezeII.signed_capacity_zero_iff",
+      "header": "theorem signed_capacity_zero_iff (M r : ℕ) (hr : 0 < r)",
+      "line": 180,
+      "instances": [
+        "Int.instNormMulClass",
+        "Int.instNormedCommRing"
+      ]
+    },
+    {
+      "path": "TASA/GenezeII/Algebra.lean",
+      "decl": "TASA.GenezeII.signedLift_injective",
+      "header": "theorem signedLift_injective (r : ℕ) (hr : 1 < r) :",
+      "line": 193,
+      "instances": [
+        "Int.instNormedCommRing"
+      ]
+    },
+    {
+      "path": "TASA/GenezeII/Algebra.lean",
+      "decl": "TASA.GenezeII.finite_inverse",
+      "header": "theorem finite_inverse (r : ℕ) (a : ℕ → ℤ) (hr : 1 < r) :",
+      "line": 217,
+      "instances": [
+        "Int.instNormedCommRing"
+      ]
+    },
+    {
+      "path": "TASA/GenezeII/Algebra.lean",
+      "decl": "TASA.GenezeII.zoom_is_not_iteration",
+      "header": "theorem zoom_is_not_iteration :",
+      "line": 247,
+      "instances": [
+        "Int.instNormedCommRing"
+      ]
+    },
+    {
+      "path": "TASA/GenezeII/Algebra.lean",
+      "decl": "TASA.GenezeII.full_return",
+      "header": "theorem full_return (w : Pair) : QH (U (U w)) = QH w := by",
+      "line": 313,
+      "instances": [
+        "Int.instNormedCommRing"
+      ]
+    },
+    {
+      "path": "TASA/GenezeII/Algebra.lean",
+      "decl": "TASA.GenezeII.unimodular_classification",
+      "header": "theorem unimodular_classification (c : ℤ) :",
+      "line": 319,
+      "instances": [
+        "Int.instNormedCommRing"
+      ]
+    },
+    {
+      "path": "TASA/GenezeII/Algebra.lean",
+      "decl": "TASA.GenezeII.capacity_pell_intersection",
+      "header": "theorem capacity_pell_intersection (p r C : ℤ) (hC : 0 < C) :",
+      "line": 351,
+      "instances": [
+        "Int.instNormMulClass",
+        "Int.instNormedCommRing"
+      ]
+    },
+    {
+      "path": "TASA/GenezeII/Limits.lean",
+      "decl": "TASA.GenezeII.Limits.gap_le_reciprocal",
+      "header": "theorem gap_le_reciprocal (n : ℕ) (hn : 0 < n) :",
+      "line": 9,
+      "instances": [
+        "Rat.instNormedField"
+      ]
+    },
+    {
+      "path": "TASA/GenezeII/Limits.lean",
+      "decl": "TASA.GenezeII.Limits.gap_arbitrary_precision",
+      "header": "theorem gap_arbitrary_precision (M n : ℕ) (hM : 0 < M) (hn : M≤n) :",
+      "line": 16,
+      "instances": [
+        "Rat.instNormedField"
+      ]
+    },
+    {
+      "path": "TASA/GenezeII/Limits.lean",
+      "decl": "TASA.GenezeII.Limits.squared_error_exact",
+      "header": "theorem squared_error_exact (n : ℕ) (hn : 0 < n) :",
+      "line": 27,
+      "instances": [
+        "Rat.instNormedField"
+      ]
+    },
+    {
+      "path": "TASA/GenezeII/Limits.lean",
+      "decl": "TASA.GenezeII.Limits.squared_error_precision",
+      "header": "theorem squared_error_precision (M n : ℕ) (hM : 0 < M) (hn : M<n) :",
+      "line": 33,
+      "instances": [
+        "Rat.instNormedField"
+      ]
+    },
+    {
+      "path": "TASA/GenezeII/Limits.lean",
+      "decl": "TASA.GenezeII.Limits.integer_gap_precision",
+      "header": "theorem integer_gap_precision (M n : ℕ) (hM : 0<M) (hn : M≤n) :",
+      "line": 46,
+      "instances": [
+        "Int.instNormedCommRing"
+      ]
+    },
+    {
+      "path": "TASA/GenezeII/Limits.lean",
+      "decl": "TASA.GenezeII.Limits.integer_squared_precision",
+      "header": "theorem integer_squared_precision (M n : ℕ) (_hM : 0<M) (hn : M<n) :",
+      "line": 57,
+      "instances": [
+        "Int.instNormedCommRing"
+      ]
+    },
+    {
+      "path": "TASA/GenezeII/NativeResidual.lean",
+      "decl": "TASA.GenezeII.NativeResidual.residue_determines_birth",
+      "header": "theorem residue_determines_birth (k n : ℕ) (hk : 0 < k) (hn : n+1 < 4*k) :",
+      "line": 19,
+      "instances": [
+        "Int.instNormMulClass",
+        "Int.instNormedCommRing"
+      ]
+    },
+    {
+      "path": "TASA/GenezeII/Phase.lean",
+      "decl": "TASA.GenezeII.Phase.pair_add",
+      "header": "theorem pair_add (n m : ℕ) :",
+      "line": 68,
+      "instances": [
+        "Int.instNormedCommRing"
+      ]
+    },
+    {
+      "path": "TASA/GenezeII/Phase.lean",
+      "decl": "TASA.GenezeII.Phase.phase_four_table",
+      "header": "theorem phase_four_table (m : ℕ) :",
+      "line": 101,
+      "instances": [
+        "Int.instNormedCommRing"
+      ]
+    },
+    {
+      "path": "TASA/GenezeII/Phase.lean",
+      "decl": "TASA.GenezeII.Phase.dyadic_coeff_succ",
+      "header": "theorem dyadic_coeff_succ (m : ℕ) :",
+      "line": 124,
+      "instances": [
+        "Int.instNormedCommRing"
+      ]
+    },
+    {
+      "path": "TASA/GenezeII/Phase.lean",
+      "decl": "TASA.GenezeII.Phase.dyadic_q_not_next",
+      "header": "theorem dyadic_q_not_next (m : ℕ) : ¬ (2:ℤ)^(m+1) ∣ q (2^m) := by",
+      "line": 161,
+      "instances": [
+        "Int.instNormMulClass",
+        "Int.instNormedCommRing"
+      ]
+    },
+    {
+      "path": "TASA/GenezeII/Phase.lean",
+      "decl": "TASA.GenezeII.Phase.phase_shift_square",
+      "header": "theorem phase_shift_square (v : Quad ℤ) :",
+      "line": 258,
+      "instances": [
+        "Int.instNormedCommRing"
+      ]
+    },
+    {
+      "path": "TASA/GenezeII/Phase.lean",
+      "decl": "TASA.GenezeII.Phase.phase_shift_fourth",
+      "header": "theorem phase_shift_fourth (v : Quad ℤ) :",
+      "line": 262,
+      "instances": [
+        "Int.instNormedCommRing"
+      ]
+    },
+    {
+      "path": "TASA/GenezeII/Phase.lean",
+      "decl": "TASA.GenezeII.Phase.mix_square",
+      "header": "theorem mix_square (v : Quad ℚ) : mix (mix v)=scale (1/2) v := by",
+      "line": 276,
+      "instances": [
+        "Rat.instNormedField"
+      ]
+    },
+    {
+      "path": "TASA/GenezeII/Phase.lean",
+      "decl": "TASA.GenezeII.Phase.rightJ_square",
+      "header": "theorem rightJ_square (v : Quad ℚ) : rightJ (rightJ v)=scale (-1) v := by",
+      "line": 281,
+      "instances": [
+        "Rat.instNormedField"
+      ]
+    },
+    {
+      "path": "TASA/GenezeII/Phase.lean",
+      "decl": "TASA.GenezeII.Phase.mix_commutes_rightJ",
+      "header": "theorem mix_commutes_rightJ (v : Quad ℚ) : mix (rightJ v)=rightJ (mix v) := by",
+      "line": 284,
+      "instances": [
+        "Rat.instNormedField"
+      ]
+    },
+    {
+      "path": "TASA/GenezeII/Phase.lean",
+      "decl": "TASA.GenezeII.Phase.mix_energy",
+      "header": "theorem mix_energy (v : Quad ℚ) : energy (mix v)=energy v/2 := by",
+      "line": 289,
+      "instances": [
+        "Rat.instNormedField"
+      ]
+    },
+    {
+      "path": "TASA/GenezeII/Phase.lean",
+      "decl": "TASA.GenezeII.Phase.rightJ_energy",
+      "header": "theorem rightJ_energy (v : Quad ℚ) : energy (rightJ v)=energy v := by",
+      "line": 294,
+      "instances": [
+        "Rat.instNormedField"
+      ]
+    },
+    {
+      "path": "TASA/GenezeII/Phase.lean",
+      "decl": "TASA.GenezeII.Phase.G_square",
+      "header": "theorem G_square (k : ℕ) (v : Quad ℚ) :",
+      "line": 309,
+      "instances": [
+        "Rat.instNormedField"
+      ]
+    },
+    {
+      "path": "TASA/GenezeII/Phase.lean",
+      "decl": "TASA.GenezeII.Phase.G_fourth",
+      "header": "theorem G_fourth (k : ℕ) (v : Quad ℚ) :",
+      "line": 331,
+      "instances": [
+        "Rat.instNormedField"
+      ]
+    },
+    {
+      "path": "TASA/GenezeII/Phase.lean",
+      "decl": "TASA.GenezeII.Phase.iter_energy",
+      "header": "theorem iter_energy (k n : ℕ) (v : Quad ℚ) :",
+      "line": 348,
+      "instances": [
+        "Rat.instNormedField"
+      ]
+    },
+    {
+      "path": "TASA/GenezeII/Polarization.lean",
+      "decl": "TASA.GenezeII.Polarization.norm_odd",
+      "header": "theorem norm_odd (n : ℕ) : norm (2*n+1)= -1 := by",
+      "line": 16,
+      "instances": [
+        "Int.instNormedCommRing"
+      ]
+    },
+    {
+      "path": "TASA/GenezeII/Polarization.lean",
+      "decl": "TASA.GenezeII.Polarization.norm_nonzero",
+      "header": "theorem norm_nonzero (n : ℕ) : norm n≠0 := by",
+      "line": 36,
+      "instances": [
+        "Int.instNormMulClass",
+        "Int.instNormedCommRing"
+      ]
+    },
+    {
+      "path": "TASA/GenezeII/Polarization.lean",
+      "decl": "TASA.GenezeII.Polarization.p_four_tick_ladder",
+      "header": "theorem p_four_tick_ladder (n : ℕ) : p (n+8)=34*p (n+4)-p n := by",
+      "line": 53,
+      "instances": [
+        "Int.instNormedCommRing"
+      ]
+    },
+    {
+      "path": "TASA/GenezeII/Polarization.lean",
+      "decl": "TASA.GenezeII.Polarization.q_four_tick_ladder",
+      "header": "theorem q_four_tick_ladder (n : ℕ) : q (n+8)=34*q (n+4)-q n := by",
+      "line": 61,
+      "instances": [
+        "Int.instNormedCommRing"
+      ]
+    },
+    {
+      "path": "TASA/GenezeII/Polarization.lean",
+      "decl": "TASA.GenezeII.Polarization.separator_only_origin",
+      "header": "theorem separator_only_origin (a b : ℤ) (h : a^2-2*b^2=0) :",
+      "line": 95,
+      "instances": [
+        "Int.instNormedCommRing"
+      ]
+    },
+    {
+      "path": "TASA/GenezeII/Polarization.lean",
+      "decl": "TASA.GenezeII.Polarization.signed_adjacent_gap",
+      "header": "theorem signed_adjacent_gap (n : ℕ) (hn : 0<n) :",
+      "line": 175,
+      "instances": [
+        "Rat.instNormedField"
+      ]
+    },
+    {
+      "path": "TASA/GenezeII/Polarization.lean",
+      "decl": "TASA.GenezeII.Polarization.gap_positive",
+      "header": "theorem gap_positive (n : ℕ) (hn : 0<n) : 0<gap n := by",
+      "line": 186,
+      "instances": [
+        "Rat.instNormedField"
+      ]
+    },
+    {
+      "path": "TASA/GenezeII/Polarization.lean",
+      "decl": "TASA.GenezeII.Polarization.absolute_adjacent_gap",
+      "header": "theorem absolute_adjacent_gap (n : ℕ) (hn : 0<n) :",
+      "line": 192,
+      "instances": [
+        "Rat.instNormedField"
+      ]
+    },
+    {
+      "path": "TASA/GenezeII/Polarization.lean",
+      "decl": "TASA.GenezeII.Polarization.gap_decreases",
+      "header": "theorem gap_decreases (n : ℕ) (hn : 0<n) : gap (n+1)<gap n := by",
+      "line": 201,
+      "instances": [
+        "Rat.instNormedField"
+      ]
+    },
+    {
+      "path": "TASA/GenezeII/Polarization.lean",
+      "decl": "TASA.GenezeII.Polarization.gap_upper_bound",
+      "header": "theorem gap_upper_bound (n : ℕ) (hn : 0<n) :",
+      "line": 212,
+      "instances": [
+        "Rat.instNormedField"
+      ]
+    },
+    {
+      "path": "TASA/GenezeII/Polarization.lean",
+      "decl": "TASA.GenezeII.Polarization.ratio_squared_defect",
+      "header": "theorem ratio_squared_defect (n : ℕ) (hn : 0<n) :",
+      "line": 222,
+      "instances": [
+        "Rat.instNormedField"
+      ]
+    },
+    {
+      "path": "TASA/GenezeII/Polarization.lean",
+      "decl": "TASA.GenezeII.Polarization.even_ratio_above_squared",
+      "header": "theorem even_ratio_above_squared (n : ℕ) (hn : 0<n) :",
+      "line": 237,
+      "instances": [
+        "Rat.instNormedField"
+      ]
+    },
+    {
+      "path": "TASA/GenezeII/Polarization.lean",
+      "decl": "TASA.GenezeII.Polarization.odd_ratio_below_squared",
+      "header": "theorem odd_ratio_below_squared (n : ℕ) : ratio (2*n+1)^2<2 := by",
+      "line": 247,
+      "instances": [
+        "Rat.instNormedField"
+      ]
+    },
+    {
+      "path": "TASA/GenezeII/Spectrum.lean",
+      "decl": "TASA.GenezeII.Spectrum.rotation_energy",
+      "header": "theorem rotation_energy (u v : ℚ) (x : Phase.Quad ℚ) :",
+      "line": 21,
+      "instances": [
+        "Rat.instNormedField"
+      ]
+    },
+    {
+      "path": "TASA/GenezeII/Spectrum.lean",
+      "decl": "TASA.GenezeII.Spectrum.rotation_residual",
+      "header": "theorem rotation_residual (u v : ℚ) (x : Phase.Quad ℚ)",
+      "line": 26,
+      "instances": [
+        "Rat.instNormedField"
+      ]
+    },
+    {
+      "path": "TASA/GenezeII/Spectrum.lean",
+      "decl": "TASA.GenezeII.Spectrum.rational_rotation_unit",
+      "header": "theorem rational_rotation_unit (a b : ℚ) (h : a^2+b^2≠0) :",
+      "line": 36,
+      "instances": [
+        "Rat.instNormedField"
+      ]
+    },
+    {
+      "path": "TASA/GenezeII/Spectrum.lean",
+      "decl": "TASA.GenezeII.Spectrum.address_scale_in_range",
+      "header": "theorem address_scale_in_range (k j m : ℕ) (hj : j < 4*k) (hm : 0 < m) :",
+      "line": 141,
+      "instances": [
+        "Int.instNormedCommRing"
+      ]
+    },
+    {
+      "path": "TASA/GenezeII/Spectrum.lean",
+      "decl": "TASA.GenezeII.Spectrum.common_divisor_earlier",
+      "header": "theorem common_divisor_earlier (k j g h l : ℕ)",
+      "line": 158,
+      "instances": [
+        "Int.instNormedCommRing"
+      ]
+    },
+    {
+      "path": "TASA/GenezeII/Spectrum.lean",
+      "decl": "TASA.GenezeII.Spectrum.sector_address_range",
+      "header": "theorem sector_address_range (k r a : ℕ) (hr : r<4) (ha : a<k) :",
+      "line": 197,
+      "instances": [
+        "Int.instNormedCommRing"
+      ]
+    },
+    {
+      "path": "TASA/GenezeII/Spectrum.lean",
+      "decl": "TASA.GenezeII.Spectrum.modulus_divisibility",
+      "header": "theorem modulus_divisibility (d k : ℕ) (hd : 0<d) :",
+      "line": 239,
+      "instances": [
+        "Int.instNormedCommRing"
+      ]
+    },
+    {
+      "path": "TASA/GenezeII/Unified.lean",
+      "decl": "TASA.GenezeII.Unified.native_primitive_bit",
+      "header": "theorem native_primitive_bit (k j : ℕ) (hk : 0 < k) :",
+      "line": 16,
+      "instances": [
+        "Int.instNormedCommRing"
+      ]
+    },
+    {
+      "path": "TASA/GenezeII/Unified.lean",
+      "decl": "TASA.GenezeII.Unified.native_prime_capacity",
+      "header": "theorem native_prime_capacity (X k : ℕ) (hk : 0 < k) (hX : k≤X) :",
+      "line": 136,
+      "instances": [
+        "Int.instNormedCommRing"
+      ]
+    },
+    {
+      "path": "TASA/MetaPellHistory.lean",
+      "decl": "TASA.MPH_H",
+      "header": "def MPH_H (n : ℕ) : Matrix (Fin 2) (Fin 2) ℤ := MPH_P^n-1",
+      "line": 11,
+      "instances": [
+        "Int.instNormedCommRing"
+      ]
+    },
+    {
+      "path": "TASA/MetaPellHistory.lean",
+      "decl": "TASA.MPH_return_entries",
+      "header": "theorem MPH_return_entries (n : ℕ) :",
+      "line": 42,
+      "instances": [
+        "Int.instNormedCommRing"
+      ]
+    },
+    {
+      "path": "TASA/MetaPellHistory.lean",
+      "decl": "TASA.MPH_pair_add",
+      "header": "theorem MPH_pair_add (n m : ℕ) :",
+      "line": 94,
+      "instances": [
+        "Int.instNormedCommRing"
+      ]
+    },
+    {
+      "path": "TASA/MetaPellHistory.lean",
+      "decl": "TASA.MPH_even_entries",
+      "header": "theorem MPH_even_entries (m : ℕ) :",
+      "line": 104,
+      "instances": [
+        "Int.instNormedCommRing"
+      ]
+    },
+    {
+      "path": "TASA/MetaPellHistory.lean",
+      "decl": "TASA.MPH_odd_entries",
+      "header": "theorem MPH_odd_entries (m : ℕ) :",
+      "line": 113,
+      "instances": [
+        "Int.instNormedCommRing"
+      ]
+    },
+    {
+      "path": "TASA/MetaPellHistory.lean",
+      "decl": "TASA.MPH_coprime_even",
+      "header": "theorem MPH_coprime_even (m : ℕ) : Int.gcd (2*MPH_y m) (MPH_x m)=1 := by",
+      "line": 138,
+      "instances": [
+        "Int.instNormedCommRing"
+      ]
+    },
+    {
+      "path": "TASA/MetaPellHistory.lean",
+      "decl": "TASA.MPH_coprime_odd",
+      "header": "theorem MPH_coprime_odd (m : ℕ) :",
+      "line": 149,
+      "instances": [
+        "Int.instNormedCommRing"
+      ]
+    }
+  ],
+  "verified_proof_replacement": {
+    "path": "TASA/GenesisRoot.lean",
+    "before": "theorem phase_transport (v : ℤ × ℤ) :\n    phase (step v) = -phase v := by\n  have h := orientation_transport 1 2 1 1 v (step v)\n  have he (w : ℤ × ℤ) : lin 1 2 1 1 w = step w := by\n    apply Prod.ext <;> simp [lin,step,G_A]\n  rw [he, he] at h\n  change det2 (step v) (step (step v)) = -det2 v (step v)\n  simpa using h",
+    "after": "theorem phase_transport (v : ℤ × ℤ) :\n    phase (step v) = -phase v := by\n  simp only [TASA.GenesisRoot.phase_explicit, TASA.GenesisRoot.step, TASA.GenesisRoot.G_A]\n  ring"
+  },
+  "prior_isolated_runs": [
+    50142091492,
+    50143974608
+  ]
+}

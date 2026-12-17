@@ -13,6 +13,7 @@ open TASA.GenezeII.PrimePattern
 open TASA.AppendixY
 
 -- No new primality oracle is introduced: rootBit is the frozen Pell readout.
+attribute [-instance] Int.instNormedCommRing in
 theorem native_primitive_bit (k j : ℕ) (hk : 0 < k) :
     BridgeX.rootBit k j=1 ↔ Nat.Coprime k j := by
   unfold BridgeX.rootBit
@@ -133,6 +134,7 @@ theorem native_mod30_read (k : ℕ) :
     _ = _ := native_mod30_projection k
 
 -- G.25: exact equivalence between the old horizon output and root birth capacity.
+attribute [-instance] Int.instNormedCommRing in
 theorem native_prime_capacity (X k : ℕ) (hk : 0 < k) (hX : k≤X) :
     BridgeX.rootHorizonBit (Nat.sqrt X) k=1 ↔ (births k).card=4*(k-1) := by
   rw [BridgeX.X12_root_exact X k hX,prime_maximum k hk]

@@ -65,6 +65,7 @@ theorem four_scalar_ladders (n : ℕ) :
     by rw [h2,h1]; exact q_ladder (2*n),
     by rw [h4,h3]; exact q_ladder (2*n+1)⟩
 
+attribute [-instance] Int.instNormedCommRing in
 theorem pair_add (n m : ℕ) :
     p (n+m)=p n*p m+2*q n*q m ∧
     q (n+m)=q n*p m+p n*q m := by
@@ -98,6 +99,7 @@ theorem phase_four_blocks (m r : ℕ) :
     exact ⟨(phase_period_four (4*m+r)).1.trans ih.1,
       (phase_period_four (4*m+r)).2.trans ih.2⟩
 
+attribute [-instance] Int.instNormedCommRing in
 theorem phase_four_table (m : ℕ) :
     (p (4*m)%4=1 ∧ q (4*m)%4=0) ∧
     (p (4*m+1)%4=1 ∧ q (4*m+1)%4=1) ∧
@@ -121,6 +123,7 @@ theorem frozen_ladder (n : ℕ) :
     exact ⟨rfl,rfl⟩
 
 -- Exact 2-adic coefficient: the lower entry has precisely the stated valuation.
+attribute [-instance] Int.instNormedCommRing in
 theorem dyadic_coeff_succ (m : ℕ) :
     ∃ a b : ℤ, p (2^(m+1))=1+(2:ℤ)^(m+1)*a ∧
       q (2^(m+1))=(2:ℤ)^(m+1)*b ∧ b%2=1 := by
@@ -158,6 +161,7 @@ theorem dyadic_coeff (m : ℕ) :
   | zero => exact ⟨0,1,by decide⟩
   | succ m => exact dyadic_coeff_succ m
 
+attribute [-instance] Int.instNormMulClass Int.instNormedCommRing in
 theorem dyadic_q_not_next (m : ℕ) : ¬ (2:ℤ)^(m+1) ∣ q (2^m) := by
   obtain ⟨a,b,_,hb,hodd⟩ := dyadic_coeff m
   rintro ⟨c,hc⟩
@@ -255,10 +259,12 @@ theorem read_inverse_four (v : Quad ℤ) :
   all_goals simp only [decodeFour,readFour]
   all_goals ring
 
+attribute [-instance] Int.instNormedCommRing in
 theorem phase_shift_square (v : Quad ℤ) :
     phaseShift (phaseShift v)=(v.1,v.2.1,-v.2.2.1,-v.2.2.2) := by
   simp [phaseShift]
 
+attribute [-instance] Int.instNormedCommRing in
 theorem phase_shift_fourth (v : Quad ℤ) :
     phaseShift (phaseShift (phaseShift (phaseShift v)))=v := by
   simp [phaseShift]
@@ -273,24 +279,29 @@ def scale (c : ℚ) (v : Quad ℚ) : Quad ℚ :=
   (c*v.1,c*v.2.1,c*v.2.2.1,c*v.2.2.2)
 def energy (v : Quad ℚ) : ℚ := v.1^2+v.2.1^2+v.2.2.1^2+v.2.2.2^2
 
+attribute [-instance] Rat.instNormedField in
 theorem mix_square (v : Quad ℚ) : mix (mix v)=scale (1/2) v := by
   refine Prod.ext ?_ (Prod.ext ?_ (Prod.ext ?_ ?_))
   all_goals simp only [mix,scale]
   all_goals ring
 
+attribute [-instance] Rat.instNormedField in
 theorem rightJ_square (v : Quad ℚ) : rightJ (rightJ v)=scale (-1) v := by
   simp [rightJ,scale]
 
+attribute [-instance] Rat.instNormedField in
 theorem mix_commutes_rightJ (v : Quad ℚ) : mix (rightJ v)=rightJ (mix v) := by
   refine Prod.ext ?_ (Prod.ext ?_ (Prod.ext ?_ ?_))
   all_goals simp only [mix,rightJ]
   all_goals ring
 
+attribute [-instance] Rat.instNormedField in
 theorem mix_energy (v : Quad ℚ) : energy (mix v)=energy v/2 := by
   unfold mix energy
   dsimp
   ring
 
+attribute [-instance] Rat.instNormedField in
 theorem rightJ_energy (v : Quad ℚ) : energy (rightJ v)=energy v := by
   unfold rightJ energy
   dsimp
@@ -306,6 +317,7 @@ theorem G_energy (k : ℕ) (v : Quad ℚ) : energy (G k v)=energy v/2 := by
   unfold G rightPhase
   split_ifs <;> simp only [rightJ_energy,mix_energy]
 
+attribute [-instance] Rat.instNormedField in
 theorem G_square (k : ℕ) (v : Quad ℚ) :
     G k (G k v)=scale (if k%2=0 then 1/2 else -1/2) v := by
   have h : k%4=0 ∨ k%4=1 ∨ k%4=2 ∨ k%4=3 := by omega
@@ -328,6 +340,7 @@ theorem G_square (k : ℕ) (v : Quad ℚ) :
     all_goals simp only [mix,rightJ,scale]
     all_goals ring
 
+attribute [-instance] Rat.instNormedField in
 theorem G_fourth (k : ℕ) (v : Quad ℚ) :
     G k (G k (G k (G k v)))=scale (1/4) v := by
   rw [G_square k (G k (G k v)),G_square k v]
@@ -345,6 +358,7 @@ def iterG (k : ℕ) : ℕ → Quad ℚ → Quad ℚ
   | 0,v => v
   | n+1,v => G k (iterG k n v)
 
+attribute [-instance] Rat.instNormedField in
 theorem iter_energy (k n : ℕ) (v : Quad ℚ) :
     energy (iterG k n v)=energy v/(2:ℚ)^n := by
   induction n with

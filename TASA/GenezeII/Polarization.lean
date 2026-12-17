@@ -13,6 +13,7 @@ theorem norm_even (n : ℕ) : norm (2*n)=1 := by
   rw [norm,norm_coordinates,pow_mul]
   norm_num
 
+attribute [-instance] Int.instNormedCommRing in
 theorem norm_odd (n : ℕ) : norm (2*n+1)= -1 := by
   rw [norm,norm_coordinates,pow_succ,pow_mul]
   norm_num
@@ -33,6 +34,7 @@ theorem norm_flip (n : ℕ) : norm (n+1)= -norm n := by
   rw [norm,norm_coordinates,norm,norm_coordinates,pow_succ]
   ring
 
+attribute [-instance] Int.instNormMulClass Int.instNormedCommRing in
 theorem norm_nonzero (n : ℕ) : norm n≠0 := by
   rw [norm,norm_coordinates]
   exact pow_ne_zero _ (by norm_num)
@@ -50,6 +52,7 @@ theorem denominator_parity (n : ℕ) : q n%2=(n:ℤ)%2 := by
     have hp := p_odd n
     omega
 
+attribute [-instance] Int.instNormedCommRing in
 theorem p_four_tick_ladder (n : ℕ) : p (n+8)=34*p (n+4)-p n := by
   have h0 := p_ladder n
   have h1 := p_ladder (n+2)
@@ -58,6 +61,7 @@ theorem p_four_tick_ladder (n : ℕ) : p (n+8)=34*p (n+4)-p n := by
   change p (n+8)=6*p (n+6)-p (n+4) at h2
   linarith only [h0,h1,h2]
 
+attribute [-instance] Int.instNormedCommRing in
 theorem q_four_tick_ladder (n : ℕ) : q (n+8)=34*q (n+4)-q n := by
   have h0 := q_ladder n
   have h1 := q_ladder (n+2)
@@ -92,6 +96,7 @@ theorem phase_polarity_table (m : ℕ) :
 
 -- The zero-norm cone has no nonzero integral point.
 -- Pure integer descent by halving both even coordinates.
+attribute [-instance] Int.instNormedCommRing in
 theorem separator_only_origin (a b : ℤ) (h : a^2-2*b^2=0) :
     a=0 ∧ b=0 := by
   have aux : ∀ N : ℕ, ∀ x y : ℤ, y.natAbs=N →
@@ -172,6 +177,7 @@ def ratio (n : ℕ) : ℚ := (p n:ℚ)/(q n:ℚ)
 
 def gap (n : ℕ) : ℚ := 1/((q n:ℚ)*(q (n+1):ℚ))
 
+attribute [-instance] Rat.instNormedField in
 theorem signed_adjacent_gap (n : ℕ) (hn : 0<n) :
     ratio n-ratio (n+1)=(-1:ℚ)^n/((q n:ℚ)*(q (n+1):ℚ)) := by
   have h0 : (q n:ℚ)≠0 := by
@@ -183,12 +189,14 @@ theorem signed_adjacent_gap (n : ℕ) (hn : 0<n) :
   unfold ratio
   rw [div_sub_div _ _ h0 h1,he]
 
+attribute [-instance] Rat.instNormedField in
 theorem gap_positive (n : ℕ) (hn : 0<n) : 0<gap n := by
   have h0 : (0:ℚ)<q n := by exact_mod_cast denominator_positive n hn
   have h1 : (0:ℚ)<q (n+1) := by
     exact_mod_cast denominator_positive (n+1) (by omega)
   exact one_div_pos.mpr (mul_pos h0 h1)
 
+attribute [-instance] Rat.instNormedField in
 theorem absolute_adjacent_gap (n : ℕ) (hn : 0<n) :
     |ratio n-ratio (n+1)|=gap n := by
   have h0 : (0:ℚ)<q n := by exact_mod_cast denominator_positive n hn
@@ -198,6 +206,7 @@ theorem absolute_adjacent_gap (n : ℕ) (hn : 0<n) :
     abs_of_pos (mul_pos h0 h1)]
   rfl
 
+attribute [-instance] Rat.instNormedField in
 theorem gap_decreases (n : ℕ) (hn : 0<n) : gap (n+1)<gap n := by
   have h0 : (0:ℚ)<q n := by exact_mod_cast denominator_positive n hn
   have h1 : (0:ℚ)<q (n+1) := by
@@ -209,6 +218,7 @@ theorem gap_decreases (n : ℕ) (hn : 0<n) : gap (n+1)<gap n := by
     simpa only [mul_comm (q n:ℚ) (q (n+1):ℚ)] using hmul
   exact one_div_lt_one_div_of_lt (mul_pos h0 h1) hd
 
+attribute [-instance] Rat.instNormedField in
 theorem gap_upper_bound (n : ℕ) (hn : 0<n) :
     gap n≤1/((n:ℚ)*((n:ℚ)+1)) := by
   have h0 : (0:ℚ)<n := by exact_mod_cast hn
@@ -219,6 +229,7 @@ theorem gap_upper_bound (n : ℕ) (hn : 0<n) :
   exact mul_le_mul h1 h2 (by linarith) (le_trans (le_of_lt h0) h1)
 
 -- Squared rational deviation is exactly the signed Pell invariant / q^2.
+attribute [-instance] Rat.instNormedField in
 theorem ratio_squared_defect (n : ℕ) (hn : 0<n) :
     ratio n^2-2=(-1:ℚ)^n/(q n:ℚ)^2 := by
   have hq : (q n:ℚ)≠0 := by
@@ -234,6 +245,7 @@ theorem ratio_squared_defect (n : ℕ) (hn : 0<n) :
       rw [sub_mul,div_mul_cancel₀ _ (pow_ne_zero _ hq)]
     _ = _ := he
 
+attribute [-instance] Rat.instNormedField in
 theorem even_ratio_above_squared (n : ℕ) (hn : 0<n) :
     2<ratio (2*n)^2 := by
   have h := ratio_squared_defect (2*n) (by omega)
@@ -244,6 +256,7 @@ theorem even_ratio_above_squared (n : ℕ) (hn : 0<n) :
   have hp : (0:ℚ)<1/(q (2*n):ℚ)^2 := one_div_pos.mpr (sq_pos_of_ne_zero hq)
   linarith only [h,hp]
 
+attribute [-instance] Rat.instNormedField in
 theorem odd_ratio_below_squared (n : ℕ) : ratio (2*n+1)^2<2 := by
   have h := ratio_squared_defect (2*n+1) (by omega)
   have hs : (-1:ℚ)^(2*n+1)= -1 := by

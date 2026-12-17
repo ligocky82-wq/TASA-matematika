@@ -57,6 +57,7 @@ theorem Y_res_decode (m c x s b : ℤ) :
   unfold Y_res
   ring
 
+attribute [-instance] Int.instNormedCommRing in
 theorem Y_cap_upper (m c r s : ℤ) (hc : 0 ≤ c) (hcm : c ≤ m)
     (hsc : s ≤ c) (hsr : s ≤ r) :
     Y_res m c r s ≤ c*(m-c) := by
@@ -64,6 +65,7 @@ theorem Y_cap_upper (m c r s : ℤ) (hc : 0 ≤ c) (hcm : c ≤ m)
   nlinarith [mul_nonneg (sub_nonneg.mpr hcm) (sub_nonneg.mpr hsc),
     mul_nonneg hc (sub_nonneg.mpr hsr)]
 
+attribute [-instance] Int.instNormedCommRing in
 theorem Y_cap_bound (m c r s : ℤ) (hc : 0 ≤ c) (hcm : c ≤ m)
     (hs : 0 ≤ s) (hsc : s ≤ c) (hsr : s ≤ r)
     (hcomp : r-s ≤ m-c) : |Y_res m c r s| ≤ c*(m-c) := by

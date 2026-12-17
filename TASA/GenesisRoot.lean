@@ -260,12 +260,8 @@ theorem phase_explicit (v : ℤ × ℤ) :
 
 theorem phase_transport (v : ℤ × ℤ) :
     phase (step v) = -phase v := by
-  have h := orientation_transport 1 2 1 1 v (step v)
-  have he (w : ℤ × ℤ) : lin 1 2 1 1 w = step w := by
-    apply Prod.ext <;> simp [lin,step,G_A]
-  rw [he, he] at h
-  change det2 (step v) (step (step v)) = -det2 v (step v)
-  simpa using h
+  simp only [TASA.GenesisRoot.phase_explicit, TASA.GenesisRoot.step, TASA.GenesisRoot.G_A]
+  ring
 
 theorem antiform_unique (a b c : ℚ)
     (h : ∀ x y : ℚ,

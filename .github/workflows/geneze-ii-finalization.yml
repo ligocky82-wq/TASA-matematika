@@ -1,0 +1,69 @@
+name: Geneze II - finalization candidate
+on:
+  push:
+    branches: [geneze-ii-finalization]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify the exact localized patch and unchanged frozen sources
+        run: python3 scripts/check-geneze-ii-finalization.py verify
+      - uses: actions/download-artifact@v4
+        with:
+          name: geneze-ii-audit
+          path: baseline-audit
+          github-token: ${{ github.token }}
+          run-id: 50134735783
+      - name: Install pinned Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Restore locked dependencies
+        run: |
+          lean --version
+          lake exe cache get
+          git diff --exit-code -- lean-toolchain lake-manifest.json lakefile.toml
+      - name: Build complete candidate baseline
+        run: lake build TASA
+      - name: Confirm the two individually verified local targets
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env lean -DwarningAsError=true FINALIZATION-LOCAL-PROBE.lean 2>&1 | tee finalization-local.log
+      - name: Run unchanged strict audit and compare every root
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/check-geneze-ii-finalization.py extract-audit
+          audit_status=0
+          bash FINALIZATION-REUSED-AUDIT.sh 2>&1 | tee finalization-audit.log || audit_status=$?
+          echo "$audit_status" > FINALIZATION-EXPERIMENT-AUDIT-STATUS.txt
+          grep -q '^PASS: 194 native + 40 representation theorem dependency reports$' finalization-audit.log
+          python3 scripts/check-geneze-ii-finalization.py compare
+          if test "$audit_status" -ne 0; then
+            grep -q 'error: Analytic dependencies found in native closure:' finalization-audit.log
+            grep -q '^TRACE 251 roots;' finalization-audit.log
+          fi
+          echo "Finalization strict audit exit status: $audit_status (0=clean, nonzero=blocked)."
+          exit "$audit_status"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: geneze-ii-finalization-audit
+          path: |
+            FINALIZATION-*.lean
+            FINALIZATION-EXPERIMENT-*
+            finalization-*.log
+            geneze-ii-*.log
+            GENEZE-II-NATIVE-*.tsv
+            GENEZE-II-NATIVE-DEPS.lean
+            GENEZE-II-SHA256.txt
+            GENEZE-II-COMMIT.txt
