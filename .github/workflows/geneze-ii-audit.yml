@@ -45,6 +45,7 @@ jobs:
           lake env lean -DwarningAsError=true -o .lake/build/lib/lean/TASA/GenezeII/Unified.olean TASA/GenezeII/Unified.lean 2>&1 | tee geneze-ii-unified.log
           lake env lean -DwarningAsError=true -o .lake/build/lib/lean/TASA/GenezeII/Limits.olean TASA/GenezeII/Limits.lean 2>&1 | tee geneze-ii-limits.log
           lake env lean -DwarningAsError=true -o .lake/build/lib/lean/TASA/GenezeII/NativeResidual.olean TASA/GenezeII/NativeResidual.lean 2>&1 | tee geneze-ii-native-residual.log
+          lake env lean -DwarningAsError=true GENEZE-II-NATIVE-DEPS.lean 2>&1 | tee geneze-ii-native-dependencies.log
           lake env lean -DwarningAsError=true -o .lake/build/lib/lean/TASA/GenezeII/Inheritance.olean TASA/GenezeII/Inheritance.lean 2>&1 | tee geneze-ii-inheritance.log
           lake env lean -DwarningAsError=true -o .lake/build/lib/lean/TASA/GenezeII/AnalyticConfrontation.olean TASA/GenezeII/AnalyticConfrontation.lean 2>&1 | tee geneze-ii-analytic-confrontation.log
           python3 - <<'PY'
@@ -81,5 +82,7 @@ jobs:
             geneze-ii-native-residual.log
             geneze-ii-inheritance.log
             geneze-ii-analytic-confrontation.log
+            geneze-ii-native-dependencies.log
+            GENEZE-II-NATIVE-DEPS.lean
             GENEZE-II-SHA256.txt
             GENEZE-II-COMMIT.txt

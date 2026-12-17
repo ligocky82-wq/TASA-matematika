@@ -28,7 +28,7 @@ The previous version mixed the complex realization with discrete birth and trans
 - NativeResidual: exact residue transfer and native birth recovery precede analytic comparison.
 - Inheritance and AnalyticConfrontation: downstream realization, including complex root completeness, representation of the unified theorem, and historical analytic comparisons. No identification of binomial roots with zeta zeros is assumed.
 
-Historical import caveat: frozen AppendixYReference/AppendixYBridgeX/AppendixYFinal and Mathlib are still reused. Some historical import chains contain analytic declarations. The source architecture guard does not establish transitive absence of analytic constants in kernel proof terms. That stronger dependency audit and separation of the frozen historical mixed modules remain open; the frozen branch is not rewritten.
+Historical import caveat: frozen AppendixYReference/AppendixYBridgeX/AppendixYFinal and Mathlib are still reused. Some historical import chains contain analytic declarations. The static guard is supplemented by a new kernel-environment traversal of all native theorem and definition roots, rejecting named analytic namespace prefixes. Its first result is pending. See [historical scalar inventory](GENEZE-II-SCALAR-INVENTORY.md). The frozen branch is not rewritten.
 
 Last recorded strict compilation before refactor: [50100429935](https://github.com/ligocky82-wq/TASA-matematika/actions/runs/50100429935), first seven modules, 201 declarations. All revised modules require fresh verification. Remaining work includes common-factor, tensor/quotient realization, original modulo-20 interpretation and the asymptotic asymmetry formulation in discrete precision terms.
 
@@ -47,6 +47,7 @@ lake env lean -DwarningAsError=true -o .lake/build/lib/lean/TASA/GenezeII/PrimeP
 lake env lean -DwarningAsError=true -o .lake/build/lib/lean/TASA/GenezeII/Unified.olean TASA/GenezeII/Unified.lean
 lake env lean -DwarningAsError=true -o .lake/build/lib/lean/TASA/GenezeII/Limits.olean TASA/GenezeII/Limits.lean
 lake env lean -DwarningAsError=true -o .lake/build/lib/lean/TASA/GenezeII/NativeResidual.olean TASA/GenezeII/NativeResidual.lean
+lake env lean -DwarningAsError=true GENEZE-II-NATIVE-DEPS.lean
 lake env lean -DwarningAsError=true -o .lake/build/lib/lean/TASA/GenezeII/Inheritance.olean TASA/GenezeII/Inheritance.lean
 lake env lean -DwarningAsError=true -o .lake/build/lib/lean/TASA/GenezeII/AnalyticConfrontation.olean TASA/GenezeII/AnalyticConfrontation.lean
 ```
