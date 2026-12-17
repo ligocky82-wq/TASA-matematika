@@ -34,6 +34,21 @@ open Lean
 set_option maxHeartbeats 0
 set_option maxRecDepth 10000
 
+-- The edge kinds mirror CollectAxioms.collect in the pinned Lean release.
+def auditEdges (env : Environment) (c : Name) : Array (String × Array Name) :=
+  match env.checked.get.find? c with
+  | some (ConstantInfo.defnInfo v) =>
+      #[("type", v.type.getUsedConstants), ("value", v.value.getUsedConstants)]
+  | some (ConstantInfo.thmInfo v) =>
+      #[("type", v.type.getUsedConstants), ("proof", v.value.getUsedConstants)]
+  | some (ConstantInfo.opaqueInfo v) =>
+      #[("type", v.type.getUsedConstants), ("value", v.value.getUsedConstants)]
+  | some (ConstantInfo.ctorInfo v) => #[("type", v.type.getUsedConstants)]
+  | some (ConstantInfo.recInfo v) => #[("type", v.type.getUsedConstants)]
+  | some (ConstantInfo.inductInfo v) =>
+      #[("type", v.type.getUsedConstants), ("constructors", v.ctors.toArray)]
+  | _ => #[]
+
 run_cmd do
   let env ← getEnv
   let roots : List Name := [
@@ -52,7 +67,20 @@ tail = """  ]
     count := count + 1
     if forbidden.any (fun ns => ns.isPrefixOf name) then
       blocked := blocked.push name
+  -- Export the exact checked-environment graph, including edge provenance.
+  let mut graph : Array String := #["source\\tentry\\tdestination"]
+  for name in roots do
+    graph := graph.push s!"{name}\\troot\\t"
+  for name in state.visited do
+    graph := graph.push s!"{name}\\tnode\\t"
+    for (kind, deps) in auditEdges env name do
+      for dep in deps do
+        graph := graph.push s!"{name}\\t{kind}\\t{dep}"
+  for name in blocked do
+    graph := graph.push s!"{name}\\tblocked\\t"
+  liftIO <| IO.FS.writeFile "GENEZE-II-NATIVE-GRAPH.tsv" (String.intercalate "\\n" graph.toList)
   logInfo m!"Native dependency roots: {roots.length}; visited declarations: {count}"
+  logInfo m!"Forbidden declarations: {blocked.size}; full graph exported"
   unless blocked.isEmpty do
     throwError m!"Analytic dependencies found in native closure: {blocked}"
   logInfo "PASS: native declaration closure contains no forbidden analytic namespace"

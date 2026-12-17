@@ -45,7 +45,14 @@ jobs:
           lake env lean -DwarningAsError=true -o .lake/build/lib/lean/TASA/GenezeII/Unified.olean TASA/GenezeII/Unified.lean 2>&1 | tee geneze-ii-unified.log
           lake env lean -DwarningAsError=true -o .lake/build/lib/lean/TASA/GenezeII/Limits.olean TASA/GenezeII/Limits.lean 2>&1 | tee geneze-ii-limits.log
           lake env lean -DwarningAsError=true -o .lake/build/lib/lean/TASA/GenezeII/NativeResidual.olean TASA/GenezeII/NativeResidual.lean 2>&1 | tee geneze-ii-native-residual.log
-          lake env lean -DwarningAsError=true GENEZE-II-NATIVE-DEPS.lean 2>&1 | tee geneze-ii-native-dependencies.log
+          dependency_status=0
+          lake env lean -DwarningAsError=true GENEZE-II-NATIVE-DEPS.lean 2>&1 | tee geneze-ii-native-dependencies.log || dependency_status=$?
+          if test -s GENEZE-II-NATIVE-GRAPH.tsv; then
+            python3 scripts/trace-geneze-ii-deps.py 2>&1 | tee geneze-ii-native-trace.log || dependency_status=1
+          else
+            echo "Missing checked-environment dependency graph"
+            dependency_status=1
+          fi
           lake env lean -DwarningAsError=true -o .lake/build/lib/lean/TASA/GenezeII/Inheritance.olean TASA/GenezeII/Inheritance.lean 2>&1 | tee geneze-ii-inheritance.log
           lake env lean -DwarningAsError=true -o .lake/build/lib/lean/TASA/GenezeII/AnalyticConfrontation.olean TASA/GenezeII/AnalyticConfrontation.lean 2>&1 | tee geneze-ii-analytic-confrontation.log
           python3 - <<'PY'
@@ -66,6 +73,7 @@ jobs:
           PY
           sha256sum TASA/GenezeII/*.lean > GENEZE-II-SHA256.txt
           git rev-parse HEAD > GENEZE-II-COMMIT.txt
+          exit "$dependency_status"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -84,5 +92,9 @@ jobs:
             geneze-ii-analytic-confrontation.log
             geneze-ii-native-dependencies.log
             GENEZE-II-NATIVE-DEPS.lean
+            GENEZE-II-NATIVE-GRAPH.tsv
+            GENEZE-II-NATIVE-ROOTS.tsv
+            GENEZE-II-NATIVE-PATHS.tsv
+            geneze-ii-native-trace.log
             GENEZE-II-SHA256.txt
             GENEZE-II-COMMIT.txt
