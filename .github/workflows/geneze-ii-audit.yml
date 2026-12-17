@@ -34,27 +34,34 @@ jobs:
         run: |
           set -euo pipefail
           if grep -nRE '^\s*(axiom|sorry|admit)\b|\b(sorry|admit)\b' TASA/GenezeII --include='*.lean'; then exit 1; fi
+          python3 scripts/check-geneze-ii-layers.py
           mkdir -p .lake/build/lib/lean/TASA/GenezeII
           lake env lean -DwarningAsError=true -o .lake/build/lib/lean/TASA/GenezeII/Algebra.olean TASA/GenezeII/Algebra.lean 2>&1 | tee geneze-ii-algebra.log
           lake env lean -DwarningAsError=true -o .lake/build/lib/lean/TASA/GenezeII/Phase.olean TASA/GenezeII/Phase.lean 2>&1 | tee geneze-ii-phase.log
           lake env lean -DwarningAsError=true -o .lake/build/lib/lean/TASA/GenezeII/Spectrum.olean TASA/GenezeII/Spectrum.lean 2>&1 | tee geneze-ii-spectrum.log
           lake env lean -DwarningAsError=true -o .lake/build/lib/lean/TASA/GenezeII/Polarization.olean TASA/GenezeII/Polarization.lean 2>&1 | tee geneze-ii-polarization.log
-          lake env lean -DwarningAsError=true -o .lake/build/lib/lean/TASA/GenezeII/Inheritance.olean TASA/GenezeII/Inheritance.lean 2>&1 | tee geneze-ii-inheritance.log
+          lake env lean -DwarningAsError=true -o .lake/build/lib/lean/TASA/GenezeII/NativeInheritance.olean TASA/GenezeII/NativeInheritance.lean 2>&1 | tee geneze-ii-native-inheritance.log
           lake env lean -DwarningAsError=true -o .lake/build/lib/lean/TASA/GenezeII/PrimePattern.olean TASA/GenezeII/PrimePattern.lean 2>&1 | tee geneze-ii-prime-pattern.log
           lake env lean -DwarningAsError=true -o .lake/build/lib/lean/TASA/GenezeII/Unified.olean TASA/GenezeII/Unified.lean 2>&1 | tee geneze-ii-unified.log
-          lake env lean -DwarningAsError=true -o .lake/build/lib/lean/TASA/GenezeII/AnalyticConfrontation.olean TASA/GenezeII/AnalyticConfrontation.lean 2>&1 | tee geneze-ii-analytic.log
           lake env lean -DwarningAsError=true -o .lake/build/lib/lean/TASA/GenezeII/Limits.olean TASA/GenezeII/Limits.lean 2>&1 | tee geneze-ii-limits.log
+          lake env lean -DwarningAsError=true -o .lake/build/lib/lean/TASA/GenezeII/NativeResidual.olean TASA/GenezeII/NativeResidual.lean 2>&1 | tee geneze-ii-native-residual.log
+          lake env lean -DwarningAsError=true -o .lake/build/lib/lean/TASA/GenezeII/Inheritance.olean TASA/GenezeII/Inheritance.lean 2>&1 | tee geneze-ii-inheritance.log
+          lake env lean -DwarningAsError=true -o .lake/build/lib/lean/TASA/GenezeII/AnalyticConfrontation.olean TASA/GenezeII/AnalyticConfrontation.lean 2>&1 | tee geneze-ii-analytic-confrontation.log
           python3 - <<'PY'
           import re
           from pathlib import Path
-          s = Path('geneze-ii-algebra.log').read_text() + '\n' + Path('geneze-ii-phase.log').read_text() + '\n' + Path('geneze-ii-spectrum.log').read_text() + '\n' + Path('geneze-ii-polarization.log').read_text() + '\n' + Path('geneze-ii-inheritance.log').read_text() + '\n' + Path('geneze-ii-prime-pattern.log').read_text() + '\n' + Path('geneze-ii-unified.log').read_text() + '\n' + Path('geneze-ii-analytic.log').read_text() + '\n' + Path('geneze-ii-limits.log').read_text()
-          reports = re.findall(r"depends on axioms:\s*\[([^\]]*)\]", s)
-          independent = s.count("does not depend on any axioms")
-          assert len(reports)+independent == 228, (len(reports), independent)
-          used = {a.strip() for line in reports for a in line.split(",") if a.strip()}
-          assert used <= {"propext", "Classical.choice", "Quot.sound"}, used
-          assert "sorryAx" not in s
-          print("PASS: 228 theorem dependency reports", sorted(used))
+          native = ["algebra","phase","spectrum","polarization","native-inheritance","prime-pattern","unified","limits","native-residual"]
+          representation = ["inheritance","analytic-confrontation"]
+          expected = {"algebra":41,"phase":36,"spectrum":35,"polarization":24,"native-inheritance":10,"prime-pattern":19,"unified":17,"limits":8,"native-residual":4,"inheritance":25,"analytic-confrontation":15}
+          for module in native + representation:
+              s = Path(f'geneze-ii-{module}.log').read_text()
+              reports = re.findall(r"depends on axioms:\s*\[([^\]]*)\]", s)
+              independent = s.count("does not depend on any axioms")
+              assert len(reports)+independent == expected[module], (module,len(reports),independent)
+              used = {a.strip() for line in reports for a in line.split(",") if a.strip()}
+              assert used <= {"propext", "Classical.choice", "Quot.sound"}, (module,used)
+              assert "sorryAx" not in s
+          print("PASS: 194 native + 40 representation theorem dependency reports")
           PY
           sha256sum TASA/GenezeII/*.lean > GENEZE-II-SHA256.txt
           git rev-parse HEAD > GENEZE-II-COMMIT.txt
@@ -67,10 +74,12 @@ jobs:
             geneze-ii-phase.log
             geneze-ii-spectrum.log
             geneze-ii-polarization.log
-            geneze-ii-inheritance.log
+            geneze-ii-native-inheritance.log
             geneze-ii-prime-pattern.log
             geneze-ii-unified.log
-            geneze-ii-analytic.log
             geneze-ii-limits.log
+            geneze-ii-native-residual.log
+            geneze-ii-inheritance.log
+            geneze-ii-analytic-confrontation.log
             GENEZE-II-SHA256.txt
             GENEZE-II-COMMIT.txt

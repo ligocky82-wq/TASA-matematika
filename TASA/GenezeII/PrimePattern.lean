@@ -1,4 +1,4 @@
-import TASA.GenezeII.Inheritance
+import TASA.GenezeII.NativeInheritance
 import Mathlib
 
 /-! G.22–G.23: primitive birth, prime capacity and phase asymmetry.
@@ -14,16 +14,9 @@ theorem mem_births (k j : ℕ) :
     j ∈ births k ↔ j < 4*k ∧ Nat.Coprime k j := by
   simp [births]
 
-theorem birth_is_first_root (k j : ℕ) (hk : 0 < k) (hj : j < 4*k) :
-    j ∈ births k ↔
-    ∀ h l : ℕ, 0 < h → h < k → l < 4*h → root k j ≠ root h l := by
-  rw [mem_births,and_iff_right hj,← fresh_iff_coprime k j hk hj]
-  unfold fresh
-  constructor
-  · intro hf h l hh hlt hl he
-    exact hf h l hh hlt hl ((root_address_iff k j h l hk hh hj hl).mp he)
-  · intro hf h l hh hlt hl he
-    exact hf h l hh hlt hl ((root_address_iff k j h l hk hh hj hl).mpr he)
+theorem birth_is_first_address (k j : ℕ) (hk : 0 < k) (hj : j < 4*k) :
+    j ∈ births k ↔ fresh k j := by
+  rw [mem_births,and_iff_right hj,fresh_iff_coprime k j hk hj]
 
 theorem birth_card (k : ℕ) (hk : 0 < k) : (births k).card=4*k.totient := by
   rw [← fresh_sectors_card]
@@ -279,7 +272,7 @@ theorem finite_asymmetry (H : ℕ) :
 end TASA.GenezeII.PrimePattern
 
 #print axioms TASA.GenezeII.PrimePattern.mem_births
-#print axioms TASA.GenezeII.PrimePattern.birth_is_first_root
+#print axioms TASA.GenezeII.PrimePattern.birth_is_first_address
 #print axioms TASA.GenezeII.PrimePattern.birth_card
 #print axioms TASA.GenezeII.PrimePattern.prime_maximum
 #print axioms TASA.GenezeII.PrimePattern.birth_capacity_bound

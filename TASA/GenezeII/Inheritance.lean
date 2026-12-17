@@ -1,5 +1,4 @@
-import TASA.GenezeII.Spectrum
-import TASA.GenezeII.Polarization
+import TASA.GenezeII.Unified
 import Mathlib
 
 /-! G.20–G.21. Complex roots of the native binomial carrier, their exact
@@ -191,57 +190,50 @@ theorem root_transport (k j m : ℕ) (hk : 0 < k) (hm : 0 < m)
   · exact hj
   · exact address_scale_in_range k j m hj hm
 
--- G.21: the phase index is transported, not merely its sign.
-def phaseIndex (j : ℕ) : ℕ := j%4
-
-theorem phase_transport (m j : ℕ) :
-    phaseIndex (m*j)=(phaseIndex m*phaseIndex j)%4 := by
-  exact Nat.mul_mod m j 4
-
-theorem phase_table (m j : ℕ) :
-    (m%4=0 → phaseIndex (m*j)=0) ∧
-    (m%4=1 → phaseIndex (m*j)=phaseIndex j) ∧
-    (m%4=2 → phaseIndex (m*j)=(2*phaseIndex j)%4) ∧
-    (m%4=3 → phaseIndex (m*j)=(3*phaseIndex j)%4) := by
-  unfold phaseIndex
-  rw [Nat.mul_mod m j 4]
-  constructor
-  · intro h
-    simp [h]
-  constructor
-  · intro h
-    simp [h]
-  constructor
-  · intro h
-    rw [h]
-  · intro h
-    rw [h]
-
-theorem polarity_transport (m j : ℕ) :
-    Polarization.norm (m*j)=(Polarization.norm j)^m := by
-  rw [Polarization.norm,Phase.norm_coordinates,Polarization.norm,Phase.norm_coordinates,
-    mul_comm m j,pow_mul]
-
-theorem A_absorbs (m j : ℕ) (hj : j%2=0) : (m*j)%2=0 := by
-  rw [Nat.mul_mod m j 2,hj,mul_zero,Nat.zero_mod]
-
-theorem B_to_A_even (m j : ℕ) (hm : m%2=0) :
-    (m*j)%2=0 := by
-  rw [Nat.mul_mod m j 2,hm,zero_mul,Nat.zero_mod]
-
-theorem B_stays_B_odd (m j : ℕ) (hm : m%2=1) (hj : j%2=1) :
-    (m*j)%2=1 := by
-  rw [Nat.mul_mod m j 2,hm,hj]
-
-theorem A0_absorbs (m j : ℕ) (hj : phaseIndex j=0) :
-    phaseIndex (m*j)=0 := by
-  rw [phase_transport,hj,mul_zero,Nat.zero_mod]
-
 theorem B_transport_equiv (k j m : ℕ) (hk : 0 < k) (hm : 0 < m)
     (hj : j%2=1) :
     classA (m*k) (root (m*k) (m*j))=0 ↔ m%2=0 := by
   rw [classA_iff_even _ _ (Nat.mul_pos hm hk),Nat.mul_mod m j 2,hj,mul_one]
   simp
+
+
+-- The analytic representation is a consequence of the discrete birth law.
+theorem represented_birth (k j : ℕ) (hk : 0 < k) (hj : j < 4*k) :
+    j ∈ PrimePattern.births k ↔
+      ∀ h l : ℕ, 0 < h → h < k → l < 4*h → root k j ≠ root h l := by
+  rw [PrimePattern.birth_is_first_address k j hk hj]
+  unfold fresh
+  constructor
+  · intro hf h l hh hlt hl he
+    exact hf h l hh hlt hl ((root_address_iff k j h l hk hh hj hl).mp he)
+  · intro hf h l hh hlt hl he
+    exact hf h l hh hlt hl ((root_address_iff k j h l hk hh hj hl).mpr he)
+
+theorem represented_native_birth (k j : ℕ) (hk : 0 < k) (hj : j < 4*k) :
+    TASA.AppendixY.BridgeX.rootBit k j=1 ↔
+      ∀ h l : ℕ, 0 < h → h < k → l < 4*h → root k j ≠ root h l := by
+  rw [Unified.native_birth_bit k j hk hj,represented_birth k j hk hj]
+
+theorem represented_norm (k j : ℕ) (hk : 0 < k) :
+    w (root k j)^k=(Polarization.norm j:ℂ) := by
+  rw [root_signed_power k j hk,Polarization.norm,Phase.norm_coordinates]
+  push_cast
+  rfl
+
+theorem represented_generation (X k j m : ℕ) (hk : 0 < k) (hX : k≤X)
+    (hj : j < 4*k) (hm : 0 < m) :
+    (TASA.AppendixY.BridgeX.rootHorizonBit (Nat.sqrt X) k=1 ↔
+      (PrimePattern.births k).card=4*(k-1)) ∧
+    (TASA.AppendixY.BridgeX.rootBit k j=1 ↔
+      ∀ h l : ℕ, 0 < h → h < k → l < 4*h → root k j ≠ root h l) ∧
+    Nat.card {z : ℂ // classA k z=0 ∨ classB k z=0}=4*k ∧
+    root k j=root (m*k) (m*j) ∧
+    w (root k j)^k=(Polarization.norm j:ℂ) ∧
+    Polarization.norm (m*j)=(Polarization.norm j)^m ∧
+    phaseIndex (m*j)=(phaseIndex m*phaseIndex j)%4 :=
+  ⟨Unified.native_prime_capacity X k hk hX,represented_native_birth k j hk hj,
+    root_count k hk,root_transport k j m hk hm hj,represented_norm k j hk,
+    polarity_transport m j,phase_transport m j⟩
 
 end
 end TASA.GenezeII.Inheritance
@@ -266,11 +258,8 @@ end TASA.GenezeII.Inheritance
 #print axioms TASA.GenezeII.Inheritance.generator_common
 #print axioms TASA.GenezeII.Inheritance.root_address_iff
 #print axioms TASA.GenezeII.Inheritance.root_transport
-#print axioms TASA.GenezeII.Inheritance.phase_transport
-#print axioms TASA.GenezeII.Inheritance.phase_table
-#print axioms TASA.GenezeII.Inheritance.polarity_transport
-#print axioms TASA.GenezeII.Inheritance.A_absorbs
-#print axioms TASA.GenezeII.Inheritance.B_to_A_even
-#print axioms TASA.GenezeII.Inheritance.B_stays_B_odd
-#print axioms TASA.GenezeII.Inheritance.A0_absorbs
 #print axioms TASA.GenezeII.Inheritance.B_transport_equiv
+#print axioms TASA.GenezeII.Inheritance.represented_birth
+#print axioms TASA.GenezeII.Inheritance.represented_native_birth
+#print axioms TASA.GenezeII.Inheritance.represented_norm
+#print axioms TASA.GenezeII.Inheritance.represented_generation

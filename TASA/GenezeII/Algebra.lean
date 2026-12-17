@@ -1,4 +1,4 @@
-import TASA.GenezeDual
+import TASA.AppendixYReference
 import TASA.GenesisRoot
 import Mathlib
 

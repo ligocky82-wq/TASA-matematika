@@ -91,29 +91,59 @@ theorem phase_polarity_table (m : ℕ) :
     ⟨by rw [e3]; exact norm_odd _,h3⟩⟩
 
 -- The zero-norm cone has no nonzero integral point.
+-- Pure integer descent by halving both even coordinates.
 theorem separator_only_origin (a b : ℤ) (h : a^2-2*b^2=0) :
     a=0 ∧ b=0 := by
-  by_cases hb : b=0
-  · subst b
-    exact ⟨by nlinarith only [h],rfl⟩
-  · exfalso
-    have hbR : (b:ℝ)≠0 := by exact_mod_cast hb
-    have he : (a:ℝ)^2=2*(b:ℝ)^2 := by
-      exact_mod_cast (show a^2=2*b^2 by linarith only [h])
-    have hr : ((a:ℝ)/(b:ℝ))^2=2 := by
-      rw [div_pow]
-      apply (div_eq_iff (pow_ne_zero _ hbR)).2
-      exact he
-    have hs := Real.sq_sqrt (by norm_num : (0:ℝ)≤2)
-    have hz : ((a:ℝ)/(b:ℝ)-Real.sqrt 2)*((a:ℝ)/(b:ℝ)+Real.sqrt 2)=0 := by
-      nlinarith only [hr,hs]
-    rcases mul_eq_zero.mp hz with hz | hz
-    · exact (irrational_iff_ne_rational _).mp irrational_sqrt_two a b
-        (by linarith only [hz])
-    · apply (irrational_iff_ne_rational _).mp irrational_sqrt_two (-a) b
-      push_cast
-      rw [neg_div]
-      linarith only [hz]
+  have aux : ∀ N : ℕ, ∀ x y : ℤ, y.natAbs=N →
+      x^2=2*y^2 → x=0 ∧ y=0 := by
+    intro N
+    induction N using Nat.strong_induction_on with
+    | h N ih =>
+      intro x y hy he
+      by_cases hz : y=0
+      · subst y
+        exact ⟨by nlinarith only [he],rfl⟩
+      · have even_sq (u v : ℤ) (hu : u^2=2*v) : u%2=0 := by
+          by_contra hn
+          have ho : u%2=1 := by omega
+          have hm : u^2%2=1 := by
+            rw [pow_two,Int.mul_emod,ho]
+            decide
+          rw [hu] at hm
+          omega
+        have hx := even_sq x (y^2) he
+        have hx2 : x=2*(x/2) := by omega
+        have hyEq : y^2=2*(x/2)^2 := by
+          have he' : (2*(x/2))^2=2*y^2 := by
+            calc
+              _ = x^2 := congrArg (fun z : ℤ => z^2) hx2.symm
+              _ = _ := he
+          nlinarith only [he']
+        have hy2 := even_sq y ((x/2)^2) hyEq
+        have hyDiv : y=2*(y/2) := by omega
+        have hsmall : (y/2).natAbs < N := by
+          have habs := congrArg Int.natAbs hyDiv
+          rw [Int.natAbs_mul] at habs
+          norm_num at habs
+          have hpos : 0 < (y/2).natAbs := by
+            by_contra hn
+            have hz0 : (y/2).natAbs=0 := by omega
+            have hz1 : y/2=0 := Int.natAbs_eq_zero.mp hz0
+            exact hz (by calc
+              y = 2*(y/2) := hyDiv
+              _ = 0 := by rw [hz1,mul_zero])
+          omega
+        have hhalf : (x/2)^2=2*(y/2)^2 := by
+          have he' : (2*(y/2))^2=2*(x/2)^2 := by
+            calc
+              _ = y^2 := congrArg (fun z : ℤ => z^2) hyDiv.symm
+              _ = _ := hyEq
+          nlinarith only [he']
+        obtain ⟨_,hzero⟩ := ih (y/2).natAbs hsmall (x/2) (y/2) rfl hhalf
+        exact False.elim (hz (by calc
+          y = 2*(y/2) := hyDiv
+          _ = 0 := by rw [hzero,mul_zero]))
+  exact aux b.natAbs a b rfl (by linarith only [h])
 
 theorem positive_state (n : ℕ) : 0<p n ∧ 0≤q n := by
   induction n with

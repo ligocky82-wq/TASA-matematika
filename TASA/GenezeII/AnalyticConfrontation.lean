@@ -1,4 +1,5 @@
-import TASA.GenezeII.Unified
+import TASA.GenezeII.Inheritance
+import TASA.GenezeII.NativeResidual
 import TASA.GenezeDual
 import TASA.ClosureAudit
 import Mathlib
@@ -15,43 +16,6 @@ open TASA.AppendixY
 open Polynomial
 
 noncomputable section
-
--- Exact native residual is a recoverable record of the occupancy,
--- not a stochastic error term.
-theorem residue_native_read (m n : ℕ) :
-    Reference.residue m (n+1)-Reference.residue m n+Reference.capacity m =
-      (m:ℤ)*BridgeX.rootBit (n+1) m := by
-  rw [BridgeX.rootBit_eq]
-  exact Reference.residue_recover_bit m n
-
-theorem residue_determines_birth (k n : ℕ) (hk : 0 < k) (hn : n+1 < 4*k) :
-    Reference.residue k (n+1)-Reference.residue k n+Reference.capacity k = (k:ℤ)
-      ↔ n+1 ∈ births k := by
-  rw [residue_native_read]
-  have hkZ : (k:ℤ) ≠ 0 := by exact_mod_cast (ne_of_gt hk)
-  have he : BridgeX.rootBit (n+1) k=BridgeX.rootBit k (n+1) := by
-    unfold BridgeX.rootBit
-    rw [Nat.gcd_comm]
-  rw [he,← native_birth_bit k (n+1) hk hn]
-  constructor
-  · intro h
-    have hh : (k:ℤ)*(BridgeX.rootBit k (n+1)-1)=0 := by linear_combination h
-    have hzero := (mul_eq_zero.mp hh).resolve_left hkZ
-    omega
-  · intro h
-    rw [h,mul_one]
-
-theorem residue_generation (j X : ℕ) :
-    Reference.residue (Final.modulus (j+1)) X =
-      (Final.generator j : ℤ) *
-        (Reference.residue (Final.modulus j) X -
-         Reference.residue (Final.modulus j) (X/Final.generator j)) +
-      Reference.capacity (Final.modulus j) * ((X%Final.generator j : ℕ) : ℤ) :=
-  Final.native_residue_transport j X
-
-theorem residue_bound_exact (m X : ℕ) (hm : 0 < m) :
-    |Reference.residue m X| ≤ Reference.capacity m*((m:ℤ)-Reference.capacity m) :=
-  Reference.residue_bound m X hm
 
 -- A concrete collision: the same complex point has different local
 -- birth and sign data at two depths.
@@ -193,10 +157,6 @@ theorem unit_observation_nonzero {R S : Type*} [Monoid R] [MonoidWithZero S]
 end
 end TASA.GenezeII.AnalyticConfrontation
 
-#print axioms TASA.GenezeII.AnalyticConfrontation.residue_native_read
-#print axioms TASA.GenezeII.AnalyticConfrontation.residue_determines_birth
-#print axioms TASA.GenezeII.AnalyticConfrontation.residue_generation
-#print axioms TASA.GenezeII.AnalyticConfrontation.residue_bound_exact
 #print axioms TASA.GenezeII.AnalyticConfrontation.inherited_point_collision
 #print axioms TASA.GenezeII.AnalyticConfrontation.inherited_birth_collision
 #print axioms TASA.GenezeII.AnalyticConfrontation.inherited_class_collision

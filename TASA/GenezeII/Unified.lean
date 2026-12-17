@@ -28,10 +28,9 @@ theorem native_birth_bit (k j : ℕ) (hk : 0 < k) (hj : j < 4*k) :
     BridgeX.rootBit k j=1 ↔ j ∈ births k := by
   rw [native_primitive_bit k j hk,mem_births,and_iff_right hj]
 
-theorem native_root_birth (k j : ℕ) (hk : 0 < k) (hj : j < 4*k) :
-    BridgeX.rootBit k j=1 ↔
-      ∀ h l : ℕ, 0 < h → h < k → l < 4*h → root k j ≠ root h l := by
-  rw [native_birth_bit k j hk hj,birth_is_first_root k j hk hj]
+theorem native_address_birth (k j : ℕ) (hk : 0 < k) (hj : j < 4*k) :
+    BridgeX.rootBit k j=1 ↔ fresh k j := by
+  rw [native_birth_bit k j hk hj,birth_is_first_address k j hk hj]
 
 -- G.24: each tuple records the depth, phase index and original tick coordinates.
 abbrev Reg := ℕ × ℕ × ℤ × ℤ
@@ -141,50 +140,46 @@ theorem native_prime_capacity (X k : ℕ) (hk : 0 < k) (hX : k≤X) :
 
 theorem native_primitive_transport (k j m : ℕ) (hk : 0 < k) (hm : 0 < m)
     (hj : j < 4*k) :
-    root k j=root (m*k) (m*j) ∧
+    0 < m*k ∧ sameAddress k j (m*k) (m*j) ∧ m*j < 4*(m*k) ∧
     Polarization.norm (m*j)=(Polarization.norm j)^m ∧
     phaseIndex (m*j)=(phaseIndex m*phaseIndex j)%4 :=
-  ⟨root_transport k j m hk hm hj,polarity_transport m j,phase_transport m j⟩
+  ⟨Nat.mul_pos hm hk,(address_transport k j m hj hm).1,
+    (address_transport k j m hj hm).2,polarity_transport m j,phase_transport m j⟩
 
--- The old native bit characterizes birth in the actual complex root set,
--- not merely a formal count. Root phase and Pell norm agree exactly.
-theorem native_root_norm (k j : ℕ) (hk : 0 < k) :
-    w (root k j)^k=(Polarization.norm j:ℂ) := by
-  rw [root_signed_power k j hk,Polarization.norm,Phase.norm_coordinates]
-  push_cast
-  rfl
-
-theorem native_new_root_not_inherited (k j m : ℕ) (hk : 0 < k)
+theorem native_new_address_not_inherited (k j m : ℕ) (hk : 0 < k)
     (hm : 1 < m) (hj : j < 4*k) :
     (m*j) ∉ births (m*k) := by
   intro hb
   have hm0 : 0 < m := by omega
   have hp := Nat.mul_pos hm0 hk
   have hr := address_scale_in_range k j m hj hm0
-  have h := (birth_is_first_root (m*k) (m*j) hp hr).mp hb
+  have h := (birth_is_first_address (m*k) (m*j) hp hr).mp hb
   have hlt : k < m*k := by
     simpa using Nat.mul_lt_mul_of_pos_right hm hk
-  exact h k j hk hlt hj (root_transport k j m hk hm0 hj).symm
+  apply h k j hk hlt hj
+  unfold sameAddress
+  ring
 
 theorem unified_generation (X k j m : ℕ) (hk : 0 < k) (hX : k≤X)
     (hj : j < 4*k) (hm : 0 < m) :
     (BridgeX.rootHorizonBit (Nat.sqrt X) k=1 ↔ (births k).card=4*(k-1)) ∧
-    (BridgeX.rootBit k j=1 ↔
-      ∀ h l : ℕ, 0 < h → h < k → l < 4*h → root k j ≠ root h l) ∧
-    Nat.card {z : ℂ // classA k z=0 ∨ classB k z=0}=4*k ∧
-    root k j=root (m*k) (m*j) ∧
-    w (root k j)^k=(Polarization.norm j:ℂ) ∧
+    (BridgeX.rootBit k j=1 ↔ fresh k j) ∧
+    Nat.card (Fin (4*k))=4*k ∧
+    orderOf (Phase.tickMat (orbitModulus k))=4*k ∧
+    sameAddress k j (m*k) (m*j) ∧ m*j < 4*(m*k) ∧
+    Polarization.norm j=(-1:ℤ)^j ∧
     Polarization.norm (m*j)=(Polarization.norm j)^m ∧
     phaseIndex (m*j)=(phaseIndex m*phaseIndex j)%4 :=
-  ⟨native_prime_capacity X k hk hX,native_root_birth k j hk hj,
-    root_count k hk,root_transport k j m hk hm hj,native_root_norm k j hk,
+  ⟨native_prime_capacity X k hk hX,native_address_birth k j hk hj,
+    address_count k,full_tick_order k hk,(address_transport k j m hj hm).1,
+    (address_transport k j m hj hm).2,address_norm j,
     polarity_transport m j,phase_transport m j⟩
 
 end TASA.GenezeII.Unified
 
 #print axioms TASA.GenezeII.Unified.native_primitive_bit
 #print axioms TASA.GenezeII.Unified.native_birth_bit
-#print axioms TASA.GenezeII.Unified.native_root_birth
+#print axioms TASA.GenezeII.Unified.native_address_birth
 #print axioms TASA.GenezeII.Unified.register_project20
 #print axioms TASA.GenezeII.Unified.register_project30
 #print axioms TASA.GenezeII.Unified.register_project4
@@ -197,6 +192,5 @@ end TASA.GenezeII.Unified
 #print axioms TASA.GenezeII.Unified.native_mod30_read
 #print axioms TASA.GenezeII.Unified.native_prime_capacity
 #print axioms TASA.GenezeII.Unified.native_primitive_transport
-#print axioms TASA.GenezeII.Unified.native_root_norm
-#print axioms TASA.GenezeII.Unified.native_new_root_not_inherited
+#print axioms TASA.GenezeII.Unified.native_new_address_not_inherited
 #print axioms TASA.GenezeII.Unified.unified_generation
