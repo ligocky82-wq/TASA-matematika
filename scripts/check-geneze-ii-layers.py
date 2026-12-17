@@ -78,7 +78,7 @@ tail = """  ]
         graph := graph.push s!"{name}\\t{kind}\\t{dep}"
   for name in blocked do
     graph := graph.push s!"{name}\\tblocked\\t"
-  liftIO <| IO.FS.writeFile "GENEZE-II-NATIVE-GRAPH.tsv" (String.intercalate "\\n" graph.toList)
+  IO.FS.writeFile "GENEZE-II-NATIVE-GRAPH.tsv" (String.intercalate "\\n" graph.toList)
   logInfo m!"Native dependency roots: {roots.length}; visited declarations: {count}"
   logInfo m!"Forbidden declarations: {blocked.size}; full graph exported"
   unless blocked.isEmpty do
