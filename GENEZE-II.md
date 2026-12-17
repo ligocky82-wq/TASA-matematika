@@ -33,6 +33,9 @@ The full rational rotation residual and later spectral modules remain subsequent
 
 All planned numbered blocks now have a source module. Completion still requires strict compilation, the remaining detailed common-factor/tensor/quotient and limit results, and verification of the original modulo-20 interpretation. Certification is based on general Lean theorems, not a finite numerical horizon.
 
+## G.19 completion — submitted for strict verification
+[Limits.lean](TASA/GenezeII/Limits.lean): 8 public declarations. Exact reciprocal tail estimates, convergence of the adjacent rational gap to zero, convergence of the original Pell ratio to the positive square root of two, and persistent integer norm separation. These are general proofs, independent of any finite numerical horizon.
+
 ## Reproduce
 ```sh
 lake exe cache get
@@ -46,6 +49,7 @@ lake env lean -DwarningAsError=true -o .lake/build/lib/lean/TASA/GenezeII/Inheri
 lake env lean -DwarningAsError=true -o .lake/build/lib/lean/TASA/GenezeII/PrimePattern.olean TASA/GenezeII/PrimePattern.lean
 lake env lean -DwarningAsError=true -o .lake/build/lib/lean/TASA/GenezeII/Unified.olean TASA/GenezeII/Unified.lean
 lake env lean -DwarningAsError=true TASA/GenezeII/AnalyticConfrontation.lean
+lake env lean -DwarningAsError=true TASA/GenezeII/Limits.lean
 ```
 
-All 220 theorem dependencies must be reported; no project-specific axioms or unfinished proofs.
+All 228 theorem dependencies must be reported; no project-specific axioms or unfinished proofs.
