@@ -34,22 +34,15 @@ jobs:
         run: |
           set -euo pipefail
           if grep -nRE '^\s*(axiom|sorry|admit)\b|\b(sorry|admit)\b' TASA/GenezeII --include='*.lean'; then exit 1; fi
-          lake env lean -DwarningAsError=true TASA/GenezeII/Algebra.lean 2>&1 | tee geneze-ii-algebra.log
           mkdir -p .lake/build/lib/lean/TASA/GenezeII
-          lake env lean -DwarningAsError=true -o .lake/build/lib/lean/TASA/GenezeII/Algebra.olean TASA/GenezeII/Algebra.lean > /dev/null
-          lake env lean -DwarningAsError=true TASA/GenezeII/Phase.lean 2>&1 | tee geneze-ii-phase.log
-          lake env lean -DwarningAsError=true -o .lake/build/lib/lean/TASA/GenezeII/Phase.olean TASA/GenezeII/Phase.lean > /dev/null
-          lake env lean -DwarningAsError=true TASA/GenezeII/Spectrum.lean 2>&1 | tee geneze-ii-spectrum.log
-          lake env lean -DwarningAsError=true TASA/GenezeII/Polarization.lean 2>&1 | tee geneze-ii-polarization.log
-          lake env lean -DwarningAsError=true -o .lake/build/lib/lean/TASA/GenezeII/Spectrum.olean TASA/GenezeII/Spectrum.lean > /dev/null
-          lake env lean -DwarningAsError=true -o .lake/build/lib/lean/TASA/GenezeII/Polarization.olean TASA/GenezeII/Polarization.lean > /dev/null
-          lake env lean -DwarningAsError=true TASA/GenezeII/Inheritance.lean 2>&1 | tee geneze-ii-inheritance.log
-          lake env lean -DwarningAsError=true -o .lake/build/lib/lean/TASA/GenezeII/Inheritance.olean TASA/GenezeII/Inheritance.lean > /dev/null
-          lake env lean -DwarningAsError=true TASA/GenezeII/PrimePattern.lean 2>&1 | tee geneze-ii-prime-pattern.log
-          lake env lean -DwarningAsError=true -o .lake/build/lib/lean/TASA/GenezeII/PrimePattern.olean TASA/GenezeII/PrimePattern.lean > /dev/null
-          lake env lean -DwarningAsError=true TASA/GenezeII/Unified.lean 2>&1 | tee geneze-ii-unified.log
-          lake env lean -DwarningAsError=true -o .lake/build/lib/lean/TASA/GenezeII/Unified.olean TASA/GenezeII/Unified.lean > /dev/null
-          lake env lean -DwarningAsError=true TASA/GenezeII/AnalyticConfrontation.lean 2>&1 | tee geneze-ii-analytic.log
+          lake env lean -DwarningAsError=true -o .lake/build/lib/lean/TASA/GenezeII/Algebra.olean TASA/GenezeII/Algebra.lean 2>&1 | tee geneze-ii-algebra.log
+          lake env lean -DwarningAsError=true -o .lake/build/lib/lean/TASA/GenezeII/Phase.olean TASA/GenezeII/Phase.lean 2>&1 | tee geneze-ii-phase.log
+          lake env lean -DwarningAsError=true -o .lake/build/lib/lean/TASA/GenezeII/Spectrum.olean TASA/GenezeII/Spectrum.lean 2>&1 | tee geneze-ii-spectrum.log
+          lake env lean -DwarningAsError=true -o .lake/build/lib/lean/TASA/GenezeII/Polarization.olean TASA/GenezeII/Polarization.lean 2>&1 | tee geneze-ii-polarization.log
+          lake env lean -DwarningAsError=true -o .lake/build/lib/lean/TASA/GenezeII/Inheritance.olean TASA/GenezeII/Inheritance.lean 2>&1 | tee geneze-ii-inheritance.log
+          lake env lean -DwarningAsError=true -o .lake/build/lib/lean/TASA/GenezeII/PrimePattern.olean TASA/GenezeII/PrimePattern.lean 2>&1 | tee geneze-ii-prime-pattern.log
+          lake env lean -DwarningAsError=true -o .lake/build/lib/lean/TASA/GenezeII/Unified.olean TASA/GenezeII/Unified.lean 2>&1 | tee geneze-ii-unified.log
+          lake env lean -DwarningAsError=true -o .lake/build/lib/lean/TASA/GenezeII/AnalyticConfrontation.olean TASA/GenezeII/AnalyticConfrontation.lean 2>&1 | tee geneze-ii-analytic.log
           python3 - <<'PY'
           import re
           from pathlib import Path

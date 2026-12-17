@@ -152,17 +152,19 @@ theorem native_root_norm (k j : ℕ) (hk : 0 < k) :
     w (root k j)^k=(Polarization.norm j:ℂ) := by
   rw [root_signed_power k j hk,Polarization.norm,Phase.norm_coordinates]
   push_cast
+  rfl
 
 theorem native_new_root_not_inherited (k j m : ℕ) (hk : 0 < k)
     (hm : 1 < m) (hj : j < 4*k) :
     (m*j) ∉ births (m*k) := by
   intro hb
-  have hp := Nat.mul_pos (show 0<m by omega) hk
-  have hr := address_scale_in_range k j m hj (by omega)
+  have hm0 : 0 < m := by omega
+  have hp := Nat.mul_pos hm0 hk
+  have hr := address_scale_in_range k j m hj hm0
   have h := (birth_is_first_root (m*k) (m*j) hp hr).mp hb
   have hlt : k < m*k := by
     simpa using Nat.mul_lt_mul_of_pos_right hm hk
-  exact h k j hk hlt hj (root_transport k j m hk (by omega) hj).symm
+  exact h k j hk hlt hj (root_transport k j m hk hm0 hj).symm
 
 theorem unified_generation (X k j m : ℕ) (hk : 0 < k) (hX : k≤X)
     (hj : j < 4*k) (hm : 0 < m) :
