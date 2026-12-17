@@ -1,0 +1,73 @@
+name: MPH_H isolated integer-instance experiment
+on:
+  push:
+    branches: [geneze-ii-mph-experiment]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  experiment:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Confirm all certified mathematics and original audit are unchanged
+        run: |
+          git diff --exit-code 21752d725d497ec3ebcdffaf97b0921b652140ac HEAD -- TASA TASA.lean extensions LeanComplete LeanComplete.lean lean-toolchain lake-manifest.json lakefile.toml scripts/check-geneze-ii-layers.py scripts/trace-geneze-ii-deps.py .github/workflows/geneze-ii-audit.yml
+      - uses: actions/download-artifact@v4
+        with:
+          name: geneze-ii-audit
+          path: baseline-audit
+          github-token: ${{ github.token }}
+          run-id: 50134735783
+      - name: Install pinned Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Restore locked dependencies
+        run: |
+          lean --version
+          lake exe cache get
+          git diff --exit-code -- lean-toolchain lake-manifest.json lakefile.toml
+      - name: Build unmodified certified baseline
+        run: lake build TASA
+      - name: Isolated experiment in disposable checkout
+        shell: bash
+        run: |
+          set -euo pipefail
+          trap 'git restore -- TASA/MetaPellHistory.lean' EXIT
+          python3 scripts/probe-mph-instance.py prepare
+          test "$(git diff --name-only)" = "TASA/MetaPellHistory.lean"
+          git diff -- TASA/MetaPellHistory.lean | tee MPH-EXPERIMENT-PATCH.diff
+          lake build TASA 2>&1 | tee mph-experiment-build.log
+          python3 scripts/probe-mph-instance.py extract-audit
+          audit_status=0
+          bash MPH-REUSED-AUDIT.sh 2>&1 | tee mph-experiment-audit.log || audit_status=$?
+          echo "$audit_status" > MPH-EXPERIMENT-AUDIT-STATUS.txt
+          grep -q '^PASS: 194 native + 40 representation theorem dependency reports$' mph-experiment-audit.log
+          python3 scripts/probe-mph-instance.py compare
+          if test "$audit_status" -ne 0; then
+            grep -q 'error: Analytic dependencies found in native closure:' mph-experiment-audit.log
+            grep -q '^TRACE 251 roots;' mph-experiment-audit.log
+          fi
+          git restore -- TASA/MetaPellHistory.lean
+          git diff --exit-code
+          echo "Experiment completed; strict dependency audit exit status: $audit_status (0=clean, nonzero=blocked)."
+          exit "$audit_status"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mph-isolated-experiment
+          path: |
+            MPH-PROBE*.lean
+            mph-probe-*.log
+            MPH-EXPERIMENT-*
+            mph-experiment-*.log
+            geneze-ii-*.log
+            GENEZE-II-NATIVE-*.tsv
+            GENEZE-II-NATIVE-DEPS.lean
+            GENEZE-II-SHA256.txt
+            GENEZE-II-COMMIT.txt
