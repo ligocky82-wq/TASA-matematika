@@ -365,6 +365,49 @@ theorem carrier_generator_fourth :
       (carrierMul (0,1,0,0) (0,1,0,0))=(1/4,0,0,0) := by
   norm_num [carrierMul]
 
+
+-- Common signed powers, without selecting a numerical root.
+theorem common_signed_constraint {F : Type*} [Field F] [CharZero F]
+    (z : F) (a b m n u v : ℕ) (e f : F)
+    (hm : (2:F)^a*z^m=e) (hn : (2:F)^b*z^n=f)
+    (huv : m*u=n*v) (hab : a*u=b*v) : e^u=f^v := by
+  calc
+    e^u = (2:F)^(a*u)*z^(m*u) := by rw [← hm,mul_pow,← pow_mul,← pow_mul]
+    _ = (2:F)^(b*v)*z^(n*v) := by rw [huv,hab]
+    _ = f^v := by rw [← hn,mul_pow,← pow_mul,← pow_mul]
+
+theorem common_binomial_opposite {F : Type*} [Field F] [CharZero F]
+    (z : F) (k h u v : ℕ) (he : k*u=h*v)
+    (hv : v%2=1) (ha : classA k z=0) (hb : classB h z=0) : False := by
+  have hc := common_power_constraint z k h u v 1 (-1)
+    ((classA_zero k z).mp ha) ((classB_zero h z).mp hb) he
+  have hv' : v=2*(v/2)+1 := by omega
+  have hs : (-1:F)^v= -1 := by
+    conv_lhs => rw [hv']
+    rw [pow_succ,pow_mul]
+    norm_num
+  rw [one_pow,hs] at hc
+  exact (by norm_num : (1:F)≠ -1) hc
+
+-- A common power is reconstructed by an integer Bezout relation.
+theorem common_power_reconstruct {F : Type*} [Field F]
+    (z e f : F) (g u v : ℕ) (r s : ℤ)
+    (hz : z≠0) (he : z^(g*u)=e) (hf : z^(g*v)=f)
+    (hb : (u:ℤ)*r+(v:ℤ)*s=1) :
+    z^g=e^r*f^s := by
+  have hg : z^g≠0 := pow_ne_zero _ hz
+  calc
+    z^g = (z^g)^((u:ℤ)*r+(v:ℤ)*s) := by rw [hb,zpow_one]
+    _ = (z^g)^((u:ℤ)*r)*(z^g)^((v:ℤ)*s) := by rw [zpow_add₀ hg]
+    _ = ((z^g)^(u:ℤ))^r*((z^g)^(v:ℤ))^s := by rw [zpow_mul,zpow_mul]
+    _ = e^r*f^s := by rw [zpow_natCast,zpow_natCast,← pow_mul,← pow_mul,he,hf]
+
+theorem common_power_converse {F : Type*} [Field F]
+    (z c e f : F) (g u v : ℕ)
+    (hc : z^g=c) (he : c^u=e) (hf : c^v=f) :
+    z^(g*u)=e ∧ z^(g*v)=f := by
+  rw [pow_mul,pow_mul,hc,he,hf]
+
 end TASA.GenezeII.Spectrum
 
 #print axioms TASA.GenezeII.Spectrum.rotation_energy
@@ -411,3 +454,8 @@ end TASA.GenezeII.Spectrum
 #print axioms TASA.GenezeII.Spectrum.carrier_associative
 #print axioms TASA.GenezeII.Spectrum.carrier_unit
 #print axioms TASA.GenezeII.Spectrum.carrier_generator_fourth
+
+#print axioms TASA.GenezeII.Spectrum.common_signed_constraint
+#print axioms TASA.GenezeII.Spectrum.common_binomial_opposite
+#print axioms TASA.GenezeII.Spectrum.common_power_reconstruct
+#print axioms TASA.GenezeII.Spectrum.common_power_converse
