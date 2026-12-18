@@ -16,14 +16,7 @@ open TASA.AppendixY
 attribute [-instance] Int.instNormedCommRing in
 theorem native_primitive_bit (k j : ℕ) (hk : 0 < k) :
     BridgeX.rootBit k j=1 ↔ Nat.Coprime k j := by
-  unfold BridgeX.rootBit
-  have he := BridgeX.X3_coprime k j hk
-  change Nat.gcd (BridgeX.rootN k) (BridgeX.rootN j)=2 ↔ Nat.gcd k j=1 at he
-  change (if Nat.gcd (BridgeX.rootN k) (BridgeX.rootN j)=2 then (1:ℤ) else 0)=1 ↔ Nat.gcd k j=1
-  by_cases h : Nat.gcd (BridgeX.rootN k) (BridgeX.rootN j)=2
-  · simp [h,he.mp h]
-  · have hn : Nat.gcd k j≠1 := fun hh => h (he.mpr hh)
-    simp [h,hn]
+  exact native_bit_iff k j hk
 
 theorem native_birth_bit (k j : ℕ) (hk : 0 < k) (hj : j < 4*k) :
     BridgeX.rootBit k j=1 ↔ j ∈ births k := by

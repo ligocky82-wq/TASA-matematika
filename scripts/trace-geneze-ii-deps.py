@@ -6,7 +6,7 @@ import re
 
 P = Path("GENEZE-II-NATIVE-GRAPH.tsv")
 FORBIDDEN = ("Real", "Complex", "NNReal", "ENNReal", "EReal",
-             "riemannZeta", "LSeries", "TASA.AppendixY.Spectrum")
+             "riemannZeta", "LSeries", "TASA.AppendixY.Spectrum", "Nat.totient")
 KINDS = {"type", "proof", "value", "constructors"}
 
 def namespace(name):

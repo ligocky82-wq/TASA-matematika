@@ -4,7 +4,7 @@ import re
 root = Path("TASA/GenezeII")
 native = ["Algebra","Phase","Spectrum","Polarization","NativeInheritance","PrimePattern","Unified","Limits","NativeResidual"]
 downstream = {"Inheritance", "AnalyticConfrontation"}
-banned = re.compile(r"ℝ|ℂ|\bReal\.|\bComplex\.|\briemannZeta\b|\bLSeries\b|\birrational\w*|\bTendsto\b|𝓝|\bstripZeros\b")
+banned = re.compile(r"ℝ|ℂ|\bReal\.|\bComplex\.|\briemannZeta\b|\bLSeries\b|\birrational\w*|\bTendsto\b|𝓝|\bstripZeros\b|\bNat\.totient\w*\b")
 assert {p.stem for p in root.glob("*.lean")} == set(native) | downstream
 for module in native:
     source = (root / (module + ".lean")).read_text()
@@ -60,7 +60,7 @@ tail = """  ]
   let (_, state) := ((roots.forM Lean.CollectAxioms.collect).run env).run {}
   let forbidden : List Name :=
     [`Real, `Complex, `NNReal, `ENNReal, `EReal, `riemannZeta, `LSeries,
-     `TASA.AppendixY.Spectrum]
+     `TASA.AppendixY.Spectrum, `Nat.totient]
   let mut blocked : Array Name := #[]
   let mut count : Nat := 0
   for name in state.visited do

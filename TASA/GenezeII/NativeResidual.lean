@@ -46,9 +46,40 @@ theorem residue_bound_exact (m X : ℕ) (hm : 0 < m) :
     |Reference.residue m X| ≤ Reference.capacity m*((m:ℤ)-Reference.capacity m) :=
   Reference.residue_bound m X hm
 
+-- X/Y capacity is the same count read by the native birth register.
+theorem native_capacity_zoom (m p : ℕ) (hp : Nat.Prime p)
+    (hc : Nat.Coprime p m) :
+    (Spectrum.nativeCapacity (m*p) : ℤ) =
+      ((p : ℤ)-1)*(Spectrum.nativeCapacity m : ℤ) := by
+  simp only [Spectrum.native_capacity_count]
+  exact Reference.capacity_zoom m p hp hc
+
+-- Multiplying an already present factor does not remove another address.
+theorem native_capacity_repeat (m p : ℕ) (hd : p ∣ m) :
+    (Spectrum.nativeCapacity (m*p) : ℤ) =
+      (p : ℤ)*(Spectrum.nativeCapacity m : ℤ) := by
+  have hbit (a : ℕ) (ha : 0 < a) : Y_bit a (m*p)=Y_bit a m := by
+    rw [Y_bit_native a (m*p) ha,Y_bit_native a m ha]
+    change (if Nat.Coprime a (m*p) then (1:ℤ) else 0) =
+      (if Nat.Coprime a m then 1 else 0)
+    rw [Zoom.coprime_product]
+    by_cases h : Nat.Coprime a m
+    · simp [h,h.coprime_dvd_right hd]
+    · simp [h]
+  have hcount : Y_count (m*p) (m*p)=Y_count m (m*p) := by
+    unfold Y_count
+    apply Finset.sum_congr rfl
+    intro a _
+    exact hbit (a+1) (by omega)
+  simp only [Spectrum.native_capacity_count,hcount]
+  exact Reference.count_blocks m p
+
 end TASA.GenezeII.NativeResidual
 
 #print axioms TASA.GenezeII.NativeResidual.residue_native_read
 #print axioms TASA.GenezeII.NativeResidual.residue_determines_birth
 #print axioms TASA.GenezeII.NativeResidual.residue_generation
 #print axioms TASA.GenezeII.NativeResidual.residue_bound_exact
+
+#print axioms TASA.GenezeII.NativeResidual.native_capacity_zoom
+#print axioms TASA.GenezeII.NativeResidual.native_capacity_repeat

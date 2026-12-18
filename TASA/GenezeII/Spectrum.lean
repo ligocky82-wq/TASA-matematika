@@ -2,6 +2,8 @@ import TASA.GenezeII.Phase
 import TASA.AppendixYBridgeX
 import Mathlib
 
+open scoped BigOperators
+
 /-! G.12 continuation and G.13–G.16: rotation residual, complementary
 binomial spectrum, exact rational birth addresses, and the original
 Pell return modulus. The complex root parametrization is a separate
@@ -18,13 +20,13 @@ def rotate (u v : ℚ) (x : Phase.Quad ℚ) : Phase.Quad ℚ :=
 def subQuad (x y : Phase.Quad ℚ) : Phase.Quad ℚ :=
   (x.1-y.1,x.2.1-y.2.1,x.2.2.1-y.2.2.1,x.2.2.2-y.2.2.2)
 
-attribute [-instance] Rat.instNormedField in
+attribute [-instance] Rat.instNormedField NormedField.toNormedCommRing NormedCommRing.toNonUnitalNormedCommRing NormMulClass.toNoZeroDivisors in
 theorem rotation_energy (u v : ℚ) (x : Phase.Quad ℚ) :
     Phase.energy (rotate u v x)=(u^2+v^2)*Phase.energy x := by
   simp only [rotate,Phase.energy]
   ring
 
-attribute [-instance] Rat.instNormedField in
+attribute [-instance] Rat.instNormedField NormedField.toNormedCommRing NormedCommRing.toNonUnitalNormedCommRing NormMulClass.toNoZeroDivisors in
 theorem rotation_residual (u v : ℚ) (x : Phase.Quad ℚ)
     (h : u^2+v^2=1) :
     Phase.energy (subQuad x (rotate u v (rotate u v x))) =
@@ -35,7 +37,7 @@ theorem rotation_residual (u v : ℚ) (x : Phase.Quad ℚ)
       ring
     _ = _ := by rw [h]; ring
 
-attribute [-instance] Rat.instNormedField in
+attribute [-instance] Rat.instNormedField NormedField.toNormedCommRing NormedCommRing.toNonUnitalNormedCommRing NormMulClass.toNoZeroDivisors in
 theorem rational_rotation_unit (a b : ℚ) (h : a^2+b^2≠0) :
     ((a^2-b^2)/(a^2+b^2))^2+((2*a*b)/(a^2+b^2))^2=1 := by
   field_simp [h]
@@ -224,15 +226,128 @@ theorem sector_unique (k r s a b : ℕ) (hk : 0<k)
   have hs : k*r=k*s := by omega
   exact ⟨Nat.eq_of_mul_eq_mul_left hk hs,hm⟩
 
+-- Capacity is read from the original Pell register (X.3), rather than
+-- supplied by an independent arithmetic counting function.
+theorem native_bit_iff (k a : ℕ) (hk : 0 < k) :
+    BridgeX.rootBit k a = 1 ↔ Nat.Coprime k a := by
+  unfold BridgeX.rootBit
+  have he := BridgeX.X3_coprime k a hk
+  change Nat.gcd (BridgeX.rootN k) (BridgeX.rootN a)=2 ↔ Nat.Coprime k a at he
+  by_cases h : Nat.gcd (BridgeX.rootN k) (BridgeX.rootN a)=2
+  · simp [h,he.mp h]
+  · have hn : ¬ Nat.Coprime k a := fun hh => h (he.mpr hh)
+    simp [h,hn]
+
+def nativeCapacity (k : ℕ) : ℕ :=
+  ((Finset.range k).filter (fun a => BridgeX.rootBit k a=1)).card
+
+theorem native_capacity_read (k : ℕ) :
+    nativeCapacity k = ((Finset.range k).filter (fun a => Nat.Coprime k a)).card := by
+  by_cases hk : 0 < k
+  · unfold nativeCapacity
+    congr 1
+    ext a
+    simp only [Finset.mem_filter,native_bit_iff k a hk]
+  · have h : k=0 := by omega
+    subst k
+    simp [nativeCapacity]
+
+-- The half-open address register and the positive-address Y register
+-- count the same full period; the endpoints have identical occupancy.
+theorem native_capacity_count (k : ℕ) :
+    (nativeCapacity k : ℤ) = Y_count k k := by
+  rw [native_capacity_read]
+  let f : ℕ → ℤ := fun a => if Nat.Coprime k a then 1 else 0
+  have he : f k = f 0 := by simp [f,Nat.Coprime]
+  have hs : (∑ a ∈ Finset.range k, f a) =
+      ∑ a ∈ Finset.range k, f (a+1) := by
+    have h1 := Finset.sum_range_succ f k
+    have h2 := Finset.sum_range_succ' f k
+    rw [he] at h1
+    omega
+  calc
+    _ = ∑ a ∈ Finset.range k, f a := by
+      change (((Finset.range k).filter (fun a => Nat.Coprime k a)).card : ℤ) =
+        ∑ a ∈ Finset.range k, if Nat.Coprime k a then (1:ℤ) else 0
+      rw [← Finset.sum_filter]
+      simp
+    _ = ∑ a ∈ Finset.range k, f (a+1) := hs
+    _ = _ := by
+      unfold Y_count
+      apply Finset.sum_congr rfl
+      intro a _
+      rw [Y_bit_native _ _ (by omega)]
+      simp [f,Nat.Coprime,Nat.gcd_comm]
+
+private theorem native_residue_subset (k : ℕ) (hk : 1 < k) :
+    (Finset.range k).filter (fun a => Nat.Coprime k a) ⊆ (Finset.range k).erase 0 := by
+  intro a ha
+  obtain ⟨hr,hc⟩ := Finset.mem_filter.mp ha
+  refine Finset.mem_erase.mpr ⟨?_,hr⟩
+  intro h
+  subst a
+  have he : k=1 := by simpa [Nat.Coprime] using hc
+  omega
+
+theorem native_capacity_bound (k : ℕ) (hk : 1 < k) :
+    nativeCapacity k ≤ k-1 := by
+  rw [native_capacity_read]
+  have h := Finset.card_le_card (native_residue_subset k hk)
+  rw [Finset.card_erase_of_mem (Finset.mem_range.mpr (show 0<k by omega)),
+      Finset.card_range] at h
+  exact h
+
+theorem native_capacity_prime (k : ℕ) (hk : 0 < k) :
+    nativeCapacity k = k-1 ↔ Nat.Prime k := by
+  by_cases h1 : k=1
+  · subst k
+    rw [native_capacity_read]
+    decide
+  have hk' : 1<k := by omega
+  let S := (Finset.range k).filter (fun a => Nat.Coprime k a)
+  let E := (Finset.range k).erase 0
+  have hsubset : S ⊆ E := native_residue_subset k hk'
+  have hE : E.card=k-1 := by
+    unfold E
+    rw [Finset.card_erase_of_mem (Finset.mem_range.mpr hk),Finset.card_range]
+  have hS : nativeCapacity k=S.card := native_capacity_read k
+  constructor
+  · intro h
+    have he : S=E := Finset.eq_of_subset_of_card_le hsubset (by rw [← hS,h,hE])
+    apply Nat.prime_def_lt.mpr
+    refine ⟨by omega,?_⟩
+    intro a ha hd
+    have ha0 : a≠0 := by
+      intro hz
+      subst a
+      have hz := Nat.zero_dvd.mp hd
+      omega
+    have hm : a ∈ E := Finset.mem_erase.mpr ⟨ha0,Finset.mem_range.mpr ha⟩
+    rw [← he] at hm
+    have hc := (Finset.mem_filter.mp hm).2
+    have hg := Nat.dvd_gcd hd (dvd_refl a)
+    rw [hc.gcd_eq_one] at hg
+    exact Nat.dvd_one.mp hg
+  · intro hp
+    have he : E ⊆ S := by
+      intro a ha
+      obtain ⟨ha0,har⟩ := Finset.mem_erase.mp ha
+      refine Finset.mem_filter.mpr ⟨har,(hp.coprime_iff_not_dvd).mpr ?_⟩
+      intro hd
+      have hle := Nat.le_of_dvd (Nat.pos_of_ne_zero ha0) hd
+      have hlt := Finset.mem_range.mp har
+      omega
+    rw [hS,Finset.eq_of_subset_of_card_le hsubset (Finset.card_le_card he),hE]
+
 def freshSectors (k : ℕ) : Finset (ℕ × ℕ) :=
   (Finset.range 4) ×ˢ ((Finset.range k).filter (fun a => Nat.Coprime k a))
 
-theorem fresh_sectors_card (k : ℕ) : (freshSectors k).card=4*k.totient := by
-  rw [freshSectors,Finset.card_product,Finset.card_range,Nat.totient_eq_card_coprime]
+theorem fresh_sectors_card (k : ℕ) : (freshSectors k).card=4*nativeCapacity k := by
+  rw [freshSectors,Finset.card_product,Finset.card_range,native_capacity_read]
 
 theorem prime_maximal_birth (k : ℕ) (hk : 0<k) :
     (freshSectors k).card=4*(k-1) ↔ Nat.Prime k := by
-  rw [fresh_sectors_card,← Nat.totient_eq_iff_prime hk]
+  rw [fresh_sectors_card,← native_capacity_prime k hk]
   omega
 
 -- G.16: the modulus is inherited from the frozen Pell return operator.
@@ -342,6 +457,11 @@ end TASA.GenezeII.Spectrum
 #print axioms TASA.GenezeII.Spectrum.sector_fresh
 #print axioms TASA.GenezeII.Spectrum.sector_decomposition
 #print axioms TASA.GenezeII.Spectrum.sector_unique
+#print axioms TASA.GenezeII.Spectrum.native_bit_iff
+#print axioms TASA.GenezeII.Spectrum.native_capacity_read
+#print axioms TASA.GenezeII.Spectrum.native_capacity_count
+#print axioms TASA.GenezeII.Spectrum.native_capacity_bound
+#print axioms TASA.GenezeII.Spectrum.native_capacity_prime
 #print axioms TASA.GenezeII.Spectrum.fresh_sectors_card
 #print axioms TASA.GenezeII.Spectrum.prime_maximal_birth
 #print axioms TASA.GenezeII.Spectrum.modulus_coordinates

@@ -8,17 +8,21 @@ open TASA.GenezeII.Spectrum
 open TASA.GenezeII.Inheritance
 
 def births (k : ℕ) : Finset ℕ :=
-  (Finset.range (4*k)).filter (fun j => Nat.Coprime k j)
+  (Finset.range (4*k)).filter (fun j => TASA.AppendixY.BridgeX.rootBit k j=1)
 
 theorem mem_births (k j : ℕ) :
     j ∈ births k ↔ j < 4*k ∧ Nat.Coprime k j := by
-  simp [births]
+  by_cases hk : 0 < k
+  · simp [births,native_bit_iff k j hk]
+  · have he : k=0 := by omega
+    subst k
+    simp [births]
 
 theorem birth_is_first_address (k j : ℕ) (hk : 0 < k) (hj : j < 4*k) :
     j ∈ births k ↔ fresh k j := by
   rw [mem_births,and_iff_right hj,fresh_iff_coprime k j hk hj]
 
-theorem birth_card (k : ℕ) (hk : 0 < k) : (births k).card=4*k.totient := by
+theorem birth_card (k : ℕ) (hk : 0 < k) : (births k).card=4*nativeCapacity k := by
   rw [← fresh_sectors_card]
   symm
   apply Finset.card_bij (fun x _ => x.2+k*x.1)
@@ -49,7 +53,7 @@ theorem prime_maximum (k : ℕ) (hk : 0 < k) :
 theorem birth_capacity_bound (k : ℕ) (hk : 1 < k) :
     (births k).card≤4*(k-1) := by
   rw [birth_card k (by omega)]
-  have ht := Nat.totient_lt (n:=k) (by omega)
+  have ht := native_capacity_bound k hk
   omega
 
 def phaseBirths (k r : ℕ) : Finset ℕ :=
@@ -102,9 +106,9 @@ theorem odd_sector_unique (k a r : ℕ) (hk : k%2=1) (hr : r < 4) :
     exact congrArg Fin.val (hu ⟨s,hs.1⟩ he)
 
 theorem odd_phase_card (k r : ℕ) (hk : k%2=1) (hr : r < 4) :
-    (phaseBirths k r).card=k.totient := by
+    (phaseBirths k r).card=nativeCapacity k := by
   have hp : 0 < k := by omega
-  rw [Nat.totient_eq_card_coprime]
+  rw [native_capacity_read]
   apply Finset.card_bij (fun j _ => j%k)
   · intro j hj
     obtain ⟨hj,hc,_⟩ := (mem_phaseBirths k r j).mp hj
@@ -210,7 +214,7 @@ theorem phase_1_3_disjoint (k : ℕ) :
 
 theorem even_phase_card (k : ℕ) (hk : 0 < k) (he : k%2=0) :
     (phaseBirths k 0).card=0 ∧ (phaseBirths k 2).card=0 ∧
-    (phaseBirths k 1).card=2*k.totient ∧ (phaseBirths k 3).card=2*k.totient := by
+    (phaseBirths k 1).card=2*nativeCapacity k ∧ (phaseBirths k 3).card=2*nativeCapacity k := by
   have h := birth_card k hk
   rw [even_phase_partition k he,Finset.card_union_of_disjoint (phase_1_3_disjoint k)] at h
   have heq := reflected_phase_card k
@@ -219,14 +223,14 @@ theorem even_phase_card (k : ℕ) (hk : 0 < k) (he : k%2=0) :
 
 theorem odd_prime_phase_card (k r : ℕ) (hp : Nat.Prime k) (ho : k%2=1) (hr : r < 4) :
     (phaseBirths k r).card=k-1 := by
-  rw [odd_phase_card k r ho hr,Nat.totient_prime hp]
+  rw [odd_phase_card k r ho hr,(native_capacity_prime k hp.pos).mpr hp]
 
 -- Finite cumulative law: the excess of each B phase over each A
--- phase is exactly twice the sum of totients over even layers.
+-- phase is exactly twice the sum of native capacities over even layers.
 def oddMass (H : ℕ) : ℕ :=
-  ∑ k ∈ Finset.range H, if (k+1)%2=1 then (k+1).totient else 0
+  ∑ k ∈ Finset.range H, if (k+1)%2=1 then nativeCapacity (k+1) else 0
 def evenMass (H : ℕ) : ℕ :=
-  ∑ k ∈ Finset.range H, if (k+1)%2=0 then (k+1).totient else 0
+  ∑ k ∈ Finset.range H, if (k+1)%2=0 then nativeCapacity (k+1) else 0
 def phaseMass (H r : ℕ) : ℕ :=
   ∑ k ∈ Finset.range H, (phaseBirths (k+1) r).card
 
