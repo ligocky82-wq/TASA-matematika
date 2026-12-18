@@ -407,6 +407,62 @@ theorem common_power_converse {F : Type*} [Field F]
     (hc : z^g=c) (he : c^u=e) (hf : c^v=f) :
     z^(g*u)=e ∧ z^(g*v)=f := by
   rw [pow_mul,pow_mul,hc,he,hf]
+  exact ⟨rfl,rfl⟩
+
+
+-- G.16: exact cyclic carrier and its reduction between divisible depths.
+def cycleStep (k j : ℕ) : ℕ := (j+1)%(4*k)
+def cycleRead (k j n : ℕ) : ℕ := (j+n)%(4*k)
+
+theorem cycle_read_step (k j n : ℕ) :
+    cycleStep k (cycleRead k j n)=cycleRead k j (n+1) := by
+  unfold cycleStep cycleRead
+  rw [Nat.add_mod (j+n) 1 (4*k),Nat.add_mod ((j+n)%(4*k)) 1 (4*k),Nat.mod_mod]
+  rw [Nat.add_assoc]
+
+theorem cycle_return (k j : ℕ) (hj : j<4*k) :
+    cycleRead k j (4*k)=j := by
+  unfold cycleRead
+  rw [Nat.add_mod,Nat.mod_self,add_zero,Nat.mod_mod,Nat.mod_eq_of_lt hj]
+
+theorem cycle_origin_return_iff (k n : ℕ) :
+    cycleRead k 0 n=0 ↔ 4*k ∣ n := by
+  simp [cycleRead,Nat.dvd_iff_mod_eq_zero]
+
+theorem cycle_reduction (d k j n : ℕ) (h : d ∣ k) :
+    cycleRead k j n%(4*d)=cycleRead d j n := by
+  unfold cycleRead
+  exact Nat.mod_mod_of_dvd _ (Nat.mul_dvd_mul_left 4 h)
+
+theorem cycle_pell_return (k n : ℕ) (hk : 0<k) :
+    cycleRead k 0 n=0 ↔ Phase.tickMat (orbitModulus k)^n=1 := by
+  rw [cycle_origin_return_iff,← full_tick_order k hk,orderOf_dvd_iff_pow_eq_one]
+
+theorem cycle_phase_read (k j n : ℕ) :
+    cycleRead k j n%4=(j+n)%4 := by
+  unfold cycleRead
+  exact Nat.mod_mod_of_dvd _ (dvd_mul_right 4 k)
+
+-- The two complementary channels exist at every depth.
+theorem depth_complementary_product {R : Type*} [CommRing R] (k : ℕ) (z : R) :
+    classA k z*classB k z=1-(4:R)^k*z^(4*k) := by
+  rw [classA_form,classB_form]
+  have h : (4:R)^k=((2:R)^k)^2 := by
+    rw [← pow_mul,mul_comm k 2,pow_mul]
+    norm_num
+  rw [h,show 4*k=(2*k)*2 by omega,pow_mul]
+  ring
+
+theorem depth_channel_projectors (x : ℚ) (h : x^2=1) :
+    ((1+x)/2)^2=(1+x)/2 ∧ ((1-x)/2)^2=(1-x)/2 ∧
+    ((1+x)/2)*((1-x)/2)=0 ∧ (1+x)/2+(1-x)/2=1 := by
+  constructor
+  · nlinarith only [h]
+  constructor
+  · nlinarith only [h]
+  constructor
+  · nlinarith only [h]
+  · ring
 
 end TASA.GenezeII.Spectrum
 
@@ -459,3 +515,12 @@ end TASA.GenezeII.Spectrum
 #print axioms TASA.GenezeII.Spectrum.common_binomial_opposite
 #print axioms TASA.GenezeII.Spectrum.common_power_reconstruct
 #print axioms TASA.GenezeII.Spectrum.common_power_converse
+
+#print axioms TASA.GenezeII.Spectrum.cycle_read_step
+#print axioms TASA.GenezeII.Spectrum.cycle_return
+#print axioms TASA.GenezeII.Spectrum.cycle_origin_return_iff
+#print axioms TASA.GenezeII.Spectrum.cycle_reduction
+#print axioms TASA.GenezeII.Spectrum.cycle_pell_return
+#print axioms TASA.GenezeII.Spectrum.cycle_phase_read
+#print axioms TASA.GenezeII.Spectrum.depth_complementary_product
+#print axioms TASA.GenezeII.Spectrum.depth_channel_projectors
