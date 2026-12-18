@@ -306,6 +306,65 @@ theorem full_tick_order (k : ℕ) (hk : 0<k) :
     rw [ha,h2]
     ring
 
+
+-- Rational two-channel realization of the four-dimensional carrier.
+abbrev Channel := ℚ × ℚ
+def channelMul (s : ℚ) (a b : Channel) : Channel :=
+  (a.1*b.1+s*a.2*b.2,a.1*b.2+a.2*b.1)
+def splitCarrier (x : Phase.Quad ℚ) : Channel × Channel :=
+  ((x.1+x.2.2.1/2,x.2.1+x.2.2.2/2),
+   (x.1-x.2.2.1/2,x.2.1-x.2.2.2/2))
+def joinCarrier (x : Channel × Channel) : Phase.Quad ℚ :=
+  ((x.1.1+x.2.1)/2,(x.1.2+x.2.2)/2,
+   x.1.1-x.2.1,x.1.2-x.2.2)
+theorem join_split (x : Phase.Quad ℚ) : joinCarrier (splitCarrier x)=x := by
+  rcases x with ⟨a,b,c,d⟩
+  simp only [joinCarrier,splitCarrier,Prod.mk.injEq]
+  constructor
+  · ring
+  constructor
+  · ring
+  constructor <;> ring
+theorem split_join (x : Channel × Channel) : splitCarrier (joinCarrier x)=x := by
+  rcases x with ⟨⟨a,b⟩,⟨c,d⟩⟩
+  simp only [joinCarrier,splitCarrier,Prod.mk.injEq]
+  exact ⟨⟨by ring,by ring⟩,⟨by ring,by ring⟩⟩
+def carrierMul (x y : Phase.Quad ℚ) : Phase.Quad ℚ :=
+  (x.1*y.1+(x.2.1*y.2.2.2+x.2.2.1*y.2.2.1+x.2.2.2*y.2.1)/4,
+   x.1*y.2.1+x.2.1*y.1+(x.2.2.1*y.2.2.2+x.2.2.2*y.2.2.1)/4,
+   x.1*y.2.2.1+x.2.1*y.2.1+x.2.2.1*y.1+x.2.2.2*y.2.2.2/4,
+   x.1*y.2.2.2+x.2.1*y.2.2.1+x.2.2.1*y.2.1+x.2.2.2*y.1)
+theorem carrier_product_split (x y : Phase.Quad ℚ) :
+    splitCarrier (carrierMul x y)=
+      (channelMul (1/2) (splitCarrier x).1 (splitCarrier y).1,
+       channelMul (-1/2) (splitCarrier x).2 (splitCarrier y).2) := by
+  rcases x with ⟨a,b,c,d⟩
+  rcases y with ⟨e,f,g,h⟩
+  simp only [carrierMul,splitCarrier,channelMul,Prod.mk.injEq]
+  exact ⟨⟨by ring,by ring⟩,⟨by ring,by ring⟩⟩
+theorem carrier_complementary_zero :
+    carrierMul (1,0,-2,0) (1,0,2,0)=(0,0,0,0) := by
+  norm_num [carrierMul]
+theorem carrier_projectors :
+    carrierMul (1/2,0,1,0) (1/2,0,1,0)=(1/2,0,1,0) ∧
+    carrierMul (1/2,0,-1,0) (1/2,0,-1,0)=(1/2,0,-1,0) ∧
+    carrierMul (1/2,0,1,0) (1/2,0,-1,0)=(0,0,0,0) := by
+  norm_num [carrierMul]
+theorem carrier_associative (x y z : Phase.Quad ℚ) :
+    carrierMul (carrierMul x y) z=carrierMul x (carrierMul y z) := by
+  rcases x with ⟨a,b,c,d⟩
+  rcases y with ⟨e,f,g,h⟩
+  rcases z with ⟨i,j,k,l⟩
+  simp only [carrierMul,Prod.mk.injEq]
+  exact ⟨by ring,by ring,by ring,by ring⟩
+theorem carrier_unit (x : Phase.Quad ℚ) : carrierMul (1,0,0,0) x=x := by
+  rcases x with ⟨a,b,c,d⟩
+  simp [carrierMul]
+theorem carrier_generator_fourth :
+    carrierMul (carrierMul (0,1,0,0) (0,1,0,0))
+      (carrierMul (0,1,0,0) (0,1,0,0))=(1/4,0,0,0) := by
+  norm_num [carrierMul]
+
 end TASA.GenezeII.Spectrum
 
 #print axioms TASA.GenezeII.Spectrum.rotation_energy
@@ -343,3 +402,12 @@ end TASA.GenezeII.Spectrum
 #print axioms TASA.GenezeII.Spectrum.tick_square_bridge
 #print axioms TASA.GenezeII.Spectrum.full_tick_return
 #print axioms TASA.GenezeII.Spectrum.full_tick_order
+
+#print axioms TASA.GenezeII.Spectrum.join_split
+#print axioms TASA.GenezeII.Spectrum.split_join
+#print axioms TASA.GenezeII.Spectrum.carrier_product_split
+#print axioms TASA.GenezeII.Spectrum.carrier_complementary_zero
+#print axioms TASA.GenezeII.Spectrum.carrier_projectors
+#print axioms TASA.GenezeII.Spectrum.carrier_associative
+#print axioms TASA.GenezeII.Spectrum.carrier_unit
+#print axioms TASA.GenezeII.Spectrum.carrier_generator_fourth

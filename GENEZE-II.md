@@ -9,7 +9,7 @@ The previous version mixed the complex realization with discrete birth and trans
 |---|---|---:|
 | Native | [Algebra](TASA/GenezeII/Algebra.lean) | 41 |
 | Native | [Phase](TASA/GenezeII/Phase.lean) | 36 |
-| Native | [Spectrum](TASA/GenezeII/Spectrum.lean) | 35 |
+| Native | [Spectrum](TASA/GenezeII/Spectrum.lean) | 43 |
 | Native | [Polarization](TASA/GenezeII/Polarization.lean) | 24 |
 | Native | [NativeInheritance](TASA/GenezeII/NativeInheritance.lean) | 10 |
 | Native | [PrimePattern](TASA/GenezeII/PrimePattern.lean) | 19 |
@@ -18,7 +18,7 @@ The previous version mixed the complex realization with discrete birth and trans
 | Native | [NativeResidual](TASA/GenezeII/NativeResidual.lean) | 4 |
 | Representation | [Inheritance](TASA/GenezeII/Inheritance.lean) | 25 |
 | Representation | [AnalyticConfrontation](TASA/GenezeII/AnalyticConfrontation.lean) | 15 |
-| | Total | 234 |
+| | Total | 242 |
 
 - Polarization: zero-norm separator uses integer descent instead of irrationality of a real square root.
 - NativeInheritance: phase/polarity transport is isolated before any complex generator.
@@ -52,4 +52,7 @@ lake env lean -DwarningAsError=true -o .lake/build/lib/lean/TASA/GenezeII/Inheri
 lake env lean -DwarningAsError=true -o .lake/build/lib/lean/TASA/GenezeII/AnalyticConfrontation.olean TASA/GenezeII/AnalyticConfrontation.lean
 ```
 
-All 234 dependency reports are required; no unfinished proofs or project-specific axioms. No finite numerical horizon is a certification requirement.
+All 242 dependency reports are required; no unfinished proofs or project-specific axioms. No finite numerical horizon is a certification requirement.
+
+## G.13 rational carrier completion
+Explicit four-coordinate multiplication with relation z^4=1/4, mutually inverse channel maps, complementary zero factors, orthogonal projectors, associativity and unit. Eight new theorem reports submitted for verification.

@@ -60,7 +60,7 @@ jobs:
           from pathlib import Path
           native = ["algebra","phase","spectrum","polarization","native-inheritance","prime-pattern","unified","limits","native-residual"]
           representation = ["inheritance","analytic-confrontation"]
-          expected = {"algebra":41,"phase":36,"spectrum":35,"polarization":24,"native-inheritance":10,"prime-pattern":19,"unified":17,"limits":8,"native-residual":4,"inheritance":25,"analytic-confrontation":15}
+          expected = {"algebra":41,"phase":36,"spectrum":43,"polarization":24,"native-inheritance":10,"prime-pattern":19,"unified":17,"limits":8,"native-residual":4,"inheritance":25,"analytic-confrontation":15}
           for module in native + representation:
               s = Path(f'geneze-ii-{module}.log').read_text()
               reports = re.findall(r"depends on axioms:\s*\[([^\]]*)\]", s)
@@ -69,7 +69,7 @@ jobs:
               used = {a.strip() for line in reports for a in line.split(",") if a.strip()}
               assert used <= {"propext", "Classical.choice", "Quot.sound"}, (module,used)
               assert "sorryAx" not in s
-          print("PASS: 194 native + 40 representation theorem dependency reports")
+          print("PASS: 202 native + 40 representation theorem dependency reports")
           PY
           sha256sum TASA/GenezeII/*.lean > GENEZE-II-SHA256.txt
           git rev-parse HEAD > GENEZE-II-COMMIT.txt
