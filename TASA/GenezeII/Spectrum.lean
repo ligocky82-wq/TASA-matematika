@@ -234,7 +234,8 @@ theorem native_bit_iff (k a : ℕ) (hk : 0 < k) :
   have he := BridgeX.X3_coprime k a hk
   change Nat.gcd (BridgeX.rootN k) (BridgeX.rootN a)=2 ↔ Nat.Coprime k a at he
   by_cases h : Nat.gcd (BridgeX.rootN k) (BridgeX.rootN a)=2
-  · simp [h,he.mp h]
+  · rw [if_pos h]
+    exact ⟨fun _ => he.mp h, fun _ => rfl⟩
   · have hn : ¬ Nat.Coprime k a := fun hh => h (he.mpr hh)
     simp [h,hn]
 
