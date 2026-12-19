@@ -62,10 +62,14 @@ theorem native_capacity_repeat (m p : ℕ) (hd : p ∣ m) :
     rw [Y_bit_native a (m*p) ha,Y_bit_native a m ha]
     change (if Nat.Coprime a (m*p) then (1:ℤ) else 0) =
       (if Nat.Coprime a m then 1 else 0)
-    rw [Zoom.coprime_product]
     by_cases h : Nat.Coprime a m
-    · simp [h,h.coprime_dvd_right hd]
-    · simp [h]
+    · have hp : Nat.Coprime a p := h.coprime_dvd_right hd
+      have hm : Nat.Coprime a (m*p) :=
+        (Zoom.coprime_product a m p).mpr ⟨h,hp⟩
+      rw [if_pos hm,if_pos h]
+    · have hm : ¬ Nat.Coprime a (m*p) :=
+        fun hc => h ((Zoom.coprime_product a m p).mp hc).1
+      rw [if_neg hm,if_neg h]
   have hcount : Y_count (m*p) (m*p)=Y_count m (m*p) := by
     unfold Y_count
     apply Finset.sum_congr rfl
