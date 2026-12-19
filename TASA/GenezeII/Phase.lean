@@ -279,29 +279,29 @@ def scale (c : ℚ) (v : Quad ℚ) : Quad ℚ :=
   (c*v.1,c*v.2.1,c*v.2.2.1,c*v.2.2.2)
 def energy (v : Quad ℚ) : ℚ := v.1^2+v.2.1^2+v.2.2.1^2+v.2.2.2^2
 
-attribute [-instance] Rat.instNormedField NormedField.toNormedCommRing NormedCommRing.toNonUnitalNormedCommRing NormMulClass.toNoZeroDivisors in
+attribute [-instance] Rat.instNormedField Rat.instDenselyNormedField Rat.instNormedAddCommGroup Int.instNormedCommRing Int.instNormMulClass NormedField.toNormedCommRing NormedCommRing.toNonUnitalNormedCommRing NormedDivisionRing.toNormedRing NormMulClass.toNoZeroDivisors in
 theorem mix_square (v : Quad ℚ) : mix (mix v)=scale (1/2) v := by
   refine Prod.ext ?_ (Prod.ext ?_ (Prod.ext ?_ ?_))
   all_goals simp only [mix,scale]
   all_goals ring
 
-attribute [-instance] Rat.instNormedField NormedField.toNormedCommRing NormedCommRing.toNonUnitalNormedCommRing NormMulClass.toNoZeroDivisors in
+attribute [-instance] Rat.instNormedField Rat.instDenselyNormedField Rat.instNormedAddCommGroup Int.instNormedCommRing Int.instNormMulClass NormedField.toNormedCommRing NormedCommRing.toNonUnitalNormedCommRing NormedDivisionRing.toNormedRing NormMulClass.toNoZeroDivisors in
 theorem rightJ_square (v : Quad ℚ) : rightJ (rightJ v)=scale (-1) v := by
   simp [rightJ,scale]
 
-attribute [-instance] Rat.instNormedField NormedField.toNormedCommRing NormedCommRing.toNonUnitalNormedCommRing NormMulClass.toNoZeroDivisors in
+attribute [-instance] Rat.instNormedField Rat.instDenselyNormedField Rat.instNormedAddCommGroup Int.instNormedCommRing Int.instNormMulClass NormedField.toNormedCommRing NormedCommRing.toNonUnitalNormedCommRing NormedDivisionRing.toNormedRing NormMulClass.toNoZeroDivisors in
 theorem mix_commutes_rightJ (v : Quad ℚ) : mix (rightJ v)=rightJ (mix v) := by
   refine Prod.ext ?_ (Prod.ext ?_ (Prod.ext ?_ ?_))
   all_goals simp only [mix,rightJ]
   all_goals ring
 
-attribute [-instance] Rat.instNormedField NormedField.toNormedCommRing NormedCommRing.toNonUnitalNormedCommRing NormMulClass.toNoZeroDivisors in
+attribute [-instance] Rat.instNormedField Rat.instDenselyNormedField Rat.instNormedAddCommGroup Int.instNormedCommRing Int.instNormMulClass NormedField.toNormedCommRing NormedCommRing.toNonUnitalNormedCommRing NormedDivisionRing.toNormedRing NormMulClass.toNoZeroDivisors in
 theorem mix_energy (v : Quad ℚ) : energy (mix v)=energy v/2 := by
   unfold mix energy
   dsimp
   ring
 
-attribute [-instance] Rat.instNormedField NormedField.toNormedCommRing NormedCommRing.toNonUnitalNormedCommRing NormMulClass.toNoZeroDivisors in
+attribute [-instance] Rat.instNormedField Rat.instDenselyNormedField Rat.instNormedAddCommGroup Int.instNormedCommRing Int.instNormMulClass NormedField.toNormedCommRing NormedCommRing.toNonUnitalNormedCommRing NormedDivisionRing.toNormedRing NormMulClass.toNoZeroDivisors in
 theorem rightJ_energy (v : Quad ℚ) : energy (rightJ v)=energy v := by
   unfold rightJ energy
   dsimp
@@ -317,7 +317,7 @@ theorem G_energy (k : ℕ) (v : Quad ℚ) : energy (G k v)=energy v/2 := by
   unfold G rightPhase
   split_ifs <;> simp only [rightJ_energy,mix_energy]
 
-attribute [-instance] Rat.instNormedField NormedField.toNormedCommRing NormedCommRing.toNonUnitalNormedCommRing NormMulClass.toNoZeroDivisors in
+attribute [-instance] Rat.instNormedField Rat.instDenselyNormedField Rat.instNormedAddCommGroup Int.instNormedCommRing Int.instNormMulClass NormedField.toNormedCommRing NormedCommRing.toNonUnitalNormedCommRing NormedDivisionRing.toNormedRing NormMulClass.toNoZeroDivisors in
 theorem G_square (k : ℕ) (v : Quad ℚ) :
     G k (G k v)=scale (if k%2=0 then 1/2 else -1/2) v := by
   have h : k%4=0 ∨ k%4=1 ∨ k%4=2 ∨ k%4=3 := by omega
@@ -340,7 +340,7 @@ theorem G_square (k : ℕ) (v : Quad ℚ) :
     all_goals simp only [mix,rightJ,scale]
     all_goals ring
 
-attribute [-instance] Rat.instNormedField NormedField.toNormedCommRing NormedCommRing.toNonUnitalNormedCommRing NormMulClass.toNoZeroDivisors in
+attribute [-instance] Rat.instNormedField Rat.instDenselyNormedField Rat.instNormedAddCommGroup Int.instNormedCommRing Int.instNormMulClass NormedField.toNormedCommRing NormedCommRing.toNonUnitalNormedCommRing NormedDivisionRing.toNormedRing NormMulClass.toNoZeroDivisors in
 theorem G_fourth (k : ℕ) (v : Quad ℚ) :
     G k (G k (G k (G k v)))=scale (1/4) v := by
   rw [G_square k (G k (G k v)),G_square k v]
@@ -358,7 +358,7 @@ def iterG (k : ℕ) : ℕ → Quad ℚ → Quad ℚ
   | 0,v => v
   | n+1,v => G k (iterG k n v)
 
-attribute [-instance] Rat.instNormedField NormedField.toNormedCommRing NormedCommRing.toNonUnitalNormedCommRing NormMulClass.toNoZeroDivisors in
+attribute [-instance] Rat.instNormedField Rat.instDenselyNormedField Rat.instNormedAddCommGroup Int.instNormedCommRing Int.instNormMulClass NormedField.toNormedCommRing NormedCommRing.toNonUnitalNormedCommRing NormedDivisionRing.toNormedRing NormMulClass.toNoZeroDivisors in
 theorem iter_energy (k n : ℕ) (v : Quad ℚ) :
     energy (iterG k n v)=energy v/(2:ℚ)^n := by
   induction n with

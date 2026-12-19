@@ -20,13 +20,13 @@ def rotate (u v : ℚ) (x : Phase.Quad ℚ) : Phase.Quad ℚ :=
 def subQuad (x y : Phase.Quad ℚ) : Phase.Quad ℚ :=
   (x.1-y.1,x.2.1-y.2.1,x.2.2.1-y.2.2.1,x.2.2.2-y.2.2.2)
 
-attribute [-instance] Rat.instNormedField NormedField.toNormedCommRing NormedCommRing.toNonUnitalNormedCommRing NormMulClass.toNoZeroDivisors in
+attribute [-instance] Rat.instNormedField Rat.instDenselyNormedField Rat.instNormedAddCommGroup Int.instNormedCommRing Int.instNormMulClass NormedField.toNormedCommRing NormedCommRing.toNonUnitalNormedCommRing NormedDivisionRing.toNormedRing NormMulClass.toNoZeroDivisors in
 theorem rotation_energy (u v : ℚ) (x : Phase.Quad ℚ) :
     Phase.energy (rotate u v x)=(u^2+v^2)*Phase.energy x := by
   simp only [rotate,Phase.energy]
   ring
 
-attribute [-instance] Rat.instNormedField NormedField.toNormedCommRing NormedCommRing.toNonUnitalNormedCommRing NormMulClass.toNoZeroDivisors in
+attribute [-instance] Rat.instNormedField Rat.instDenselyNormedField Rat.instNormedAddCommGroup Int.instNormedCommRing Int.instNormMulClass NormedField.toNormedCommRing NormedCommRing.toNonUnitalNormedCommRing NormedDivisionRing.toNormedRing NormMulClass.toNoZeroDivisors in
 theorem rotation_residual (u v : ℚ) (x : Phase.Quad ℚ)
     (h : u^2+v^2=1) :
     Phase.energy (subQuad x (rotate u v (rotate u v x))) =
@@ -37,7 +37,7 @@ theorem rotation_residual (u v : ℚ) (x : Phase.Quad ℚ)
       ring
     _ = _ := by rw [h]; ring
 
-attribute [-instance] Rat.instNormedField NormedField.toNormedCommRing NormedCommRing.toNonUnitalNormedCommRing NormMulClass.toNoZeroDivisors in
+attribute [-instance] Rat.instNormedField Rat.instDenselyNormedField Rat.instNormedAddCommGroup Int.instNormedCommRing Int.instNormMulClass NormedField.toNormedCommRing NormedCommRing.toNonUnitalNormedCommRing NormedDivisionRing.toNormedRing NormMulClass.toNoZeroDivisors in
 theorem rational_rotation_unit (a b : ℚ) (h : a^2+b^2≠0) :
     ((a^2-b^2)/(a^2+b^2))^2+((2*a*b)/(a^2+b^2))^2=1 := by
   field_simp [h]
@@ -228,6 +228,7 @@ theorem sector_unique (k r s a b : ℕ) (hk : 0<k)
 
 -- Capacity is read from the original Pell register (X.3), rather than
 -- supplied by an independent arithmetic counting function.
+attribute [-instance] Int.instNormedCommRing Int.instNormMulClass in
 theorem native_bit_iff (k a : ℕ) (hk : 0 < k) :
     BridgeX.rootBit k a = 1 ↔ Nat.Coprime k a := by
   unfold BridgeX.rootBit

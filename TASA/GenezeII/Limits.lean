@@ -6,7 +6,7 @@ namespace TASA.GenezeII.Limits
 open TASA.GenezeII.Phase
 open TASA.GenezeII.Polarization
 
-attribute [-instance] Rat.instNormedField NormedField.toNormedCommRing NormedCommRing.toNonUnitalNormedCommRing NormMulClass.toNoZeroDivisors in
+attribute [-instance] Rat.instNormedField Rat.instDenselyNormedField Rat.instNormedAddCommGroup Int.instNormedCommRing Int.instNormMulClass NormedField.toNormedCommRing NormedCommRing.toNonUnitalNormedCommRing NormedDivisionRing.toNormedRing NormMulClass.toNoZeroDivisors in
 theorem gap_le_reciprocal (n : ℕ) (hn : 0 < n) :
     gap n ≤ 1/(n:ℚ) := by
   have hnQ : (0:ℚ)<n := by exact_mod_cast hn
@@ -14,7 +14,7 @@ theorem gap_le_reciprocal (n : ℕ) (hn : 0 < n) :
     nlinarith only [sq_nonneg (n:ℚ)]
   exact le_trans (gap_upper_bound n hn) (one_div_le_one_div_of_le hnQ hden)
 
-attribute [-instance] Rat.instNormedField NormedField.toNormedCommRing NormedCommRing.toNonUnitalNormedCommRing NormMulClass.toNoZeroDivisors in
+attribute [-instance] Rat.instNormedField Rat.instDenselyNormedField Rat.instNormedAddCommGroup Int.instNormedCommRing Int.instNormMulClass NormedField.toNormedCommRing NormedCommRing.toNonUnitalNormedCommRing NormedDivisionRing.toNormedRing NormMulClass.toNoZeroDivisors in
 theorem gap_arbitrary_precision (M n : ℕ) (hM : 0 < M) (hn : M≤n) :
     0<gap n ∧ gap n<1/(M:ℚ) := by
   have hn0 := lt_of_lt_of_le hM hn
@@ -26,14 +26,14 @@ theorem gap_arbitrary_precision (M n : ℕ) (hM : 0 < M) (hn : M≤n) :
   exact ⟨gap_positive n hn0,lt_of_le_of_lt (gap_upper_bound n hn0)
     (one_div_lt_one_div_of_lt hMQ (lt_of_le_of_lt hnQ ht))⟩
 
-attribute [-instance] Rat.instNormedField NormedField.toNormedCommRing NormedCommRing.toNonUnitalNormedCommRing NormMulClass.toNoZeroDivisors in
+attribute [-instance] Rat.instNormedField Rat.instDenselyNormedField Rat.instNormedAddCommGroup Int.instNormedCommRing Int.instNormMulClass NormedField.toNormedCommRing NormedCommRing.toNonUnitalNormedCommRing NormedDivisionRing.toNormedRing NormMulClass.toNoZeroDivisors in
 theorem squared_error_exact (n : ℕ) (hn : 0 < n) :
     |ratio n^2-2|=1/(q n:ℚ)^2 := by
   have hq : (0:ℚ)<q n := by exact_mod_cast denominator_positive n hn
   rw [ratio_squared_defect n hn,abs_div,abs_pow,abs_neg,abs_one,one_pow,
     abs_of_pos (pow_pos hq 2)]
 
-attribute [-instance] Rat.instNormedField NormedField.toNormedCommRing NormedCommRing.toNonUnitalNormedCommRing NormMulClass.toNoZeroDivisors in
+attribute [-instance] Rat.instNormedField Rat.instDenselyNormedField Rat.instNormedAddCommGroup Int.instNormedCommRing Int.instNormMulClass NormedField.toNormedCommRing NormedCommRing.toNonUnitalNormedCommRing NormedDivisionRing.toNormedRing NormMulClass.toNoZeroDivisors in
 theorem squared_error_precision (M n : ℕ) (hM : 0 < M) (hn : M<n) :
     |ratio n^2-2|<1/(M:ℚ) := by
   have hn0 : 0<n := by omega
