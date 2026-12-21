@@ -1,0 +1,57 @@
+name: Appendix Hodge - exact transfer audit
+on:
+  push:
+    branches: [appendix-hodge-audit]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify-hodge:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check frozen source isolation
+        run: |
+          git diff --exit-code d35611fbb62a85cb0a04f49052e8b83b9fefb7b8 HEAD -- TASA ':!TASA/AppendixHodge.lean' ':!TASA/AppendixHodge/**' LeanComplete LeanComplete.lean extensions lean-toolchain lakefile.toml lake-manifest.json
+          if grep -nRE '\b(sorry|admit|axiom)\b' TASA/AppendixHodge.lean TASA/AppendixHodge --include='*.lean'; then exit 1; fi
+      - name: Install pinned Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Restore pinned dependencies
+        run: |
+          lean --version
+          lake exe cache get
+          git diff --exit-code -- lake-manifest.json lean-toolchain lakefile.toml
+      - name: Build only the appendix and its dependencies
+        run: lake build +TASA.AppendixHodge
+      - name: Check declaration dependencies and unfinished proof reports
+        run: |
+          set -o pipefail
+          for m in Transfer Period Exterior; do
+            lake env lean -DwarningAsError=true "TASA/AppendixHodge/$m.lean" 2>&1 | tee "hodge-$m.log"
+          done
+          if grep -F 'sorryAx' hodge-*.log; then exit 1; fi
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          for path, minimum in [("Transfer",4),("Period",11),("Exterior",8)]:
+              s=Path(f"hodge-{path}.log").read_text()
+              reports=re.findall(r"depends on axioms:\s*\[([^\]]*)\]",s)
+              independent=s.count("does not depend on any axioms")
+              assert len(reports)+independent>=minimum, (path,len(reports),independent)
+              used={x.strip() for report in reports for x in report.split(",") if x.strip()}
+              assert used <= allowed, (path,used-allowed)
+              print(path, len(reports)+independent, sorted(used))
+          PY
+      - name: Upload appendix verification logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: appendix-hodge-audit
+          path: hodge-*.log
+          if-no-files-found: ignore
