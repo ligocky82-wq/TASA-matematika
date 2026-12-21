@@ -122,7 +122,7 @@ theorem spanning_currents_certificate {ι : Type*}
 
 end Currents
 
--- An exact native example: audit the missing imaginary branch without
+-- An exact native example: audit the missing oriented branch without
 -- replacing the native generator or assuming all period directions vanish.
 def reducedNativeSynthesis (m n u c : ℚ) (v : TwoForm) : TwoForm :=
   fun j => cycleDecoder m n u c v 0 * leftAxis j +
@@ -135,7 +135,7 @@ theorem native_completion_defect (r d m n u c : ℚ)
     (hm : m = r*n) (hu : u = r*d*c) (hn : n ≠ 0) (hc : c ≠ 0)
     (v : TwoForm) (hv : periodDefect r d v = (0,0)) :
     (fun j => v j - reducedNativeSynthesis m n u c v j) =
-      fun j => (v 1 / c) * nativeImagFiber 1 u c j := by
+      fun j => (v 1 / c) * nativeOrientedFiber 1 u c j := by
   funext j
   have hr := congrFun (period_reconstruct r d m n u c hm hu hn hc v hv) j
   have hi : cycleDecoder m n u c v 3 = v 1/c := by simp [cycleDecoder]
@@ -143,8 +143,8 @@ theorem native_completion_defect (r d m n u c : ℚ)
     v j - reducedNativeSynthesis m n u c v j =
         cycleSynthesis m n u c (cycleDecoder m n u c v) j -
           reducedNativeSynthesis m n u c v j := by rw [hr]
-    _ = (v 1/c) * nativeImagFiber 1 u c j := by
-      rw [native_first_imag, ← hi]
+    _ = (v 1/c) * nativeOrientedFiber 1 u c j := by
+      rw [native_first_oriented, ← hi]
       simp only [cycleSynthesis, reducedNativeSynthesis, native_first_real]
       ring
 
@@ -158,9 +158,9 @@ theorem native_reduced_defect_zero_iff (r d m n u c : ℚ)
   constructor
   · intro h
     have h1 := congrFun h (1 : Fin 6)
-    change v 1/c * nativeImagFiber 1 u c 1 = 0 at h1
-    rw [native_first_imag] at h1
-    simpa [imagFiber, div_mul_cancel₀ _ hc] using h1
+    change v 1/c * nativeOrientedFiber 1 u c 1 = 0 at h1
+    rw [native_first_oriented] at h1
+    simpa [oriented_fiber_coordinates, div_mul_cancel₀ _ hc] using h1
   · intro hv1
     funext j
     simp [hv1]

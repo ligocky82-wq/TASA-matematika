@@ -4,15 +4,46 @@ import TASA.AppendixHodge.Period
 The comparison uses elementary finite coordinate identities. -/
 namespace UDG.HodgeAudit
 
-abbrev OneForm := Fin 4 → ℚ
+-- Coordinate interface to the existing native four-register orientation.
+def quadRead (a : OneForm) : NativeQuad := (a 0, a 1, a 2, a 3)
+def quadWrite (v : NativeQuad) : OneForm := ![v.1,v.2.1,v.2.2.1,v.2.2.2]
 
-def wedgeTwo (a b : OneForm) : TwoForm :=
-  ![a 0*b 1-a 1*b 0, a 0*b 2-a 2*b 0, a 0*b 3-a 3*b 0,
-    a 1*b 2-a 2*b 1, a 1*b 3-a 3*b 1, a 2*b 3-a 3*b 2]
+theorem quad_read_write (v : NativeQuad) : quadRead (quadWrite v) = v := by
+  rcases v with ⟨a,b,c,d⟩
+  simp [quadRead, quadWrite]
 
--- The rationally scaled complex-structure operator in the period basis.
+-- Scale the output of the already verified rightJ; no separate rotation.
+def scaledNativeRightJ (r d : ℚ) (v : NativeQuad) : NativeQuad :=
+  let w := TASA.GenezeII.Phase.rightJ v
+  (-(r*w.1), -(r*d*w.2.1), -w.2.2.1, -(r^2*d*w.2.2.2))
+
+theorem scaled_native_return (r d : ℚ) (v : NativeQuad) :
+    scaledNativeRightJ r d (scaledNativeRightJ r d v) =
+      TASA.GenezeII.Phase.scale (-(r^2*d)) v := by
+  calc
+    scaledNativeRightJ r d (scaledNativeRightJ r d v) =
+        TASA.GenezeII.Phase.scale (r^2*d)
+          (TASA.GenezeII.Phase.rightJ (TASA.GenezeII.Phase.rightJ v)) := by
+      refine Prod.ext ?_ (Prod.ext ?_ (Prod.ext ?_ ?_))
+      all_goals simp only [scaledNativeRightJ, TASA.GenezeII.Phase.rightJ,
+        TASA.GenezeII.Phase.scale]
+      all_goals ring
+    _ = TASA.GenezeII.Phase.scale (-(r^2*d)) v := by
+      rw [TASA.GenezeII.Phase.rightJ_square]
+      refine Prod.ext ?_ (Prod.ext ?_ (Prod.ext ?_ ?_))
+      all_goals simp only [TASA.GenezeII.Phase.scale]
+      all_goals ring
+
+-- The complex-geometric period operator is the readout of that native map.
 def periodJScaled (r d : ℚ) (a : OneForm) : OneForm :=
-  ![r*a 1, -r*d*a 0, a 3, -r^2*d*a 2]
+  quadWrite (scaledNativeRightJ r d (quadRead a))
+
+theorem periodJ_native_coordinates (r d : ℚ) (a : OneForm) :
+    periodJScaled r d a = ![r*a 1, -r*d*a 0, a 3, -r^2*d*a 2] := by
+  funext j
+  fin_cases j <;> simp [periodJScaled, quadRead, quadWrite, scaledNativeRightJ,
+    TASA.GenezeII.Phase.rightJ]
+  all_goals ring
 
 def exteriorJScaled (r d : ℚ) (v : TwoForm) : TwoForm :=
   ![0, v 2+r*v 3, r*v 4-r^2*d*v 1, v 4-r*d*v 1,
@@ -21,9 +52,10 @@ def exteriorJScaled (r d : ℚ) (v : TwoForm) : TwoForm :=
 theorem periodJ_square (r d : ℚ) (a : OneForm) :
     periodJScaled r d (periodJScaled r d a) =
       fun j => -(r^2*d)*a j := by
+  unfold periodJScaled
+  rw [quad_read_write, scaled_native_return]
   funext j
-  fin_cases j <;> simp [periodJScaled]
-  all_goals ring
+  fin_cases j <;> simp [quadRead, quadWrite, TASA.GenezeII.Phase.scale]
 
 -- The induced operator is derived by the exterior Leibniz law on all pairs.
 theorem exterior_J_from_wedge (r d : ℚ) (a b : OneForm) :
@@ -31,7 +63,7 @@ theorem exterior_J_from_wedge (r d : ℚ) (a b : OneForm) :
       fun j => wedgeTwo (periodJScaled r d a) b j +
         wedgeTwo a (periodJScaled r d b) j := by
   funext j
-  fin_cases j <;> simp [exteriorJScaled, wedgeTwo, periodJScaled]
+  fin_cases j <;> simp [exteriorJScaled, wedgeTwo, periodJ_native_coordinates]
   all_goals ring
 
 theorem real_fiber_from_wedge (p q m n : ℚ) :
@@ -41,12 +73,10 @@ theorem real_fiber_from_wedge (p q m n : ℚ) :
   fin_cases j <;> simp [realFiber, wedgeTwo]
   all_goals ring
 
-theorem imag_fiber_from_wedge (p q u c : ℚ) :
-    imagFiber p q u c =
+theorem oriented_fiber_from_wedge (p q u c : ℚ) :
+    orientedFiber p q u c =
       wedgeTwo ![0,-(q*u),-p,0] ![q*c,0,0,-p] := by
-  funext j
-  fin_cases j <;> simp [imagFiber, wedgeTwo]
-  all_goals ring
+  simp [orientedFiber, latticeFiber, native_oriented_lattice_coordinates]
 
 -- The full and compressed readouts have equal kernels.
 theorem exterior_readout_kernel (r d : ℚ) (v : TwoForm) :
@@ -90,7 +120,7 @@ theorem cycle_decoder_left_inverse (m n u c : ℚ) (hn : n ≠ 0) (hc : c ≠ 0)
   funext j
   fin_cases j <;>
     simp [cycleDecoder, cycleSynthesis, leftAxis, rightAxis,
-      realFiber, imagFiber, hr, hi]
+      realFiber, oriented_fiber_coordinates, hr, hi]
   all_goals ring
 
 theorem cycle_synthesis_injective (m n u c : ℚ) (hn : n ≠ 0) (hc : c ≠ 0) :
@@ -99,10 +129,13 @@ theorem cycle_synthesis_injective (m n u c : ℚ) (hn : n ≠ 0) (hc : c ≠ 0) 
   have h' := congrArg (cycleDecoder m n u c) h
   simpa only [cycle_decoder_left_inverse m n u c hn hc] using h'
 
+#print axioms quad_read_write
+#print axioms scaled_native_return
+#print axioms periodJ_native_coordinates
 #print axioms periodJ_square
 #print axioms exterior_J_from_wedge
 #print axioms real_fiber_from_wedge
-#print axioms imag_fiber_from_wedge
+#print axioms oriented_fiber_from_wedge
 #print axioms exterior_readout_kernel
 #print axioms exterior_cycle_image_eq
 #print axioms cycle_decoder_left_inverse

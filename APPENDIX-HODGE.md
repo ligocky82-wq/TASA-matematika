@@ -24,7 +24,7 @@ Pro tau=i*t působí J* na a,b jako a→−t b, b→a/t. Prodloužením na vněj
 ### Algebraické generátory odvozené z registru
 Z původního kernelu voláme PHASE pro v_0=(1,0), v_1=(1,1), v_2=(3,2). Pro každý faktor máme třídu bodu a_j b_j. Pro dvojici ve stejné periodové rodině volíme skutečný holomorfní homomorfismus lambda:E_i→E_j násobením komplexním číslem, nikoli libovolnou matici GL(2,Z).
 - Reálná větev lambda=m: zvol m kladné celé tak, že n=m*r_i/r_j je celé. Matice obrazu period je diag(m,n).
-- Imaginární větev pro stejné d: lambda=c*tau_j, c kladné celé s c*r_i*r_j*d celým. Matice je [[0,−c*r_i*r_j*d],[c,0]]. Toto je geometricky přizpůsobené J, nikoli slepá aplikace pevného pravotočivého operátoru na každou mřížku.
+- Orientovaná diagonální větev pro stejné d: lambda=c*tau_j, c kladné celé s c*r_i*r_j*d celým. Matice je [[0,−c*r_i*r_j*d],[c,0]]. Toto je geometricky přizpůsobené J, nikoli slepá aplikace pevného pravotočivého operátoru na každou mřížku.
 - Mezi různými rodinami párové homomorfismy nepotřebujeme.
 Pro nativní (p,q) tvoříme algebraický cyklus jako celé nulové vlákno [q]lambda(z_i)−[p]z_j. Jeho třída je zpětný obraz třídy bodu, tedy vnější součin dvou jednoforem odvozených z konkrétní celočíselné periodové matice. Vlákno nemusí být souvislé, ale obsahuje všechny složky. Interpretace jako algebraický cyklus plyne z holomorfnosti homomorfismu projektivních eliptických křivek. Vyšší stupně dostáváme součiny dělitelových tříd, které jsou třídami algebraických cyklů s racionálními koeficienty. Nejsou tvrzením o efektivních jednotlivých cyklech.
 
@@ -33,7 +33,7 @@ Pro nativní (p,q) tvoříme algebraický cyklus jako celé nulové vlákno [q]l
 
 **Důkaz.** Pište A_i=a_i, B_i=r_i b_i. Derivace v těchto bázích působí ve stejné rodině jednotně: A_i→−t B_i, B_i→A_i/t, kde t=sqrt(d) nebo pi. Podle nezávislosti koeficientů z bodu 2 se racionální invarianty rozloží na tensorový součin invariantů jednotlivých rodin. Přesněji každý operátor působí na jednom tensorovém faktoru a identicky na ostatních; jeho jádro je tensorovým součinem vlastního jádra s ostatními faktory. To platí i po zohlednění stupně a průniku jader.
 
-**Kvadratická rodina s m_d faktory.** Nad tělesem rozkladu se komplexní struktura na H^1 rozpadá na dva vlastní prostory stejné dimenze m_d, s opačnými nenulovými vlastními hodnotami. Vnější monom je invariantní právě tehdy, když bere stejný počet prvků z obou prostorů. Každý takový monom je součinem dvojic z opačných prostorů. Proto invarianty generuje jejich stupeň dva a dimenze ve stupni 2k je binom(m_d,k)^2. V racionálních souřadnicích dává každý faktor jeden osový směr; pro každou dvojici reálné vlákno po odečtu os dává nenulový člen v rozpětí A_i B_j, B_i A_j, a imaginární vlákno dává nenulový člen v rozpětí A_i A_j, B_i B_j. Tyto dva smíšené členy jsou nezávislé a mají navzájem různé podpory, stejně jako členy jiných dvojic. Celkem m_d+2*binom(m_d,2)=m_d^2 nezávislých algebraických tříd ve stupni dva. To je nezávisle zjištěná dimenze; rovnost po rozšíření skalárů implikuje rovnost již nad Q ve všech stupních.
+**Kvadratická rodina s m_d faktory.** Nad tělesem rozkladu se komplexní struktura na H^1 rozpadá na dva vlastní prostory stejné dimenze m_d, s opačnými nenulovými vlastními hodnotami. Vnější monom je invariantní právě tehdy, když bere stejný počet prvků z obou prostorů. Každý takový monom je součinem dvojic z opačných prostorů. Proto invarianty generuje jejich stupeň dva a dimenze ve stupni 2k je binom(m_d,k)^2. V racionálních souřadnicích dává každý faktor jeden osový směr; pro každou dvojici reálné vlákno po odečtu os dává nenulový člen v rozpětí A_i B_j, B_i A_j, a orientované vlákno dává nenulový člen v rozpětí A_i A_j, B_i B_j. Tyto dva smíšené členy jsou nezávislé a mají navzájem různé podpory, stejně jako členy jiných dvojic. Celkem m_d+2*binom(m_d,2)=m_d^2 nezávislých algebraických tříd ve stupni dva. To je nezávisle zjištěná dimenze; rovnost po rozšíření skalárů implikuje rovnost již nad Q ve všech stupních.
 
 **Transcendentní rodina s m_0 faktory.** Racionální invariant musí být současně v jádrech operátorů R a L, kde R nahrazuje B→A, L nahrazuje A→B na každém faktoru (celkové znaménko kanálu nehraje roli). Na H^* komutátor [R,L]=H počítá počet A minus počet B. Rozložme monomy podle faktorů obsazených nulou, jednou nebo dvěma jednoformami. Dvojitě obsazené faktory jsou invariantní osy; na 2s jednou obsazených faktorech máme tensor standardních dvojrozměrných reprezentací. L je adjungovaný k R vzhledem k ortonormální slovní bázi. Na váze 2 platí ||Lz||²−||Rz||²=2||z||², tedy L je injektivní a R z váhy 0 na váhu 2 surjektivní. Na váze 0 z Rz=0 plyne Lz=0. Dimenze společného jádra na 2s faktorech je tedy binom(2s,s)−binom(2s,s−1), Catalanovo číslo. Nenulové váhy nemají společné jádro.
 
@@ -56,7 +56,7 @@ První člen je auditován nezávislým determinantovým certifikátem, druhý j
 
 Dále jsou vyhodnoceny šestitikové historie v každém kladném stupni. Matice T je odvozena z prvních tří skutečných kernelových stavů; v souřadnicích algebraické báze se použije blokově (v liché dimenzi jednotka). Její působení na kohomologii je realizováno algebraickými součinovými korespondencemi přes duální průsečíkovou bázi. Hladký lift akumuluje explicitní exaktní příspěvek. Jádro odečtu je zachováno, tedy [Meta_history_exact](https://github.com/ligocky82-wq/TASA-matematika/blob/d35611fbb62a85cb0a04f49052e8b83b9fefb7b8/TASA/MetaHistory.lean#L59-L69) zajišťuje přesnost pro všechny délky historie. Hladký model v kódu je konečný podprostor konkrétních forem a kompenzace je symbolická, nikoli numerická aproximace trigonometrie ani obecný řešič PDE.
 
-Negativní kontroly: pevný čtvercový J na nerovných periodách i a 2i neprojde Hodgeovým odečtem. Při odstranění imaginární větve zůstane skutečný chybějící Hodgeův směr. Přesná kompenzace exaktní části jej neskrývá. Přizpůsobená větev jej doplňuje.
+Negativní kontroly: pevný čtvercový J na nerovných periodách i a 2i neprojde Hodgeovým odečtem. Při odstranění orientované diagonální větve zůstane skutečný chybějící Hodgeův směr. Přesná kompenzace exaktní části jej neskrývá. Přizpůsobená větev jej doplňuje.
 
 ## 5. Reprodukce
 Ve složce tohoto souboru spusťte Python 3.10+ standardní knihovna, bez -O:
@@ -111,9 +111,9 @@ Nejde o tvrzení, že exaktní kompenzace je nezávislou další podmínkou zad�
 
 ### Odvozená nativní korekce v existujícím periodovém modelu
 
-Z již potvrzené period_reconstruct deklarace odvozujeme přesný residual při vynechání imaginární větve. Označme D_v = cycleDecoder(v) a S_R syntézu obou osových tříd a nativního reálného vlákna s koeficienty D_v(0), D_v(1), D_v(2). Potom
+Z již potvrzené period_reconstruct deklarace odvozujeme přesný residual při vynechání orientované diagonální větve. Označme D_v = cycleDecoder(v) a S_R syntézu obou osových tříd a nativního reálného vlákna s koeficienty D_v(0), D_v(1), D_v(2). Potom
 
-    v − S_R(v) = (v_aa / c) nativeImagFiber(1,u,c).
+    v − S_R(v) = (v_aa / c) nativeOrientedFiber(1,u,c).
 
 Toto je konkrétní algebraická korekce pro každé kompatibilní v. Nejde pouze o odečet defektu: jeho chybějící příspěvek je odvozen z již existující nativní větve. Druhá nová deklarace dokazuje, že redukovaný defekt mizí právě tehdy, když v_aa = 0. Konkrétní model tedy přesně odlišuje odstranění exaktního rozdílu v kohomologii od doplnění skutečně chybějícího cyklického směru.
 
@@ -123,6 +123,17 @@ Toto je konkrétní algebraická korekce pro každé kompatibilní v. Nejde pouz
 - unified_generation a finite_asymmetry klasifikují nativní aritmetické adresy a jejich polaritu; jejich tvrzení neměníme.
 - Meta_history_exact zajišťuje přesnost při každé délce historie, zachovává-li aktualizace jádro čtení. Tuto větu původní Transfer již přímo volá.
 - compensation_readout je znovu přímo použit ve dvou nových obecných důkazech.
-- period_reconstruct, native_first_real a native_first_imag jsou přímo použity v nové deklaraci native_completion_defect.
+- period_reconstruct, native_first_real a native_first_oriented jsou přímo použity v nové deklaraci native_completion_defect.
 
-Výstupem je přesná formální redukce Delignova zadání na důkaz kompenzace jediné nezávisle úplné generující rodiny. Pro popsaný periodový model je chybějící člen přímo odvozen. Pro obecné X dosud nebylo z uvedených nativních deklarací odvozeno, že konkrétní syntéza dodává komplementární třídy pro celou nezávislou Hodgeovu bázi. Samotná historie, zachování jádra a kvadratické kompenzace nepoužívají geometrické typy C, K, A; jejich identifikaci s globální syntézou nelze vynechat. Nové deklarace v CurrentBridge jsou předmětem dalšího CI ověření.
+Výstupem je přesná formální redukce Delignova zadání na důkaz kompenzace jediné nezávisle úplné generující rodiny. Pro popsaný periodový model je chybějící člen přímo odvozen. Pro obecné X dosud nebylo z uvedených nativních deklarací odvozeno, že konkrétní syntéza dodává komplementární třídy pro celou nezávislou Hodgeovu bázi. Samotná historie, zachování jádra a kvadratické kompenzace nepoužívají geometrické typy C, K, A; jejich identifikaci s globální syntézou nelze vynechat. Sedm deklarací CurrentBridge v revizi a83ea0b2c314bf9be8505f324fcad82b59928406 prošlo kompletní verifikací a cíleným auditem ([běh](https://github.com/ligocky82-wq/TASA-matematika/actions/runs/50897731137)). Následující úprava nahrazuje samostatný souřadnicový zápis orientované větve přímým voláním zmražené nativní operace.
+
+
+## Přímé napojení orientované diagonální větve na zmraženou Genezi
+
+V konstrukčním aparátu nepoužíváme pojmenování imaginární větev. Původní nativní [Phase.rightJ a rightJ_square](https://github.com/ligocky82-wq/TASA-matematika/blob/d35611fbb62a85cb0a04f49052e8b83b9fefb7b8/TASA/GenezeII/Phase.lean#L274-L290) zůstávají beze změny. Na řádkové čtveřici (a,b,c,d) působí rightJ jako (-b,a,-d,c).
+
+V Period.lean je nyní nativeOrientedLattice **definována** přímo voláním Phase.rightJ na diag(c,u), následovaným změnou řádkového a sloupcového odečtu (transpozicí). native_oriented_lattice_coordinates dokládá, že výsledná matice je [[0,-u],[c,0]]. orientedFiber již není samostatně zadaný šestiprvkový vektor: vzniká jako wedgeTwo dvou jednoforem vytažených z řádků této matice. oriented_fiber_coordinates odvozuje původní šest souřadnic z této definice. Dřívější definice imagFiber/nativeImagFiber a názvy příslušných vět jsou v aktuální příloze nahrazeny názvy orientedFiber/nativeOrientedFiber a oriented; předchozí revize zůstávají reprodukovatelné.
+
+Také periodJScaled v Exterior.lean je nově definován jako čtení scaledNativeRightJ. Tato definice používá původní Phase.rightJ a pouze racionální váhy závislé na periodách. scaled_native_return přímo volá původní důkaz Phase.rightJ_square. Souřadnicový výsledek periodJ_native_coordinates je odvozen, ne postulován; periodJ_square používá scaled_native_return. Exteriérová derivace, rekonstrukce, průsečíková matice a přesná kompenzace z CurrentBridge tedy odkazují na jediný již existující nativní orientační mechanismus.
+
+V geometrické srovnávací vrstvě má tato matice při u=r*d*c význam holomorfního homomorfismu příslušných periodových mřížek, po vyčištění jmenovatelů. Toto přizpůsobení je geometrický údaj z period, nikoli nová vlastnost postulovaná v nativním generátoru. Pět nových důkazových deklarací je přidáno do cíleného CI (celkem 35); výsledek bude zaznamenán po CI.
