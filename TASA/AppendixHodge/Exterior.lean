@@ -43,7 +43,6 @@ theorem periodJ_native_coordinates (r d : ℚ) (a : OneForm) :
   funext j
   fin_cases j <;> simp [periodJScaled, quadRead, quadWrite, scaledNativeRightJ,
     TASA.GenezeII.Phase.rightJ]
-  all_goals ring
 
 def exteriorJScaled (r d : ℚ) (v : TwoForm) : TwoForm :=
   ![0, v 2+r*v 3, r*v 4-r^2*d*v 1, v 4-r*d*v 1,
