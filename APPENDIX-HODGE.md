@@ -5,7 +5,7 @@
 1. [x] Reprodukce existujícího kernelu 7.4, V7.0 a dnešního předchozího Hodgeova testu.
 2. [x] Nezávislé určení racionální Hodgeovy struktury a výpočet skutečných tříd algebraických cyklů pro níže uvedenou rodinu.
 3. [x] Přesné průsečíkové matice, jejich inverze, kompenzace hladkých forem a test záměrného porušení přenosu. Obecný matematický důkaz pro celou rodinu, nikoliv jen testované rozměry.
-4. [ ] Překlad nové formální srovnávací vrstvy v Lean 4.19.0 na této oddělené větvi. Nové deklarace zahrnují obecný lineární přenos i rekonstrukci jádra pro kompatibilní dvojici period. Geometrická identifikace a důkaz oddílu 3 jsou samostatnou srovnávací vrstvou.
+4. [x] Překlad nové formální srovnávací vrstvy v Lean 4.19.0 na této oddělené větvi. Nové deklarace zahrnují obecný lineární přenos i rekonstrukci jádra pro kompatibilní dvojici period. Geometrická identifikace a důkaz oddílu 3 jsou samostatnou srovnávací vrstvou.
 
 ## 1. Reprodukce a rozsah
 - Původní UDG 7.4: 30 jednotkových testů OK.
@@ -71,9 +71,58 @@ Samostatný verifier znovu načte JSON, z původního kernelu regeneruje všechn
 7 případů, 30 kodimenzí, 3755 součinů kandidátních tříd, 234 rekonstruovaných Hodgeových bazických vektorů, 227 netriviálních exaktních hladkých kompenzací, 138 tiků auditovaných historií. Nezávislý verifier zkontroloval 5786 položek maticové identity a všech 234 vektorů. Největší případ X s pěti faktory má dimenze Hodgeových tříd (1,13,46,46,13,1); s pouhou reálnou větví (1,9,25,25,9,1). Všechny výsledky jsou přesné.
 
 ## 6. Lean a konečná hranice
-lean/HodgeTransfer.lean obsahuje čtyři připravené obecné deklarace, včetně přímého volání TASA.Meta_history_exact a důkazu, že průsečíkový certifikát implikuje surjektivitu syntézy. Vložení do nového souboru vedle existujícího Lean korpusu ve zmražené revizi d35611f a příkaz lake env lean -DwarningAsError=true HodgeTransfer.lean jsou navrženou samostatnou kontrolou. Zde nebyly spuštěny; neprohlašujeme je za potvrzené Leanem.
+lean/HodgeTransfer.lean obsahuje čtyři připravené obecné deklarace, včetně přímého volání TASA.Meta_history_exact a důkazu, že průsečíkový certifikát implikuje surjektivitu syntézy. Vložení do nového souboru vedle existujícího Lean korpusu ve zmražené revizi d35611f a příkaz lake env lean -DwarningAsError=true HodgeTransfer.lean jsou navrženou samostatnou kontrolou. Původní návrh byl následně vložen do TASA/AppendixHodge. Revize bf248e7244368d623f7b0f4c74ef428ccdaac06c prošla všemi třemi kontrolami; 23 deklarací má potvrzené výpisy závislostí bez nedokončených důkazů. [Cílený audit](https://github.com/ligocky82-wq/TASA-matematika/actions/runs/50891427835).
 
 Pro úplné Delignovo zadání by geometrický vstup musel zahrnout všechny hladké projektivní variety, nikoli jen popsané produkty eliptických křivek a již doložené produkty kuželoseček. Tato nová věta dokládá, že nativní konstrukce s adaptovaným periodovým přenosem a přesnou kompenzací umí algebraickou realizaci celé další rodiny, aniž bychom předpokládali rozměr algebraické báze. Pro obecnou varietu dosud není v kernelu implementován výpočet nezávislé Hodgeovy struktury z rovnic a pravidlo, které zaručí úplnost generovaných algebraických cyklů. Certifikát nezaměňuje tuto podmínku s pouhou invertibilitou souřadnic, ani identitu algebraické diagonály s faktorizací přes algebraické cykly. Nativní Geneze zůstala nedotčena.
 
 ## Dodatek: formální periodový model
 TASA/AppendixHodge/Period.lean formalizuje šest souřadnic vnějšího stupně dva, kompatibilitu reálného a imaginárního vlákna, úplnou rekonstrukci jádra pro libovolné racionální kompatibilní parametry s nenulovými jmenovateli, nenulový defekt nepřizpůsobené větve a oboustrannou inverzi konkrétní průsečíkové matice pro i a 2i. TASA/AppendixHodge/Transfer.lean obsahuje obecné věty navazující na Meta_history_exact. Sestavení se provádí standardním CI po přidání importu do TASA.lean na této větvi.
+
+
+## Dodatek: přímý přenos do Delignova zadání — CurrentBridge
+
+První principy a nativní zdroje zůstávají beze změny. Tato nová srovnávací vrstva používá pouze již zavedený přenos a odděluje tři skutečné matematické objekty: třídu, reprezentanta a cyklus.
+
+### Identifikace typů (libovolná hladká projektivní varieta X nad C)
+
+| Symbol | Matematický objekt |
+|---|---|
+| V | H^{2k}(X,Q) |
+| K | racionální Hodgeův podprostor V průnik H^{k,k}(X) |
+| A | Q-vektorový prostor konečných lineárních kombinací algebraických cyklů kodimenze k (nebo konkrétní generovaná podrodina) |
+| C | uzavřené proudy typu (k,k), jejichž komplexní kohomologická třída je racionální |
+| E | proudy stupně 2k−1, jejichž vnější diferenciál je v C; pro k=0 nulový prostor |
+| d | vnější diferenciál E → C |
+| p | čtení kohomologické třídy C → K |
+| s | lineární syntéza integračních proudů algebraických cyklů A → C |
+| cl | skutečná mapa tříd cyklů A → V |
+
+Deligne, str. 1–2, přímo připouští výpočet kohomologie prostřednictvím proudů a popisuje integrační proud algebraického cyklu ([oficiální PDF](https://www.claymath.org/wp-content/uploads/2022/06/hodge.pdf)). Hodgeova reprezentace dává surjektivitu p; z definice kohomologie proudů plyne ker p = im d. Čtverec (p ∘ s následované inkluzí K do V) = cl je definice třídy integračního proudu. Tyto tři identifikace nejsou posílením Delignova zadání. V Lean jde o typově obecný formální model; interpretace uvedených geometrických objektů je samostatný matematický argument.
+
+### Přesná ekvivalence místo dodatečného požadavku
+
+Dříve ověřený compensation_readout říká, že z rozdílu f − s(a) = d(e) plyne stejné kohomologické čtení. Nový current_compensation_iff_surjective přidává opačný směr: pokud je třída f již v obrazu syntézy, rozdíl mezi f a s(a) je v jádře p, tedy exaktní. exact_quotient_compensation_iff odvozuje surjektivitu čtení a přesnost jádra přímo z definice kanonického podílu C / im d.
+
+cycle_range_eq_iff_surjective připojuje skutečnou ambientní rovnost im(cl) = K. deligne_current_compensation_iff tedy formálně dokazuje následující ekvivalenci v typovém modelu:
+
+    im(cl) = K  ⇔  pro každý f v C existuje a v A a e v E: f − s(a) = d(e).
+
+Nejde o tvrzení, že exaktní kompenzace je nezávislou další podmínkou zadání; je to ekvivalentní zápis samotné rovnosti. Ještě úspornější je spanning_currents_certificate: máme-li libovolné reprezentanty g, jejichž třídy generují K, stačí kompenzaci pro tuto jedinou generující rodinu (zejména bázi). Nelze z toho odvozovat nutnost konstrukce každé třídy zvlášť.
+
+### Odvozená nativní korekce v existujícím periodovém modelu
+
+Z již potvrzené period_reconstruct deklarace odvozujeme přesný residual při vynechání imaginární větve. Označme D_v = cycleDecoder(v) a S_R syntézu obou osových tříd a nativního reálného vlákna s koeficienty D_v(0), D_v(1), D_v(2). Potom
+
+    v − S_R(v) = (v_aa / c) nativeImagFiber(1,u,c).
+
+Toto je konkrétní algebraická korekce pro každé kompatibilní v. Nejde pouze o odečet defektu: jeho chybějící příspěvek je odvozen z již existující nativní větve. Druhá nová deklarace dokazuje, že redukovaný defekt mizí právě tehdy, když v_aa = 0. Konkrétní model tedy přesně odlišuje odstranění exaktního rozdílu v kohomologii od doplnění skutečně chybějícího cyklického směru.
+
+### Audit využití hotových deklarací
+
+- W16_P_certificate a pell_signature zachovávají konkrétní kvadratickou formu; jejich tvrzení neměníme.
+- unified_generation a finite_asymmetry klasifikují nativní aritmetické adresy a jejich polaritu; jejich tvrzení neměníme.
+- Meta_history_exact zajišťuje přesnost při každé délce historie, zachovává-li aktualizace jádro čtení. Tuto větu původní Transfer již přímo volá.
+- compensation_readout je znovu přímo použit ve dvou nových obecných důkazech.
+- period_reconstruct, native_first_real a native_first_imag jsou přímo použity v nové deklaraci native_completion_defect.
+
+Výstupem je přesná formální redukce Delignova zadání na důkaz kompenzace jediné nezávisle úplné generující rodiny. Pro popsaný periodový model je chybějící člen přímo odvozen. Pro obecné X dosud nebylo z uvedených nativních deklarací odvozeno, že konkrétní syntéza dodává komplementární třídy pro celou nezávislou Hodgeovu bázi. Samotná historie, zachování jádra a kvadratické kompenzace nepoužívají geometrické typy C, K, A; jejich identifikaci s globální syntézou nelze vynechat. Nové deklarace v CurrentBridge jsou předmětem dalšího CI ověření.
