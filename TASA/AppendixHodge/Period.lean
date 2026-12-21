@@ -42,12 +42,14 @@ theorem native_first_imag (u c : ℚ) :
 theorem real_fiber_compatible (r d p q m n : ℚ) (hm : m = r*n) :
     periodDefect r d (realFiber p q m n) = (0,0) := by
   subst m
-  apply Prod.ext <;> simp [periodDefect, realFiber] <;> ring
+  apply Prod.ext <;> simp [periodDefect, realFiber]
+  all_goals ring
 
 theorem imag_fiber_compatible (r d p q u c : ℚ) (hu : u = r*d*c) :
     periodDefect r d (imagFiber p q u c) = (0,0) := by
   subst u
-  apply Prod.ext <;> simp [periodDefect, imagFiber] <;> ring
+  apply Prod.ext <;> simp [periodDefect, imagFiber]
+  all_goals ring
 
 def cycleSynthesis (m n u c : ℚ) (x : CycleCoefficients) : TwoForm :=
   fun j => x 0 * leftAxis j + x 1 * rightAxis j +
@@ -63,7 +65,8 @@ theorem synthesis_compatible (r d m n u c : ℚ)
   subst m
   subst u
   apply Prod.ext <;>
-    simp [periodDefect, cycleSynthesis, leftAxis, rightAxis, realFiber, imagFiber] <;> ring
+    simp [periodDefect, cycleSynthesis, leftAxis, rightAxis, realFiber, imagFiber]
+  all_goals ring
 
 theorem period_reconstruct (r d m n u c : ℚ)
     (hm : m = r*n) (hu : u = r*d*c) (hn : n ≠ 0) (hc : c ≠ 0)
@@ -86,15 +89,16 @@ theorem period_reconstruct (r d m n u c : ℚ)
   funext j
   fin_cases j
   · simp [cycleSynthesis, cycleDecoder, leftAxis, rightAxis, realFiber, imagFiber]
-    <;> ring
+    ring
   · simp [cycleSynthesis, cycleDecoder, leftAxis, rightAxis, realFiber, imagFiber, hi]
   · simp [cycleSynthesis, cycleDecoder, leftAxis, rightAxis, realFiber, imagFiber,
-      hneg, hmr] <;> linarith
+      hneg, hmr]
+    linarith
   · simp [cycleSynthesis, cycleDecoder, leftAxis, rightAxis, realFiber, imagFiber, hr]
   · simp [cycleSynthesis, cycleDecoder, leftAxis, rightAxis, realFiber, imagFiber, hui]
-    <;> linarith
+    linarith
   · simp [cycleSynthesis, cycleDecoder, leftAxis, rightAxis, realFiber, imagFiber]
-    <;> ring
+    ring
 
 -- Exact image equality for the independent period readout, for all rational parameters.
 theorem period_image_eq (r d m n u c : ℚ)
@@ -113,7 +117,10 @@ theorem unadapted_imaginary_defect (r : ℚ) (hr : r ≠ 1) :
     periodDefect r 1 (imagFiber 1 1 1 1) ≠ (0,0) := by
   intro h
   have h' := congrArg Prod.snd h
-  norm_num [periodDefect, imagFiber] at h'
+  change imagFiber 1 1 1 1 4 - r*1*imagFiber 1 1 1 1 1 = 0 at h'
+  have h4 : imagFiber 1 1 1 1 4 = 1 := by decide
+  have h1 : imagFiber 1 1 1 1 1 = 1 := by decide
+  rw [h4, h1] at h'
   apply hr
   linarith
 
@@ -144,9 +151,7 @@ def unequalGramInv : Matrix (Fin 4) (Fin 4) ℚ :=
 theorem unequal_gram_value :
     unequalGram = !![0,1,1,1;1,0,2,2;1,2,0,4;1,2,4,0] := by
   ext i j
-  fin_cases i <;> fin_cases j <;>
-    norm_num [unequalGram, unequalCycle, intersection, leftAxis, rightAxis,
-      native_first_real, native_first_imag, realFiber, imagFiber]
+  fin_cases i <;> fin_cases j <;> decide
 
 theorem unequal_gram_inverse :
     unequalGram * unequalGramInv = 1 ∧ unequalGramInv * unequalGram = 1 := by

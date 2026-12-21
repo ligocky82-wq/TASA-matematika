@@ -22,7 +22,8 @@ theorem periodJ_square (r d : ℚ) (a : OneForm) :
     periodJScaled r d (periodJScaled r d a) =
       fun j => -(r^2*d)*a j := by
   funext j
-  fin_cases j <;> simp [periodJScaled] <;> ring
+  fin_cases j <;> simp [periodJScaled]
+  all_goals ring
 
 -- The induced operator is derived by the exterior Leibniz law on all pairs.
 theorem exterior_J_from_wedge (r d : ℚ) (a b : OneForm) :
@@ -30,30 +31,31 @@ theorem exterior_J_from_wedge (r d : ℚ) (a b : OneForm) :
       fun j => wedgeTwo (periodJScaled r d a) b j +
         wedgeTwo a (periodJScaled r d b) j := by
   funext j
-  fin_cases j <;> simp [exteriorJScaled, wedgeTwo, periodJScaled] <;> ring
+  fin_cases j <;> simp [exteriorJScaled, wedgeTwo, periodJScaled]
+  all_goals ring
 
 theorem real_fiber_from_wedge (p q m n : ℚ) :
     realFiber p q m n =
       wedgeTwo ![q*m,0,-p,0] ![0,q*n,0,-p] := by
   funext j
-  fin_cases j <;> simp [realFiber, wedgeTwo] <;> ring
+  fin_cases j <;> simp [realFiber, wedgeTwo]
+  all_goals ring
 
 theorem imag_fiber_from_wedge (p q u c : ℚ) :
     imagFiber p q u c =
       wedgeTwo ![0,-(q*u),-p,0] ![q*c,0,0,-p] := by
   funext j
-  fin_cases j <;> simp [imagFiber, wedgeTwo] <;> ring
+  fin_cases j <;> simp [imagFiber, wedgeTwo]
+  all_goals ring
 
 -- The full and compressed readouts have equal kernels.
 theorem exterior_readout_kernel (r d : ℚ) (v : TwoForm) :
     exteriorJScaled r d v = 0 ↔ periodDefect r d v = (0,0) := by
   constructor
   · intro h
-    have h1 := congrFun h (1 : Fin 6)
-    have h3 := congrFun h (3 : Fin 6)
-    apply Prod.ext
-    · simpa [exteriorJScaled, periodDefect] using h1
-    · simpa [exteriorJScaled, periodDefect] using h3
+    have h1 : v 2+r*v 3 = 0 := congrFun h (1 : Fin 6)
+    have h3 : v 4-r*d*v 1 = 0 := congrFun h (3 : Fin 6)
+    exact Prod.ext h1 h3
   · intro h
     have h1 : v 2+r*v 3 = 0 := congrArg Prod.fst h
     have h3 : v 4-r*d*v 1 = 0 := congrArg Prod.snd h
@@ -88,7 +90,8 @@ theorem cycle_decoder_left_inverse (m n u c : ℚ) (hn : n ≠ 0) (hc : c ≠ 0)
   funext j
   fin_cases j <;>
     simp [cycleDecoder, cycleSynthesis, leftAxis, rightAxis,
-      realFiber, imagFiber, hr, hi] <;> ring
+      realFiber, imagFiber, hr, hi]
+  all_goals ring
 
 theorem cycle_synthesis_injective (m n u c : ℚ) (hn : n ≠ 0) (hc : c ≠ 0) :
     Function.Injective (cycleSynthesis m n u c) := by
