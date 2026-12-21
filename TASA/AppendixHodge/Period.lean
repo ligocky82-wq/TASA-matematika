@@ -118,8 +118,12 @@ theorem unadapted_imaginary_defect (r : ℚ) (hr : r ≠ 1) :
   intro h
   have h' := congrArg Prod.snd h
   change imagFiber 1 1 1 1 4 - r*1*imagFiber 1 1 1 1 1 = 0 at h'
-  have h4 : imagFiber 1 1 1 1 4 = 1 := by decide
-  have h1 : imagFiber 1 1 1 1 1 = 1 := by decide
+  have h4 : imagFiber 1 1 1 1 4 = 1 := by
+    change (1 : ℚ)*1*1 = 1
+    norm_num
+  have h1 : imagFiber 1 1 1 1 1 = 1 := by
+    change (1 : ℚ)*1*1 = 1
+    norm_num
   rw [h4, h1] at h'
   apply hr
   linarith
@@ -151,7 +155,10 @@ def unequalGramInv : Matrix (Fin 4) (Fin 4) ℚ :=
 theorem unequal_gram_value :
     unequalGram = !![0,1,1,1;1,0,2,2;1,2,0,4;1,2,4,0] := by
   ext i j
-  fin_cases i <;> fin_cases j <;> decide
+  fin_cases i <;> fin_cases j <;>
+    simp [unequalGram, unequalCycle, native_first_real, native_first_imag,
+      intersection, leftAxis, rightAxis, realFiber, imagFiber]
+  all_goals norm_num
 
 theorem unequal_gram_inverse :
     unequalGram * unequalGramInv = 1 ∧ unequalGramInv * unequalGram = 1 := by
