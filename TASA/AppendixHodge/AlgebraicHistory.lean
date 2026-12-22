@@ -252,6 +252,81 @@ theorem all_degrees_primitive_iff
 
 end PrimitiveDegrees
 
+
+section NativeCycleInverse
+variable {A H : Type*}
+  [AddCommGroup A] [Module ℚ A] [AddCommGroup H] [Module ℚ H]
+
+-- The signedLift and inversePartial operations of GenezeII.Algebra,
+-- now applied coordinatewise in an arbitrary rational cycle space.
+def nativeSignedCycleLift (r : ℕ) (a : ℕ → A) (n : ℕ) : A :=
+  a n - (if r ∣ n then (2 : ℚ) • a (n/r) else 0)
+
+def nativeCycleInverse (r : ℕ) (d : ℕ → A) : ℕ → ℕ → A
+  | 0, n => d n
+  | t+1, n => d n + (if r ∣ n then (2 : ℚ) • nativeCycleInverse r d t (n/r) else 0)
+
+/-- The finite inverse of the native signed lift, in the cycle space itself.
+This is the additive module version of GenezeII.finite_inverse. -/
+theorem native_cycle_inverse_exact (r : ℕ) (a : ℕ → A) (hr : 1 < r) :
+    ∀ t n : ℕ, 0 < n → n ≤ t+1 →
+      nativeCycleInverse r (nativeSignedCycleLift r a) t n = a n := by
+  intro t
+  induction t with
+  | zero =>
+    intro n hn hnt
+    have h1 : n = 1 := by omega
+    subst n
+    have hd : ¬ r ∣ (1 : ℕ) := by
+      intro h
+      have he := Nat.dvd_one.mp h
+      omega
+    simp [nativeCycleInverse,nativeSignedCycleLift,hd]
+  | succ t ih =>
+    intro n hn hnt
+    by_cases hd : r ∣ n
+    · have hq : 0 < n/r := Nat.pos_of_ne_zero (fun hz => by
+        have he := Nat.div_mul_cancel hd
+        rw [hz,zero_mul] at he
+        omega)
+      have hl := Nat.div_lt_self hn hr
+      have hi := ih (n/r) hq (by omega)
+      rw [nativeCycleInverse, if_pos hd, hi, nativeSignedCycleLift, if_pos hd]
+      abel
+    · simp [nativeCycleInverse,nativeSignedCycleLift,hd]
+
+/-- Every finite inverse commutes with the class map. Thus the inverse
+can be carried out on actual cycles, before taking their classes. -/
+theorem native_cycle_inverse_map (cl : A →ₗ[ℚ] H) (r : ℕ) (z : ℕ → A) :
+    ∀ t n : ℕ, cl (nativeCycleInverse r z t n) =
+      nativeCycleInverse r (fun i => cl (z i)) t n := by
+  intro t
+  induction t with
+  | zero => intro n; rfl
+  | succ t ih =>
+    intro n
+    by_cases hd : r ∣ n
+    · simp [nativeCycleInverse,hd,ih]
+    · simp [nativeCycleInverse,hd]
+
+/-- Direct finite synthesis on the same cycle space: given actual cycles
+for a signed-lift word, the inverse word supplies the target classes.
+The output is an explicit finite combination of those cycles. -/
+theorem native_cycle_lift_realization
+    (cl : A →ₗ[ℚ] H) (r : ℕ) (a : ℕ → H) (z : ℕ → A)
+    (hr : 1 < r)
+    (hz : ∀ i, cl (z i) = nativeSignedCycleLift r a i)
+    (n : ℕ) (hn : 0 < n) :
+    cl (nativeCycleInverse r z n n) = a n := by
+  have he : (fun i => cl (z i)) = nativeSignedCycleLift r a := funext hz
+  rw [native_cycle_inverse_map, he]
+  exact native_cycle_inverse_exact r a hr n n hn (by omega)
+
+end NativeCycleInverse
+
+#print axioms native_cycle_inverse_exact
+#print axioms native_cycle_inverse_map
+#print axioms native_cycle_lift_realization
 #print axioms lefschetz_primitive_split
 #print axioms primitive_cycle_surjectivity_iff
 #print axioms primitive_degree_induction_iff

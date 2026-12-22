@@ -288,3 +288,20 @@ Po získání levé strany lze v každé kodimenzi použít cycle_range_eq_iff_s
 Odkaz: [Pierre Deligne, The Hodge Conjecture, §1–2 a §4, příklad 2](https://www.claymath.org/wp-content/uploads/2022/06/hodge.pdf).
 
 Cílená kontrola je rozšířena na 11 deklarací AlgebraicHistory.lean, celkem 78 výpisů závislostí ve společné příloze. Zmraženou Genezi neměníme.
+
+
+## Konečná rekonstrukce přímo v prostoru cyklů
+
+Stávající nativní signedLift/inversePartial z GenezeII.Algebra (finite_inverse) se přenáší z celočíselných slov do libovolného racionálního prostoru algebraických cyklů A. Nezavádí se nový generátor, nový geometrický axiom ani dodatečná podmínka Delignova zadání. Pro r>1 a slovo a definujeme
+
+    lift(a)(n) = a(n) − (2 a(n/r) pokud r|n, jinak 0),
+    inv_0(d)(n) = d(n),
+    inv_(t+1)(d)(n) = d(n) + (2 inv_t(d)(n/r) pokud r|n, jinak 0).
+
+native_cycle_inverse_exact dokazuje přímo v A, že inv_t(lift(a))(n)=a(n) pro 0<n≤t+1. Důkaz používá stejnou konečnou divizní rekurenci jako původní frozen finite_inverse. native_cycle_inverse_map navíc pro každou racionálně lineární mapu tříd cl:A→H dokazuje cl(inv_t(z)(n))=inv_t(cl∘z)(n).
+
+Z toho native_cycle_lift_realization přímo sestrojí konkrétní racionální algebraický cyklus inv_n(z)(n) s třídou a(n), pokud z jsou skutečně dodané algebraické cykly realizující signed-lift slovo a. Tento výpočet tedy probíhá v prostoru skutečných cyklů na téže varietě až do výsledného odečtu, nikoliv pouze v souřadnicích Hodgeova prostoru. Pro obecnou Hodgeovu třídu existence takového vstupního slova z dosud není odvozena; samotná konečná inverze ji nepředpokládá jako globálně platný výrok. all_degrees_primitive_iff zůstává dokončenou redukcí, nikoli nově postulovanou realizací primitivních tříd.
+
+Kontrolní příklad významu nulového odečtu ve vyšším stupni: pro X=P²×P² s generátory a,b a a³=b³=0 je ρ=a²−ab+b² nenulová algebraická primitivní třída, ale (a+b)ρ=0. Proto nelze odvodit zánik původní třídy jen ze zániku jejího Lefschetzova obrazu. Tento příklad není protipříkladem Hodgeovy domněnky.
+
+Formální příloha má po této úpravě 81 auditovaných deklarací, z toho 14 v AlgebraicHistory.lean. Kód pro zmraženou Genezi zůstává nedotčen. Nová vrstva ověřuje přesný konečný inverzní přenos cyklů, nikoliv obecné vyřešení Hodgeovy domněnky.

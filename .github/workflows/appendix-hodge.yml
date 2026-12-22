@@ -39,7 +39,7 @@ jobs:
           import re
           from pathlib import Path
           allowed = {"propext", "Classical.choice", "Quot.sound"}
-          for path, minimum in [("Transfer",4),("Period",13),("Exterior",11),("CurrentBridge",7),("ProjectiveRegisters",17),("Consolidation",15),("AlgebraicHistory",11)]:
+          for path, minimum in [("Transfer",4),("Period",13),("Exterior",11),("CurrentBridge",7),("ProjectiveRegisters",17),("Consolidation",15),("AlgebraicHistory",14)]:
               s=Path(f"hodge-{path}.log").read_text()
               reports=re.findall(r"depends on axioms:\s*\[([^\]]*)\]",s)
               independent=s.count("does not depend on any axioms")
