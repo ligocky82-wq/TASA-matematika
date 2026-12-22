@@ -5,3 +5,4 @@ import TASA.AppendixHodge.CurrentBridge
 import TASA.AppendixHodge.ProjectiveRegisters
 import TASA.AppendixHodge.Consolidation
 import TASA.AppendixHodge.AlgebraicHistory
+import TASA.AppendixHodge.GeometricTransfer

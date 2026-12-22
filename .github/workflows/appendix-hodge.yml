@@ -31,7 +31,7 @@ jobs:
       - name: Check declaration dependencies and unfinished proof reports
         run: |
           set -o pipefail
-          for m in Transfer Period Exterior CurrentBridge ProjectiveRegisters Consolidation AlgebraicHistory; do
+          for m in Transfer Period Exterior CurrentBridge ProjectiveRegisters Consolidation AlgebraicHistory GeometricTransfer; do
             lake env lean -DwarningAsError=true "TASA/AppendixHodge/$m.lean" 2>&1 | tee "hodge-$m.log"
           done
           if grep -F 'sorryAx' hodge-*.log; then exit 1; fi
@@ -39,7 +39,7 @@ jobs:
           import re
           from pathlib import Path
           allowed = {"propext", "Classical.choice", "Quot.sound"}
-          for path, minimum in [("Transfer",4),("Period",13),("Exterior",11),("CurrentBridge",7),("ProjectiveRegisters",17),("Consolidation",15),("AlgebraicHistory",14)]:
+          for path, minimum in [("Transfer",4),("Period",13),("Exterior",11),("CurrentBridge",7),("ProjectiveRegisters",17),("Consolidation",15),("AlgebraicHistory",14),("GeometricTransfer",8)]:
               s=Path(f"hodge-{path}.log").read_text()
               reports=re.findall(r"depends on axioms:\s*\[([^\]]*)\]",s)
               independent=s.count("does not depend on any axioms")
