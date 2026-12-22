@@ -131,6 +131,131 @@ theorem forward_native_terminal_history
 
 end Forward
 
+
+section Primitive
+variable {A B H K V : Type*}
+  [AddCommGroup A] [Module ℚ A] [AddCommGroup B] [Module ℚ B]
+  [AddCommGroup H] [Module ℚ H] [AddCommGroup K] [Module ℚ K]
+  [AddCommGroup V] [Module ℚ V]
+
+/-- At degree 2k ≤ n, R is L^(n-2k+1), and J is the known
+Lefschetz isomorphism L^(n-2k+2) on the preceding degree.
+This is the actual primitive split, using its rational inverse only
+to select a cohomology class. -/
+theorem lefschetz_primitive_split
+    (L : H →ₗ[ℚ] K) (R : K →ₗ[ℚ] V) (J : H ≃ₗ[ℚ] V)
+    (hJ : ∀ b : H, R (L b) = J b) (α : K) :
+    R (α - L (J.symm (R α))) = 0 ∧
+      α = L (J.symm (R α)) + (α - L (J.symm (R α))) := by
+  constructor
+  · rw [map_sub, hJ, J.apply_symm_apply, sub_self]
+  · abel
+
+/-- With the preceding degree realized, surjectivity in this degree is
+equivalent to realization of primitive classes. The backward implication
+constructs an actual cycle by adding a forward intersection to the
+primitive cycle. -/
+theorem primitive_cycle_surjectivity_iff
+    (cl : A →ₗ[ℚ] H) (cl' : B →ₗ[ℚ] K)
+    (m : A →ₗ[ℚ] B) (L : H →ₗ[ℚ] K)
+    (R : K →ₗ[ℚ] V) (J : H ≃ₗ[ℚ] V)
+    (hJ : ∀ b : H, R (L b) = J b)
+    (hc : Function.Surjective cl)
+    (h : ∀ a : A, cl' (m a) = L (cl a)) :
+    Function.Surjective cl' ↔
+      ∀ ρ : K, R ρ = 0 → ∃ z : B, cl' z = ρ := by
+  constructor
+  · intro hs ρ _
+    exact hs ρ
+  · intro hp α
+    let β := J.symm (R α)
+    let ρ := α - L β
+    have hh : R ρ = 0 ∧ α = L β + ρ :=
+      lefschetz_primitive_split L R J hJ α
+    obtain ⟨z,hz⟩ := hc β
+    obtain ⟨w,hw⟩ := hp ρ hh.1
+    refine ⟨m z + w, ?_⟩
+    rw [map_add, h, hz, hw, ← hh.2]
+
+end Primitive
+
+section PrimitiveDegrees
+variable (A H V : ℕ → Type*)
+  [∀ i, AddCommGroup (A i)] [∀ i, Module ℚ (A i)]
+  [∀ i, AddCommGroup (H i)] [∀ i, Module ℚ (H i)]
+  [∀ i, AddCommGroup (V i)] [∀ i, Module ℚ (V i)]
+
+/-- Induction in codimension, not a succession of fixed dimensions.
+The type H i is the independently specified rational Hodge subspace. -/
+theorem primitive_degree_induction_iff
+    (cl : ∀ i, A i →ₗ[ℚ] H i)
+    (m : ∀ i, A i →ₗ[ℚ] A (i+1))
+    (L : ∀ i, H i →ₗ[ℚ] H (i+1))
+    (R : ∀ i, H (i+1) →ₗ[ℚ] V i)
+    (J : ∀ i, H i ≃ₗ[ℚ] V i)
+    (n : ℕ)
+    (hJ : ∀ i, i < n → ∀ b : H i, R i (L i b) = J i b)
+    (hm : ∀ i, i < n → ∀ a : A i, cl (i+1) (m i a) = L i (cl i a))
+    (h0 : Function.Surjective (cl 0)) :
+    (∀ i, i ≤ n → Function.Surjective (cl i)) ↔
+      (∀ i, i < n → ∀ ρ : H (i+1), R i ρ = 0 →
+        ∃ z : A (i+1), cl (i+1) z = ρ) := by
+  constructor
+  · intro hs i hi ρ _
+    exact hs (i+1) (by omega) ρ
+  · intro hp i
+    induction i with
+    | zero => intro _; exact h0
+    | succ i ih =>
+      intro hi
+      have hlt : i < n := by omega
+      exact (primitive_cycle_surjectivity_iff (cl i) (cl (i+1))
+        (m i) (L i) (R i) (J i) (hJ i hlt)
+        (ih (by omega)) (hm i hlt)).2 (hp i hlt)
+
+/-- Combining the primitive induction with the previously proved forward
+transport covers every codimension from 0 to dim. The upper maps are
+forward intersections, not inverse correspondences.
+The right side is the primitive geometric statement; it is not asserted
+as an already established fact. -/
+theorem all_degrees_primitive_iff
+    (cl : ∀ i, A i →ₗ[ℚ] H i)
+    (m : ∀ i, A i →ₗ[ℚ] A (i+1))
+    (L : ∀ i, H i →ₗ[ℚ] H (i+1))
+    (R : ∀ i, H (i+1) →ₗ[ℚ] V i)
+    (J : ∀ i, H i ≃ₗ[ℚ] V i)
+    (dim : ℕ)
+    (hJ : ∀ i, i < dim/2 → ∀ b : H i, R i (L i b) = J i b)
+    (hm : ∀ i, i < dim/2 → ∀ a : A i, cl (i+1) (m i a) = L i (cl i a))
+    (h0 : Function.Surjective (cl 0))
+    (mu : ∀ i, A (dim-i) →ₗ[ℚ] A i)
+    (Lu : ∀ i, H (dim-i) →ₗ[ℚ] H i)
+    (hu : ∀ i, dim/2 < i → i ≤ dim → Function.Surjective (Lu i))
+    (hmu : ∀ i, dim/2 < i → i ≤ dim →
+      ∀ a : A (dim-i), cl i (mu i a) = Lu i (cl (dim-i) a)) :
+    (∀ i, i ≤ dim → Function.Surjective (cl i)) ↔
+      (∀ i, i < dim/2 → ∀ ρ : H (i+1), R i ρ = 0 →
+        ∃ z : A (i+1), cl (i+1) z = ρ) := by
+  constructor
+  · intro hs i hi ρ _
+    exact hs (i+1) (by omega) ρ
+  · intro hp
+    have low := (primitive_degree_induction_iff A H V cl m L R J
+      (dim/2) hJ hm h0).2 hp
+    intro i hi
+    by_cases h : i ≤ dim/2
+    · exact low i h
+    · have hlt : dim/2 < i := by omega
+      have hc : dim-i ≤ dim/2 := by omega
+      exact forward_cycle_surjective (cl (dim-i)) (cl i) (mu i)
+        (Lu i) (low (dim-i) hc) (hu i hlt hi) (hmu i hlt hi)
+
+end PrimitiveDegrees
+
+#print axioms lefschetz_primitive_split
+#print axioms primitive_cycle_surjectivity_iff
+#print axioms primitive_degree_induction_iff
+#print axioms all_degrees_primitive_iff
 #print axioms native_cycle_sum
 #print axioms native_cycle_return
 #print axioms native_algebraic_synthesis

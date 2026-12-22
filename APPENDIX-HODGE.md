@@ -268,3 +268,23 @@ Pro n≥2 je násobení hyperrovinovou třídou η^(n−2) dle již dokázané t
 Proto je konstrukce h a koncového nulového proudu doložena pro libovolné X a kodimenze 0,1,n−1,n, zejména ve všech kodimenzích pro n≤3. Jde o geometrickou specializaci známých vět z Delignova zadání, nikoli o tvrzení jejich historické priority. Lean ověřuje explicitní konstrukci historie a dopředný lineární přenos; algebraická realizace v těchto kodimenzích je doložená citovanými geometrickými větami. Obecná algebraická realizace ve zbývajících kodimenzích není v této specializaci předpokládána ani deklarována jako hotový výsledek.
 
 Cílený audit je rozšířen o sedm deklarací AlgebraicHistory.lean; celkem 74 výpisů závislostí ve společné příloze. Zmraženou Genezi II neupravujeme.
+
+
+## Obecná primitivní redukce ve všech kodimenzích
+
+Zobecnění předchozího čtyřrozměrného rozkladu se provádí přímo ve stávajícím AlgebraicHistory.lean, bez nového generátoru nebo historie. Nechť X je hladká komplexní projektivní varieta dimenze n a H_i její nezávisle definovaný racionální Hodgeův prostor v kodimenzi i. A_i je prostor racionálních algebraických cyklů na X a cl_i jeho mapa tříd do H_i.
+
+Pro j<floor(n/2) označme L násobení hyperrovinovou třídou η, R_j=L^(n-2j-1):H_(j+1)→H_(n-j) a J_j=L^(n-2j):H_j→H_(n-j). Podle těžké Lefschetzovy věty je J_j racionální izomorfismus. Kompatibilita R_j L=J_j plyne z násobení třídou η. Pro α∈H_(j+1) definujeme
+
+    β = J_j^(-1)(R_j α),
+    ρ = α − L β.
+
+lefschetz_primitive_split dokazuje R_j ρ=0 a α=L β+ρ. Je-li předchozí kodimenze realizována, zvolíme skutečný algebraický cyklus z s cl_j(z)=β. Je-li w skutečný algebraický cyklus s cl_(j+1)(w)=ρ, pak průnik m_j(z) s hyperrovinou a součet m_j(z)+w přímo realizují α. primitive_cycle_surjectivity_iff dokazuje tento krok i jeho obrácení.
+
+primitive_degree_induction_iff z dokázaného základního stupně 0 provádí indukci podle kodimenze až do floor(n/2). Pro stupně i>floor(n/2) existuje dopředný Lefschetzův izomorfismus L^(2i−n):H_(n−i)→H_i a odpovídající algebraická operace průniku. all_degrees_primitive_iff použije existující forward_cycle_surjective a dokazuje, že realizace všech stupňů je přesně ekvivalentní realizaci všech primitivních tříd v dolní polovině stupňů. Kód používá typové rodiny nad přirozenými čísly; mimo relevantní konečný rozsah lze zvolit pomocné prostory a nulové mapy, protože žádné kompatibility v těchto stupních nejsou vyžadovány.
+
+Po získání levé strany lze v každé kodimenzi použít cycle_range_eq_iff_surjective a deligne_current_compensation_iff s dříve popsanými kanonickými mapami; tím by byla odvozena přesně Delignova rovnost. Není zapotřebí algebraické realizace inverzní Lefschetzovy korespondence. Tato nová formalizace ověřuje celou logickou redukci (obě implikace), nikoli samostatnou obecnou platnost primitivní realizace. Ta je pravou stranou all_degrees_primitive_iff, nikoli novým axiomem nebo další podmínkou mimo Delignovo zadání.
+
+Odkaz: [Pierre Deligne, The Hodge Conjecture, §1–2 a §4, příklad 2](https://www.claymath.org/wp-content/uploads/2022/06/hodge.pdf).
+
+Cílená kontrola je rozšířena na 11 deklarací AlgebraicHistory.lean, celkem 78 výpisů závislostí ve společné příloze. Zmraženou Genezi neměníme.
