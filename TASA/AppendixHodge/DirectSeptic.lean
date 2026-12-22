@@ -39,6 +39,15 @@ theorem septic_plane_equation {R : Type*} [CommRing R]
   simp only [septic_pair_cancellation x a ha, septic_pair_cancellation y b hb,
       septic_pair_cancellation z c hc, add_zero]
 
+/-- The non-diagonal septic example restricted to the two complementary
+linear cuts. The retained degree-six factor is explicit for any coefficient
+t; no choice of a covering variety is involved. -/
+theorem septic_residual_factorization {R : Type*} [CommRing R]
+    (a b c d t : R) :
+    a^7 + (-a)^7 + b^7 + (-b)^7 + c^7 + d^7 + t*(c+d)*a^6 =
+      (c+d)*(c^6-c^5*d+c^4*d^2-c^3*d^3+c^2*d^4-c*d^5+d^6+t*a^6) := by
+  ring
+
 /-- Independently of the planes, the residue readouts at the three
 multipliers 1, 2, 3 force the three complementary multiplicities.
 The other three unit multipliers are their negatives. -/
@@ -67,6 +76,7 @@ theorem septic_trace_gram_identity (a b c d e f : ℚ) :
 #print axioms septic_register_equation
 #print axioms septic_pair_cancellation
 #print axioms septic_plane_equation
+#print axioms septic_residual_factorization
 #print axioms septic_residue_balance
 #print axioms septic_trace_gram_identity
 

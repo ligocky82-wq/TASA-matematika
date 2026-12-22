@@ -47,6 +47,34 @@ theorem native_algebraic_synthesis (z₁ z₂ : A) (u : ℚ × ℚ)
   obtain ⟨w,hw⟩ := native_return_surjective k hk u
   exact ⟨w, by rw [native_cycle_return, hw]⟩
 
+/-- Direct reconstruction of a component of a cut on the same variety.
+The actual cut cycle W is the sum of its components with multiplicities.
+The existing component identity supplies the residual pair; the native
+return reconstructs that component before taking any readout. A readout
+which kills W reverses the sign of the retained residual. -/
+theorem native_component_return {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (m : ι → ℚ) (Z : ι → A) (W : A) (j : ι)
+    (hW : (∑ i, m i • Z i) = W)
+    (p : A →ₗ[ℚ] H) (hW0 : p W = 0)
+    (k : ℕ) (hk : 0 < k) :
+    ∃ w : ℚ × ℚ,
+      (∑ t ∈ Finset.range (4*k),
+        nativeCycleTick W (∑ i ∈ Finset.univ.erase j, m i • Z i) w t) =
+          m j • Z j ∧
+      p (∑ t ∈ Finset.range (4*k),
+        nativeCycleTick W (∑ i ∈ Finset.univ.erase j, m i • Z i) w t) =
+          -p (∑ i ∈ Finset.univ.erase j, m i • Z i) := by
+  let R : A := ∑ i ∈ Finset.univ.erase j, m i • Z i
+  have hc : m j • Z j = W - R := component_compensation m Z W j hW
+  obtain ⟨w, hw⟩ := native_algebraic_synthesis W R (1, -1) k hk
+  have he : (∑ t ∈ Finset.range (4*k), nativeCycleTick W R w t) =
+      W - R := by
+    simpa [sub_eq_add_neg] using hw
+  refine ⟨w, ?_, ?_⟩
+  · exact he.trans hc.symm
+  · change p (∑ t ∈ Finset.range (4*k), nativeCycleTick W R w t) = -p R
+    rw [he, map_sub, hW0, zero_sub]
+
 /-- Starting with the actual algebraic realization of a pair, construct
 every tick of the current history and an exact correction at its first tick.
 The final current, not just its class, is zero. -/
@@ -334,6 +362,7 @@ end NativeCycleInverse
 #print axioms native_cycle_sum
 #print axioms native_cycle_return
 #print axioms native_algebraic_synthesis
+#print axioms native_component_return
 #print axioms native_algebraic_terminal_history
 #print axioms native_terminal_from_cycle_surjectivity
 #print axioms forward_cycle_surjective

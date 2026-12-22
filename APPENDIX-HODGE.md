@@ -2,11 +2,25 @@
 
 **Autor nativní konstrukce: Marek Ligocký.** TASA slouží výhradně jako audit přenosu. Nativní Geneze II a UDG Kernel 7.4 zůstávají nedotčeny.
 
-Tato verze soustřeďuje hlavní důkazovou cestu na dvě geometrická zobrazení a již ověřenou konečnou nativní rekonstrukci. Úplná dokumentace předchozích výsledků, periodových výpočtů, regresních testů, průsečíkových matic a redukcí byla beze ztráty přesunuta do [historie a vedlejších výsledků](APPENDIX-HODGE-HISTORY.md).
+Tato verze soustřeďuje hlavní důkazovou cestu na přímo registrované rovnice téže variety, jejich průniky, komponenty a konečnou nativní rekonstrukci. Normalizovaný geometrický přenos ze zdrojové variety je zachován jako vedlejší výsledek. Úplná dokumentace předchozích výsledků, periodových výpočtů, regresních testů, průsečíkových matic a redukcí byla beze ztráty přesunuta do [historie a vedlejších výsledků](APPENDIX-HODGE-HISTORY.md).
 
 ## Nová hlavní cesta: přímá konstrukce na registrových rovnicích X
 
 Přímý směr již nepotřebuje pomocnou zdrojovou varietu. Na návrh auditu byl proveden úplný test stupně 7 přímo na Fermatově čtyřvarietě, jejíž prostor globálních čtyřforem má dimenzi šest. Z registrových rovnic jsou odvozeny párové algebraické vazby, 1860 explicitních nezávislých primitivních stopových cyklů a hyperrovinový čtverec. Celkem 1861 tříd odpovídá nezávisle vypočtenému racionálnímu Hodgeovu prostoru. Viz [DIRECT-SEPTIC.md](DIRECT-SEPTIC.md) a [DirectSeptic.lean](TASA/AppendixHodge/DirectSeptic.lean).
+
+### Komponentový průnik a návrat v původním prostoru cyklů
+
+Pro integrální podvarietu Z kodimenze k na hladké X lze z homogenních registrových rovnic sestavit k řádných řezů stejného stupně D. Jejich cyklus W obsahuje Z s násobností jedna; součet ostatních komponent s násobnostmi je R. Geometrický důkaz je v [DIRECT-SEPTIC.md, oddíl 6](DIRECT-SEPTIC.md#6-přímé-oddělení-komponent-obecného-průniku-navázání-na-dotův-návrh).
+
+    W = Z + R      (rovnost skutečných cyklů)
+    cl(W) = D^k h^k
+    p(cl(Z)) = −p(cl(R))      (p zabíjí hyperrovinovou část h^k)
+
+Stávající `component_compensation` odděluje libovolnou komponentu z konečného součtu. V `native_component_return` v [AlgebraicHistory.lean](TASA/AppendixHodge/AlgebraicHistory.lean) se nyní tato věta skládá s `native_algebraic_synthesis` přímo v prostoru algebraických cyklů: vstupní dvojice je (W,R), cílové koeficienty (1,−1). Výstup konečného návratu je přesně příslušná komponenta s její násobností; její odečet je opačný k odečtu rezidua. Nepřidáváme zdrojovou varietu ani předpoklad surjektivity mapy tříd. Samotná geometrická existence řádného rozkladu se dokazuje v dokumentaci, Lean ověřuje nativní kompozici z této rovnosti cyklů.
+
+Doplňující nediagonální septický příklad má přesnou polynomiální faktorizaci potvrzovanou `septic_residual_factorization`. Jeho dvě nenulové primitivní třídy se kompenzují a mají vlastní průsek 1512 (geometrický výpočet v dokumentaci).
+
+Tato syntéza využívá původní redukci `all_degrees_primitive_iff`; její podmínku primitivní realizace zatím nelze odvodit jen z komponentové identity. Rozlišení je v zápisu zachováno.
 
 Předchozí geometrický přenos zůstává platným vedlejším výsledkem pro svůj vlastní rozsah. Není podmínkou přímé konstrukce ani Delignova zadání. Níže je ponechán beze změny jeho matematický důkaz.
 
@@ -90,4 +104,4 @@ Všechny dřívější formální důkazy jsou ponechány beze změny. Jejich ú
 
 Čisté geometrické případy (součiny nativních kuželoseček, dříve vymezená rodina eliptických křivek, Fermatova kubika), detailní důkazy, auditní historie a numerické certifikáty: [APPENDIX-HODGE-HISTORY.md](APPENDIX-HODGE-HISTORY.md).
 
-Překlad: Lean 4.19.0, verze připnuté původní konfigurací. Cílené CI kontroluje také osm deklarací GeometricTransfer, vedle původních 81, včetně výpisu jejich logických závislostí a izolace zmražené nativní větve. Výsledek verifikace se vztahuje vždy ke konkrétnímu commitu a záznamu GitHub Actions.
+Překlad: Lean 4.19.0, verze připnuté původní konfigurací. Cílené CI kontroluje všech 96 deklarací: původních 94 plus přímou kompozici komponentového návratu a faktorizaci nediagonální rovnice. Kontroluje jejich logické závislosti a izolaci zmražené nativní větve. Výsledek verifikace se vztahuje vždy ke konkrétnímu commitu a záznamu GitHub Actions.
