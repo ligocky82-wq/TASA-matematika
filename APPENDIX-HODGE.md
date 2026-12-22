@@ -136,4 +136,43 @@ V Period.lean je nyní nativeOrientedLattice **definována** přímo voláním P
 
 Také periodJScaled v Exterior.lean je nově definován jako čtení scaledNativeRightJ. Tato definice používá původní Phase.rightJ a pouze racionální váhy závislé na periodách. scaled_native_return přímo volá původní důkaz Phase.rightJ_square. Souřadnicový výsledek periodJ_native_coordinates je odvozen, ne postulován; periodJ_square používá scaled_native_return. Exteriérová derivace, rekonstrukce, průsečíková matice a přesná kompenzace z CurrentBridge tedy odkazují na jediný již existující nativní orientační mechanismus.
 
-V geometrické srovnávací vrstvě má tato matice při u=r*d*c význam holomorfního homomorfismu příslušných periodových mřížek, po vyčištění jmenovatelů. Toto přizpůsobení je geometrický údaj z period, nikoli nová vlastnost postulovaná v nativním generátoru. Pět nových důkazových deklarací je přidáno do cíleného CI (celkem 35); výsledek bude zaznamenán po CI.
+V geometrické srovnávací vrstvě má tato matice při u=r*d*c význam holomorfního homomorfismu příslušných periodových mřížek, po vyčištění jmenovatelů. Toto přizpůsobení je geometrický údaj z period, nikoli nová vlastnost postulovaná v nativním generátoru. Pět nových důkazových deklarací bylo přidáno do cíleného CI (celkem 35). Revize 8a873898a774994e999eea9adb8e5eb2bffffa3d prošla všemi třemi kontrolami, včetně [cíleného auditu 35/35](https://github.com/ligocky82-wq/TASA-matematika/actions/runs/50921660752).
+
+
+## Univerzální projektivní registrová prezentace (ProjectiveRegisters)
+
+Cíl této etapy: přenést geometrii mimo součiny periodových křivek, bez nové nativní operace a bez zavádění dalších podmínek do Delignova zadání. Následující algebraická konstrukce funguje pro libovolnou vstupní projektivní varietu, nikoli pouze pro algebraické přímky či kuželosečky.
+
+### 1. Nativní souřadnicová báze
+
+Z již potvrzené věty [Phase.determinant_adjacent](https://github.com/ligocky82-wq/TASA-matematika/blob/d35611fbb62a85cb0a04f49052e8b83b9fefb7b8/TASA/GenezeII/Phase.lean) přímo plyne, že matice sousedních stavů B_n má determinant (-1)^n. native_det_in_field přenáší tuto identitu prostřednictvím celočíselných koeficientů do libovolného tělesa F; native_pair_roundtrip dokládá oba směry skutečné inverze čtení a syntézy. Není zapotřebí zavádět další generátor. Na konečné střední dimenzi použijeme bloky B_n a případný poslední jednotkový registr. Projektivní změna těchto souřadnic je lineární algebraický izomorfismus. Koeficienty definujících rovnic obecné komplexní variety jsou vstupem srovnávací vrstvy; netvrdíme, že každý komplexní koeficient je vytvořen konečným celočíselným slovem.
+
+### 2. Kvadratický registr a přesná karta
+
+Pro souřadnicový vektor x definujeme Q_ij = x_i*x_j. Při aktualizaci x generované nové hodnoty Q splňují přesný přírůstek
+
+    Q'_ij−Q_ij = x_i Δx_j + x_j Δx_i + Δx_i Δx_j.
+
+quadratic_register_tick přímo volá dosavadní W16_shift_product. Kvadratický registr je tedy auditován původní přesnou přírůstkovou identitou.
+
+Registrové vazby jsou symetrie Y_ij=Y_ji a Y_ij*Y_aa=Y_ia*Y_aj. Pro nenulovou matici Y splňující tyto vazby existuje diagonální pozice a s Y_aa≠0: pokud Y_ij≠0, platí Y_ii*Y_jj=Y_ij², takže Y_ii ani Y_jj není nula. Na této kartě se vypočte x_i=Y_ia/Y_aa, x_a=1 a
+
+    Y_ij = Y_aa*x_i*x_j.
+
+Naopak pro každý nenulový vektor x jsou uvedené vazby splněny jeho kvadratickým registrem. Jde o výpočetně uzavřenou projektivní prezentaci, bez odmocnin a bez volby měřítka evolucí. Lean: quadratic_diagonal_chart, quadratic_chart_reconstruct, quadratic_chart_on_input a quadratic_projective_presentation. Algebraický geometrický význam odpovídá kvadratickému Veroneseově zobrazení; výsledek je zde odvozen přímo ze souřadnicových vztahů, nikoli převzat jako geometrická hypotéza.
+
+### 3. Rekurentní zpracování obecných homogenních rovnic
+
+Libovolná projektivní algebraická varieta X je definována konečným seznamem homogenních rovnic f_j v nějakém projektivním prostoru. V souřadnicích z bodu 1 lze tyto rovnice přepsat prostým dosazením B_n (resp. jeho inverze). Následuje konečně opakované kvadratické registrové zobrazení z bodu 2. Jedna dvojková úroveň zpracuje monom sudého stupně 2s rozdělením jeho faktorů do s párů a každý pár nahradí Y_ij. Výsledný polynom má stupeň s ve vyšších registrech. U lichého stupně d nejprve vytvoříme rovnice x_a*f_j=0 pro všechny a; protože projektivní vektor není nulový, jsou tyto rovnice ekvivalentní f_j=0. Po rozdělení do párů je nový stupeň (d+1)/2. Přidáme vlastní vazby symetrie a kvadratické vazby z bodu 2. Při dalším kroku lze lineární vazby přenést po vynásobení každou souřadnicí a kvadratické vazby se přenesou lineárně. Maximální stupeň větší než 2 se v každém kroku zmenší na ceil(d/2); proces proto konečně skončí systémem lineárních a kvadratických rovnic.
+
+Tím je X algebraicky izomorfní s varietou X_reg danou výhradně registrovými vazbami nejvýše druhého stupně. Důkaz: na každé nenulové diagonální kartě je inverze pravidelná (podíly homogenních výrazů stejného stupně s nenulovým jmenovatelem), a podmínky výchozích rovnic jsou po vytažení nenulového měřítka ekvivalentní přeneseným podmínkám. Karty pokryjí celý nenulový projektivní prostor daného registru. Iterace těchto izomorfismů zachovává hladkost, projektivitu i dimenzi. Geometrický argument zde používá obvyklé pojetí redukované projektivní variety; nezaměňujeme souřadnicové rovnosti za numerický rastr.
+
+Nativní adresa na úrovni n je binární strom párování písmen (RegisterIndex). register_word_length a register_word_value dokládají přesnou délku 2^n a přesný součin. register_address_complete konstruuje každou takovou adresu rekurentním půlením slova. register_projective_scaling potvrzuje homogenní změnu měřítka t^(2^n). register_pad_word a register_padding_iff zaručují přesnou homogenizaci bez ztráty na všech kartách. Tím je formálně ověřena aritmetická část uvedeného přepisu, nikoli kompletní knihovna projektivních schémat. Příklad: Fermatova kubická rovnice sum_i x_i^3=0 se po jediném kroku přepíše na kvadratické vazby sum_i Y_ii*Y_ia=0 pro každé a. cubic_register_readout a cubic_register_presentation dokazují tuto ekvivalenci pro libovolnou konečnou dimenzi.
+
+### 4. Přenos Hodgeova zadání
+
+Nechť F:X→X_reg je právě sestrojený algebraický izomorfismus. Jeho graf a transponovaný graf jsou algebraické korespondence; jejich kompozice jsou diagonály, protože F má algebraickou inverzi. F tedy přenáší všechny kohomologické stupně i Hodgeovy podprostory izomorfně a přenáší algebraické cykly obousměrně se zachováním kodimenze. Kompatibilita map tříd cyklů je přirozenost vzhledem k izomorfismu. Lean deklarace cycle_image_transport formálně prokazuje přesnou ekvivalenci rovnosti obrazu mapy tříd a Hodgeova podprostoru v obou prezentacích, pokud jsou použity tyto korespondující mapy.
+
+Získáváme užitečnou redukci: Delignova rovnost pro libovolné X je ekvivalentní téže rovnosti v jeho nyní explicitně rekonstruovatelné kvadratické registrové prezentaci. Máme tedy obecnou konstrukci podkladové algebraické variety a identitní přenos při změně prezentace. To samo neříká, že každý Hodgeův směr X_reg je algebraický; například třídy vzniklé v omezené podvarietě nemusejí pocházet z ambientního projektivního prostoru. Další konstruktivní práce může probíhat přímo na registrových vazbách X_reg místo zavádění dalších tříd variet. Navazuje na CurrentBridge a původní přesnou kompenzaci, nikoli na povinnost dokázat další nezávislou domněnku.
+
+Tato vrstva používá 17 nových deklarací a připravuje cílený audit celkem 52 deklarací. Zmraženou Genezi nemění.
