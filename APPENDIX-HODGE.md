@@ -176,3 +176,62 @@ Nechť F:X→X_reg je právě sestrojený algebraický izomorfismus. Jeho graf a
 Získáváme užitečnou redukci: Delignova rovnost pro libovolné X je ekvivalentní téže rovnosti v jeho nyní explicitně rekonstruovatelné kvadratické registrové prezentaci. Máme tedy obecnou konstrukci podkladové algebraické variety a identitní přenos při změně prezentace. To samo neříká, že každý Hodgeův směr X_reg je algebraický; například třídy vzniklé v omezené podvarietě nemusejí pocházet z ambientního projektivního prostoru. Další konstruktivní práce může probíhat přímo na registrových vazbách X_reg místo zavádění dalších tříd variet. Navazuje na CurrentBridge a původní přesnou kompenzaci, nikoli na povinnost dokázat další nezávislou domněnku.
 
 Tato vrstva používá 17 nových deklarací a připravuje cílený audit celkem 52 deklarací. Zmraženou Genezi nemění.
+
+
+## Konsolidace 22. 12. 2026 — obecné registrové rovnice, cykly, historie a návrat
+
+Autor nativní konstrukce: Marek Ligocký. Konstrukční základ a zmražená Geneze II se nemění. Formální část následujících odvození je soustředěna v TASA/AppendixHodge/Consolidation.lean a importována z jediného vstupního modulu TASA/AppendixHodge.lean.
+
+### A. Úplná souřadnicová a polynomiální reprezentace
+
+Pro libovolnou konečněrozměrnou racionální vektorovou strukturu se zadanou bází dávají sousední Pellovy stavy blokovou souřadnicovou inverzi (native_pair_roundtrip). Hodgeova báze je zde nezávislý geometrický vstup, nikoli předpokládaná algebraická báze.
+
+Nechť f je homogenní polynom stupně d, vyjádřený konečným součtem monomů s koeficienty c_i. Pro D=2^n≥d lze každý slovní monom l_i v každé kartě a zaplnit na délku D. Jeho registrová hodnota je součin původního monomu a x_a^(D−d). Sečtením vzniká přesná identita:
+
+    sum_i c_i registerLift(x,n,w_(a,i)) = f(x) x_a^(D−d).
+
+Proto pro nenulový projektivní vektor platí f(x)=0 právě tehdy, když všechny tyto registrové rovnice mizí. Nové deklarace register_polynomial_padding a register_polynomial_equation_iff formalizují jak obecný konečný součet, tak equivalenci na všech kartách. Stejné patro může reprezentovat celý konečný systém rovnic. Koeficienty včetně komplexních koeficientů jsou dodané z geometrické srovnávací vrstvy; nejsou postulovány jako nové výstupy celočíselného generátoru.
+
+### B. Složky průniků a kompenzace na téže varietě
+
+Samostatné geometrické odvození. Nechť X je hladká ireducibilní projektivní varieta dimenze N, Z její ireducibilní uzavřená podvarieta kodimenze k (0<k≤N) a h hyperrovinová třída. Pro k=0 je třída celého X přímo jednotková. Nesouvislé X lze zpracovat po jednotlivých komponentách.
+
+Homogenní ideál Z v ambientním projektivním prostoru má konečně mnoho homogenních generátorů. Zvolme D=2^n nejméně tak velké jako jejich maximální stupeň (a D>0). Pro každý bod mimo Z existuje generátor nenulový v tomto bodě; jeho vynásobení vhodnou mocninou nenulové souřadnice dává rovnici ve stupni D. Prostor rovnic stupně D mizejících na Z má proto společnou množinu nul přesně Z.
+
+Rekurentně volíme k takových rovnic. Po j<k krocích má každý dosavadní komponent očekávanou dimenzi N−j a nemůže být obsažen v Z. Rovnice, které na daném komponentu identicky mizí, tvoří vlastní lineární podprostor prostoru dostupných rovnic. Konečné sjednocení vlastních lineárních podprostorů nad C nepokrývá celý prostor. Lze tedy zvolit další rovnici neobsahující žádný dosavadní komponent. Průnik je řádný a jeho komponenty mají dimenzi N−j−1. Po k krocích obsahuje průnik Z jako ireducibilní komponent stejné dimenze. Tím je každá algebraická podvarieta dosažitelná jako složka průniku rovnic reprezentovaných stávajícím registrem.
+
+Fundamentální cyklus řádného průniku těchto k efektivních Cartierových dělitelů má tvar Y=sum_i m_i Z_i s kladnými celočíselnými násobnostmi. Jeho kohomologická třída je součin tříd dělitelů:
+
+    sum_i m_i cl(Z_i) = D^k h^k = 2^(nk) h^k.
+
+Odtud přímo m_j cl(Z_j)=2^(nk) h^k−sum_(i≠j) m_i cl(Z_i). component_compensation ověřuje obecnou aditivní identitu tohoto rozkladu. Existence geometrických komponent a interpretace průniku jsou zde dokázány matematicky, nikoli předstírány jako deklarace Lean. Základní geometrické odkazy: [Mihalcea, Algebraic Geometry, oddíl 10](https://personal.math.vt.edu/lmihalce/lecture-notesAG.pdf); [Deligne, str. 1–2](https://www.claymath.org/wp-content/uploads/2022/06/hodge.pdf).
+
+Pro pevné X,k má prostor tříd algebraických cyklů konečnou dimenzi. Vezmeme konečnou bázi sestávající ze tříd ireducibilních podvariet; maximum potřebných pater je konečné. Tím je prokázána dosažitelnost celého obrazu mapy algebraických tříd konečnou množinou registrových průniků. Nejde o tvrzení, že stupeň nebo počet rovnic univerzálně vypočítá všechny Hodgeovy třídy.
+
+### C. Explicitní kontrola mimo součiny křivek
+
+U Fermatovy kubiky dimenze čtyři X: sum_(i=0)^5 x_i^3=0 tvoří rozdělení indexů do tří dvojic a tři volby koeficientu se třetí mocninou −1 celkem 15*27=405 algebraických rovin. Při průniku dvou rovin je průsečíkové číslo 0,1,−1 pro prázdný průnik, bod nebo přímku; vlastní průsek je 3. Závislosti souřadnic se přesně počítají s exponenty šesté odmocniny modulo 6. 
+
+Reprodukční skript TASA/AppendixHodge/fermat_planes.py sestaví 405×405 Gramovu matici, vybere 21 nezávislých sloupců modulo 101 a celočíselným Bareissovým výpočtem ověří determinant odpovídající hlavní podmatice 27. Jelikož h^(2,2)=21, jde o plnou racionální Hodgeovu bázi. Kontrola reprodukuje známý výsledek [Yang–Yu, On lattice polarizable cubic fourfolds, Proposition 6.3](https://cam.tju.edu.cn/research/downAchiev.php?id=706). Není vydávána za historicky nový důkaz Fermatova případu ani za obecnou Hodgeovu domněnku.
+
+### D. Celá konečná historie
+
+Pro libovolné již algebraicky a exaktně realizované kroky v_(j+1)=v_j−s(a_j)−d(e_j) je indukcí
+
+    v_0−v_N = s(sum_(j<N) a_j) + d(sum_(j<N) e_j).
+
+Je-li p*d=0, odečet dává p(v_0)−p(v_N)=p(s(sum a_j)). Deklarace finite_history_compensation, finite_history_readout a finite_history_terminal_iff dokazují identitu pro každou konečnou historii a přesnou ekvivalenci vymizení koncové třídy s rovností počáteční a algebraicky syntetizované třídy. Není předem postulován zánik rezidua.
+
+### E. Přesná nativní návratová identita
+
+Pro k>0 položme a=p_(2k), b=q_(2k), M_k=2b=Spectrum.orbitModulus(k). Phase.norm_coordinates dává a²−2b²=1 a Phase.pair_add dává T^(2k)=[[a,2b],[b,a]]. Z toho:
+
+    T^(4k)−I = M_k [[2b,2a],[a,2b]] = M_k T^(2k)(T−I).
+
+Normalizovaný návrat působí (x,y)↦(2bx+2ay,ax+2by) a má konstantní determinant −2. Jeho racionální inverze je (u,v)↦(−bu+av,(a/2)u−bv). Pro M_k≠0 je tudíž celý návratový přírůstek bijektivní na Q². Deklarace normalized_return_det, normalized_return_roundtrip, native_even_norm, native_state_positive, native_return_factor, native_return_modulus_nonzero, native_return_surjective, native_return_injective a native_return_unique používají přímo zmražené nativní Pellovy souřadnice a modulus_coordinates. Nezavádějí nový generátor. Modulární návrat neznamená nulový celočíselný přírůstek; naopak jeho normalizovaná hodnota uchovává úplnou racionální informaci.
+
+### F. Jediný cílový výrok a stav
+
+Výsledky A–E tvoří integrovanou návaznost na ProjectiveRegisters, CurrentBridge a Transfer. Formální závěr zůstává jediný: deligne_current_compensation_iff. Nové deklarace neztotožňují souřadnicovou úplnost, zachování kvadratického invariantu ani nulový modulární odečet s obecnou algebraickou realizací. Pro libovolné X a k je dokázána registrová prezentace a dosažitelnost algebraických cyklů ve srovnávací vrstvě; univerzální rovnost jejich tříd s nezávisle definovaným racionálním Hodgeovým prostorem zůstává jediným neuzavřeným geometrickým výrokem. Žádný nový předpoklad řešení se nepřidává.
+
+Cílený CI je rozšířen o Consolidation.lean (15 výpisů závislostí; celkem 67) a reprodukci 405 rovin. Výsledek verifikace se vztahuje ke konkrétnímu GitHub commitu a záznamu běhu.

@@ -31,7 +31,7 @@ jobs:
       - name: Check declaration dependencies and unfinished proof reports
         run: |
           set -o pipefail
-          for m in Transfer Period Exterior CurrentBridge ProjectiveRegisters; do
+          for m in Transfer Period Exterior CurrentBridge ProjectiveRegisters Consolidation; do
             lake env lean -DwarningAsError=true "TASA/AppendixHodge/$m.lean" 2>&1 | tee "hodge-$m.log"
           done
           if grep -F 'sorryAx' hodge-*.log; then exit 1; fi
@@ -39,7 +39,7 @@ jobs:
           import re
           from pathlib import Path
           allowed = {"propext", "Classical.choice", "Quot.sound"}
-          for path, minimum in [("Transfer",4),("Period",13),("Exterior",11),("CurrentBridge",7),("ProjectiveRegisters",17)]:
+          for path, minimum in [("Transfer",4),("Period",13),("Exterior",11),("CurrentBridge",7),("ProjectiveRegisters",17),("Consolidation",15)]:
               s=Path(f"hodge-{path}.log").read_text()
               reports=re.findall(r"depends on axioms:\s*\[([^\]]*)\]",s)
               independent=s.count("does not depend on any axioms")
@@ -48,6 +48,8 @@ jobs:
               assert used <= allowed, (path,used-allowed)
               print(path, len(reports)+independent, sorted(used))
           PY
+      - name: Reproduce Fermat plane certificate
+        run: python3 TASA/AppendixHodge/fermat_planes.py
       - name: Upload appendix verification logs
         if: always()
         uses: actions/upload-artifact@v4
