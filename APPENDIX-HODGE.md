@@ -24,6 +24,8 @@ Tato syntéza využívá původní redukci `all_degrees_primitive_iff`; její po
 
 Další přímé srovnání v [DIRECT-SEPTIC.md, oddíl 7](DIRECT-SEPTIC.md#7-nezávislá-hodgeova-podmínka-a-slučování-komplementárních-komponent) spojuje registrovou faktorizaci s nezávislou Hodgeovou podmínkou pro prostřední ambientní úplné průniky v hladkých hypersurfách. Komplementární faktory vymění znaménko determinantového reprezentantu a zachovají jeho anihilátor. Pro septiku je při sloučení dvou lineárních komponent v kvadratickou přesně odstraněn rozdíl tří omezení (50 → 47); hodnota 47 odpovídá Hodgeově podmínce součtu. Geometrické srovnání používá známé periodové věty; přesné hodnosti reprodukuje původní direct_septic.py. Žádné deklarace Lean se v této etapě nepřidávají.
 
+Další test v [DIRECT-SEPTIC.md, oddíl 8](DIRECT-SEPTIC.md#8-přímý-nativní-kvadratický-registr-jako-cyklus-mimo-ambientní-úplné-průniky) ukazuje přímé použití původního quadratic_projective_presentation pro Veroneseho plochu na velmi obecné kubické čtyřvarietě C20. Její nezávisle určený Hodgeův prostor má bázi (h²,v) s determinantem 20. Žádný ambientní úplný průnik zde nemá nenulovou primitivní třídu; šest kvadratických registrových vazeb ale poskytuje skutečný cyklus a příslušný reziduální návrat. Matice změn registru má přesnou hodnost 27 z 28. Tím je překonáno omezení ambientního úplného průniku pro tuto rodinu, nikoli prokázána obecná Hodgeova rovnost. Nové deklarace Lean nejsou potřeba.
+
 Předchozí geometrický přenos zůstává platným vedlejším výsledkem pro svůj vlastní rozsah. Není podmínkou přímé konstrukce ani Delignova zadání. Níže je ponechán beze změny jeho matematický důkaz.
 
 ---

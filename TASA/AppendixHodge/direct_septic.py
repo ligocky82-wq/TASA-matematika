@@ -113,7 +113,66 @@ def check_component_deformation():
     print("complementary CI Hodge tangent codimensions:",ranks)
     print("two distinct planes separately:",joint,"grouped:",grouped)
 
+def check_veronese_register():
+    """Exact non-ambient-CI register and tangent certificate in degree 3."""
+    # Coordinates of the rank-one symmetric matrix, (a²,ab,b²,bc,c²,ca).
+    u = [(2,0,0),(1,1,0),(0,2,0),(0,1,1),(0,0,2),(1,0,1)]
+    # Six quadratic minors (positive term, negative term).
+    qs = [((0,2),(1,1)),((0,4),(5,5)),((2,4),(3,3)),
+          ((0,3),(1,5)),((1,3),(2,5)),((1,4),(3,5))]
+    M = [[1,1,-2,0,2,1],[1,0,1,0,2,-1],[2,-1,0,-1,-2,2],
+         [0,2,2,-1,0,-2],[-2,0,1,2,-2,0],[1,0,2,-1,2,1]]
+    def subst(word):
+        return tuple(sum(u[i][j] for i in word) for j in range(3))
+    F = Counter()
+    for (plus,minus),row in zip(qs,M):
+        assert subst(plus) == subst(minus)
+        for k,w in enumerate(row):
+            F[tuple(sorted((*plus,k)))] += w
+            F[tuple(sorted((*minus,k)))] -= w
+    restricted = Counter()
+    for mon,w in F.items():
+        restricted[subst(mon)] += w
+    assert all(v == 0 for v in restricted.values())
+    cols = []
+    for i in range(6):
+        for j in range(6):
+            col = Counter()
+            for mon,w in F.items():
+                if i in mon:
+                    rest = list(mon)
+                    rest.remove(i)
+                    col[subst((*rest,j))] += w*mon.count(i)
+            cols.append(col)
+    mons = [(a,b,6-a-b) for a in range(7) for b in range(7-a)]
+    p = 101
+    rows = [[col[mon]%p for col in cols] for mon in mons]
+    rank = 0
+    for j in range(36):
+        k = next((k for k in range(rank,28) if rows[k][j]),None)
+        if k is None:
+            continue
+        rows[rank],rows[k] = rows[k],rows[rank]
+        inv = pow(rows[rank][j],-1,p)
+        rows[rank] = [(x*inv)%p for x in rows[rank]]
+        for k in range(rank+1,28):
+            s = rows[k][j]
+            rows[k] = [(x-s*y)%p for x,y in zip(rows[k],rows[rank])]
+        rank += 1
+        if rank == 28:
+            break
+    assert rank == 27
+    # Rank 27 in characteristic zero: mod-101 minor gives lower bound;
+    # the nine parameter-change directions GL_3 give upper bound 36-9.
+    # Intersection / residual identities, derived in DIRECT-SEPTIC.md §8.
+    assert 3*12-4**2 == 20
+    assert 9*12-24*4+16*3 == 60
+    assert 4+8 == 4*3
+    print("Veronese direct register tangent rank:",rank,"of 28")
+    print("Veronese primitive square:",60,"discriminant:",20)
+
 def check():
+    check_veronese_register()
     check_component_deformation()
     chars=list(product(range(1, P), repeat=2*N))
     admissible={a for a in chars if hodge(a)}

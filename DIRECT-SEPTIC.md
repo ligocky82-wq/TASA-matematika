@@ -181,3 +181,64 @@ Test je reprodukován v dřívějším direct_septic.py: spočítá Hilbertovy k
 ### 7.3 Vymezení výsledku vzhledem k původnímu zadání
 
 Třída společné větve může zůstat Hodgeova i tam, kde oba původní algebraické komponenty nelze současně zachovat. Registrová konstrukce s jejich sloučením umí takovou změnu zachytit na úrovni výše popsaných skutečných úplných průniků. To přímo opravuje příliš úzkou strategii oddělených, neměnných komponent. Není z toho odvozeno, že libovolná racionální Hodgeova třída obecné variety má tuto polynomiální prezentaci; oddíl 6 se týkal komponent úplného průniku uvnitř X, nikoli tvrzení, že každá z nich je úplný průnik v ambientním prostoru. Všechny dosavadní Lean deklarace jsou ponechány beze změny. Tato etapa přidává matematické srovnání a přesný reprodukční test, nikoli další abstraktní kompenzační větu.
+
+
+## 8. Přímý nativní kvadratický registr jako cyklus mimo ambientní úplné průniky
+
+Tento test zkoumá skutečné omezení oddílu 7, nikoli novou podmínku Delignova výroku. Zvolíme velmi obecnou hladkou kubickou čtyřvarietu X z Hassettova lokusu C20 s Veroneseho plochou V. Nezávislé srovnávací výsledky o Hodgeově struktuře říkají, že V existuje a prostor racionálních Hodgeových tříd u velmi obecné X v tomto lokusu má dimenzi dva. Viz [Hassett, Special cubic fourfolds, §4.1](https://www.math.brown.edu/bhassett/papers/cubics/cubiclong.pdf) a [Lai–Oguiso–Tanimoto, New rational cubic fourfolds, §2](https://content.algebraicgeometry.nl/2023-4/2023-4-014.pdf).
+
+### 8.1 Vlastní registrová konstrukce
+
+Veroneseho plocha je přesně projektivní kvadratický registr již formalizovaný v ProjectiveRegisters.lean pro tři vstupní souřadnice (a,b,c):
+
+    [a:b:c] ↦ [a²:ab:b²:bc:c²:ca].
+
+Šest výstupů tvoří symetrický registr Y = x xᵀ. Věty quadratic_register_compatible a quadratic_projective_presentation dokazují obě implikace pro nenulový projektivní registr; quadratic_register_tick je přímo specializací původní W16_shift_product. Jde tedy o konkrétní existující nativní konstrukci, nikoli dodatečný geometrický generátor.
+
+V souřadnicích x₀,...,x₅ jsou kvadratické vazby (minory symetrické rank-one matice)
+
+    q₀=x₀x₂−x₁²,  q₁=x₀x₄−x₅²,  q₂=x₂x₄−x₃²,
+    q₃=x₀x₃−x₁x₅, q₄=x₁x₃−x₂x₅, q₅=x₁x₄−x₃x₅.
+
+Jsou ekvivalentní kompatibilním vztahům v uvedeném registru nad C. Generují homogenní ideál V. Kubické rovnice obsahující V jsou právě
+
+    F=Σ_(i=0)^5 L_i q_i,
+
+kde L_i jsou lineární. Každý člen i jeho součet lze registrovat existující větou register_polynomial_equation_iff. Žádné f:Y→X ze zdrojové variety nepoužíváme.
+
+### 8.2 Úplná algebraická báze v tomto nezávisle určeném prostoru
+
+Nechť h je hyperrovinová třída na X a v=cl(V). Platí h⁴=3 a v h²=4. Na V≅P² je h=2l, kde l je hyperrovinová třída P². Z normálních sekvencí
+
+    c(N_(V/X)) = (1+2l)^6 / ((1+l)^3 (1+6l))
+              = 1+3l+12l²
+
+plyne v²=12. Gramova matice (h²,v) je tedy [[3,4],[4,12]] s determinantem 20. Jelikož nezávisle určený racionální Hodgeův prostor velmi obecné X v C20 má dimenzi dva, jde o úplnou algebraickou bázi. Primitivní třídu reprezentuje nativně sestavitelný cyklus 3[V]−4[H²], její vlastní průsek je 60.
+
+Odtud zároveň bez dalšího geometrického předpokladu vyplývá, že taková X neobsahuje rovinu. Kdyby její třída byla a h²+b v, a,b∈Q, vyžadovaly by průsečíky roviny 3a+4b=1 a 3a²+8ab+12b²=3. Následně 1+20b²=9, tj. b²=2/5, což není čtverec racionálního čísla. (V opačném případě by exponent prvočísla 5 v prvočíselném rozkladu čtverce byl lichý.)
+
+**Přesné omezení oddílu 7:** žádný ambientní úplný průnik na takové kubice nemůže mít nenulovou primitivní třídu. Je-li Z dán třemi kladně odstupňovanými f_i a je F=Σ f_i g_i, pak nenulový konstantní g_i dovolí nahradit příslušnou f_i samotnou F; Z je pak úplným průnikem dvou hypersurf přímo na X a jeho třída je násobkem h². Není-li žádný g_i nenulová konstanta, hladkost vyloučí nulový g_i: jinak nejvýše pět kladně odstupňovaných rovnic f_i a nenulových g_i má společný projektivní nulový bod a tento bod by byl singulární na X. Všechny f_i,g_i mají tedy kladné stupně se součtem 3, a z každé dvojice lze vybrat lineární faktor. Jejich společný nulový prostor je obsažen v X a obsahuje projektivní rovinu, spor. Proto u těchto X nemohou samotné ambientní úplné průniky vytvořit výše doložený nenulový směr. To je překážka zvolené úzké metody, nikoli Hodgeovy domněnky nebo obecného komponentového principu.
+
+### 8.3 Skutečný reziduální cyklus a obecnější registr
+
+Použijeme dva obecné kvadratické řezy Q₁,Q₂ ze span(q₀,...,q₅), které podle oddílu 6 vyříznou V s násobností jedna. Jejich průnik W na X má třídu 4h² a skutečný zbytek R stupně 8:
+
+    [W]=[V]+[R],
+    cl(R)=4h²−v,
+    3cl(R)−8h²=−(3v−4h²).
+
+Nový primitivní směr má přesně tvar nativního komponentového návratu z AlgebraicHistory.lean. Takto je překážka ambientního úplného průniku pro tuto rodinu překonána skutečnou syzygiovou registrovou prezentací, nikoli přidáním roviny nebo cizího zdroje.
+
+### 8.4 Nezávislá podmínka změny registrových rovnic
+
+Pro pevný V má prostor kubik rozměr 56 a jejich omezení na V je surjektivní na stupeň šest v proměnných a,b,c (všechny sextické monomy jsou součiny tří kvadratických monomů), tedy má obraz rozměr 28 a jádro rozměr 28. Změnu samotného V přímo zachytí změna šesti kvadratických souřadnic δx_i=Σ_j A_ij x_j. Po dosazení registru vzniká ve stupni šest přesná lineární matice
+
+    A ↦ Σ_(i,j) A_ij (∂F/∂x_i)|_V · x_j|_V.
+
+Má 28 řádků a 36 sloupců. Devět lineárně nezávislých infinitesimálních změn parametrů GL₃ působících na Sym² leží v jejím jádru: pouze přeparametrizují V. Hodnost je tedy nejvýše 27 v charakteristice nula. Pro konkrétní celočíselnou volbu koeficientů L_i (matice M v direct_septic.py) vychází hodnost přesně 27 nad F_101; nenulový minor dává dolní mez i v charakteristice nula. Horní a dolní mez se shodují, a proto je hodnost obecně 27 na neprázdné otevřené podmnožině prostoru těchto kubik. Zvolený koeficientový bod je svědkem hodnosti; samostatnou hladkost tohoto konkrétního bodu netvrdíme. Neprázdná otevřená množina hladkých kubik obsahujících V existuje dle citovaných geometrických výsledků, obě otevřené množiny se protínají.
+
+Obraz variace kubiky obsahující pohyblivý V má rozměr 28+27=55 v afinním prostoru kubik rozměru 56. Shoduje se s nezávislou kodimenzí jedna Hodgeova lokusu C20 (v jeho obecném hladkém bodě). Výpočet přesné matice a Gramovy konstanty se reprodukuje ve stávajícím direct_septic.py; není to heuristická numerická aproximace ani nová deklarace Lean.
+
+### 8.5 Uzávěr provedeného testu
+
+Podařilo se přímo odstranit konkrétní omezení předchozího kroku: i když žádný ambientní úplný průnik nenese potřebnou primitivní třídu, existující nativní kvadratický registr poskytuje úplnou algebraickou bázi v nezávisle určeném Hodgeově prostoru velmi obecné X v C20. Toto využívá známé geometrické určení C20, nikoli novou obecnou Hodgeovu větu. Výsledek nevyžaduje nové pomocné deklarace, ale ani neodvozuje univerzální pokrytí všech Hodgeových prostorů: k tomu by musela být prokázána přímá realizace nezávisle daných primitivních tříd obecné X, nikoli pouze další příklad nebo algebraická identita. Původní cíl podle all_degrees_primitive_iff tak zůstává stejný, bez nových požadavků na metodu.
