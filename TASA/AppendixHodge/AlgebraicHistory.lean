@@ -75,6 +75,56 @@ theorem native_component_return {ι : Type*} [Fintype ι] [DecidableEq ι]
   · change p (∑ t ∈ Finset.range (4*k), nativeCycleTick W R w t) = -p R
     rw [he, map_sub, hW0, zero_sub]
 
+/-- A generating family of actual cycles, not a basis of the Hodge space,
+is recovered by the native return on each component and residual pair.
+Its registered classes span exactly the image of the supplied class map.
+No surjectivity of that map is assumed. The cut identities are supplied
+by the geometric component construction on the same variety. -/
+theorem native_registered_cycle_image_eq {ι : Type*}
+    (cl : A →ₗ[ℚ] H) (Z W R : ι → A)
+    (hspan : Submodule.span ℚ (Set.range Z) = ⊤)
+    (hcut : ∀ i, W i = Z i + R i) (k : ℕ) (hk : 0 < k) :
+    ∃ w : ι → ℚ × ℚ,
+      (∀ i, (∑ j ∈ Finset.range (4*k),
+        nativeCycleTick (W i) (R i) (w i) j) = Z i) ∧
+      Submodule.span ℚ (Set.range (fun i => cl
+        (∑ j ∈ Finset.range (4*k),
+          nativeCycleTick (W i) (R i) (w i) j))) =
+        LinearMap.range cl := by
+  classical
+  have hex : ∀ i : ι, ∃ w : ℚ × ℚ,
+      (∑ j ∈ Finset.range (4*k),
+        nativeCycleTick (W i) (R i) w j) = Z i := by
+    intro i
+    obtain ⟨w, hw⟩ := native_algebraic_synthesis (W i) (R i) (1, -1) k hk
+    have he : (∑ j ∈ Finset.range (4*k),
+        nativeCycleTick (W i) (R i) w j) = W i - R i := by
+      simpa [sub_eq_add_neg] using hw
+    refine ⟨w, ?_⟩
+    rw [he, hcut i, add_sub_cancel_right]
+  choose w hw using hex
+  refine ⟨w, hw, ?_⟩
+  have hf : (fun i => cl (∑ j ∈ Finset.range (4*k),
+      nativeCycleTick (W i) (R i) (w i) j)) = (fun i => cl (Z i)) := by
+    funext i
+    rw [hw i]
+  rw [hf]
+  apply le_antisymm
+  · apply Submodule.span_le.mpr
+    rintro y ⟨i, rfl⟩
+    exact ⟨Z i, rfl⟩
+  · intro y hy
+    obtain ⟨a, ha⟩ := LinearMap.mem_range.mp hy
+    rw [← ha]
+    have hle : Submodule.span ℚ (Set.range Z) ≤
+        (Submodule.span ℚ (Set.range (fun i => cl (Z i)))).comap cl := by
+      apply Submodule.span_le.mpr
+      rintro x ⟨i, rfl⟩
+      change cl (Z i) ∈ Submodule.span ℚ (Set.range (fun j => cl (Z j)))
+      exact Submodule.subset_span ⟨i, rfl⟩
+    rw [hspan] at hle
+    exact hle (show a ∈ (⊤ : Submodule ℚ A) by simp)
+
 /-- Starting with the actual algebraic realization of a pair, construct
 every tick of the current history and an exact correction at its first tick.
 The final current, not just its class, is zero. -/
@@ -363,6 +413,7 @@ end NativeCycleInverse
 #print axioms native_cycle_return
 #print axioms native_algebraic_synthesis
 #print axioms native_component_return
+#print axioms native_registered_cycle_image_eq
 #print axioms native_algebraic_terminal_history
 #print axioms native_terminal_from_cycle_surjectivity
 #print axioms forward_cycle_surjective

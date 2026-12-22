@@ -18,6 +18,16 @@ Pro integrální podvarietu Z kodimenze k na hladké X lze z homogenních regist
 
 Stávající `component_compensation` odděluje libovolnou komponentu z konečného součtu. V `native_component_return` v [AlgebraicHistory.lean](TASA/AppendixHodge/AlgebraicHistory.lean) se nyní tato věta skládá s `native_algebraic_synthesis` přímo v prostoru algebraických cyklů: vstupní dvojice je (W,R), cílové koeficienty (1,−1). Výstup konečného návratu je přesně příslušná komponenta s její násobností; její odečet je opačný k odečtu rezidua. Nepřidáváme zdrojovou varietu ani předpoklad surjektivity mapy tříd. Samotná geometrická existence řádného rozkladu se dokazuje v dokumentaci, Lean ověřuje nativní kompozici z této rovnosti cyklů.
 
+### Syntéza registrových cyklů a diagonály
+
+`projective_diagonal_iff` v [ProjectiveRegisters.lean](TASA/AppendixHodge/ProjectiveRegisters.lean) formálně dokazuje, že na dvojici nenulových projektivních souřadnicových vektorů jsou všechny křížové determinanty nulové právě tehdy, když vektory reprezentují stejný bod. Na X × X tak příslušné bilineární rovnice přesně vymezují diagonálu.
+
+`native_registered_cycle_image_eq` v [AlgebraicHistory.lean](TASA/AppendixHodge/AlgebraicHistory.lean) spojuje nativní návrat s úplnou generující rodinou skutečných algebraických cyklů Zᵢ. Pro řezy Wᵢ = Zᵢ + Rᵢ existuje pro každý kladný návrat 4k společná rodina počátečních dvojic wᵢ, jejíž výstupní cykly jsou přesně Zᵢ. Jejich třídy tedy generují přesně celý obraz cyklové mapy:
+
+    span_Q {cl(Σ_j nativeCycleTick(Wᵢ,Rᵢ,wᵢ,j))} = im(cl_X).
+
+Geometrické řezy se získávají postupem z oddílu 6 DIRECT-SEPTIC.md; jako generující rodinu lze použít integrální podvariety kodimenze k, které z definice generují racionální prostor algebraických cyklů. Tato rovnost je o obrazu skutečné cyklové mapy, nikoli o předem ztotožněném Hodgeově prostoru: Delignův cíl je porovnání tohoto obrazu s nezávisle definovaným racionálním Hodgeovým prostorem. Není zapotřebí ztratit orientovanou historii ani vyžadovat nulový geometrický reziduální cyklus Rᵢ.
+
 Doplňující nediagonální septický příklad má přesnou polynomiální faktorizaci potvrzovanou `septic_residual_factorization`. Jeho dvě nenulové primitivní třídy se kompenzují a mají vlastní průsek 1512 (geometrický výpočet v dokumentaci).
 
 Tato syntéza využívá původní redukci `all_degrees_primitive_iff`; její podmínku primitivní realizace zatím nelze odvodit jen z komponentové identity. Rozlišení je v zápisu zachováno.

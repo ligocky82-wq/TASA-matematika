@@ -145,6 +145,36 @@ theorem quadratic_projective_presentation (Y : ι → ι → F) :
 
 end Quadratic
 
+/-- Equality of projective points is exactly the vanishing of every
+cross determinant of the two nonzero coordinate registers. -/
+theorem projective_diagonal_iff {ι : Type*} {F : Type*} [Field F]
+    (x y : ι → F) (hx : ∃ a, x a ≠ 0) (hy : ∃ a, y a ≠ 0) :
+    (∀ i j, x i * y j = x j * y i) ↔
+      ∃ t : F, t ≠ 0 ∧ ∀ i, y i = t * x i := by
+  constructor
+  · intro h
+    obtain ⟨a, ha⟩ := hx
+    have hya : y a ≠ 0 := by
+      intro h0
+      obtain ⟨b, hb⟩ := hy
+      have hh := h a b
+      rw [h0, mul_zero] at hh
+      exact (mul_ne_zero ha hb) hh
+    refine ⟨y a / x a, div_ne_zero hya ha, ?_⟩
+    intro i
+    calc
+      y i = (y a * x i) / x a := (eq_div_iff ha).2 (by
+        calc
+          y i * x a = x a * y i := mul_comm _ _
+          _ = x i * y a := h a i
+          _ = y a * x i := mul_comm _ _)
+      _ = (y a / x a) * x i := by
+        simp only [div_eq_mul_inv]
+        ring
+  · rintro ⟨t, _, ht⟩ i j
+    rw [ht i, ht j]
+    ring
+
 -- Repeated pair registers: each address records a binary tree of input
 -- letters. At depth n it represents a word of length 2^n.
 def RegisterIndex (ι : Type u) : ℕ → Type u
@@ -320,6 +350,7 @@ theorem cycle_image_transport
 #print axioms register_padding_iff
 #print axioms cubic_register_readout
 #print axioms cubic_register_presentation
+#print axioms projective_diagonal_iff
 #print axioms cycle_image_transport
 
 end UDG.HodgeAudit
