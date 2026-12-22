@@ -21,7 +21,8 @@ theorem septic_register_equation {F : Type*} [Field F] :
     (by norm_num) (fun _ => 1)
   refine ⟨w, ?_⟩
   intro x hx
-  simpa [List.map_replicate, List.prod_replicate] using hw x hx
+  have hp (t : F) : t ^ 7 = t * (t * (t * (t * (t * (t * t))))) := by ring
+  simpa [List.map_replicate, List.prod_replicate, hp] using hw x hx
 
 /-- A complementary pair cancels in the degree-seven equation. -/
 theorem septic_pair_cancellation {R : Type*} [CommRing R]
