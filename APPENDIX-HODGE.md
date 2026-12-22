@@ -235,3 +235,36 @@ Normalizovaný návrat působí (x,y)↦(2bx+2ay,ax+2by) a má konstantní deter
 Výsledky A–E tvoří integrovanou návaznost na ProjectiveRegisters, CurrentBridge a Transfer. Formální závěr zůstává jediný: deligne_current_compensation_iff. Nové deklarace neztotožňují souřadnicovou úplnost, zachování kvadratického invariantu ani nulový modulární odečet s obecnou algebraickou realizací. Pro libovolné X a k je dokázána registrová prezentace a dosažitelnost algebraických cyklů ve srovnávací vrstvě; univerzální rovnost jejich tříd s nezávisle definovaným racionálním Hodgeovým prostorem zůstává jediným neuzavřeným geometrickým výrokem. Žádný nový předpoklad řešení se nepřidává.
 
 Cílený CI je rozšířen o Consolidation.lean (15 výpisů závislostí; celkem 67) a reprodukci 405 rovin. Výsledek verifikace se vztahuje ke konkrétnímu GitHub commitu a záznamu běhu.
+
+
+## Explicitní algebraická historie a nulový koncový proud
+
+Navazuje přímo na Consolidation.lean, finite_history_compensation a finite_history_terminal_iff. Nový modul AlgebraicHistory.lean nepřidává nový nativní generátor. Zvolme dva skutečné algebraické cykly z_1,z_2 (případně z_2=0) a označme
+
+    c_j = (T^j w)_1 z_1 + (T^j w)_2 z_2,
+    a_j = c_(j+1)−c_j.
+
+native_cycle_sum dokazuje teleskopický součet pro každé N; native_cycle_return specializuje N=4k a native_algebraic_synthesis používá existující native_return_surjective k nalezení w pro libovolné dva racionální koeficienty u=(u_1,u_2):
+
+    sum_(j<4k) a_j = u_1 z_1 + u_2 z_2.
+
+V typové interpretaci CurrentBridge je A prostor algebraických cyklů na téže X. Každý a_j je tedy sám algebraický cyklus s racionálními koeficienty, nikoli pouze souřadnicová třída. Je-li x skutečný uzavřený proud a p(x)=p(s(u_1 z_1+u_2 z_2)), přesnost jádra čtení dává r s
+
+    d(r)=x−s(u_1 z_1+u_2 z_2).
+
+Definujeme skutečnou historii
+
+    v_j = x−s(sum_(i<j) a_i)−(0 pro j=0, jinak d(r)),
+    e_j = r pro j=0, jinak 0.
+
+Pak v_0=x, pro všechna j platí v_(j+1)=v_j−s(a_j)−d(e_j) a přímo v_(4k)=0. native_algebraic_terminal_history formálně konstruuje všechny tyto objekty a dokazuje včetně samotné proudové nuly, která je silnější než p(v_(4k))=0. Historie splňuje přesný předpoklad h ve finite_history_compensation. native_terminal_from_cycle_surjectivity zkonstruuje tuto historii pro každý x a každé kladné patro k, je-li známa geometrická surjektivita mapy tříd v daném stupni.
+
+### Geometrická specializace na obecné X
+
+Nechť X je libovolná hladká komplexní projektivní varieta čisté dimenze n. Pro kodimenzi 0 a n jsou racionální Hodgeovy třídy generovány komponentami X, respektive třídami bodů. V kodimenzi 1 dokazuje Lefschetzova věta o (1,1)-třídách racionální algebraickou realizaci: po vyčištění jmenovatelů je integrální (1,1)-třída prvním Chernovým členem algebraického přímkového svazku, tedy třídou dělitele. Deligne toto výslovně odvozuje v §2(iii); viz [oficiální formulace, str. 2](https://www.claymath.org/wp-content/uploads/2022/06/hodge.pdf#page=2). Pro každý reprezentant x v těchto stupních existuje skutečný racionální algebraický cyklus z s p(x)=p(s(z)), a lze použít právě dokázanou historii s (z_1,z_2)=(z,0), u=(1,0).
+
+Pro n≥2 je násobení hyperrovinovou třídou η^(n−2) dle již dokázané těžké Lefschetzovy věty racionální izomorfismus H²(X,Q) → H^(2n−2)(X,Q) a přenáší (1,1) na (n−1,n−1). Jeho omezení na racionální Hodgeovy podprostory je tedy surjektivní. Na úrovni algebraických cyklů máme přímo dopřednou operaci průniku s n−2 hyperrovinami. Přirozenost mapy tříd dává cl'(m(z))=L(cl(z)), kde L je násobení η^(n−2). forward_cycle_surjective formálně přenáší surjektivitu třídy z kodimenze 1 na komplementární kodimenzi a forward_native_terminal_history konstruuje pro tento přenos celou historii s nulou na konci. Nepoužíváme algebraickou realizaci inverzní Lefschetzovy korespondence; ta není pro tento výsledek potřebná. Srovnávací geometrický fakt o Lefschetzově izomorfismu je uveden u Deligna §4, příklad 2 ([str. 4](https://www.claymath.org/wp-content/uploads/2022/06/hodge.pdf#page=4)).
+
+Proto je konstrukce h a koncového nulového proudu doložena pro libovolné X a kodimenze 0,1,n−1,n, zejména ve všech kodimenzích pro n≤3. Jde o geometrickou specializaci známých vět z Delignova zadání, nikoli o tvrzení jejich historické priority. Lean ověřuje explicitní konstrukci historie a dopředný lineární přenos; algebraická realizace v těchto kodimenzích je doložená citovanými geometrickými větami. Obecná algebraická realizace ve zbývajících kodimenzích není v této specializaci předpokládána ani deklarována jako hotový výsledek.
+
+Cílený audit je rozšířen o sedm deklarací AlgebraicHistory.lean; celkem 74 výpisů závislostí ve společné příloze. Zmraženou Genezi II neupravujeme.
