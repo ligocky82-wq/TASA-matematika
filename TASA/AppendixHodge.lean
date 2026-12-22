@@ -6,3 +6,4 @@ import TASA.AppendixHodge.ProjectiveRegisters
 import TASA.AppendixHodge.Consolidation
 import TASA.AppendixHodge.AlgebraicHistory
 import TASA.AppendixHodge.GeometricTransfer
+import TASA.AppendixHodge.DirectSeptic

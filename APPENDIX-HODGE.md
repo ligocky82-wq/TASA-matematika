@@ -4,6 +4,14 @@
 
 Tato verze soustřeďuje hlavní důkazovou cestu na dvě geometrická zobrazení a již ověřenou konečnou nativní rekonstrukci. Úplná dokumentace předchozích výsledků, periodových výpočtů, regresních testů, průsečíkových matic a redukcí byla beze ztráty přesunuta do [historie a vedlejších výsledků](APPENDIX-HODGE-HISTORY.md).
 
+## Nová hlavní cesta: přímá konstrukce na registrových rovnicích X
+
+Přímý směr již nepotřebuje pomocnou zdrojovou varietu. Na návrh auditu byl proveden úplný test stupně 7 přímo na Fermatově čtyřvarietě, jejíž prostor globálních čtyřforem má dimenzi šest. Z registrových rovnic jsou odvozeny párové algebraické vazby, 1860 explicitních nezávislých primitivních stopových cyklů a hyperrovinový čtverec. Celkem 1861 tříd odpovídá nezávisle vypočtenému racionálnímu Hodgeovu prostoru. Viz [DIRECT-SEPTIC.md](DIRECT-SEPTIC.md) a [DirectSeptic.lean](TASA/AppendixHodge/DirectSeptic.lean).
+
+Předchozí geometrický přenos zůstává platným vedlejším výsledkem pro svůj vlastní rozsah. Není podmínkou přímé konstrukce ani Delignova zadání. Níže je ponechán beze změny jeho matematický důkaz.
+
+---
+
 ## 1. Přesný cíl
 
 Pro hladkou komplexní projektivní varietu X označme H_k(X) nezávisle definovaný racionální Hodgeův prostor v kodimenzi k a A_k(X) racionální prostor algebraických cyklů (lze pracovat i s Chowovou grupou tensorovanou Q). Mapa tříd je cl_X:A_k(X)→H_k(X). Delignovo zadání je přesně surjektivita této mapy pro každé X a k, nikoli požadavek na výpočet každé třídy zvlášť.
