@@ -53,7 +53,68 @@ def pell_return(u,v):
         x,y=x+2*y,x+y
     return (x-start[0],y-start[1])
 
+def complement_hilbert_rank(d, degrees):
+    """Coefficient of t^d in the CI Hodge-annihilator Hilbert series."""
+    coeff = [1]
+    for e in degrees:
+        assert 0 < e < d
+        for width in (e, d-e):
+            nxt = [0]*(len(coeff)+width-1)
+            for i, x in enumerate(coeff):
+                for j in range(width):
+                    nxt[i+j] += x
+            coeff = nxt
+    return coeff[d] if d < len(coeff) else 0
+
+def check_component_deformation():
+    # Middle complete-intersection type (1,1,r) on a septic fourfold.
+    ranks = [complement_hilbert_rank(7, (1,1,r)) for r in range(1,7)]
+    assert ranks == [27,47,58,58,47,27]
+    # Two distinct paired-plane phases: first two pairs are shared.
+    # In the third pair, the two phase vectors are independent unless
+    # a source/target dimension is one. See DIRECT-SEPTIC.md, section 7.
+    counts = [sum(a+b+c == 7 for a,b in product(range(6),repeat=2))
+              for c in range(6)]
+    assert counts == [4,5,6,5,4,3]
+    joint = sum(n*(1 if c == 0 else 2) for c,n in enumerate(counts))
+    grouped = sum(n*(1 if c in (0,5) else 2) for c,n in enumerate(counts))
+    assert joint == 50 and grouped == 47 == ranks[1]
+
+    # Independent exact check of the binary multiplication blocks over
+    # F_29 (seventh roots exist there); char-zero rank proof is in the text.
+    p = 29
+    zeta = next(z for z in range(2,p) if pow(z,7,p) == 1)
+    phases = (p-1, (-zeta) % p)
+    def rank_mod(matrix):
+        rows = [list(row) for row in matrix]
+        rank = 0
+        for j in range(len(rows[0])):
+            pivot = next((i for i in range(rank,len(rows)) if rows[i][j]%p), None)
+            if pivot is None:
+                continue
+            rows[rank],rows[pivot] = rows[pivot],rows[rank]
+            inv = pow(rows[rank][j]%p,-1,p)
+            rows[rank] = [(x*inv)%p for x in rows[rank]]
+            for i in range(rank+1,len(rows)):
+                s = rows[i][j]%p
+                rows[i] = [(x-s*y)%p for x,y in zip(rows[i],rows[rank])]
+            rank += 1
+            if rank == len(rows):
+                break
+        return rank
+    for c in range(6):
+        matrices = [[[pow(xi,j-i+1,p) for i in range(c+1)]
+                     for j in range(c,6)] for xi in phases]
+        m0,m1 = matrices
+        together = [[(x+y)%p for x,y in zip(row0,row1)]
+                    for row0,row1 in zip(m0,m1)]
+        assert rank_mod(m0+m1) == (1 if c == 0 else 2)
+        assert rank_mod(together) == (1 if c in (0,5) else 2)
+    print("complementary CI Hodge tangent codimensions:",ranks)
+    print("two distinct planes separately:",joint,"grouped:",grouped)
+
 def check():
+    check_component_deformation()
     chars=list(product(range(1, P), repeat=2*N))
     admissible={a for a in chars if hodge(a)}
     paired={a for a in chars if balanced(a)}

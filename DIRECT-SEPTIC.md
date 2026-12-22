@@ -128,3 +128,56 @@ Kompenzace je skutečně mezi dvěma nenulovými algebraickými primitivními t�
 ### 6.2 Výsledek etapy
 
 Obecné odvození pokrývá generování skutečných algebraických cyklů komponentami k řezů. Registr, syntéza a historie už byly formalizovány. Nyní je jejich přímá kompozice s existující větou component_compensation zapsána jako native_component_return v AlgebraicHistory.lean; polynomiální identita z oddílu 6.1 jako septic_residual_factorization v DirectSeptic.lean. Geometrický důkaz existence řádných řezů, ireducibility, hladkosti a průsečíkových čísel je doložen výše, nikoli vydáván za novou formální deklaraci algebraické geometrie. Navržené komponentové generování dovoluje pracovat přímo na libovolné X. Větou o komponentách však nebyla doložena surjektivita cyklové mapy na primitivní Hodgeův prostor; takové tvrzení nelze vyvodit pouze z identity součtu komponent. Původní přesný výrok je nadále cílem, ne předpokladem.
+
+
+## 7. Nezávislá Hodgeova podmínka a slučování komplementárních komponent
+
+Následující srovnání nepožaduje variaci jako součást Clayova zadání. Zkoumá přímo, zda algebraické registrové vazby zachycují nezávislou Hodgeovu podmínku i při změně rovnic. Používáme klasickou periodovou teorii pouze jako kontrolní vrstvu.
+
+### 7.1 Obecná komplementární faktorizace a lineární podmínka
+
+Nechť X={F=0} je hladká hypersurfa stupně d v P^(2m+1), m≥1. Uvažujme skutečný prostřední cyklus Z, který je úplným průnikem v ambientním prostoru, s homogenními rovnicemi f₀,...,f_m stupňů e_i v rozmezí 1,...,d−1 a s přesnou vazbou
+
+    F=Σ_i f_i g_i,   deg(g_i)=d−e_i.
+
+Označme S=C[x₀,...,x_(2m+1)] a I=(f₀,g₀,...,f_m,g_m). Všechny tyto rovnice a jejich homogenní přírůstky mají již ověřený registrový zápis pomocí register_polynomial_equation_iff. Společný projektivní nulový bod všech f_i,g_i by byl singulárním bodem F, tedy neexistuje. I je úplný průnik 2m+2 kladně odstupňovaných polynomů.
+
+Přesná lineární změna registrové vazby je
+
+    δF = Σ_i (δf_i g_i + f_i δg_i).
+
+Její obraz pro všechny přírůstky příslušných stupňů je přesně I_d. Na nezávislé Hodgeově straně poskytne Griffithsův / Villaflorův periodový výpočet reprezentant primitivní třídy Z jako nenulový skalární násobek P_Z=det Jac(f₀,g₀,...,f_m,g_m) v Jacobianově okruhu S/J_F. Tečný prostor Hodgeova lokusu této třídy ve stupni d je (J_F:P_Z)_d. Pro tento typ úplného průniku platí J_F:P_Z=I (viz [Villaflor, Thm. 1.1 a Cor. 8.2](https://arxiv.org/abs/1812.03964), [Kloosterman, Example 3.6](https://link.springer.com/article/10.1007/s12215-025-01307-4)). Dostáváme tedy přesnou rovnost obrazů:
+
+    Im(δf,δg ↦ δF) = I_d = T_F V_[Z].
+
+Jde o známou geometrickou větu v této třídě cyklů; zde je explicitně zapojena do registrové faktorizace. Rovnost tečných prostorů se zde také realizuje lokálně: omezíme parametrizaci (f,g)↦Σ f_i g_i na nezávislé směry jejího diferenciálu v daném bodě. Její lokální obraz je hladký podprostor odpovídající dimenzi I_d; v jeho okolí zůstávají f_i úplným průnikem a jejich třída je lokálně konstantní. Obraz proto leží v Hodgeově lokusu. Ten má stejnou tečnou dimenzi, a tedy je jeho germ v tomto bodě hladký a odpovídá tomuto lokálnímu obrazu. Souvisí to se známou variační Hodgeovou větou pro ambientní úplné průniky, nikoli s novým obecným důkazem Hodgeovy domněnky.
+
+Hilbertova řada S/I dává přesnou kodimenzi tohoto lokusu jako
+
+    [t^d] ∏_(i=0)^m (1+t+...+t^(e_i−1))(1+t+...+t^(d−e_i−1)).
+
+Výměna libovolného e_i ↔ d−e_i zachovává vzorec. Zejména při řezu f₀=...=f_(m−1)=0 uvnitř X vzniknou dvě komplementární větve f_m=0 a g_m=0; jejich primitivní odečty jsou opačné (oddíl 6). Výměna f_m ↔ g_m mění přesně pořadí dvou řádků Jac(H), tedy P_R = −P_Z; přitom ideál I zůstává totožný. Proto i jejich nezávislé Hodgeovy lokusy mají tentýž lineární odečet. Znaménko vyplývá z orientace determinantové vazby, nikoli z uměle přiřazené fáze. Toto je konkrétní obecná vazba mezi kompenzací, komplementaritou stupňů a Hodgeovým prostorem.
+
+### 7.2 Přesný test slučování větví (stupně 1+1 → 2)
+
+Pro septickou čtyřvarietu (m=2,d=7) a komponentu ambientního typu (1,1,r) má uvedená řada tvar
+
+    (1+t+...+t⁵)²(1+t+...+t^(r−1))(1+t+...+t^(6−r)).
+
+Kodimenze pro r=1,2,3,4,5,6 jsou přesně 27,47,58,58,47,27. Tedy stupně 1↔6, 2↔5, 3↔4 mají stejný Hodgeův lineární odečet.
+
+Na Fermatově X vybereme dvě roviny sdílející první dvě registrové párové vazby a lišící se třetí fází. Jejich sjednocení má typ (1,1,2) v P⁵: místo dvou oddělených třetích lineárních vazeb ξ a η použijeme jedinou vazbu
+
+    (x₄−ξ x₅)(x₄−η x₅)=0,
+
+kde ξ⁷=η⁷=−1 a ξ≠η. Tato sloučená komponenta je přesně úplný průnik; třída je součet tříd obou rovin. Při deformaci může kvadratická rovnice zůstat nerozložená — součet tříd se přitom zachová. Oddělené zachování obou rovin tedy nemá být vnucováno sloučené třídě.
+
+Nezávislý výpočet rozdílu: Jacobianův okruh Fermatovy septiky je tensor tří binárních okruhů C[x,y]/(x⁶,y⁶). Pro jednu párovou fázi ξ má polynomiální reprezentant až na společnou konstantu tvar P_ξ = Σ_(l=0)^5 ξ^(l+1) x^(5−l)y^l (determinant Jac lineárního faktoru a komplementárního sextického faktoru). Násobení v binárním stupni c≤5 má vstupní dimenzi c+1 a výstupní 6−c; matice v monomických bázích má prvky ξ^(j−i+1), i=0,...,c a j=c,...,5. Je vnějším součinem dvou geometrických posloupností, tedy hodnosti jedna. Pro různé fáze jsou dvě vstupní, resp. výstupní posloupnosti nezávislé, kdykoli příslušná dimenze dosahuje alespoň dvou. Společná matice dvou samostatných podmínek má hodnost jedna pro c=0, jinak dvě. Matice součtu má hodnost jedna pro c=0 i c=5, jinak dvě. Ostatní dva binární bloky jsou společné a mají hodnost jedna.
+
+Pro celkový stupeň sedm jsou počty bloků a+b+c=7, 0≤a,b,c≤5 pro c=0,...,5 rovny (4,5,6,6,4,3). Součet blokových hodností je tedy 50 pro samostatné zachování a 47 pro zachování součtu. Poslední hodnota se shoduje s nezávislou kodimenzí úplného průniku typu (1,1,2). Rozdíl 3 je odstraněn skutečným geometrickým sloučením fázových komponent, nikoli definicí Hodgeova prostoru ani vynucením další rovnice. Obě jednotlivé primitivní třídy jsou nezávislé (jejich průsečíková matice po celočíselné normalizaci má diagonálu 1512 a mimodiagonální položku −252).
+
+Test je reprodukován v dřívějším direct_septic.py: spočítá Hilbertovy koeficienty, přesné blokové hodnosti a navíc je ověří nad F_29. Konečné těleso je regresní kontrola, důkaz hodností v charakteristice nula je uveden výše.
+
+### 7.3 Vymezení výsledku vzhledem k původnímu zadání
+
+Třída společné větve může zůstat Hodgeova i tam, kde oba původní algebraické komponenty nelze současně zachovat. Registrová konstrukce s jejich sloučením umí takovou změnu zachytit na úrovni výše popsaných skutečných úplných průniků. To přímo opravuje příliš úzkou strategii oddělených, neměnných komponent. Není z toho odvozeno, že libovolná racionální Hodgeova třída obecné variety má tuto polynomiální prezentaci; oddíl 6 se týkal komponent úplného průniku uvnitř X, nikoli tvrzení, že každá z nich je úplný průnik v ambientním prostoru. Všechny dosavadní Lean deklarace jsou ponechány beze změny. Tato etapa přidává matematické srovnání a přesný reprodukční test, nikoli další abstraktní kompenzační větu.
