@@ -185,7 +185,7 @@ Třída společné větve může zůstat Hodgeova i tam, kde oba původní algeb
 
 ## 8. Přímý nativní kvadratický registr jako cyklus mimo ambientní úplné průniky
 
-Tento test zkoumá skutečné omezení oddílu 7, nikoli novou podmínku Delignova výroku. Zvolíme velmi obecnou hladkou kubickou čtyřvarietu X z Hassettova lokusu C20 s Veroneseho plochou V. Nezávislé srovnávací výsledky o Hodgeově struktuře říkají, že V existuje a prostor racionálních Hodgeových tříd u velmi obecné X v tomto lokusu má dimenzi dva. Viz [Hassett, Special cubic fourfolds, §4.1](https://www.math.brown.edu/bhassett/papers/cubics/cubiclong.pdf) a [Lai–Oguiso–Tanimoto, New rational cubic fourfolds, §2](https://content.algebraicgeometry.nl/2023-4/2023-4-014.pdf).
+Tento test zkoumá skutečné omezení oddílu 7, nikoli novou podmínku Delignova výroku. Zvolíme velmi obecnou hladkou kubickou čtyřvarietu X z Hassettova lokusu C20 s Veroneseho plochou V. Nezávislé srovnávací výsledky o Hodgeově struktuře říkají, že V existuje a prostor racionálních Hodgeových tříd u velmi obecné X v tomto lokusu má dimenzi dva. Viz [Hassett, Special cubic fourfolds, §4.1](https://www.math.brown.edu/bhassett/papers/cubics/cubiclong.pdf) a [Fan–Lai, New rational cubic fourfolds, §2](https://content.algebraicgeometry.nl/2023-4/2023-4-014.pdf).
 
 ### 8.1 Vlastní registrová konstrukce
 
