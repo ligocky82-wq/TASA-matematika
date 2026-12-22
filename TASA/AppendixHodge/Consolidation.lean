@@ -208,11 +208,10 @@ theorem finite_history_terminal_iff (p : C →ₗ[ℚ] H)
   · intro hz
     simpa [hz] using t
 
-theorem component_compensation {ι : Type*} [Fintype ι]
+theorem component_compensation {ι : Type*} [Fintype ι] [DecidableEq ι]
     (m : ι → ℚ) (z : ι → H) (w : H) (j : ι)
     (h : (∑ i, m i • z i) = w) :
     m j • z j = w - ∑ i ∈ Finset.univ.erase j, m i • z i := by
-  classical
   have he := Finset.sum_erase_add (s := Finset.univ)
     (f := fun i => m i • z i) (Finset.mem_univ j)
   rw [h] at he
