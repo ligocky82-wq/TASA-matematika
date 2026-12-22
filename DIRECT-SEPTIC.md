@@ -79,3 +79,52 @@ Pro libovolnou X je stávající registrová prezentace obecná; zde doložená 
 - Formální aritmetická vrstva: [DirectSeptic.lean](TASA/AppendixHodge/DirectSeptic.lean), původní register_polynomial_equation_iff a native_algebraic_synthesis.
 - Přesná nezávislá reprodukce: python3 TASA/AppendixHodge/direct_septic.py
 - Volitelný výstup úplných receptů pro 1861 cyklových tříd: python3 TASA/AppendixHodge/direct_septic.py --basis-json basis.json
+
+
+## 6. Přímé oddělení komponent obecného průniku (navázání na Dotův návrh)
+
+Tento krok nepoužívá Fermatovu symetrii ani zdrojovou varietu. Nechť X je hladká integrální projektivní varieta dimenze n a Z je její libovolná integrální podvarieta kodimenze k, 1 ≤ k ≤ n.
+
+**Tvrzení.** Existuje k homogenních rovnic stejného stupně D na X, jejichž řádný průnik W má Z jako komponentu s násobností jedna. Ostatní komponenty s příslušnými násobnostmi tvoří efektivní reziduální cyklus R. Platí v Chowově grupě, a tedy v kohomologii,
+```
+[W] = [Z]+[R],
+cl(Z)+cl(R)=D^k h^k.
+```
+První identita je rovnost cyklů; druhá je rovnost tříd, h = c₁(O_X(1)).
+
+Důkaz: zvolme homogenní generátory ideálu Z v ambientním projektivním prostoru. Vynásobíme každý všemi monomy, které jej doplní na společný stupeň D. Společný nulový prostor na X se nezmění, protože v každé projektivní kartě je některá souřadnice nenulová. Navíc v místních kroužcích na X tyto doplněné rovnice stále generují ideál Z: stačí vybrat monom tvořený nenulovou kartovou souřadnicí. To je geometrické použití principu register_padding_iff; jednotlivé homogenní rovnice lze bezeztrátově zapsat pomocí register_polynomial_equation_iff.
+
+Vybíráme postupně k lineárních kombinací doplněných rovnic. Před j-tým řezem mají komponenty průniku kodimenzi j−1 < k, a tedy žádná neleží celá v Z. Pro každou z nich je podmínka identického vymizení další rovnice vlastní lineární podmínkou na koeficienty. Současně u generického bodu Z vybereme další nezávislý obraz v m/m² regulárního lokálního kroužku O_{X,η_Z} dimenze k; doplněné generátory toto k-rozměrné konormální místo generují nad jeho reziduálním tělesem. Předchozí obrazy lze rozšířit, protože některý generátor není v jejich obalu; zakázané kombinace tvoří vlastní C-lineární podprostor. Konečnou sjednocenou množinu vlastních lineárních podprostorů lze nad C vynechat. Tak získáme řádný průnik a u generického bodu Z soustavu regulárních parametrů. Jeho místní průsečíková násobnost je délka podílu regulárního lokálního kroužku jeho maximálním ideálem, tedy jedna. Zbytek je efektivní R. Každý řez má třídu D h, odtud plyne uvedená kohomologická identita. Srovnávací geometrie: [Stacks Project, intersection multiplicities](https://stacks.math.columbia.edu/tag/0B01).
+
+Tím lze — dovolíme-li všem homogenním registrovým řezům jejich skutečné ireducibilní komponenty s násobnostmi — přímo generovat všechny algebraické cykly na X bez pomocné variety a bez omezení na lineární roviny. V libovolném lineárním odečtu p, který zabíjí h^k, platí p(cl(Z)) = −p(cl(R)); informace o obou nenulových komponentách zůstává zachována. Pro samotné primitivní třídy se použije odpovídající Lefschetzův odečet již zastoupený ve stávající redukci. Toto tvrzení je o algebraických cyklech; samo neidentifikuje jejich obraz s nezávisle definovaným prostorem Hodgeových tříd.
+
+### 6.1 Přesný nediagonální test stupně 7, kodimenze 2
+
+V P⁵ uvažujme
+```
+F = Σ_{i=0}^5 x_i^7 + (x₄+x₅)x₀^6/2.
+```
+Varieta X=V(F) je hladká: při nulových všech derivacích je x₁=x₂=x₃=0. Pokud x₀=0, zmizí i x₄,x₅, což v projektivním prostoru není možné. Normalizujeme tedy x₀=1. Derivace podle x₄,x₅ vyžadují x₄^6=x₅^6=−1/14, tedy |x₄+x₅|<2. Derivace podle x₀ však vyžaduje x₄+x₅=−7/3, spor.
+
+Při řezech x₀+x₁=0 a x₂+x₃=0 zbývá přesně
+```
+(x₄+x₅)(Q₆(x₄,x₅)+x₀^6/2)=0,
+Q₆(c,d)=c⁶−c⁵d+c⁴d²−c³d³+c²d⁴−cd⁵+d⁶.
+```
+První komponentou je projektivní rovina L. Druhá komponenta R má stupeň 6 a je ireducibilní: Q₆ je součin šesti různých lineárních faktorů nad C, takže polynom v x₀ je Eisensteinův vzhledem k libovolnému jednomu z těchto faktorů. Proměnná x₂ je volná. Žádná pomocná varieta není použita.
+
+Na této X platí
+```
+cl(L)+cl(R)=h²,
+ρ_L=7cl(L)−h²,
+ρ_R=7cl(R)−6h²=−ρ_L.
+```
+Protože h⁴=7 a cl(L)·h²=1, jsou ρ_L,ρ_R ortogonální k h²; na hladké hypersurfě v P⁵ je to v prostředním stupni ekvivalentní primitivitě (Lefschetzova věta o hyperrovinném řezu a Poincarého dualita). Vlastní průsek L je 31: ze sekvence normálních svazků je c(N_{L/X})=(1+h)^3/(1+7h) na L a koeficient h² je 3−21+49=31. Tedy
+```
+ρ_L²=49·31−14·1+7=1512 > 0.
+```
+Kompenzace je skutečně mezi dvěma nenulovými algebraickými primitivními třídami. Není pouze vynulováním jednoho odečtu a nevyžaduje Fermatovu čistě diagonální rovnici.
+
+### 6.2 Výsledek etapy
+
+Obecné odvození pokrývá generování skutečných algebraických cyklů komponentami k řezů. Kód Lean zůstává v této revizi beze změny: registry, syntéza a historie už byly formalizovány; geometrický důkaz v tomto oddílu není vydáván za novou formální deklaraci. Navržené komponentové generování dovoluje pracovat přímo na libovolné X. Větou o komponentách však nebyla doložena surjektivita cyklové mapy na primitivní Hodgeův prostor; takové tvrzení nelze vyvodit pouze z identity součtu komponent. Původní přesný výrok je nadále cílem, ne předpokladem.
